@@ -56,7 +56,7 @@ export function Hero() {
         <div ref={copy} className="relative z-10 will-change-transform">
           <div className="animate-rise flex items-center gap-3" style={{ animationDelay: "1.7s" }}>
             <span className="chip">Yarra Executive Cars</span>
-            <span className="mono text-[11px] text-muted-foreground">24 / 7 · fixed fares</span>
+            <span className="mono text-[12px] text-muted-foreground">24 / 7 · fixed fares</span>
           </div>
           <h1 className="mt-7 text-[58px] font-medium leading-[1.03] md:text-[88px] lg:text-[96px] xl:text-[112px]">
             <span className="block overflow-hidden pb-[0.06em]">
@@ -73,12 +73,12 @@ export function Hero() {
           </p>
           <div className="animate-rise mt-9 flex flex-wrap items-center gap-7" style={{ animationDelay: "2.25s" }}>
             <Button asChild size="lg" className="group h-12 rounded-none gap-5 px-6"><a href="#book">Get a quote<ArrowSquare className="bg-transparent" /></a></Button>
-            <a href="#fleet" className="group mono flex items-center gap-3 text-[11.5px]">
+            <a href="#fleet" className="group mono flex items-center gap-3 text-[12.5px]">
               <span className="link-roll"><span>Explore the fleet</span><span aria-hidden>Explore the fleet</span></span>
               <span className="h-px w-8 bg-foreground transition-all duration-500 group-hover:w-14 group-hover:bg-accent" />
             </a>
           </div>
-          <div className="animate-rise mono mt-14 border-l-2 border-primary pl-4 text-[11px] leading-[1.9] text-muted-foreground" style={{ animationDelay: "2.4s" }}>
+          <div className="animate-rise mono mt-14 border-l-2 border-primary pl-4 text-[12px] leading-[1.9] text-muted-foreground" style={{ animationDelay: "2.4s" }}>
             Executive · Airport · Corporate
             <br />
             Hotels · Hourly hire · Events
@@ -106,7 +106,7 @@ export function Hero() {
                   <span className="chip">{slides[s]?.tag}</span>
                   <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
                 </div>
-                <pre className="brackets mono mt-4 text-[11px] leading-[1.7] [text-shadow:0_1px_6px_rgb(0_0_0/0.4)]">{`VEHICLE  ${slides[s]?.v}\nCHAUFFEUR  ON DUTY\nSTATUS  EN ROUTE`}</pre>
+                <pre className="brackets mono mt-4 text-[12px] leading-[1.7] [text-shadow:0_1px_6px_rgb(0_0_0/0.4)]">{`VEHICLE  ${slides[s]?.v}\nCHAUFFEUR  ON DUTY\nSTATUS  EN ROUTE`}</pre>
               </div>
               {/* slide progress */}
               <div className="absolute inset-x-8 bottom-8 flex gap-2">
@@ -132,12 +132,12 @@ export function Hero() {
           <div id="book" className="animate-rise relative z-10 mx-auto -mt-16 w-[94%] max-w-[380px] scroll-mt-28 rounded-lg border border-border bg-card p-6 shadow-luxe lg:absolute lg:bottom-6 lg:left-0 lg:mt-0 lg:w-[340px]" style={{ animationDelay: "2.2s" }}>
             <div className="flex items-start justify-between">
               <div>
-                <p className="mono text-[10px] text-muted-foreground">Reserve your journey</p>
+                <p className="mono text-[11.5px] text-muted-foreground">Reserve your journey</p>
                 <h2 className="mt-2 text-[28px] font-medium leading-none tracking-tight">Get a <span className="font-serif-italic text-accent text-[1.15em]">quote</span></h2>
               </div>
-              <span className="mono rounded-[3px] border border-border px-2 py-1 text-[9.5px] text-accent">Fixed fare</span>
+              <span className="mono rounded-[3px] border border-border px-2 py-1 text-[11px] text-accent">Fixed fare</span>
             </div>
-            <div className="mono relative mt-5 grid grid-cols-2 border-b border-border text-[10.5px]">
+            <div className="mono relative mt-5 grid grid-cols-2 border-b border-border text-[12px]">
               {(["transfer", "hourly"] as const).map((m) => (
                 <button key={m} type="button" onClick={() => setMode(m)} className={cn("pb-3 text-left transition-colors", mode === m ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
                   {m === "transfer" ? "Transfer" : "By the hour"}
@@ -164,7 +164,7 @@ export function Hero() {
                   <Field icon={Users} label="Guests"><select className="w-full bg-transparent text-sm outline-none">{[1, 2, 3, 4, 5, 6, 7].map((h) => <option key={h}>{h}</option>)}</select></Field>
                 </div>
                 <button type="submit" className="group mt-6 flex w-full items-center justify-between rounded-full bg-espresso py-2 pl-6 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
-                  <span className="mono text-[11px] tracking-[0.16em]">Get my fixed price</span>
+                  <span className="mono text-[12px] tracking-[0.16em]">Get my fixed price</span>
                   <ArrowSquare className="h-9 w-9 rounded-full" />
                 </button>
               </form>
@@ -174,7 +174,7 @@ export function Hero() {
       </div>
 
       {/* scroll hint */}
-      <a href="#journey" className="mono absolute bottom-6 right-9 hidden items-center gap-3 text-[10.5px] text-muted-foreground lg:flex">
+      <a href="#journey" className="mono absolute bottom-6 right-9 hidden items-center gap-3 text-[12px] text-muted-foreground lg:flex">
         <span className="grid h-5 w-5 place-items-center rounded-full border-[1.3px] border-current"><span className="block h-1.5 w-1.5 -translate-y-px rotate-45 animate-nudge border-b border-r border-current" /></span>
         Scroll to explore
       </a>
@@ -185,7 +185,7 @@ export function Hero() {
 function Field({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: ReactNode }) {
   return (
     <label className="group block border-b border-border pb-2.5 pt-4 transition-colors focus-within:border-primary">
-      <span className="mono flex items-center gap-1.5 text-[9.5px] text-muted-foreground transition-colors group-focus-within:text-accent"><Icon className="h-3 w-3" />{label}</span>
+      <span className="mono flex items-center gap-1.5 text-[11px] text-muted-foreground transition-colors group-focus-within:text-accent"><Icon className="h-3 w-3" />{label}</span>
       <span className="mt-1 block">{children}</span>
     </label>
   );
