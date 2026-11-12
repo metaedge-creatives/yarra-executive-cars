@@ -37,7 +37,7 @@ export function Hero() {
           <h1 className="mt-7 text-[44px] font-medium leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl xl:text-[78px]">
             <Words text="Arrive in" start={200} />
             <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-              <span className="animate-word font-serif-italic text-gold-gradient pr-3 text-[1.12em]" style={{ animationDelay: "380ms" }}>timeless</span>
+              <span className="animate-word pr-3" style={{ animationDelay: "380ms" }}><span className="font-serif-italic text-gold-gradient text-[1.12em]">timeless</span></span>
             </span>
             <br className="hidden sm:block" />
             <Words text="elegance," start={470} />
