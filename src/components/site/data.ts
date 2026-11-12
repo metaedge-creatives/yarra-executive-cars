@@ -50,6 +50,10 @@ export const faqs = [
 export const testimonials = [
   { name: "Sophia R.", role: "Private client", text: "From the moment the door opened, everything felt effortless. Spotless car, perfectly on time and the most courteous chauffeur." },
   { name: "James W.", role: "Managing Director", text: "We moved our whole leadership team through a three-day roadshow without a single hiccup. Truly world-class." },
+  { name: "Priya K.", role: "Frequent flyer", text: "My driver was waiting at arrivals even though my flight landed early. Calm, professional and the car was immaculate." },
+  { name: "Daniel M.", role: "Hotel concierge", text: "Our guests always come back delighted. Yarra is the only chauffeur service we recommend without hesitation." },
+  { name: "Olivia T.", role: "Event planner", text: "Twelve cars, one evening, perfect timing. Every guest arrived relaxed and right on schedule." },
+  { name: "Liam H.", role: "Business traveller", text: "Quiet cabin, Wi-Fi and a chauffeur who knows the city. I get real work done between meetings." },
 ];
 
 export const brand = "Yarra Executive Cars";
