@@ -138,7 +138,7 @@ export function Journey() {
             <h2 className="mt-6 text-[clamp(48px,8vw,128px)] font-medium leading-[0.92] tracking-[-0.05em] [text-shadow:0_2px_40px_rgb(0_0_0/0.35)]">
               Step <span className="font-serif-italic text-primary">inside</span>
             </h2>
-            <p className="mono mt-6 text-[12px] text-espresso-foreground/80">Keep scrolling</p>
+            <p className="mono mt-6 text-[16px] text-espresso-foreground/80">Keep scrolling</p>
           </div>
         </div>
 
@@ -167,7 +167,7 @@ export function Journey() {
               className={cn("group h-auto items-start gap-2 p-0 hover:bg-transparent", i === 3 && "-translate-x-[65%] md:translate-x-0")}
             >
               <span className="relative grid h-[22px] w-[22px] shrink-0 animate-ring place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-115"><Plus className="h-3 w-3" strokeWidth={2.4} /></span>
-              <span className="rounded-md border border-primary/30 bg-background/95 px-3 py-2 text-left text-[13px] font-medium text-foreground shadow-soft backdrop-blur-md">
+              <span className="rounded-md border border-primary/30 bg-background/95 px-3 py-2 text-left text-[16px] font-medium text-foreground shadow-soft backdrop-blur-md">
                 {h.label}
                 <em className={cn("block overflow-hidden not-italic text-accent transition-all duration-500", active === i ? "max-h-14 pt-1" : "max-h-0")}>{h.value}</em>
               </span>
@@ -181,10 +181,10 @@ export function Journey() {
           <p className="mt-4 text-[clamp(24px,2.4vw,36px)] font-medium leading-[1.06] tracking-[-0.025em]">Reliability you can set your watch by.</p>
         </div>
         <div ref={card} className="absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
-          <h4 className="text-[15px] font-medium leading-tight">On-time arrivals<br />this year</h4>
-          <p className="mono mt-1 text-[11px] opacity-70">All bookings · 12 months</p>
+          <h4 className="text-[16px] font-medium leading-tight">On-time arrivals<br />this year</h4>
+          <p className="mono mt-1 text-[16px] opacity-70">All bookings · 12 months</p>
           <p className="mt-3 flex items-center justify-between gap-2 text-[46px] font-medium leading-none tracking-[-0.04em]">
-            <span className="flex items-baseline gap-1"><span ref={num}>0.0</span><span className="mono text-[12px]">%</span></span>
+            <span className="flex items-baseline gap-1"><span ref={num}>0.0</span><span className="mono text-[16px]">%</span></span>
             <span className="chip shrink-0">+0.6%</span>
           </p>
           <svg viewBox="0 0 220 70" className="mt-3 w-full">
@@ -193,15 +193,15 @@ export function Journey() {
             <circle cx="150" cy="30" r="2.4" fill="var(--espresso-foreground)" />
             <circle cx="214" cy="10" r="3.4" fill="var(--primary)" />
           </svg>
-          <p className="mono mt-2 text-[11px] opacity-70">Q1 · Q2 · Q3 · Q4</p>
+          <p className="mono mt-2 text-[16px] opacity-70">Q1 · Q2 · Q3 · Q4</p>
         </div>
         <div ref={list} className="absolute right-6 top-[30vh] hidden w-[min(430px,34vw)] rounded-lg border border-primary/30 bg-background/95 p-5 opacity-0 shadow-luxe backdrop-blur-xl md:block">
-          <p className="mb-2 text-sm font-semibold text-accent">The Yarra standard</p>
+          <p className="mb-2 text-base font-semibold text-accent">The Yarra standard</p>
           {promises.map((p, i) => (
             <div
               key={p}
               ref={(el) => { rowEls.current[i] = el; }}
-              className={cn("group grid grid-cols-[24px_1fr] items-center gap-3 border-b border-border py-3.5 text-[14px] leading-relaxed opacity-0 transition-[padding,color] duration-300 last:border-0 hover:pl-1.5 hover:text-accent")}
+              className={cn("group grid grid-cols-[24px_1fr] items-center gap-3 border-b border-border py-3.5 text-[16px] leading-relaxed opacity-0 transition-[padding,color] duration-300 last:border-0 hover:pl-1.5 hover:text-accent")}
             >
               <span className="opacity-60">0{i + 1}</span>
               <span>{p}</span>
@@ -233,7 +233,7 @@ export function Services() {
               <SplitWords text="One standard of care, for every kind of journey." italic={["care"]} />
             </h2>
           </div>
-          <Reveal delay={200} className="max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+          <Reveal delay={200} className="max-w-sm text-[16px] leading-relaxed text-muted-foreground">
             Every service is quoted at a fixed price, driven by a career chauffeur and tracked live by our dispatch team — from the first call to the final door.
           </Reveal>
         </div>
@@ -257,9 +257,9 @@ export function Services() {
         </div>
 
         <Reveal className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="mono mr-2 text-[12px] text-muted-foreground">Also available —</span>
+          <span className="mono mr-2 text-[16px] text-muted-foreground">Also available —</span>
           {rest.map((s) => (
-            <a key={s.title} href="#book" className="group mono flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[12px] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground">
+            <a key={s.title} href="#book" className="group mono flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[16px] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground">
               {s.title} <span className="transition-transform group-hover:translate-x-1">→</span>
             </a>
           ))}
@@ -274,7 +274,7 @@ export function Services() {
           ].map((st, i) => (
             <Reveal key={st.l} delay={i * 100} className={cn("pt-6", i > 0 && "lg:border-l lg:border-border lg:pl-6", i % 2 === 1 && "border-l border-border pl-6 lg:pl-6")}>
               <p className="text-[clamp(36px,4vw,56px)] font-medium leading-none tracking-[-0.04em]"><CountUp to={st.n} suffix={st.s} decimals={st.d} /></p>
-              <p className="mono mt-3 text-[12px] text-muted-foreground">{st.l}</p>
+              <p className="mono mt-3 text-[16px] text-muted-foreground">{st.l}</p>
             </Reveal>
           ))}
         </div>
@@ -307,9 +307,9 @@ export function Airport() {
           <div className="absolute bottom-8 left-8 animate-float rounded-xl border border-espresso-foreground/25 bg-espresso/45 p-5 text-espresso-foreground backdrop-blur-xl">
             <div className="flex items-center gap-3">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
-              <span className="mono text-[11.5px]">Live · Flight tracked</span>
+              <span className="mono text-[16px]">Live · Flight tracked</span>
             </div>
-            <pre className="mono mt-3 text-[12px] leading-[1.75]">{`FLIGHT   QF 401\nSTATUS   LANDED 06:42\nCHAUFFEUR  IN ARRIVALS`}</pre>
+            <pre className="mono mt-3 text-[16px] leading-[1.75]">{`FLIGHT   QF 401\nSTATUS   LANDED 06:42\nCHAUFFEUR  IN ARRIVALS`}</pre>
           </div>
         </div>
         <div>
@@ -321,7 +321,7 @@ export function Airport() {
           <div className="mt-10">
             {list.map((l, i) => (
               <Reveal key={l} delay={200 + i * 90}>
-                <div className="group mono grid grid-cols-[34px_1fr_18px] items-center border-b border-border py-4 text-[12.5px] transition-all duration-300 hover:pl-2 hover:text-accent">
+                <div className="group mono grid grid-cols-[34px_1fr_18px] items-center border-b border-border py-4 text-[16px] transition-all duration-300 hover:pl-2 hover:text-accent">
                   <span className="text-muted-foreground">0{i + 1}</span>{l}<span className="transition-transform group-hover:translate-x-1">→</span>
                 </div>
               </Reveal>
@@ -329,7 +329,7 @@ export function Airport() {
           </div>
           <Reveal delay={600}>
             <a href="#book" className="group mt-10 inline-flex items-center gap-4 rounded-full bg-espresso py-2 pl-7 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
-              <span className="mono text-[12.5px] tracking-[0.04em]">Book an airport transfer</span>
+              <span className="mono text-[16px] tracking-[0.04em]">Book an airport transfer</span>
               <ArrowSquare className="h-10 w-10 rounded-full" />
             </a>
           </Reveal>
@@ -373,7 +373,7 @@ export function Process() {
               <span className="absolute -left-14 top-0 grid h-[31px] w-[31px] place-items-center rounded-full border border-primary bg-background">
                 <span className="h-2 w-2 rounded-full bg-primary" />
               </span>
-              <p className="mono text-[12px] text-accent">Step 0{i + 1}</p>
+              <p className="mono text-[16px] text-accent">Step 0{i + 1}</p>
               <h3 className="mt-3 text-[clamp(28px,3vw,44px)] font-medium leading-none tracking-[-0.035em]">{s.t}</h3>
               <p className="mt-4 max-w-md text-muted-foreground">{s.d}</p>
             </Reveal>
@@ -409,14 +409,14 @@ export function Testimonials() {
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           {testimonials.map((x, k) => (
             <button key={x.name} onClick={() => setI(k)} className={cn("relative flex w-56 items-center gap-3 overflow-hidden rounded-xl border px-3 py-3 text-left transition-all", k === i ? "border-primary bg-card shadow-soft" : "border-border bg-card/50 hover:-translate-y-0.5 hover:border-primary/60")}>
-              <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold", k === i ? "gold-finish text-primary-foreground" : "bg-secondary text-accent")}>{x.name.split(" ").map((p) => p[0]).join("")}</span>
-              <span><span className="block text-sm font-semibold">{x.name}</span>
-              <span className="mono block text-[12px] text-muted-foreground">{x.role}</span></span>
+              <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-semibold", k === i ? "gold-finish text-primary-foreground" : "bg-secondary text-accent")}>{x.name.split(" ").map((p) => p[0]).join("")}</span>
+              <span><span className="block text-base font-semibold">{x.name}</span>
+              <span className="mono block text-[16px] text-muted-foreground">{x.role}</span></span>
               {k === i && <span key={i} className="absolute inset-x-0 bottom-0 block h-[2px] origin-left animate-fill bg-primary" style={{ animationDuration: `${QUOTE_MS}ms` }} />}
             </button>
           ))}
         </div>
-        <p className="relative mt-8 text-sm text-muted-foreground">Rated <span className="font-semibold text-accent">4.9 / 5</span> by our clients</p>
+        <p className="relative mt-8 text-base text-muted-foreground">Rated <span className="font-semibold text-accent">4.9 / 5</span> by our clients</p>
       </div>
     </section>
   );
@@ -435,7 +435,7 @@ export function Faq() {
           <Reveal delay={200} className="mt-10 max-w-sm border-l-2 border-primary pl-5">
             <p className="text-lg font-medium">Still unsure?</p>
             <p className="mt-1 text-muted-foreground">Speak with a real reservations consultant, day or night.</p>
-            <a href={`tel:${contact.phone}`} className="group mono mt-5 inline-flex items-center gap-3 text-[12.5px]">{contact.phone} <ArrowSquare /></a>
+            <a href={`tel:${contact.phone}`} className="group mono mt-5 inline-flex items-center gap-3 text-[16px]">{contact.phone} <ArrowSquare /></a>
           </Reveal>
         </div>
         <Reveal delay={150}>
@@ -444,14 +444,14 @@ export function Faq() {
               <AccordionItem key={f.q} value={String(i)} className="border-border">
                 <AccordionTrigger className="group gap-6 py-6 text-left text-[18px] font-medium tracking-tight hover:no-underline [&>svg]:hidden">
                   <span className="flex items-baseline gap-5 transition-transform duration-300 group-hover:translate-x-1.5">
-                    <span className="mono text-[12px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mono text-[16px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                     {f.q}
                   </span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border transition-all duration-500 group-hover:border-primary group-data-[state=open]:rotate-45 group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground">
                     <Plus className="h-4 w-4" />
                   </span>
                 </AccordionTrigger>
-                <AccordionContent className="pb-6 pl-11 pr-12 text-[15px] leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
+                <AccordionContent className="pb-6 pl-11 pr-12 text-[16px] leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -484,7 +484,7 @@ export function Cta() {
           </h2>
           <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-espresso-foreground/90">From the first pick-up to the final destination, leave every detail to Yarra.</p>
           <Reveal delay={300} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button asChild size="lg" className="gold-finish group h-14 w-full justify-between rounded-md px-6 text-sm text-primary-foreground shadow-soft transition-transform hover:-translate-y-1 hover:text-primary-foreground sm:w-60">
+            <Button asChild size="lg" className="gold-finish group h-14 w-full justify-between rounded-md px-6 text-base text-primary-foreground shadow-soft transition-transform hover:-translate-y-1 hover:text-primary-foreground sm:w-60">
               <a href="#book">Get a fixed quote<ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-14 w-full gap-3 rounded-md border-espresso-foreground/50 bg-espresso/25 px-6 text-espresso-foreground backdrop-blur-md hover:bg-espresso-foreground hover:text-espresso sm:w-auto">

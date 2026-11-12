@@ -124,7 +124,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       </svg>
       <span className="leading-none">
         <span className={cn("block text-[19px] font-semibold tracking-[0.12em]", light ? "text-espresso-foreground" : "text-foreground")}>YARRA</span>
-        <span className={cn("mono mt-1.5 block text-[10px] tracking-[0.1em]", light ? "text-primary" : "text-accent")}>Executive Cars</span>
+        <span className={cn("mono mt-1.5 block text-[16px] tracking-[0.1em]", light ? "text-primary" : "text-accent")}>Executive Cars</span>
       </span>
     </a>
   );
