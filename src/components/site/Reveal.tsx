@@ -123,8 +123,8 @@ export function Logo({ light = false }: { light?: boolean }) {
         <path d="M11 31c3-1.6 6-1.6 9 0s6 1.6 9 0" strokeWidth="1.1" strokeLinecap="round" />
       </svg>
       <span className="leading-none">
-        <span className={cn("block text-[19px] font-semibold tracking-[0.32em]", light ? "text-espresso-foreground" : "text-foreground")}>YARRA</span>
-        <span className={cn("mono mt-1.5 block text-[10px] tracking-[0.3em]", light ? "text-primary" : "text-accent")}>Executive Cars</span>
+        <span className={cn("block text-[19px] font-semibold tracking-[0.12em]", light ? "text-espresso-foreground" : "text-foreground")}>YARRA</span>
+        <span className={cn("mono mt-1.5 block text-[10px] tracking-[0.1em]", light ? "text-primary" : "text-accent")}>Executive Cars</span>
       </span>
     </a>
   );

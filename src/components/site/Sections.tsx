@@ -329,7 +329,7 @@ export function Airport() {
           </div>
           <Reveal delay={600}>
             <a href="#book" className="group mt-10 inline-flex items-center gap-4 rounded-full bg-espresso py-2 pl-7 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
-              <span className="mono text-[12.5px] tracking-[0.16em]">Book an airport transfer</span>
+              <span className="mono text-[12.5px] tracking-[0.04em]">Book an airport transfer</span>
               <ArrowSquare className="h-10 w-10 rounded-full" />
             </a>
           </Reveal>

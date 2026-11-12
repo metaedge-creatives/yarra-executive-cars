@@ -22,7 +22,7 @@ function Intro() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] grid animate-curtain place-items-center bg-background">
       <div className="text-center">
-        <p className="flex overflow-hidden text-[clamp(48px,9vw,120px)] font-semibold leading-none tracking-[0.2em]">
+        <p className="flex overflow-hidden text-[clamp(48px,9vw,120px)] font-semibold leading-none tracking-[0.04em]">
           {"YARRA".split("").map((c, i) => (
             <span key={i} className="animate-word" style={{ animationDelay: `${i * 80}ms` }}>{c}</span>
           ))}
