@@ -30,7 +30,7 @@ function Intro() {
         <div className="mx-auto mt-6 h-px w-40 overflow-hidden bg-border">
           <span className="block h-full origin-left animate-fill bg-primary" style={{ animationDuration: "1.3s" }} />
         </div>
-        <p className="mono mt-4 text-[11.5px] text-muted-foreground">Executive Cars</p>
+        <p className="mono mt-4 text-[16px] text-muted-foreground">Executive Cars</p>
       </div>
     </div>
   );
