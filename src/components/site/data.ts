@@ -14,7 +14,7 @@ export const img = { heroChauffeur, airport, interior, wedding, luggage, corpora
 
 export const contact = {
   phone: "+00 000 000 000",
-  email: "bookings@elitechauffeurs.com",
+  email: "bookings@yarraexecutivecars.com",
   address: "Head office address",
 };
 
@@ -54,3 +54,5 @@ export const testimonials = [
   { name: "James W.", role: "Managing Director", text: "We moved our whole leadership team through a three-day roadshow without a single hiccup. Truly world-class." },
   { name: "Amelia & Noah", role: "Wedding", text: "The Rolls-Royce was breathtaking and our chauffeur made us feel like royalty. Worth every moment." },
 ];
+
+export const brand = "Yarra Executive Cars";
