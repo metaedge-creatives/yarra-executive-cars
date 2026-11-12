@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ArrowSquare, CountUp, Eyebrow, Reveal, SplitWords } from "./Reveal";
 import { clamp, ease, seg, tilt, useScrollFrame } from "./motion";
@@ -159,18 +160,18 @@ export function Journey() {
         </div>
         {spots.map((h, i) => (
           <div key={h.label} ref={(el) => { spotEls.current[i] = el; }} className="absolute z-10 origin-top-left" style={{ left: h.l, top: h.t, transform: "scale(0)" }}>
-            <button
+            <Button variant="ghost"
               onClick={() => setActive(active === i ? null : i)}
               onMouseEnter={() => setActive(i)}
               onMouseLeave={() => setActive(null)}
-              className="group flex items-start gap-2"
+              className={cn("group h-auto items-start gap-2 p-0 hover:bg-transparent", i === 3 && "-translate-x-[65%] md:translate-x-0")}
             >
               <span className="relative grid h-[22px] w-[22px] shrink-0 animate-ring place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-115"><Plus className="h-3 w-3" strokeWidth={2.4} /></span>
               <span className="rounded-md border border-primary/30 bg-background/95 px-3 py-2 text-left text-[13px] font-medium text-foreground shadow-soft backdrop-blur-md">
                 {h.label}
                 <em className={cn("block overflow-hidden not-italic text-accent transition-all duration-500", active === i ? "max-h-14 pt-1" : "max-h-0")}>{h.value}</em>
               </span>
-            </button>
+            </Button>
           </div>
         ))}
 
