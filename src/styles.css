@@ -288,6 +288,7 @@
 }
 @utility chip {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   height: 30px;
   padding: 0 14px;
