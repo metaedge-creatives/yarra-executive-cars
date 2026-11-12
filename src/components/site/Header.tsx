@@ -32,10 +32,10 @@ export function Header() {
   }, []);
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <header className={cn("fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-all duration-500", scrolled && "shadow-soft")}>
+      <header className={cn("header-finish fixed inset-x-0 top-0 z-50 border-b border-border backdrop-blur-xl transition-all duration-500", scrolled && "shadow-soft")}>
         <div className={cn("relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-5 transition-all md:px-8", scrolled ? "py-3" : "py-5")}>
           <Logo />
-          <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+          <nav aria-label="Main navigation" className="header-nav hidden items-center gap-4 rounded-md border border-border bg-card/60 px-4 lg:flex xl:gap-6 xl:px-6">
             <a href="/" className="text-sm transition-colors hover:text-accent">Home</a>
             <div className="group relative">
               <a href="/#services" className="flex items-center gap-1.5 py-4 text-sm hover:text-accent">Services<ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" /></a>
@@ -50,7 +50,7 @@ export function Header() {
             <a href="/#contact" className="text-sm transition-colors hover:text-accent">Contact</a>
           </nav>
           <div className="flex items-center gap-3 md:gap-5">
-            <Button asChild className="hidden h-10 rounded-none bg-primary px-5 text-primary-foreground sm:inline-flex"><a href="/#book">Reserve a journey<ArrowUpRight /></a></Button>
+            <Button asChild className="gold-finish group hidden h-11 rounded-md border border-primary/30 px-4 text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 sm:inline-flex"><a href="/#book">Reserve a journey<ArrowUpRight className="transition-transform group-hover:translate-x-0.5" /></a></Button>
             <Dialog.Trigger asChild><Button variant="ghost" className="h-10 gap-3 px-2 hover:bg-secondary lg:hidden" aria-label="Open menu"><Menu className="h-5 w-5" /></Button></Dialog.Trigger>
           </div>
           <div ref={bar} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
@@ -66,7 +66,7 @@ export function Header() {
             <div className="flex flex-col px-6 py-8 md:px-12 md:py-10">
               <p className="text-xs text-accent">Explore Yarra</p>
               <nav aria-label="Explore navigation" className="mt-5 flex-1">
-                {links.map((l, i) => <a key={l.label} href={l.href} onClick={() => setOpen(false)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} className="group flex items-center gap-4 border-b border-border py-5"><span className="text-xs text-accent">0{i + 1}</span><span className="flex-1 text-2xl font-medium transition-all duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-4xl">{l.label}</span><ArrowUpRight className="h-5 w-5 text-accent transition-transform group-hover:rotate-45" /></a>)}
+                {links.map((l, i) => <a key={l.label} href={l.href} onClick={() => setOpen(false)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} className="group flex items-center gap-4 border-b border-border py-5"><span className="flex-1 text-2xl font-medium transition-all duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-4xl">{l.label}</span><ArrowUpRight className="h-5 w-5 text-accent transition-transform group-hover:rotate-45" /></a>)}
               </nav>
               <Button asChild className="mt-8 h-12 justify-between rounded-none"><a href="/#book" onClick={() => setOpen(false)}>Plan your next journey<ArrowRight /></a></Button>
             </div>

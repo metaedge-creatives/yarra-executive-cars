@@ -105,10 +105,9 @@ export function CountUp({ to, suffix = "", decimals = 0, duration = 1600 }: { to
   );
 }
 
-export function Eyebrow({ children, n, center = false, light = false }: { children: ReactNode; n?: string; center?: boolean; light?: boolean }) {
+export function Eyebrow({ children, center = false }: { children: ReactNode; n?: string; center?: boolean; light?: boolean }) {
   return (
     <div className={cn("flex items-center gap-3", center && "justify-center")}>
-      {n && <span className={cn("mono text-[11px]", light ? "text-espresso-foreground/50" : "text-muted-foreground")}>({n})</span>}
       <span className="chip">{children}</span>
     </div>
   );

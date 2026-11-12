@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, ArrowUpRight, Phone } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -480,12 +480,13 @@ export function Cta() {
             <SplitWords text="Your next journey. Beautifully arranged." italic={["Beautifully"]} />
           </h2>
           <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-espresso-foreground/90">From the first pick-up to the final destination, leave every detail to Yarra.</p>
-          <Reveal delay={300} className="mt-12 flex flex-wrap justify-center gap-6">
-            <a href="#book" className="group flex items-center gap-4 rounded-full bg-primary py-2 pl-7 pr-2 text-primary-foreground transition-colors hover:bg-card">
-              <span className="mono text-[11.5px] tracking-[0.16em]">Get a fixed quote</span>
-              <ArrowSquare className="h-10 w-10 rounded-full bg-espresso text-primary" />
-            </a>
-            <a href={`tel:${contact.phone}`} className="mono flex items-center rounded-full border border-espresso-foreground/40 px-7 text-[11.5px] transition-colors hover:border-primary hover:text-primary">{contact.phone}</a>
+          <Reveal delay={300} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+            <Button asChild size="lg" className="gold-finish group h-14 w-full justify-between rounded-md px-6 text-sm text-primary-foreground shadow-soft transition-transform hover:-translate-y-1 hover:text-primary-foreground sm:w-60">
+              <a href="#book">Get a fixed quote<ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-14 w-full gap-3 rounded-md border-espresso-foreground/50 bg-espresso/25 px-6 text-espresso-foreground backdrop-blur-md hover:bg-espresso-foreground hover:text-espresso sm:w-auto">
+              <a href={`tel:${contact.phone}`}><Phone />{contact.phone}</a>
+            </Button>
           </Reveal>
         </div>
       </div>
