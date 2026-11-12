@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, Calendar, CheckCircle2, Clock, MapPin, Star, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CountUp } from "./Reveal";
@@ -81,12 +81,14 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="animate-rise absolute -bottom-6 left-0 hidden animate-float-slow items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-luxe md:flex lg:-left-2 lg:bottom-auto lg:top-10" style={{ animationDelay: "1300ms" }}>
+          <div className="animate-rise absolute -left-2 top-10 z-10 hidden lg:block" style={{ animationDelay: "1300ms" }}>
+          <div className="flex animate-float-slow items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-luxe">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-gradient text-primary-foreground"><CheckCircle2 className="h-5 w-5" /></span>
             <span>
               <span className="block text-sm font-semibold">Chauffeur confirmed</span>
               <span className="block text-xs text-muted-foreground">Details sent before every journey</span>
             </span>
+          </div>
           </div>
 
           {/* Get a Quote */}
@@ -135,7 +137,7 @@ export function Hero() {
   );
 }
 
-function Field({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: React.ReactNode }) {
+function Field({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: ReactNode }) {
   return (
     <label className="block rounded-2xl border border-border bg-background/60 px-4 py-2.5 transition-colors focus-within:border-primary focus-within:bg-card">
       <span className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.24em] text-accent"><Icon className="h-3 w-3" />{label}</span>
