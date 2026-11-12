@@ -56,6 +56,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-gold-glow: var(--gold-glow);
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Manrope", sans-serif;
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -73,26 +76,29 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.25rem;
+  --background: oklch(0.2 0.045 262);
+  --foreground: oklch(0.96 0.012 85);
+  --card: oklch(0.24 0.045 262);
+  --card-foreground: oklch(0.96 0.012 85);
+  --popover: oklch(0.24 0.045 262);
+  --popover-foreground: oklch(0.96 0.012 85);
+  --primary: oklch(0.78 0.1 80);
+  --primary-foreground: oklch(0.2 0.045 262);
+  --secondary: oklch(0.28 0.05 262);
+  --secondary-foreground: oklch(0.96 0.012 85);
+  --muted: oklch(0.28 0.04 262);
+  --muted-foreground: oklch(0.75 0.025 260);
+  --accent: oklch(0.78 0.1 80);
+  --accent-foreground: oklch(0.2 0.045 262);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.78 0.1 80 / 25%);
+  --input: oklch(0.78 0.1 80 / 30%);
+  --ring: oklch(0.78 0.1 80);
+  --gold-glow: oklch(0.86 0.09 85);
+  --gradient-gold: linear-gradient(120deg, var(--primary), var(--gold-glow), var(--primary));
+  --gradient-hero: linear-gradient(90deg, oklch(0.2 0.045 262 / 92%) 0%, oklch(0.2 0.045 262 / 55%) 45%, transparent 75%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,4 +158,14 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+@utility text-gold-gradient {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-hero-fade {
+  background: var(--gradient-hero);
 }
