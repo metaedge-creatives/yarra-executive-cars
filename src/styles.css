@@ -77,28 +77,29 @@
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.2 0.045 262);
-  --foreground: oklch(0.96 0.012 85);
-  --card: oklch(0.24 0.045 262);
-  --card-foreground: oklch(0.96 0.012 85);
-  --popover: oklch(0.24 0.045 262);
-  --popover-foreground: oklch(0.96 0.012 85);
-  --primary: oklch(0.78 0.1 80);
-  --primary-foreground: oklch(0.2 0.045 262);
-  --secondary: oklch(0.28 0.05 262);
-  --secondary-foreground: oklch(0.96 0.012 85);
-  --muted: oklch(0.28 0.04 262);
-  --muted-foreground: oklch(0.75 0.025 260);
-  --accent: oklch(0.78 0.1 80);
-  --accent-foreground: oklch(0.2 0.045 262);
+  --background: oklch(0.985 0.006 85);
+  --foreground: oklch(0.22 0.04 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.04 262);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 262);
+  --primary: oklch(0.68 0.11 75);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0.015 85);
+  --secondary-foreground: oklch(0.22 0.04 262);
+  --muted: oklch(0.955 0.012 85);
+  --muted-foreground: oklch(0.5 0.025 262);
+  --accent: oklch(0.25 0.05 262);
+  --accent-foreground: oklch(0.97 0.01 85);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.78 0.1 80 / 25%);
-  --input: oklch(0.78 0.1 80 / 30%);
-  --ring: oklch(0.78 0.1 80);
-  --gold-glow: oklch(0.86 0.09 85);
-  --gradient-gold: linear-gradient(120deg, var(--primary), var(--gold-glow), var(--primary));
-  --gradient-hero: linear-gradient(90deg, oklch(0.2 0.045 262 / 92%) 0%, oklch(0.2 0.045 262 / 55%) 45%, transparent 75%);
+  --border: oklch(0.68 0.11 75 / 25%);
+  --input: oklch(0.68 0.11 75 / 35%);
+  --ring: oklch(0.68 0.11 75);
+  --gold-glow: oklch(0.8 0.1 82);
+  --gradient-gold: linear-gradient(120deg, oklch(0.62 0.11 70), var(--gold-glow), oklch(0.62 0.11 70));
+  --gradient-hero: linear-gradient(90deg, var(--background) 0%, oklch(0.985 0.006 85 / 85%) 40%, transparent 70%);
+  --shadow-luxe: 0 30px 60px -25px oklch(0.22 0.04 262 / 35%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -168,4 +169,7 @@
 }
 @utility bg-hero-fade {
   background: var(--gradient-hero);
+}
+@utility shadow-luxe {
+  box-shadow: var(--shadow-luxe);
 }
