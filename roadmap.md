@@ -1,4 +1,8 @@
 # Roadmap
+- [ ] Remove wedding content and images from the website
+- [ ] Replace desktop hamburger with visible navigation and refine hero and closing section
+- [ ] Add reference payment logos; verify authorization before adding security/accreditation badges
+- [ ] Check updated page on desktop and mobile
 - [x] Refine screenshot sections and replace technical-looking small typography
 - [x] Redesign header and footer
 - [x] Build an interactive Fleet showcase and dedicated Fleet page
