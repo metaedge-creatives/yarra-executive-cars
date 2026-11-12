@@ -1,7 +1,6 @@
 import heroChauffeur from "@/assets/hero-chauffeur.jpg";
 import airport from "@/assets/airport.jpg";
 import interior from "@/assets/interior.jpg";
-import wedding from "@/assets/wedding.jpg";
 import luggage from "@/assets/luggage.jpg";
 import corporate from "@/assets/corporate.jpg";
 import rolls from "@/assets/hero-car-light.jpg";
@@ -10,7 +9,7 @@ import fleetExec from "@/assets/fleet-exec.jpg";
 import fleetSuv from "@/assets/fleet-suv.jpg";
 import fleetMpv from "@/assets/fleet-mpv.jpg";
 
-export const img = { heroChauffeur, airport, interior, wedding, luggage, corporate, rolls };
+export const img = { heroChauffeur, airport, interior, luggage, corporate, rolls };
 
 export const contact = {
   phone: "+00 000 000 000",
@@ -25,7 +24,6 @@ export const services = [
   { title: "Private Chauffeur Hire", text: "Your own chauffeur by the hour, half day or full day — on your schedule.", image: interior },
   { title: "Business Chauffeur Hire", text: "Dependable transfers with fixed rates for busy corporate calendars.", image: corporate },
   { title: "Town Car Hire", text: "Classic chauffeured town cars for a refined arrival at any address.", image: fleetSedan },
-  { title: "Wedding Chauffeurs", text: "Ribbon-dressed prestige cars and an immaculate chauffeur for your day.", image: wedding },
   { title: "Hotel Transfers", text: "Seamless hotel-to-airport and hotel-to-venue transfers for guests and VIPs.", image: luggage },
   { title: "Events & Delegations", text: "Conference, event and delegation transport managed end to end.", image: rolls },
   { title: "Corporate Cabs", text: "A polished alternative to the everyday cab, with a professional chauffeur.", image: fleetExec },
@@ -36,7 +34,7 @@ export const fleet = [
   { name: "Executive Sedan", model: "BMW 7 Series or similar", text: "Discreet, polished and perfect for daily corporate travel and airport runs.", pax: 3, bags: "2 large + 2 small", image: fleetExec },
   { name: "Luxury SUV", model: "Range Rover or similar", text: "Commanding presence and generous space for families and extra luggage.", pax: 4, bags: "4 large + 2 small", image: fleetSuv },
   { name: "Luxury MPV", model: "Mercedes-Benz V-Class or similar", text: "Facing seats and room for small groups, roadshows and airport transfers.", pax: 7, bags: "5 large + 4 small", image: fleetMpv },
-  { name: "Prestige Saloon", model: "Rolls-Royce Ghost or similar", text: "The ultimate statement for weddings, galas and once-in-a-lifetime moments.", pax: 3, bags: "2 large", image: rolls },
+  { name: "Prestige Saloon", model: "Rolls-Royce Ghost or similar", text: "Exceptional refinement for VIP travel, important arrivals and private occasions.", pax: 3, bags: "2 large", image: rolls },
 ];
 
 export const faqs = [
@@ -52,7 +50,6 @@ export const faqs = [
 export const testimonials = [
   { name: "Sophia R.", role: "Private client", text: "From the moment the door opened, everything felt effortless. Spotless car, perfectly on time and the most courteous chauffeur." },
   { name: "James W.", role: "Managing Director", text: "We moved our whole leadership team through a three-day roadshow without a single hiccup. Truly world-class." },
-  { name: "Amelia & Noah", role: "Wedding", text: "The Rolls-Royce was breathtaking and our chauffeur made us feel like royalty. Worth every moment." },
 ];
 
 export const brand = "Yarra Executive Cars";
