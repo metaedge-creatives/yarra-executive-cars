@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Refine screenshot sections and replace technical-looking small typography
+- [x] Redesign header and footer
+- [x] Build an interactive Fleet showcase and dedicated Fleet page
+- [x] Verify desktop and phone layouts and navigation
 - [x] Rename brand to Yarra Executive Cars everywhere
 - [x] Remove heavy gradients / AI look, solid gold
 - [x] Redesign all sections (not a goldwing copy), many more animations

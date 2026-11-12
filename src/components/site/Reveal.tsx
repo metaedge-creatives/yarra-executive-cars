@@ -42,9 +42,9 @@ export function Reveal({
       ref={ref}
       data-shown={shown}
       style={style}
-      className={cn("group/rv", variant === "fade" && "reveal", variant === "mask" && "reveal-mask", className)}
+      className={cn("group/rv", variant === "fade" && "reveal", className)}
     >
-      {children}
+      {variant === "mask" ? <div data-shown={shown} className="reveal-mask">{children}</div> : children}
     </Tag>
   );
 }
