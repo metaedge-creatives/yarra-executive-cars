@@ -164,7 +164,7 @@ export function Hero() {
                   <Field icon={Users} label="Guests"><select className="w-full bg-transparent text-sm outline-none">{[1, 2, 3, 4, 5, 6, 7].map((h) => <option key={h}>{h}</option>)}</select></Field>
                 </div>
                 <button type="submit" className="group mt-6 flex w-full items-center justify-between rounded-full bg-espresso py-2 pl-6 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
-                  <span className="mono text-[12px] tracking-[0.16em]">Get my fixed price</span>
+                  <span className="mono text-[12px] tracking-[0.04em]">Get my fixed price</span>
                   <ArrowSquare className="h-9 w-9 rounded-full" />
                 </button>
               </form>
