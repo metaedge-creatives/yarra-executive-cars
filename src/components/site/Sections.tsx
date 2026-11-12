@@ -4,7 +4,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { cn } from "@/lib/utils";
 import { ArrowSquare, CountUp, Eyebrow, Reveal, SplitWords } from "./Reveal";
 import { clamp, ease, seg, tilt, useScrollFrame } from "./motion";
-import { contact, faqs, fleet, img, services, testimonials } from "./data";
+import { contact, faqs, img, services, testimonials } from "./data";
 
 /* ───────────── Marquee ───────────── */
 export function Marquee() {
@@ -53,7 +53,6 @@ export function Journey() {
   const list = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
-  const [row, setRow] = useState<number | null>(null);
   const words = statement.split(" ");
 
   useScrollFrame(wrap, (sp, sx, sy) => {
@@ -167,9 +166,9 @@ export function Journey() {
               className="group flex items-start gap-2"
             >
               <span className="relative grid h-[22px] w-[22px] shrink-0 animate-ring place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-115"><Plus className="h-3 w-3" strokeWidth={2.4} /></span>
-              <span className="mono rounded-[4px] bg-card/75 px-2.5 py-1.5 text-left text-[10.5px] text-foreground backdrop-blur-md">
+              <span className="rounded-md border border-primary/30 bg-background/95 px-3 py-2 text-left text-[13px] font-medium text-foreground shadow-soft backdrop-blur-md">
                 {h.label}
-                <em className={cn("block overflow-hidden not-italic text-accent transition-all duration-500", active === i ? "max-h-5 pt-1" : "max-h-0")}>{h.value}</em>
+                <em className={cn("block overflow-hidden not-italic text-accent transition-all duration-500", active === i ? "max-h-14 pt-1" : "max-h-0")}>{h.value}</em>
               </span>
             </button>
           </div>
@@ -180,7 +179,7 @@ export function Journey() {
           <span className="chip">✕ Our promise</span>
           <p className="mt-4 text-[clamp(24px,2.4vw,36px)] font-medium leading-[1.06] tracking-[-0.025em]">Reliability you can set your watch by.</p>
         </div>
-        <div ref={card} className="absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[36%] md:top-[38vh] md:bottom-auto md:w-[260px]">
+        <div ref={card} className="absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
           <h4 className="text-[15px] font-medium leading-tight">On-time arrivals<br />this year</h4>
           <p className="mono mt-1 text-[9.5px] opacity-70">All bookings · 12 months</p>
           <p className="mt-3 flex items-baseline gap-1 text-[46px] font-medium leading-none tracking-[-0.04em]"><span ref={num}>0.0</span><span className="mono text-[11px]">%</span></p>
@@ -193,17 +192,17 @@ export function Journey() {
           </svg>
           <p className="mono mt-2 text-[9.5px] opacity-70">Q1 · Q2 · Q3 · Q4</p>
         </div>
-        <div ref={list} className="absolute right-6 top-[30vh] hidden w-[min(400px,36vw)] rounded-xl bg-card/70 opacity-0 px-4 py-1.5 backdrop-blur-xl md:block">
+        <div ref={list} className="absolute right-6 top-[30vh] hidden w-[min(430px,34vw)] rounded-lg border border-primary/30 bg-background/95 p-5 opacity-0 shadow-luxe backdrop-blur-xl md:block">
+          <p className="mb-2 text-sm font-semibold text-accent">The Yarra standard</p>
           {promises.map((p, i) => (
             <div
               key={p}
               ref={(el) => { rowEls.current[i] = el; }}
-              onClick={() => setRow(row === i ? null : i)}
-              className={cn("group mono grid cursor-pointer grid-cols-[30px_1fr_16px] gap-2 border-b border-border py-3 text-[11px] opacity-0 transition-[padding,color] duration-300 last:border-0 hover:pl-1.5 hover:text-accent", row === i && "pl-1.5 text-accent")}
+              className={cn("group grid grid-cols-[24px_1fr] items-center gap-3 border-b border-border py-3.5 text-[14px] leading-relaxed opacity-0 transition-[padding,color] duration-300 last:border-0 hover:pl-1.5 hover:text-accent")}
             >
               <span className="opacity-60">0{i + 1}</span>
               <span>{p}</span>
-              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+              
             </div>
           ))}
         </div>
@@ -284,91 +283,7 @@ export function Services() {
   );
 }
 
-/* ───────────── Fleet: pinned horizontal scroll ───────────── */
-export function Fleet() {
-  const wrap = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
-  const counter = useRef<HTMLSpanElement>(null);
-  const [pin, setPin] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const on = () => setPin(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-
-  useScrollFrame(wrap, (sp) => {
-    const t = track.current;
-    if (!t) return;
-    if (!pin) {
-      t.style.transform = "";
-      return;
-    }
-    const dist = t.scrollWidth - window.innerWidth;
-    t.style.transform = `translate3d(${-sp * dist}px,0,0)`;
-    if (bar.current) bar.current.style.transform = `scaleX(${sp})`;
-    if (counter.current) counter.current.textContent = String(Math.min(fleet.length, Math.floor(sp * fleet.length) + 1)).padStart(2, "0");
-    t.querySelectorAll<HTMLElement>("[data-car]").forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const c = (r.left + r.width / 2 - window.innerWidth / 2) / window.innerWidth;
-      el.style.transform = `translate3d(${c * -80}px,0,0)`;
-    });
-  });
-
-  return (
-    <section ref={wrap} id="fleet" className={cn("relative", pin ? "h-[420vh]" : "")}>
-      <div className={cn(pin ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden" : "py-24")}>
-        <div ref={track} className={cn("flex items-stretch gap-6 px-5 md:px-9 will-change-transform", !pin && "no-scrollbar snap-x snap-mandatory overflow-x-auto")}>
-          <div className="flex w-[82vw] shrink-0 snap-start flex-col justify-center pr-6 lg:w-[34vw]">
-            <Eyebrow n="04">The fleet</Eyebrow>
-            <h2 className="mt-6 text-[clamp(44px,5.4vw,86px)] font-medium leading-[0.95] tracking-[-0.045em]">
-              Choose <br />your <span className="font-serif-italic text-accent">ride.</span>
-            </h2>
-            <p className="mt-6 max-w-sm text-muted-foreground">Late model, detailed before every booking and matched to your group, luggage and occasion.</p>
-            <p className="mono mt-10 flex items-center gap-3 text-[11px] text-muted-foreground">
-              <span className="h-px w-10 bg-foreground" /> Scroll to drive through
-            </p>
-          </div>
-          {fleet.map((f, i) => (
-            <article key={f.name} className="group relative flex h-[68vh] min-h-[460px] w-[86vw] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card lg:w-[62vw]">
-              <span aria-hidden className="text-outline pointer-events-none absolute left-6 top-4 whitespace-nowrap text-[clamp(70px,11vw,200px)] font-semibold leading-none tracking-[-0.05em] opacity-60 transition-opacity duration-700 group-hover:opacity-100">
-                {f.name.split(" ")[1] ?? f.name}
-              </span>
-              <div className="relative flex items-start justify-between p-6">
-                <span className="mono text-[11px] text-muted-foreground">{String(i + 1).padStart(2, "0")} / {String(fleet.length).padStart(2, "0")}</span>
-                <span className="chip">{f.model}</span>
-              </div>
-              <div data-car className="relative flex min-h-0 flex-1 items-center justify-center px-10 py-2 will-change-transform">
-                <img src={f.image} alt={f.name} loading="lazy" className="h-full w-full object-contain mix-blend-multiply transition-transform duration-1000 group-hover:scale-105" />
-              </div>
-              <div className="relative grid gap-4 border-t border-border p-6 md:grid-cols-[1fr_auto_auto] md:items-end">
-                <div>
-                  <h3 className="text-3xl font-medium tracking-[-0.03em]">{f.name}</h3>
-                  <p className="mt-1 max-w-md text-sm text-muted-foreground">{f.text}</p>
-                </div>
-                <div className="mono flex gap-6 text-[10.5px]">
-                  <span><span className="block text-2xl font-medium normal-case tracking-tight text-foreground">{f.pax}</span>Passengers</span>
-                  <span><span className="block text-2xl font-medium normal-case tracking-tight text-foreground">{f.bags.split(" ")[0]}</span>Large bags</span>
-                </div>
-                <a href="#book" className="group/b mono flex items-center gap-3 text-[11px]">Book <ArrowSquare className="group-hover/b:translate-x-1" /></a>
-              </div>
-            </article>
-          ))}
-          <div className="w-[4vw] shrink-0" />
-        </div>
-        {pin && (
-          <div className="mx-9 mt-8 flex items-center gap-4">
-            <span className="mono text-[11px]"><span ref={counter}>01</span> / {String(fleet.length).padStart(2, "0")}</span>
-            <div className="h-[2px] flex-1 overflow-hidden bg-border"><div ref={bar} className="h-full origin-left bg-primary" style={{ transform: "scaleX(0)" }} /></div>
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
+export { FleetShowcase as Fleet } from "./FleetShowcase";
 
 /* ───────────── Airport ───────────── */
 export function Airport() {
@@ -477,7 +392,8 @@ export function Testimonials() {
     const id = setInterval(() => setI((x) => (x + 1) % testimonials.length), QUOTE_MS);
     return () => clearInterval(id);
   }, [i]);
-  const t = testimonials[i] ?? testimonials[0]!;
+  const t = testimonials[i] ?? testimonials[0];
+  if (!t) return null;
   return (
     <section className="px-5 py-24 md:px-9 md:py-36">
       <div className="mx-auto max-w-5xl text-center">
