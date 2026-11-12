@@ -217,7 +217,6 @@ export function Journey() {
 }
 
 /* ───────────── Services: panel slides up over the story ───────────── */
-const svcLabels = ["Executive", "Corporate", "Airport", "Private hire", "Business", "Town car", "Hotels", "Events", "Corporate cabs"];
 
 export function Services() {
   const featured = services.slice(0, 6);
