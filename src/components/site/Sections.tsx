@@ -132,7 +132,7 @@ export function Services() {
 
 export function Fleet() {
   const [i, setI] = useState(0);
-  const car = fleet[i];
+  const car = fleet[i] ?? fleet[0]!;
   return (
     <section id="fleet" className="relative scroll-mt-24 py-28 md:py-36">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
