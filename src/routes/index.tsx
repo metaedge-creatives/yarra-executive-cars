@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Phone, ArrowRight, Menu, X, Mail, ChevronDown, MapPin, Calendar, Clock, Star } from "lucide-react";
-import heroCar from "@/assets/hero-car.jpg";
+import { Phone, ArrowRight, Menu, X, Mail, ChevronDown, MapPin, Calendar, Clock } from "lucide-react";
+import heroCar from "@/assets/hero-car-light.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,13 +44,13 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
           <a href="#" className="leading-none">
-            <span className="font-display text-3xl font-medium tracking-[0.28em] text-accent">ELITE</span>
+            <span className="font-display text-2xl font-light tracking-[0.5em] text-accent">ELITE</span>
             <span className="mt-1 block text-[9px] tracking-[0.6em] text-primary">CHAUFFEURS</span>
           </a>
           <nav className="hidden items-center gap-9 lg:flex">
             {nav.map((n) => (
               <div key={n.label} className="group relative">
-                <a href="#" className="flex items-center gap-1 py-2 text-[12px] font-medium uppercase tracking-[0.22em] text-accent transition-colors hover:text-primary">
+                <a href="#" className="flex items-center gap-1 py-2 text-[12px] font-medium uppercase font-normal tracking-[0.25em] text-accent transition-colors hover:text-primary">
                   {n.label}{n.sub && <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" />}
                 </a>
                 <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
@@ -85,47 +85,23 @@ function Index() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-background">
-        <div className="pointer-events-none absolute right-0 top-0 h-full w-[55%] bg-secondary max-lg:hidden" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:px-10 lg:grid-cols-[1fr_1.15fr] lg:py-24">
-          <div>
-            <p className="mb-7 flex items-center gap-4 text-[11px] font-medium uppercase tracking-[0.45em] text-primary">
-              <span className="h-px w-12 bg-primary" /> Premium Chauffeur Service
-            </p>
-            <h1 className="font-display font-light leading-[0.92] text-accent">
-              <span className="block text-6xl md:text-7xl xl:text-[7.5rem]">Private</span>
-              <span className="block pl-[10%] text-6xl italic text-gold-gradient md:text-7xl xl:text-[7.5rem]">Chauffeur</span>
-            </h1>
-            <p className="mt-8 max-w-md text-[15px] leading-[1.9] text-muted-foreground">
-              Discreet, punctual and impeccably presented. Experience travel the way it was meant to be — refined, effortless and entirely yours.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a href="#book" className="group inline-flex items-center gap-3 bg-primary px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-primary-foreground shadow-luxe transition-colors hover:bg-accent">
-                Book a Ride <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
-              <a href="#" className="inline-flex items-center border border-accent/30 px-8 py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-accent transition-colors hover:border-primary hover:text-primary">
-                Explore Fleet
-              </a>
-            </div>
-            <div className="mt-12 flex items-center gap-4">
-              <div className="flex text-primary">{[...Array(5)].map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</div>
-              <p className="text-xs tracking-wide text-muted-foreground"><span className="font-semibold text-accent">4.9 / 5</span> from 2,000+ verified reviews</p>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="absolute -left-6 -top-6 h-full w-full border border-primary/50 max-md:hidden" />
-            <div className="relative overflow-hidden shadow-luxe">
-              <img src={heroCar} alt="Luxury chauffeur sedan" width={1920} height={1088} className="aspect-[4/3] w-full object-cover object-[70%_center]" />
-            </div>
-            <div className="absolute -bottom-8 left-6 bg-card px-7 py-5 shadow-luxe md:-left-10">
-              <div className="font-display text-4xl text-primary">15<span className="text-2xl">+</span></div>
-              <div className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">Years of Excellence</div>
-            </div>
+        <div className="relative h-[calc(100vh-80px)] min-h-[560px] w-full">
+          <img src={heroCar} alt="Luxury Rolls-Royce chauffeur car" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover object-[60%_center]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/60" />
+          <h1 className="pointer-events-none absolute inset-0 font-display font-extralight leading-none tracking-[-0.03em] text-accent">
+            <span className="absolute left-[3%] top-[14%] text-[19vw] lg:text-[15vw]">Private</span>
+            <span className="absolute bottom-[6%] right-[3%] text-[19vw] text-accent/90 lg:text-[15vw]">Chauffeur</span>
+          </h1>
+          <div className="absolute bottom-[10%] left-[4%] max-w-xs max-md:hidden">
+            <p className="text-[11px] font-medium uppercase tracking-[0.45em] text-primary">Premium · Discreet · 24/7</p>
+            <a href="#book" className="group mt-5 inline-flex items-center gap-3 border-b border-accent pb-2 text-[12px] font-semibold uppercase tracking-[0.3em] text-accent hover:border-primary hover:text-primary">
+              Book a Ride <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
 
         {/* Booking strip */}
-        <div id="book" className="relative mx-auto max-w-7xl px-6 pb-20 md:px-10">
+        <div id="book" className="relative mx-auto max-w-7xl px-6 -mt-px pb-20 pt-10 md:px-10">
           <form className="grid gap-px border border-border bg-border shadow-luxe md:grid-cols-[1fr_1fr_1fr_1fr_auto]">
             {[
               { icon: MapPin, label: "Pick-up", ph: "Enter location" },
