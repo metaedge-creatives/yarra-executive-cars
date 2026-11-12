@@ -101,7 +101,7 @@ export function Hero() {
               ))}
               <div className="absolute inset-0 bg-espresso/15" />
               {/* HUD */}
-              <div ref={hud} className="absolute left-6 top-12 text-espresso-foreground md:left-10">
+              <div ref={hud} className="absolute left-6 top-12 hidden text-espresso-foreground md:left-10 md:block">
                 <div className="flex items-center gap-3">
                   <span className="chip">{slides[s]?.tag}</span>
                   <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
