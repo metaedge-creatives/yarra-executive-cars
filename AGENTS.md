@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Homepage sections live in `src/components/site/` (Header, Hero, Sections, Footer) with shared copy/images in `data.ts`; `src/routes/index.tsx` only composes them — keeps content edits in one place.
+- Scroll-in animations use the `Reveal` component and CSS utilities in `src/styles.css`, no animation library — keeps the bundle light.
