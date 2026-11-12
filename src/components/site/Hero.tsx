@@ -132,7 +132,7 @@ export function Hero() {
           <div id="book" className="animate-rise relative z-10 mx-auto -mt-16 w-[94%] max-w-[380px] scroll-mt-28 rounded-lg border border-border bg-card p-6 shadow-luxe lg:absolute lg:bottom-6 lg:left-0 lg:mt-0 lg:w-[340px]" style={{ animationDelay: "2.2s" }}>
             <div className="flex items-start justify-between">
               <div>
-                <p className="mono text-[10px] text-muted-foreground">№ 01 — Reserve</p>
+                <p className="mono text-[10px] text-muted-foreground">Reserve your journey</p>
                 <h2 className="mt-2 text-[28px] font-medium leading-none tracking-tight">Get a <span className="font-serif-italic text-accent text-[1.15em]">quote</span></h2>
               </div>
               <span className="mono rounded-[3px] border border-border px-2 py-1 text-[9.5px] text-accent">Fixed fare</span>

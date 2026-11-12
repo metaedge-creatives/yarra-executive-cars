@@ -105,6 +105,8 @@
   --espresso-foreground: oklch(0.93 0.02 85);
   --champagne: oklch(0.93 0.04 85);
   --gold-glow: oklch(0.88 0.09 88);
+  --surface-finish: linear-gradient(110deg, var(--background), var(--card) 55%, color-mix(in oklch, var(--champagne) 28%, var(--background)));
+  --gold-finish: linear-gradient(115deg, color-mix(in oklch, var(--champagne) 28%, var(--primary)), var(--primary) 55%, color-mix(in oklch, var(--accent) 15%, var(--primary)));
   --shadow-luxe: 0 40px 80px -30px oklch(0.35 0.05 70 / 35%);
   --shadow-soft: 0 12px 40px -12px oklch(0.35 0.05 70 / 22%);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -171,6 +173,30 @@
 @utility shadow-luxe {
   box-shadow: var(--shadow-luxe);
 }
+@utility header-finish {
+  background: var(--surface-finish);
+}
+@utility gold-finish {
+  background: var(--gold-finish);
+}
+.header-nav > a, .header-nav > div > a {
+  position: relative;
+  white-space: nowrap;
+  padding-block: 15px;
+}
+.header-nav > a::after, .header-nav > div > a::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease;
+}
+.header-nav a:hover::after, .header-nav a:focus-visible::after { transform: scaleX(1); }
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
 }

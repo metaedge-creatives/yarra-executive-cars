@@ -47,7 +47,7 @@ export function FleetShowcase({ page = false }: { page?: boolean }) {
           </div>
         </div>
         <div className="grid grid-cols-5 gap-2 md:gap-4">
-          {fleet.map((f, i) => <Button key={f.name} variant="ghost" aria-label={`Select ${f.name}`} aria-pressed={selected === i} onClick={() => setSelected(i)} className={cn("group h-auto min-w-0 flex-col rounded-none border-t-2 px-1 py-3 hover:bg-card", selected === i ? "border-accent bg-card" : "border-border")}><img src={f.image} alt="" className="aspect-[16/10] w-full object-contain mix-blend-multiply transition-transform group-hover:scale-105" /><span className="hidden whitespace-normal text-center text-xs md:block">{f.name}</span></Button>)}
+          {fleet.map((f, i) => <Button key={f.name} variant="ghost" aria-label={`Select ${f.name}`} aria-pressed={selected === i} onClick={() => setSelected(i)} className={cn("group h-auto min-w-0 flex-col rounded-none border-t-2 px-1 py-3 text-foreground hover:bg-card hover:text-card-foreground focus-visible:bg-card focus-visible:text-card-foreground", selected === i ? "border-accent bg-card text-card-foreground" : "border-border")}><img src={f.image} alt="" className="aspect-[16/10] w-full object-contain mix-blend-multiply transition-transform group-hover:scale-105" /><span className="hidden whitespace-normal text-center text-xs md:block">{f.name}</span></Button>)}
         </div>
         {!page && <div className="mt-9 flex justify-end"><Button asChild variant="link" className="px-0 text-accent"><Link to="/fleet">Explore the full collection<ArrowUpRight /></Link></Button></div>}
       </div>
