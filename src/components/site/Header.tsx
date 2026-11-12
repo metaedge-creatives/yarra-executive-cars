@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Menu, X, ChevronDown } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Reveal";
-import { img } from "./data";
+import { img, services } from "./data";
 
 const links = [
   { label: "Our services", href: "/#services", image: img.corporate, detail: "Every journey, thoughtfully arranged." },
@@ -32,19 +32,26 @@ export function Header() {
   }, []);
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <header className={cn("fixed inset-x-0 top-0 z-50 px-3 transition-all duration-500 md:px-8", scrolled ? "pt-3" : "pt-5")}>
-        <div className="relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 overflow-hidden rounded-lg border border-border bg-background/95 px-4 py-3 shadow-soft backdrop-blur-xl md:px-6">
+      <header className={cn("fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-all duration-500", scrolled && "shadow-soft")}>
+        <div className={cn("relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-5 transition-all md:px-8", scrolled ? "py-3" : "py-5")}>
           <Logo />
-          <nav aria-label="Main navigation" className="hidden items-center gap-7 xl:flex">
-            <a href="/#services" className="text-sm transition-colors hover:text-accent">Services</a>
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+            <a href="/" className="text-sm transition-colors hover:text-accent">Home</a>
+            <div className="group relative">
+              <a href="/#services" className="flex items-center gap-1.5 py-4 text-sm hover:text-accent">Services<ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" /></a>
+              <div className="invisible absolute left-1/2 top-full w-[540px] -translate-x-1/2 translate-y-2 rounded-lg border border-border bg-card p-5 opacity-0 shadow-luxe transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <p className="mb-3 text-xs text-accent">Every journey, thoughtfully arranged</p>
+                <div className="grid grid-cols-2 gap-x-5">{services.map((s) => <a key={s.title} href="/#services" className="group/s flex items-center justify-between gap-2 border-b border-border py-3 text-sm hover:text-accent">{s.title}<ArrowUpRight className="h-3 w-3 shrink-0 transition-transform group-hover/s:rotate-45" /></a>)}</div>
+              </div>
+            </div>
             <Link to="/fleet" className="text-sm transition-colors hover:text-accent">The Fleet</Link>
             <a href="/#journey" className="text-sm transition-colors hover:text-accent">Experience</a>
-            <span className="h-4 w-px bg-border" />
-            <span className="text-xs text-muted-foreground">Private chauffeur services</span>
+            <a href="/#airport" className="text-sm transition-colors hover:text-accent">Airport</a>
+            <a href="/#contact" className="text-sm transition-colors hover:text-accent">Contact</a>
           </nav>
           <div className="flex items-center gap-3 md:gap-5">
             <Button asChild className="hidden h-10 rounded-none bg-primary px-5 text-primary-foreground sm:inline-flex"><a href="/#book">Reserve a journey<ArrowUpRight /></a></Button>
-            <Dialog.Trigger asChild><Button variant="ghost" className="h-10 gap-3 px-2 hover:bg-secondary" aria-label="Open menu"><span className="hidden text-sm md:inline">Discover</span><Menu className="h-5 w-5" /></Button></Dialog.Trigger>
+            <Dialog.Trigger asChild><Button variant="ghost" className="h-10 gap-3 px-2 hover:bg-secondary lg:hidden" aria-label="Open menu"><Menu className="h-5 w-5" /></Button></Dialog.Trigger>
           </div>
           <div ref={bar} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
         </div>

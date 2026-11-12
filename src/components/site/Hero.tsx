@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Calendar, CheckCircle2, Clock, MapPin, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { ArrowSquare } from "./Reveal";
 import { useScrollFrame } from "./motion";
 import { img } from "./data";
@@ -8,7 +9,7 @@ import { img } from "./data";
 const words = ["composed.", "on time.", "in style.", "unhurried."];
 const slides = [
   { src: img.heroChauffeur, tag: "Executive", v: "S-Class" },
-  { src: img.wedding, tag: "Weddings", v: "Rolls-Royce" },
+  { src: img.airport, tag: "Airport", v: "S-Class" },
   { src: img.corporate, tag: "Corporate", v: "7 Series" },
   { src: img.luggage, tag: "Hotel", v: "S-Class" },
 ];
@@ -49,20 +50,20 @@ export function Hero() {
   );
 
   return (
-    <section ref={sec} id="top" className="relative overflow-hidden pt-28 lg:pt-32">
-      <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-5 pb-16 md:px-9 lg:grid-cols-[1fr_1fr] lg:pb-24">
+    <section ref={sec} id="top" className="relative overflow-hidden pt-32 lg:pt-36">
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 px-5 pb-12 md:px-9 lg:grid-cols-[0.95fr_1.05fr] lg:pb-16">
         {/* Copy */}
         <div ref={copy} className="relative z-10 will-change-transform">
           <div className="animate-rise flex items-center gap-3" style={{ animationDelay: "1.7s" }}>
-            <span className="chip">Private chauffeurs</span>
+            <span className="chip">Yarra Executive Cars</span>
             <span className="mono text-[11px] text-muted-foreground">24 / 7 · fixed fares</span>
           </div>
-          <h1 className="mt-7 text-[clamp(60px,9vw,138px)] font-medium leading-[0.9] tracking-[-0.05em]">
+          <h1 className="mt-7 text-[58px] font-medium leading-[1.03] md:text-[88px] lg:text-[96px] xl:text-[112px]">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="block animate-word" style={{ animationDelay: "1.8s" }}>Arrive</span>
             </span>
-            <span className="relative block h-[1.04em] overflow-hidden">
-              <span key={w} className="absolute left-0 top-0 block animate-word whitespace-nowrap font-serif-italic text-[1.08em] text-accent" style={{ animationDelay: w === 0 ? "1.95s" : "0s" }}>
+            <span className="relative block h-[1.22em] overflow-hidden">
+              <span key={w} className="absolute left-0 top-0 block animate-word whitespace-nowrap font-serif-italic text-[1.04em] text-accent" style={{ animationDelay: w === 0 ? "1.95s" : "0s" }}>
                 {words[w]}
               </span>
             </span>
@@ -71,10 +72,7 @@ export function Hero() {
             Career chauffeurs and immaculate late-model cars for the boardroom, the runway and every quiet moment in between.
           </p>
           <div className="animate-rise mt-9 flex flex-wrap items-center gap-7" style={{ animationDelay: "2.25s" }}>
-            <a href="#book" className="group flex items-center gap-4 rounded-full bg-espresso py-2 pl-7 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
-              <span className="mono text-[11.5px] tracking-[0.16em]">Get a quote</span>
-              <ArrowSquare className="h-10 w-10 rounded-full" />
-            </a>
+            <Button asChild size="lg" className="group h-12 rounded-none gap-5 px-6"><a href="#book">Get a quote<ArrowSquare className="bg-transparent" /></a></Button>
             <a href="#fleet" className="group mono flex items-center gap-3 text-[11.5px]">
               <span className="link-roll"><span>Explore the fleet</span><span aria-hidden>Explore the fleet</span></span>
               <span className="h-px w-8 bg-foreground transition-all duration-500 group-hover:w-14 group-hover:bg-accent" />
@@ -83,14 +81,14 @@ export function Hero() {
           <div className="animate-rise mono mt-14 border-l-2 border-primary pl-4 text-[11px] leading-[1.9] text-muted-foreground" style={{ animationDelay: "2.4s" }}>
             Executive · Airport · Corporate
             <br />
-            Weddings · Hotels · Hourly hire
+            Hotels · Hourly hire · Events
           </div>
         </div>
 
         {/* Visual */}
-        <div className="relative lg:h-[700px]">
-          <div ref={arch} className="relative ml-auto h-[520px] w-full will-change-transform md:h-[620px] lg:h-full lg:w-[74%]">
-            <div className="animate-unveil absolute inset-0 overflow-hidden rounded-b-[28px] rounded-t-[999px] bg-secondary" style={{ animationDelay: "1.6s" }}>
+        <div className="relative lg:h-[660px]">
+          <div ref={arch} className="relative ml-auto h-[520px] w-full will-change-transform md:h-[620px] lg:h-full lg:w-[88%]">
+            <div className="animate-unveil absolute inset-0 overflow-hidden rounded-lg bg-secondary" style={{ animationDelay: "1.6s" }}>
               {slides.map((sl, i) => (
                 <img
                   key={i}
@@ -124,14 +122,14 @@ export function Hero() {
             <div className="animate-rise absolute -left-6 top-16 hidden h-28 w-28 place-items-center rounded-full bg-background lg:grid" style={{ animationDelay: "2.6s" }}>
               <svg viewBox="0 0 100 100" className="absolute inset-1 animate-spin-slow text-accent">
                 <defs><path id="seal" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-                <text fontSize="8.4" letterSpacing="3" fill="currentColor" className="font-mono"><textPath href="#seal">YARRA · EXECUTIVE · CARS · EST. 2005 ·</textPath></text>
+                <text fontSize="8.4" letterSpacing="0" fill="currentColor" className="font-sans"><textPath href="#seal">YARRA EXECUTIVE CARS · PRIVATE CHAUFFEURS ·</textPath></text>
               </svg>
               <span className="font-serif-italic text-3xl text-accent">Y</span>
             </div>
           </div>
 
           {/* Get a Quote */}
-          <div id="book" className="animate-rise relative z-10 mx-auto -mt-16 w-[94%] max-w-[380px] scroll-mt-28 rounded-2xl border border-border bg-card p-6 shadow-luxe lg:absolute lg:bottom-6 lg:left-0 lg:mt-0 lg:w-[360px]" style={{ animationDelay: "2.2s" }}>
+          <div id="book" className="animate-rise relative z-10 mx-auto -mt-16 w-[94%] max-w-[380px] scroll-mt-28 rounded-lg border border-border bg-card p-6 shadow-luxe lg:absolute lg:bottom-6 lg:left-0 lg:mt-0 lg:w-[340px]" style={{ animationDelay: "2.2s" }}>
             <div className="flex items-start justify-between">
               <div>
                 <p className="mono text-[10px] text-muted-foreground">№ 01 — Reserve</p>
