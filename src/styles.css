@@ -173,3 +173,6 @@
 @utility shadow-luxe {
   box-shadow: var(--shadow-luxe);
 }
+@utility bg-gold-gradient {
+  background: var(--gradient-gold);
+}

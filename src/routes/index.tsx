@@ -88,34 +88,40 @@ function Index() {
         <div className="relative h-[calc(100vh-80px)] min-h-[560px] w-full">
           <img src={heroCar} alt="Luxury Rolls-Royce chauffeur car" width={1920} height={1088} className="absolute inset-0 h-full w-full object-cover object-[60%_center]" />
           <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-transparent to-background/60" />
-          <h1 className="pointer-events-none absolute inset-0 font-display font-extralight leading-none tracking-[-0.03em] text-accent">
-            <span className="absolute left-[3%] top-[14%] text-[19vw] lg:text-[15vw]">Private</span>
-            <span className="absolute bottom-[6%] right-[3%] text-[19vw] text-accent/90 lg:text-[15vw]">Chauffeur</span>
+          <h1 className="pointer-events-none absolute inset-0 font-display font-normal leading-none tracking-[-0.02em] text-foreground">
+            <span className="absolute left-[3%] top-[14%] text-[17vw] lg:text-[13vw]">Private</span>
+            <span className="absolute bottom-[6%] right-[3%] text-[17vw] italic text-gold-gradient lg:text-[13vw]">Chauffeur</span>
           </h1>
           <div className="absolute bottom-[10%] left-[4%] max-w-xs max-md:hidden">
             <p className="text-[11px] font-medium uppercase tracking-[0.45em] text-primary">Premium · Discreet · 24/7</p>
-            <a href="#book" className="group mt-5 inline-flex items-center gap-3 border-b border-accent pb-2 text-[12px] font-semibold uppercase tracking-[0.3em] text-accent hover:border-primary hover:text-primary">
-              Book a Ride <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
           </div>
-        </div>
 
-        {/* Booking strip */}
-        <div id="book" className="relative mx-auto max-w-7xl px-6 -mt-px pb-20 pt-10 md:px-10">
-          <form className="grid gap-px border border-border bg-border shadow-luxe md:grid-cols-[1fr_1fr_1fr_1fr_auto]">
-            {[
-              { icon: MapPin, label: "Pick-up", ph: "Enter location" },
-              { icon: MapPin, label: "Drop-off", ph: "Enter destination" },
-              { icon: Calendar, label: "Date", ph: "Select date", type: "date" },
-              { icon: Clock, label: "Time", ph: "Select time", type: "time" },
-            ].map((f) => (
-              <label key={f.label} className="flex flex-col gap-1.5 bg-card px-6 py-5">
-                <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-primary"><f.icon className="h-3 w-3" />{f.label}</span>
-                <input type={f.type ?? "text"} placeholder={f.ph} className="bg-transparent text-sm text-accent outline-none placeholder:text-muted-foreground/70" />
-              </label>
-            ))}
-            <button type="button" className="bg-accent px-10 py-5 text-[11px] font-semibold uppercase tracking-[0.25em] text-accent-foreground transition-colors hover:bg-primary">Get Quote</button>
-          </form>
+          <div id="book" className="absolute right-[4%] top-[8%] z-10 w-[340px] border border-border bg-card/85 p-7 shadow-luxe backdrop-blur-md max-lg:hidden">
+            <p className="text-[10px] font-medium uppercase tracking-[0.4em] text-primary">Reserve</p>
+            <h2 className="mt-2 font-display text-3xl italic text-foreground">Get a Quote</h2>
+            <form className="mt-5 space-y-4">
+              {[
+                { icon: MapPin, label: "Pick-up", ph: "Enter location" },
+                { icon: MapPin, label: "Drop-off", ph: "Enter destination" },
+              ].map((f) => (
+                <label key={f.label} className="block border-b border-border pb-2">
+                  <span className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.3em] text-accent"><f.icon className="h-3 w-3" />{f.label}</span>
+                  <input placeholder={f.ph} className="mt-1 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/70" />
+                </label>
+              ))}
+              <div className="grid grid-cols-2 gap-4">
+                {[{ icon: Calendar, label: "Date", type: "date" }, { icon: Clock, label: "Time", type: "time" }].map((f) => (
+                  <label key={f.label} className="block border-b border-border pb-2">
+                    <span className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.3em] text-accent"><f.icon className="h-3 w-3" />{f.label}</span>
+                    <input type={f.type} className="mt-1 w-full bg-transparent text-sm text-foreground outline-none" />
+                  </label>
+                ))}
+              </div>
+              <button type="button" className="group mt-2 flex w-full items-center justify-center gap-3 bg-gold-gradient py-4 text-[11px] font-medium uppercase tracking-[0.3em] text-primary-foreground transition-opacity hover:opacity-90">
+                Get Quote <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </button>
+            </form>
+          </div>
         </div>
       </section>
     </main>
