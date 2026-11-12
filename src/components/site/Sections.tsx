@@ -183,8 +183,10 @@ export function Journey() {
         <div ref={card} className="absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
           <h4 className="text-[15px] font-medium leading-tight">On-time arrivals<br />this year</h4>
           <p className="mono mt-1 text-[11px] opacity-70">All bookings · 12 months</p>
-          <p className="mt-3 flex items-baseline gap-1 text-[46px] font-medium leading-none tracking-[-0.04em]"><span ref={num}>0.0</span><span className="mono text-[12px]">%</span></p>
-          <span className="chip absolute right-4 top-[92px]">+0.6%</span>
+          <p className="mt-3 flex items-center justify-between gap-2 text-[46px] font-medium leading-none tracking-[-0.04em]">
+            <span className="flex items-baseline gap-1"><span ref={num}>0.0</span><span className="mono text-[12px]">%</span></span>
+            <span className="chip shrink-0">+0.6%</span>
+          </p>
           <svg viewBox="0 0 220 70" className="mt-3 w-full">
             <polyline ref={line} points="0,60 30,55 60,57 90,44 120,46 150,30 180,24 214,10" fill="none" stroke="var(--primary)" strokeWidth="1.6" />
             <circle cx="90" cy="44" r="2.4" fill="var(--espresso-foreground)" />
