@@ -47,7 +47,7 @@ export function Header() {
         <div className={cn("mx-auto flex max-w-7xl items-center justify-between gap-6 rounded-full px-4 transition-all duration-500 md:px-6", scrolled ? "mx-3 border border-border bg-background/80 py-2 shadow-soft backdrop-blur-xl lg:mx-auto" : "py-1")}>
           <Logo />
 
-          <nav className="relative hidden items-center gap-1 rounded-full border border-border bg-card/70 p-1.5 shadow-soft backdrop-blur-md xl:flex" onMouseLeave={() => undefined}>
+          <nav className="relative hidden items-center gap-1 rounded-full border border-border bg-card/70 p-1.5 shadow-soft backdrop-blur-md xl:flex">
             {links.map((l) => (
               <div key={l.label} className="group static">
                 <a
