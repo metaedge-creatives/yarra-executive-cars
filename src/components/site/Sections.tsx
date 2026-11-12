@@ -394,7 +394,9 @@ export function Testimonials() {
   if (!t) return null;
   return (
     <section className="px-5 py-24 md:px-9 md:py-36">
-      <div className="mx-auto max-w-5xl text-center">
+      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-[linear-gradient(135deg,var(--card),color-mix(in_oklch,var(--champagne)_40%,var(--background)))] px-6 py-16 text-center shadow-soft md:px-14 md:py-20">
+        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-gold-glow/25 blur-3xl" />
+        <span aria-hidden className="pointer-events-none absolute left-6 top-2 font-serif-italic text-[180px] leading-none text-primary/20 md:left-12">“</span>
         <Reveal><Eyebrow n="07" center>Client words</Eyebrow></Reveal>
         <div className="mt-6 flex justify-center gap-1 text-accent">{"★★★★★".split("").map((s, k) => <span key={k}>{s}</span>)}</div>
         <blockquote key={i} className="mt-8 min-h-[3.3em] text-[clamp(26px,3.4vw,50px)] font-medium leading-[1.12] tracking-[-0.035em]">
@@ -404,13 +406,15 @@ export function Testimonials() {
         </blockquote>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           {testimonials.map((x, k) => (
-            <button key={x.name} onClick={() => setI(k)} className={cn("relative w-48 overflow-hidden rounded-lg border px-4 py-3 text-left transition-colors", k === i ? "border-primary bg-card" : "border-border hover:border-primary/60")}>
-              <span className="block text-sm font-semibold">{x.name}</span>
-              <span className="mono block text-[9.5px] text-muted-foreground">{x.role}</span>
+            <button key={x.name} onClick={() => setI(k)} className={cn("relative flex w-56 items-center gap-3 overflow-hidden rounded-xl border px-3 py-3 text-left transition-all", k === i ? "border-primary bg-card shadow-soft" : "border-border bg-card/50 hover:-translate-y-0.5 hover:border-primary/60")}>
+              <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm font-semibold", k === i ? "gold-finish text-primary-foreground" : "bg-secondary text-accent")}>{x.name.split(" ").map((p) => p[0]).join("")}</span>
+              <span><span className="block text-sm font-semibold">{x.name}</span>
+              <span className="mono block text-[11px] text-muted-foreground">{x.role}</span></span>
               {k === i && <span key={i} className="absolute inset-x-0 bottom-0 block h-[2px] origin-left animate-fill bg-primary" style={{ animationDuration: `${QUOTE_MS}ms` }} />}
             </button>
           ))}
         </div>
+        <p className="relative mt-8 text-sm text-muted-foreground">Rated <span className="font-semibold text-accent">4.9 / 5</span> by our clients</p>
       </div>
     </section>
   );
