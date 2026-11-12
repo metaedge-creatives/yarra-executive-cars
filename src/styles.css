@@ -57,8 +57,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-gold-glow: var(--gold-glow);
-  --font-display: "Cormorant Garamond", serif;
-  --font-sans: "Manrope", sans-serif;
+  --font-display: "Urbanist", sans-serif;
+  --font-sans: "Urbanist", sans-serif;
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
