@@ -242,14 +242,12 @@ export function Services() {
             <Reveal key={s.title} delay={(i % 3) * 120}>
               <a href="#book" {...tilt} className="group relative block h-[440px] overflow-hidden rounded-xl bg-espresso text-espresso-foreground transition-transform duration-300 ease-out will-change-transform">
                 <img src={s.image} alt={s.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.07]" />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,oklch(0.2_0.015_65/0.45),transparent_35%,transparent_50%,oklch(0.2_0.015_65/0.82))]" />
-                <div className="absolute inset-x-5 top-5 flex items-center justify-between">
-                  <span className="mono text-[10.5px]">[{svcLabels[i]}]</span>
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,oklch(0.2_0.015_65/0.25)_65%,oklch(0.2_0.015_65/0.7))]" />
+                <div className="absolute inset-x-5 top-5 flex items-center justify-end">
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-500 group-hover:-rotate-45">→</span>
                 </div>
                 <div className="absolute inset-x-5 bottom-5">
-                  <span className="mono text-[10px] text-primary">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-1 text-[26px] font-medium leading-[1.05] tracking-[-0.03em]">{s.title}</h3>
+                  <h3 className="text-[26px] font-medium leading-[1.05] tracking-[-0.03em]">{s.title}</h3>
                   <p className="max-h-0 overflow-hidden text-[13.5px] leading-relaxed text-espresso-foreground/80 transition-all duration-500 group-hover:mt-2 group-hover:max-h-20">{s.text}</p>
                 </div>
               </a>
