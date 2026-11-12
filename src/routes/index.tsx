@@ -44,13 +44,13 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
           <a href="#" className="leading-none">
-            <span className="font-display text-2xl font-light tracking-[0.5em] text-accent">ELITE</span>
+            <span className="font-display text-2xl tracking-[0.45em] text-gold-gradient">ELITE</span>
             <span className="mt-1 block text-[9px] tracking-[0.6em] text-primary">CHAUFFEURS</span>
           </a>
           <nav className="hidden items-center gap-9 lg:flex">
             {nav.map((n) => (
               <div key={n.label} className="group relative">
-                <a href="#" className="flex items-center gap-1 py-2 text-[12px] font-medium uppercase font-normal tracking-[0.25em] text-accent transition-colors hover:text-primary">
+                <a href="#" className="flex items-center gap-1 py-2 text-[12px] uppercase tracking-[0.25em] text-foreground transition-colors hover:text-primary">
                   {n.label}{n.sub && <ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" />}
                 </a>
                 <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
