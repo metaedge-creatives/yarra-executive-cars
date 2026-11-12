@@ -110,7 +110,7 @@ export function Services() {
           </Reveal>
         </div>
       </div>
-      <div ref={track} className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 md:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      <div ref={track} className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 md:px-[max(2rem,calc((100vw_-_80rem)/2_+_2rem))]">
         {services.map((s, i) => (
           <Reveal key={s.title} delay={i < 4 ? i * 100 : 0} className="group relative h-[480px] w-[300px] shrink-0 snap-start overflow-hidden rounded-[2rem] shadow-soft md:w-[360px]">
             <img src={s.image} alt={s.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-110" />
