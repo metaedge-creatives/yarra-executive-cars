@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef, type RefObject, type PointerEvent as RPointerEvent } from "react";
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
@@ -65,14 +65,14 @@ export function useScrollFrame(
 
 /** Pointer tilt for cards: perspective rotate following the cursor. */
 export const tilt = {
-  onPointerMove(e: React.PointerEvent<HTMLElement>) {
+  onPointerMove(e: RPointerEvent<HTMLElement>) {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
     el.style.transform = `perspective(1000px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
   },
-  onPointerLeave(e: React.PointerEvent<HTMLElement>) {
+  onPointerLeave(e: RPointerEvent<HTMLElement>) {
     e.currentTarget.style.transform = "";
   },
 };
