@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Enlarge section-name labels and the small micro-labels across the page
 - [x] Fix Fleet selection text, remove section numbers, refine CTA/header with subtle gradients and replace Lovable branding
 - [x] Remove wedding content and images from the website
 - [x] Replace desktop hamburger with visible navigation and refine hero and closing section
