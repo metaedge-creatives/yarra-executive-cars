@@ -341,8 +341,8 @@ export function Fleet() {
                 <span className="mono text-[11px] text-muted-foreground">{String(i + 1).padStart(2, "0")} / {String(fleet.length).padStart(2, "0")}</span>
                 <span className="chip">{f.model}</span>
               </div>
-              <div data-car className="relative flex flex-1 items-center justify-center px-6 will-change-transform">
-                <img src={f.image} alt={f.name} loading="lazy" className="max-h-full w-full object-contain mix-blend-multiply transition-transform duration-1000 group-hover:scale-105" />
+              <div data-car className="relative flex min-h-0 flex-1 items-center justify-center px-10 py-2 will-change-transform">
+                <img src={f.image} alt={f.name} loading="lazy" className="h-full w-full object-contain mix-blend-multiply transition-transform duration-1000 group-hover:scale-105" />
               </div>
               <div className="relative grid gap-4 border-t border-border p-6 md:grid-cols-[1fr_auto_auto] md:items-end">
                 <div>
