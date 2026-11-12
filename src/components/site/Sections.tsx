@@ -50,6 +50,7 @@ export function Journey() {
   const line = useRef<SVGPolylineElement>(null);
   const rowEls = useRef<(HTMLDivElement | null)[]>([]);
   const prog = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null);
   const shade = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
   const [row, setRow] = useState<number | null>(null);
@@ -113,6 +114,10 @@ export function Journey() {
       el.style.opacity = String(k);
       el.style.transform = `translateX(${(1 - k) * 40}px)`;
     });
+    if (list.current) {
+      list.current.style.opacity = String(cIn);
+      list.current.style.pointerEvents = cIn > 0.5 ? "auto" : "none";
+    }
     const showLast = sIn > 0.3;
     if (card.current) card.current.style.pointerEvents = showLast ? "auto" : "none";
     if (prog.current) prog.current.style.transform = `scaleX(${sp})`;
@@ -188,7 +193,7 @@ export function Journey() {
           </svg>
           <p className="mono mt-2 text-[9.5px] opacity-70">Q1 · Q2 · Q3 · Q4</p>
         </div>
-        <div className="absolute right-6 top-[30vh] hidden w-[min(400px,36vw)] rounded-xl bg-card/70 px-4 py-1.5 backdrop-blur-xl md:block">
+        <div ref={list} className="absolute right-6 top-[30vh] hidden w-[min(400px,36vw)] rounded-xl bg-card/70 opacity-0 px-4 py-1.5 backdrop-blur-xl md:block">
           {promises.map((p, i) => (
             <div
               key={p}
