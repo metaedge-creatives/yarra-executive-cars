@@ -9,7 +9,7 @@ import { contact, faqs, img, services, testimonials } from "./data";
 
 /* ───────────── Marquee ───────────── */
 export function Marquee() {
-  const row = ["Airport transfers", "Corporate travel", "Weddings", "Hotel transfers", "Hourly hire", "Events"];
+  const row = ["Airport transfers", "Corporate travel", "Hotel transfers", "Hourly hire", "Events"];
   const Line = ({ reverse = false, outline = false }: { reverse?: boolean; outline?: boolean }) => (
     <div className={cn("flex w-max gap-10 pr-10", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
       {[...row, ...row].map((t, i) => (
@@ -217,7 +217,7 @@ export function Journey() {
 }
 
 /* ───────────── Services: panel slides up over the story ───────────── */
-const svcLabels = ["Executive", "Corporate", "Airport", "Private hire", "Business", "Town car", "Weddings", "Hotels", "Events", "Corporate cabs"];
+const svcLabels = ["Executive", "Corporate", "Airport", "Private hire", "Business", "Town car", "Hotels", "Events", "Corporate cabs"];
 
 export function Services() {
   const featured = services.slice(0, 6);
@@ -471,14 +471,15 @@ export function Cta() {
   );
   return (
     <section ref={wrap} className="relative overflow-hidden">
-      <div className="relative grid min-h-[90vh] place-items-center overflow-hidden px-5 py-28 text-center text-espresso-foreground">
-        <img ref={pic} src={img.wedding} alt="Chauffeur opening the door of a white Rolls-Royce" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
-        <div className="absolute inset-0 bg-espresso/55" />
+      <div className="relative grid min-h-[680px] place-items-center overflow-hidden px-5 py-28 text-center text-espresso-foreground">
+        <img ref={pic} src={img.airport} alt="Executive car and chauffeur beside a private jet" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
+        <div className="absolute inset-0 bg-espresso/45" />
         <div className="relative">
           <Eyebrow n="09" center light>Your chauffeur awaits</Eyebrow>
-          <h2 className="mx-auto mt-8 max-w-5xl text-[clamp(48px,7.4vw,124px)] font-medium leading-[0.92] tracking-[-0.05em]">
-            <SplitWords text="Make your next arrival unforgettable." italic={["unforgettable"]} />
+          <h2 className="mx-auto mt-8 max-w-5xl text-5xl font-medium leading-[1.06] md:text-7xl lg:text-8xl">
+            <SplitWords text="Your next journey. Beautifully arranged." italic={["Beautifully"]} />
           </h2>
+          <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-espresso-foreground/90">From the first pick-up to the final destination, leave every detail to Yarra.</p>
           <Reveal delay={300} className="mt-12 flex flex-wrap justify-center gap-6">
             <a href="#book" className="group flex items-center gap-4 rounded-full bg-primary py-2 pl-7 pr-2 text-primary-foreground transition-colors hover:bg-card">
               <span className="mono text-[11.5px] tracking-[0.16em]">Get a fixed quote</span>
