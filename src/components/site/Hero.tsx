@@ -1,147 +1,194 @@
-import { useState, type ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Calendar, CheckCircle2, Clock, MapPin, Star, Users } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Calendar, CheckCircle2, Clock, MapPin, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { CountUp } from "./Reveal";
+import { ArrowSquare } from "./Reveal";
+import { useScrollFrame } from "./motion";
 import { img } from "./data";
 
-function Words({ text, start = 0, className }: { text: string; start?: number; className?: string }) {
-  return (
-    <>
-      {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-          <span className={cn("animate-word", className)} style={{ animationDelay: `${start + i * 90}ms` }}>
-            {w}&nbsp;
-          </span>
-        </span>
-      ))}
-    </>
-  );
-}
+const words = ["composed.", "on time.", "in style.", "unhurried."];
+const slides = [
+  { src: img.heroChauffeur, tag: "Executive", v: "S-Class" },
+  { src: img.wedding, tag: "Weddings", v: "Rolls-Royce" },
+  { src: img.corporate, tag: "Corporate", v: "7 Series" },
+  { src: img.luggage, tag: "Hotel", v: "S-Class" },
+];
+const SLIDE_MS = 5200;
 
 export function Hero() {
+  const [w, setW] = useState(0);
+  const [s, setS] = useState(0);
   const [mode, setMode] = useState<"transfer" | "hourly">("transfer");
   const [sent, setSent] = useState(false);
+  const sec = useRef<HTMLElement>(null);
+  const arch = useRef<HTMLDivElement>(null);
+  const hud = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const a = setInterval(() => setW((x) => (x + 1) % words.length), 2600);
+    const b = setInterval(() => setS((x) => (x + 1) % slides.length), SLIDE_MS);
+    return () => {
+      clearInterval(a);
+      clearInterval(b);
+    };
+  }, []);
+
+  useScrollFrame(
+    sec,
+    (p, sx, sy) => {
+      const out = Math.max(0, p - 0.5) * 2; // 0 while hero fully visible
+      if (arch.current) arch.current.style.transform = `translate3d(${-sx * 18}px, ${-sy * 12 + out * 60}px, 0)`;
+      if (hud.current) hud.current.style.transform = `translate3d(${sx * 26}px, ${sy * 18}px, 0)`;
+      if (copy.current) {
+        copy.current.style.transform = `translate3d(${-sx * 8}px, ${-out * 80}px, 0)`;
+        copy.current.style.filter = `blur(${out * 8}px)`;
+        copy.current.style.opacity = String(1 - out * 0.9);
+      }
+    },
+    "view",
+  );
 
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-hero-glow" />
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] animate-float-slow rounded-full bg-gold-glow/30 blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-[380px] w-[380px] animate-float rounded-full bg-champagne/70 blur-3xl" />
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-10 md:px-8 lg:grid-cols-[1fr_1.05fr] lg:pb-28 lg:pt-14">
+    <section ref={sec} id="top" className="relative overflow-hidden pt-28 lg:pt-32">
+      <div className="relative mx-auto grid max-w-[1400px] items-center gap-12 px-5 pb-16 md:px-9 lg:grid-cols-[1fr_1fr] lg:pb-24">
         {/* Copy */}
-        <div>
-          <p className="animate-rise flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-accent" style={{ animationDelay: "100ms" }}>
-            <span className="h-px w-10 bg-gold-gradient" /> Private chauffeurs since 2005
-          </p>
-          <h1 className="mt-7 text-[44px] font-medium leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl xl:text-[78px]">
-            <Words text="Arrive in" start={200} />
-            <span className="inline-block overflow-hidden pb-[0.12em] align-bottom">
-              <span className="animate-word pr-3" style={{ animationDelay: "380ms" }}><span className="font-serif-italic text-gold-gradient text-[1.12em]">timeless</span></span>
+        <div ref={copy} className="relative z-10 will-change-transform">
+          <div className="animate-rise flex items-center gap-3" style={{ animationDelay: "1.7s" }}>
+            <span className="chip">Private chauffeurs</span>
+            <span className="mono text-[11px] text-muted-foreground">24 / 7 · fixed fares</span>
+          </div>
+          <h1 className="mt-7 text-[clamp(60px,9vw,138px)] font-medium leading-[0.9] tracking-[-0.05em]">
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="block animate-word" style={{ animationDelay: "1.8s" }}>Arrive</span>
             </span>
-            <br className="hidden sm:block" />
-            <Words text="elegance," start={470} />
-            <Words text="every time." start={560} className="text-foreground/90" />
+            <span className="relative block h-[1.04em] overflow-hidden">
+              <span key={w} className="absolute left-0 top-0 block animate-word whitespace-nowrap font-serif-italic text-[1.08em] text-accent" style={{ animationDelay: w === 0 ? "1.95s" : "0s" }}>
+                {words[w]}
+              </span>
+            </span>
           </h1>
-          <p className="animate-rise mt-7 max-w-lg text-[17px] leading-relaxed text-muted-foreground" style={{ animationDelay: "800ms" }}>
-            Immaculate late-model vehicles and career chauffeurs for boardroom mornings, airport landings and evenings that deserve a quiet, effortless entrance.
+          <p className="animate-rise mt-8 max-w-md text-[17px] leading-relaxed text-muted-foreground" style={{ animationDelay: "2.1s" }}>
+            Career chauffeurs and immaculate late-model cars for the boardroom, the runway and every quiet moment in between.
           </p>
-          <div className="animate-rise mt-9 flex flex-wrap items-center gap-4" style={{ animationDelay: "950ms" }}>
-            <a href="#book" className="group flex items-center gap-3 rounded-full bg-gold-gradient py-2 pl-8 pr-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-primary-foreground shadow-gold transition-[background-position,transform] duration-700 hover:-translate-y-0.5 hover:bg-[position:100%_center]">
-              Request a quote
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-espresso text-primary transition-transform duration-500 group-hover:rotate-45"><ArrowUpRight className="h-4 w-4" /></span>
+          <div className="animate-rise mt-9 flex flex-wrap items-center gap-7" style={{ animationDelay: "2.25s" }}>
+            <a href="#book" className="group flex items-center gap-4 rounded-full bg-espresso py-2 pl-7 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
+              <span className="mono text-[11.5px] tracking-[0.16em]">Get a quote</span>
+              <ArrowSquare className="h-10 w-10 rounded-full" />
             </a>
-            <a href="#fleet" className="group flex items-center gap-2 rounded-full border border-border bg-card/70 px-8 py-[18px] text-[12px] font-semibold uppercase tracking-[0.2em] text-foreground backdrop-blur transition-all hover:border-primary hover:bg-card">
-              Explore fleet <ArrowRight className="h-4 w-4 text-accent transition-transform group-hover:translate-x-1" />
+            <a href="#fleet" className="group mono flex items-center gap-3 text-[11.5px]">
+              <span className="link-roll"><span>Explore the fleet</span><span aria-hidden>Explore the fleet</span></span>
+              <span className="h-px w-8 bg-foreground transition-all duration-500 group-hover:w-14 group-hover:bg-accent" />
             </a>
           </div>
-
-          <div className="animate-rise mt-12 grid max-w-lg grid-cols-3 border-t border-border pt-8" style={{ animationDelay: "1100ms" }}>
-            {[
-              { n: 20, s: "+", l: "Years chauffeuring" },
-              { n: 24, s: "/7", l: "Dispatch & support" },
-              { n: 100, s: "%", l: "Fixed quoted fares" },
-            ].map((s, i) => (
-              <div key={s.l} className={cn(i > 0 && "border-l border-border pl-6")}>
-                <p className="text-3xl font-medium tracking-tight text-foreground md:text-4xl"><CountUp to={s.n} suffix={s.s} /></p>
-                <p className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.18em] text-muted-foreground">{s.l}</p>
-              </div>
-            ))}
+          <div className="animate-rise mono mt-14 border-l-2 border-primary pl-4 text-[11px] leading-[1.9] text-muted-foreground" style={{ animationDelay: "2.4s" }}>
+            Executive · Airport · Corporate
+            <br />
+            Weddings · Hotels · Hourly hire
           </div>
         </div>
 
-        {/* Visual + quote form */}
-        <div className="relative lg:pl-10">
-          <div className="animate-rise relative ml-auto overflow-hidden rounded-[2.25rem] shadow-luxe lg:w-[82%]" style={{ animationDelay: "300ms" }}>
-            <img src={img.heroChauffeur} alt="Chauffeur opening the rear door of a black Mercedes for a client" width={1200} height={1504} className="h-[520px] w-full animate-kenburns object-cover md:h-[640px]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-espresso/40 via-transparent to-transparent" />
-            <div className="absolute right-5 top-5 animate-float rounded-2xl border border-espresso-foreground/15 bg-espresso/80 px-5 py-4 text-espresso-foreground backdrop-blur-md">
-              <div className="flex gap-1 text-primary">{Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-3.5 w-3.5 fill-current" />)}</div>
-              <p className="mt-2 text-[10.5px] uppercase tracking-[0.22em]">Rated 4.9 by our clients</p>
+        {/* Visual */}
+        <div className="relative lg:h-[700px]">
+          <div ref={arch} className="relative ml-auto h-[520px] w-full will-change-transform md:h-[620px] lg:h-full lg:w-[74%]">
+            <div className="animate-unveil absolute inset-0 overflow-hidden rounded-b-[28px] rounded-t-[999px] bg-secondary" style={{ animationDelay: "1.6s" }}>
+              {slides.map((sl, i) => (
+                <img
+                  key={i}
+                  src={sl.src}
+                  alt="Yarra chauffeur service"
+                  width={1200}
+                  height={1500}
+                  className={cn("absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-out", i === s ? "scale-105 opacity-100" : "scale-[1.18] opacity-0")}
+                />
+              ))}
+              <div className="absolute inset-0 bg-espresso/15" />
+              {/* HUD */}
+              <div ref={hud} className="absolute bottom-24 left-8 text-espresso-foreground md:left-10">
+                <div className="flex items-center gap-3">
+                  <span className="chip">{slides[s]?.tag}</span>
+                  <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
+                </div>
+                <pre className="brackets mono mt-4 text-[11px] leading-[1.7] [text-shadow:0_1px_6px_rgb(0_0_0/0.4)]">{`VEHICLE  ${slides[s]?.v}\nCHAUFFEUR  ON DUTY\nSTATUS  EN ROUTE`}</pre>
+              </div>
+              {/* slide progress */}
+              <div className="absolute inset-x-8 bottom-8 flex gap-2">
+                {slides.map((_, i) => (
+                  <button key={i} aria-label={`Show photo ${i + 1}`} onClick={() => setS(i)} className="h-[2px] flex-1 overflow-hidden bg-espresso-foreground/30">
+                    {i === s && <span key={s} className="block h-full origin-left animate-fill bg-primary" style={{ animationDuration: `${SLIDE_MS}ms` }} />}
+                    {i < s && <span className="block h-full bg-espresso-foreground/80" />}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <div className="animate-rise absolute -left-2 top-10 z-10 hidden lg:block" style={{ animationDelay: "1300ms" }}>
-          <div className="flex animate-float-slow items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-luxe">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-gradient text-primary-foreground"><CheckCircle2 className="h-5 w-5" /></span>
-            <span>
-              <span className="block text-sm font-semibold">Chauffeur confirmed</span>
-              <span className="block text-xs text-muted-foreground">Details sent before every journey</span>
-            </span>
-          </div>
+            {/* Rotating seal */}
+            <div className="animate-rise absolute -left-6 top-16 hidden h-28 w-28 place-items-center rounded-full bg-background lg:grid" style={{ animationDelay: "2.6s" }}>
+              <svg viewBox="0 0 100 100" className="absolute inset-1 animate-spin-slow text-accent">
+                <defs><path id="seal" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+                <text fontSize="8.4" letterSpacing="3" fill="currentColor" className="font-mono"><textPath href="#seal">YARRA · EXECUTIVE · CARS · EST. 2005 ·</textPath></text>
+              </svg>
+              <span className="font-serif-italic text-3xl text-accent">Y</span>
+            </div>
           </div>
 
           {/* Get a Quote */}
-          <div id="book" className="animate-rise relative z-10 mx-auto -mt-24 w-[92%] max-w-[380px] scroll-mt-28 rounded-[1.75rem] border border-border bg-card/90 p-6 shadow-luxe backdrop-blur-xl lg:absolute lg:-bottom-10 lg:left-0 lg:mt-0 lg:w-[350px]" style={{ animationDelay: "650ms" }}>
-            <div className="flex items-center justify-between">
+          <div id="book" className="animate-rise relative z-10 mx-auto -mt-16 w-[94%] max-w-[380px] scroll-mt-28 rounded-2xl border border-border bg-card p-6 shadow-luxe lg:absolute lg:bottom-6 lg:left-0 lg:mt-0 lg:w-[360px]" style={{ animationDelay: "2.2s" }}>
+            <div className="flex items-start justify-between">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-accent">Reserve</p>
-                <h2 className="mt-1 text-2xl font-medium tracking-tight">Get a <span className="font-serif-italic text-gold-gradient text-[1.15em]">quote</span></h2>
+                <p className="mono text-[10px] text-muted-foreground">№ 01 — Reserve</p>
+                <h2 className="mt-2 text-[28px] font-medium leading-none tracking-tight">Get a <span className="font-serif-italic text-accent text-[1.15em]">quote</span></h2>
               </div>
-              <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" /></span>
+              <span className="mono rounded-[3px] border border-border px-2 py-1 text-[9.5px] text-accent">Fixed fare</span>
             </div>
-            <div className="mt-4 grid grid-cols-2 rounded-full bg-secondary p-1 text-[11px] font-semibold uppercase tracking-[0.14em]">
+            <div className="mono relative mt-5 grid grid-cols-2 border-b border-border text-[10.5px]">
               {(["transfer", "hourly"] as const).map((m) => (
-                <button key={m} type="button" onClick={() => setMode(m)} className={cn("rounded-full py-2 transition-all", mode === m ? "bg-card text-foreground shadow-soft" : "text-muted-foreground")}>
+                <button key={m} type="button" onClick={() => setMode(m)} className={cn("pb-3 text-left transition-colors", mode === m ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
                   {m === "transfer" ? "Transfer" : "By the hour"}
                 </button>
               ))}
+              <span className={cn("absolute -bottom-px h-[2px] w-1/2 bg-primary transition-transform duration-500", mode === "hourly" && "translate-x-full")} />
             </div>
             {sent ? (
-              <div className="mt-6 rounded-2xl bg-secondary p-5 text-center">
-                <CheckCircle2 className="mx-auto h-8 w-8 text-accent" />
+              <div className="py-8 text-center">
+                <CheckCircle2 className="mx-auto h-9 w-9 text-accent" />
                 <p className="mt-3 font-semibold">Thank you</p>
-                <p className="mt-1 text-sm text-muted-foreground">Our team will call you shortly with a fixed price.</p>
+                <p className="mt-1 text-sm text-muted-foreground">We'll call you shortly with a fixed price.</p>
               </div>
             ) : (
-              <form className="mt-4 space-y-3" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-                <Field icon={MapPin} label="Pick-up"><input required placeholder="Address, hotel or airport" className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/70" /></Field>
+              <form className="mt-2" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+                <Field icon={MapPin} label="Pick-up"><input required placeholder="Address, hotel or airport" className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/60" /></Field>
                 {mode === "transfer" ? (
-                  <Field icon={MapPin} label="Drop-off"><input required placeholder="Destination" className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/70" /></Field>
+                  <Field icon={MapPin} label="Drop-off"><input required placeholder="Destination" className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground/60" /></Field>
                 ) : (
                   <Field icon={Clock} label="Hours"><select className="w-full bg-transparent text-sm outline-none">{[2, 3, 4, 6, 8, 10, 12].map((h) => <option key={h}>{h} hours</option>)}</select></Field>
                 )}
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-5">
                   <Field icon={Calendar} label="Date"><input required type="date" className="w-full bg-transparent text-sm outline-none" /></Field>
                   <Field icon={Users} label="Guests"><select className="w-full bg-transparent text-sm outline-none">{[1, 2, 3, 4, 5, 6, 7].map((h) => <option key={h}>{h}</option>)}</select></Field>
                 </div>
-                <button type="submit" className="group mt-1 flex w-full items-center justify-center gap-3 rounded-full bg-espresso py-4 text-[11px] font-semibold uppercase tracking-[0.25em] text-espresso-foreground transition-all hover:bg-accent">
-                  Get my fixed price <ArrowRight className="h-4 w-4 text-primary transition-transform group-hover:translate-x-1 group-hover:text-espresso-foreground" />
+                <button type="submit" className="group mt-6 flex w-full items-center justify-between rounded-full bg-espresso py-2 pl-6 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
+                  <span className="mono text-[11px] tracking-[0.16em]">Get my fixed price</span>
+                  <ArrowSquare className="h-9 w-9 rounded-full" />
                 </button>
               </form>
             )}
           </div>
         </div>
       </div>
+
+      {/* scroll hint */}
+      <a href="#journey" className="mono absolute bottom-6 right-9 hidden items-center gap-3 text-[10.5px] text-muted-foreground lg:flex">
+        <span className="grid h-5 w-5 place-items-center rounded-full border-[1.3px] border-current"><span className="block h-1.5 w-1.5 -translate-y-px rotate-45 animate-nudge border-b border-r border-current" /></span>
+        Scroll to explore
+      </a>
     </section>
   );
 }
 
 function Field({ icon: Icon, label, children }: { icon: typeof MapPin; label: string; children: ReactNode }) {
   return (
-    <label className="block rounded-2xl border border-border bg-background/60 px-4 py-2.5 transition-colors focus-within:border-primary focus-within:bg-card">
-      <span className="flex items-center gap-1.5 text-[9.5px] font-semibold uppercase tracking-[0.24em] text-accent"><Icon className="h-3 w-3" />{label}</span>
-      <span className="mt-0.5 block">{children}</span>
+    <label className="group block border-b border-border pb-2.5 pt-4 transition-colors focus-within:border-primary">
+      <span className="mono flex items-center gap-1.5 text-[9.5px] text-muted-foreground transition-colors group-focus-within:text-accent"><Icon className="h-3 w-3" />{label}</span>
+      <span className="mt-1 block">{children}</span>
     </label>
   );
 }
