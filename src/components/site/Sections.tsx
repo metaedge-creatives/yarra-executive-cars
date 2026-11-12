@@ -249,7 +249,7 @@ export function Testimonials() {
             <Reveal delay={100}><H2 a="Trusted by those who" b="expect more" /></Reveal>
           </div>
           <Reveal delay={200} className="flex gap-10">
-            <div><p className="text-5xl font-medium tracking-tight"><CountUp to={49} suffix="" />/50</p><p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">Average rating ×10</p></div>
+            <div><p className="text-5xl font-medium tracking-tight">4.9<span className="text-2xl text-muted-foreground">/5</span></p><p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">Average rating</p></div>
             <div><p className="text-5xl font-medium tracking-tight"><CountUp to={12} suffix="k+" /></p><p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted-foreground">Journeys completed</p></div>
           </Reveal>
         </div>
