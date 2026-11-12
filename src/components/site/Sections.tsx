@@ -209,7 +209,7 @@ export function Journey() {
         </div>
 
         <div className="absolute bottom-6 left-1/2 h-[2px] w-[120px] -translate-x-1/2 overflow-hidden rounded bg-espresso-foreground/25">
-          <div ref={prog} className="h-full origin-left" style={{ transform: "scaleX(0)" }} data-x=" bg-primary" />
+          <div ref={prog} className="h-full origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
         </div>
       </div>
     </section>
@@ -362,7 +362,7 @@ export function Fleet() {
         {pin && (
           <div className="mx-9 mt-8 flex items-center gap-4">
             <span className="mono text-[11px]"><span ref={counter}>01</span> / {String(fleet.length).padStart(2, "0")}</span>
-            <div className="h-[2px] flex-1 overflow-hidden bg-border"><div ref={bar} className="h-full origin-left" style={{ transform: "scaleX(0)" }} data-x=" bg-primary" /></div>
+            <div className="h-[2px] flex-1 overflow-hidden bg-border"><div ref={bar} className="h-full origin-left bg-primary" style={{ transform: "scaleX(0)" }} /></div>
           </div>
         )}
       </div>
@@ -451,7 +451,7 @@ export function Process() {
         </div>
         <div className="relative pl-14">
           <div className="absolute bottom-0 left-[15px] top-0 w-px bg-border">
-            <div ref={fill} className="h-full w-full origin-top" style={{ transform: "scaleY(0)" }} data-x=" bg-primary" />
+            <div ref={fill} className="h-full w-full origin-top bg-primary" style={{ transform: "scaleY(0)" }} />
           </div>
           {steps.map((s, i) => (
             <Reveal key={s.t} delay={i * 120} className="relative pb-20 last:pb-0">

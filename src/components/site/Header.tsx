@@ -52,7 +52,7 @@ export function Header() {
 
   return (
     <>
-      <div ref={bar} className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left" style={{ transform: "scaleX(0)" }} data-x=" bg-primary" />
+      <div ref={bar} className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-500",
