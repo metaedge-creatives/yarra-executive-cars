@@ -55,7 +55,7 @@ export function SplitWords({ text, className, italic = [] as string[], delay = 0
   return (
     <span ref={ref} className={className}>
       {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.14em] align-bottom">
+        <span key={i} className="-mb-[0.1em] inline-block overflow-hidden pb-[0.22em] align-bottom">
           <span
             className={cn(
               "inline-block transition-transform duration-[1100ms] ease-[cubic-bezier(0.2,0.8,0.2,1)]",
