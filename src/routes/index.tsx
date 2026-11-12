@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Phone, ArrowRight, Menu, X, Mail, ChevronDown, MapPin, Calendar, Clock, Star } from "lucide-react";
+import { Phone, ArrowRight, Menu, X, Mail, ChevronDown, MapPin, Calendar, Clock } from "lucide-react";
 import heroCar from "@/assets/hero-car-light.jpg";
 
 export const Route = createFileRoute("/")({
