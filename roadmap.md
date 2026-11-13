@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Remove pricing passengers and vehicle sidebar; elevate booking presentation and verify wizard
 - [x] Create the ten-service overview with realistic imagery, category filters and desktop/mobile checks
 - [x] Design Pricing journey estimator and redesign the traditional desktop menu
 - [ ] Connect live route distance/map and fare calculation after Google Maps setup and owner rates are supplied
