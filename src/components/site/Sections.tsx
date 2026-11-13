@@ -373,7 +373,7 @@ export function Process() {
               <span className="absolute -left-14 top-0 grid h-[31px] w-[31px] place-items-center rounded-full border border-primary bg-background">
                 <span className="h-2 w-2 rounded-full bg-primary" />
               </span>
-              <p className="mono text-[16px] text-accent">Step 0{i + 1}</p>
+              <p className="mono text-[16px] text-secondary-foreground">Step 0{i + 1}</p>
               <h3 className="mt-3 text-[clamp(28px,3vw,44px)] font-medium leading-none tracking-[-0.035em]">{s.t}</h3>
               <p className="mt-4 max-w-md text-muted-foreground">{s.d}</p>
             </Reveal>
