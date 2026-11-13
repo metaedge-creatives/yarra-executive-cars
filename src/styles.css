@@ -205,7 +205,7 @@
 .header-nav a:hover::after, .header-nav a:focus-visible::after { transform: scaleX(1); }
 .header-logo svg { animation: logo-breathe 5s ease-in-out infinite; }
 .header-logo svg circle:nth-child(2) { transform-origin: center; animation: spin 24s linear infinite; }
-.site-button.header-reservation { width:48px; max-width:none; height:48px; overflow:hidden; transition:width .55s cubic-bezier(.2,.8,.2,1), top .55s ease; top:0; }
+.site-button.header-reservation { position:absolute; flex-shrink:0; width:48px; max-width:none; height:48px; overflow:hidden; transition:width .55s cubic-bezier(.2,.8,.2,1), top .55s ease; top:0; }
 .reservation-label { position:absolute; left:20px; right:48px; opacity:0; visibility:hidden; white-space:nowrap; transition:opacity .15s ease,visibility 0s .15s; }
 .header-reservation .reservation-arrow { position:absolute; right:16px; width:16px; height:16px; transition:transform .55s ease; }
 .site-button.header-reservation[data-expanded="true"] { width:232px; top:56px; gap:12px; }
