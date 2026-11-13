@@ -10,12 +10,12 @@ import { contact, faqs, img, services, testimonials } from "./data";
 /* ───────────── Marquee ───────────── */
 export function Marquee() {
   const row = ["Airport transfers", "Corporate travel", "Hotel transfers", "Hourly hire", "Events"];
-  const Line = ({ reverse = false, outline = false }: { reverse?: boolean; outline?: boolean }) => (
-    <div className={cn("flex w-max gap-10 pr-10", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
+  const Line = () => (
+    <div className="flex w-max gap-10 pr-10 animate-marquee motion-reduce:animate-none">
       {[...row, ...row].map((t, i) => (
         <span key={i} className="flex items-center gap-10 whitespace-nowrap">
-          <span className={cn("text-[clamp(40px,6vw,92px)] font-medium leading-none tracking-[-0.04em]", outline ? "text-outline" : "text-foreground")}>{t}</span>
-          <span className="font-serif-italic text-[clamp(36px,5vw,80px)] leading-none text-accent">✦</span>
+          <span className="text-[40px] font-medium leading-none text-foreground md:text-[64px] lg:text-[80px]">{t}</span>
+          <span className="font-serif-italic text-[36px] leading-none text-accent md:text-[56px] lg:text-[64px]">✦</span>
         </span>
       ))}
     </div>
@@ -23,7 +23,6 @@ export function Marquee() {
   return (
     <section aria-label="Our services" className="relative overflow-hidden border-y border-border py-10">
       <Line />
-      <div className="mt-4"><Line reverse outline /></div>
     </section>
   );
 }
