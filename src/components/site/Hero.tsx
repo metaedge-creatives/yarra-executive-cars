@@ -23,7 +23,6 @@ export function Hero() {
   const [sent, setSent] = useState(false);
   const sec = useRef<HTMLElement>(null);
   const arch = useRef<HTMLDivElement>(null);
-  const hud = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -37,10 +36,10 @@ export function Hero() {
 
   useScrollFrame(
     sec,
-    (p, sx, sy) => {
-      const out = Math.max(0, p - 0.5) * 2; // 0 while hero fully visible
+    (_p, sx, sy) => {
+      const rect = sec.current?.getBoundingClientRect();
+      const out = rect ? Math.min(1, Math.max(0, -rect.top / rect.height)) : 0;
       if (arch.current) arch.current.style.transform = `translate3d(${-sx * 18}px, ${-sy * 12 + out * 60}px, 0)`;
-      if (hud.current) hud.current.style.transform = `translate3d(${sx * 26}px, ${sy * 18}px, 0)`;
       if (copy.current) {
         copy.current.style.transform = `translate3d(${-sx * 8}px, ${-out * 80}px, 0)`;
         copy.current.style.filter = `blur(${out * 8}px)`;
@@ -102,14 +101,6 @@ export function Hero() {
                 />
               ))}
               <div className="absolute inset-0 bg-espresso/15" />
-              {/* HUD */}
-              <div ref={hud} className="absolute left-6 top-12 hidden text-espresso-foreground md:left-10 md:block">
-                <div className="flex items-center gap-3">
-                  <span className="chip">{slides[s]?.tag}</span>
-                  <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
-                </div>
-                <pre className="brackets mono mt-4 text-[16px] leading-[1.7] [text-shadow:0_1px_6px_rgb(0_0_0/0.4)]">{`VEHICLE  ${slides[s]?.v}\nCHAUFFEUR  ON DUTY\nSTATUS  EN ROUTE`}</pre>
-              </div>
               {/* slide progress */}
               <div className="absolute inset-x-8 bottom-8 flex gap-2">
                 {slides.map((_, i) => (
@@ -119,14 +110,6 @@ export function Hero() {
                   </button>
                 ))}
               </div>
-            </div>
-            {/* Rotating seal */}
-            <div className="animate-rise absolute -left-6 top-16 hidden h-28 w-28 place-items-center rounded-full bg-background lg:grid" style={{ animationDelay: "2.6s" }}>
-              <svg viewBox="0 0 100 100" className="absolute inset-1 animate-spin-slow text-accent">
-                <defs><path id="seal" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-                <text fontSize="8.4" letterSpacing="0" fill="currentColor" className="font-sans"><textPath href="#seal">YARRA EXECUTIVE CARS · PRIVATE CHAUFFEURS ·</textPath></text>
-              </svg>
-              <span className="font-serif-italic text-3xl text-accent">Y</span>
             </div>
           </div>
 
