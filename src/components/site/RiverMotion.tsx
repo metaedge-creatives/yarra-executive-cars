@@ -1,4 +1,4 @@
-import bmw from "@/assets/bmw-intro-cutout.png";
+import supercar from "@/assets/ferrari-intro-cutout.png";
 
 export function RiverMotion({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`river-motion pointer-events-none overflow-hidden ${className}`}>
@@ -12,12 +12,11 @@ export function RiverMotion({ className = "" }: { className?: string }) {
 
 export function DriveIntro() {
   return <div aria-hidden className="drive-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-background">
-    <RiverMotion className="absolute inset-x-0 top-[65%] h-28" />
-    <div className="intro-convoy absolute left-0 top-[33%] w-[310px] md:w-[560px]">
-      <div className="mb-6 text-center"><p className="text-5xl font-semibold text-primary md:text-7xl">YARRA</p><p className="mt-3 text-lg text-primary">Executive Cars</p></div>
+    <div className="intro-title absolute inset-x-5 top-[25%] text-center"><p className="text-5xl font-semibold text-primary md:text-7xl">YARRA</p><p className="mt-3 text-lg text-primary">Executive Cars</p></div>
+    <div className="intro-convoy absolute left-0 top-[47%] w-[300px] md:w-[520px]">
       <div className="relative">
         <div className="exhaust absolute bottom-[24%] left-[3%]" aria-hidden><i /><i /><i /><i /></div>
-        <img src={bmw} alt="" className="relative w-full" />
+        <img src={supercar} alt="" className="relative w-full" />
       </div>
     </div>
   </div>;
