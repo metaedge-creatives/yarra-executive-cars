@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Reveal";
 import { img } from "./data";
 import { navigation } from "./navigation";
-import { serviceOverview } from "./service-overview";
+import { servicePages } from "./service-pages";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 const links = navigation.map(link => ({ ...link, image: link.to === "/fleet" ? img.rolls : img.corporate }));
@@ -73,5 +73,5 @@ export function Header() {
 }
 
 function ServicesDropdown({ onSelect }: { onSelect?: () => void }) {
-  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-auto gap-2 rounded-none px-0 py-[15px] text-base font-medium hover:bg-transparent hover:text-primary data-[state=open]:text-primary">Services<ChevronDown className="h-4 w-4 transition-transform duration-300 [[data-state=open]_&]:rotate-180"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end" sideOffset={14} className="z-[90] w-[min(420px,calc(100vw-32px))] rounded-lg p-3 shadow-soft"><DropdownMenuItem asChild className="p-3 text-base"><Link to="/services" onClick={onSelect}>All services<ArrowUpRight className="ml-auto"/></Link></DropdownMenuItem><DropdownMenuSeparator/>{serviceOverview.map((service,i)=><DropdownMenuItem key={service.title} asChild className="p-3 text-base leading-snug"><Link to="/services" hash={`service-${i+1}`} onClick={onSelect}>{service.title}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>;
+  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-auto gap-2 rounded-none px-0 py-[15px] text-base font-medium hover:bg-transparent hover:text-primary data-[state=open]:text-primary">Services<ChevronDown className="h-4 w-4 transition-transform duration-300 [[data-state=open]_&]:rotate-180"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end" sideOffset={14} className="z-[90] w-[min(420px,calc(100vw-32px))] rounded-lg p-3 shadow-soft"><DropdownMenuItem asChild className="p-3 text-base"><Link to="/services" onClick={onSelect}>All services<ArrowUpRight className="ml-auto"/></Link></DropdownMenuItem><DropdownMenuSeparator/>{servicePages.map((service)=><DropdownMenuItem key={service.title} asChild className="p-3 text-base leading-snug"><Link to={service.to} onClick={onSelect}>{service.title}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>;
 }
