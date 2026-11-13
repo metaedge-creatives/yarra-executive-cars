@@ -20,6 +20,5 @@ export function DriveIntro() {
         <img src={bmw} alt="" className="relative w-full" />
       </div>
     </div>
-    <a href="https://commons.wikimedia.org/wiki/File:2023_BMW_735i_G70_Pure_Excellence,_front_right.jpg" className="absolute bottom-5 inset-x-5 text-center text-base text-muted-foreground">BMW photo: Ethan Llamas · CC BY-SA 4.0 · background and plate retouched</a>
   </div>;
 }

@@ -36,4 +36,4 @@ use the editor.
 - Scroll-driven effects (pinned stories, parallax, tilt) go through `useScrollFrame`/`tilt` in `src/components/site/motion.ts` writing styles via refs — avoids React re-renders every frame.
 - The homepage and dedicated Fleet route share `FleetShowcase` and the collection in `data.ts` — keeps vehicle selection and specifications consistent.
 - Decorative river motion and the photo-based car/name intro with exhaust use browser-safe CSS in `RiverMotion`, with reduced-motion fallback — keeps motion synchronized, lightweight and accessible.
-- Real Fleet photos retain per-image source and licence attribution in the shared data — prevents licensed photography losing its credits.
+- Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
