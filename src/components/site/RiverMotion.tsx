@@ -1,3 +1,5 @@
+import bmw from "@/assets/bmw-intro-cutout.png";
+
 export function RiverMotion({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`river-motion pointer-events-none overflow-hidden ${className}`}>
     <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="river-wave h-full w-[200%] text-primary/20" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -10,18 +12,14 @@ export function RiverMotion({ className = "" }: { className?: string }) {
 
 export function DriveIntro() {
   return <div aria-hidden className="drive-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-background">
-    <div className="intro-name absolute inset-0 grid place-items-center">
-      <div className="text-center"><p className="text-6xl font-semibold text-primary md:text-8xl">YARRA</p><p className="mt-4 text-lg text-secondary-foreground">Executive Cars</p></div>
+    <RiverMotion className="absolute inset-x-0 top-[65%] h-28" />
+    <div className="intro-convoy absolute left-0 top-[33%] w-[310px] md:w-[560px]">
+      <div className="mb-6 text-center"><p className="text-5xl font-semibold text-primary md:text-7xl">YARRA</p><p className="mt-3 text-lg text-primary">Executive Cars</p></div>
+      <div className="relative">
+        <div className="exhaust absolute bottom-[24%] left-[3%]" aria-hidden><i /><i /><i /><i /></div>
+        <img src={bmw} alt="" className="relative w-full" />
+      </div>
     </div>
-    <RiverMotion className="absolute inset-x-0 bottom-[24%] h-28" />
-    <div className="intro-car absolute bottom-[24%] left-0 w-64 text-primary md:w-96">
-      <svg viewBox="0 0 360 120" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M20 80V66q0-12 17-14l47-7 35-29q8-7 24-7h86q15 0 28 11l37 30 38 7q15 3 15 16v15H20z" fill="var(--primary)" />
-        <path d="M102 45l30-25h91q12 0 20 8l22 20z" fill="var(--secondary)" stroke="var(--background)" />
-        <path d="M185 20v28M30 66h29M307 65h26M140 62h20" stroke="var(--background)" />
-        <g fill="var(--foreground)" stroke="var(--background)"><circle cx="83" cy="85" r="23"/><circle cx="283" cy="85" r="23"/></g>
-        <g className="intro-wheels" stroke="var(--secondary)"><path d="M83 70v30m-15-15h30M283 70v30m-15-15h30" /></g>
-      </svg>
-    </div>
+    <a href="https://commons.wikimedia.org/wiki/File:2023_BMW_735i_G70_Pure_Excellence,_front_right.jpg" className="absolute bottom-5 inset-x-5 text-center text-base text-muted-foreground">BMW photo: Ethan Llamas · CC BY-SA 4.0 · background and plate retouched</a>
   </div>;
 }
