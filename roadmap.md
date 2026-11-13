@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Make contact a single-step form and correct reused Melbourne scenery using actual landmark photography
+- [x] Make contact a single-step form and correct reused Melbourne scenery using actual landmark photography
 - [x] Remove pricing passengers and vehicle sidebar; elevate booking presentation and verify wizard
 - [x] Create the ten-service overview with realistic imagery, category filters and desktop/mobile checks
 - [x] Design Pricing journey estimator and redesign the traditional desktop menu
