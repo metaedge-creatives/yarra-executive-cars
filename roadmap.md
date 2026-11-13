@@ -1,7 +1,7 @@
 # Roadmap
-- [ ] Use a river-blue McLaren in true right-facing side profile and restore original name exit
-- [ ] Add optional engine sound synchronized with intro
-- [ ] Check and repair full website layouts on small phones and tablets
+- [x] Use a river-blue McLaren illustration in true right-facing side profile and restore original name exit
+- [x] Add optional engine sound synchronized with intro
+- [x] Check and repair full website layouts on small phones and tablets
 - [x] Remove visible photo credit text from images and intro; retain required attribution on a separate linked page
 - [x] Remove plate lettering, use standard S-Class photo and remove green tint
 - [x] Repair image-text contrast and remove text behind the quote form
