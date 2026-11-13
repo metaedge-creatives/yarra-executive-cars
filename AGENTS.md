@@ -38,3 +38,4 @@ use the editor.
 - River and car/name intro use CSS with reduced-motion fallback; optional engine sweep uses gesture-initiated Web Audio in `introSound` — keeps animation lightweight and respects browser audio consent.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
 - Primary navigation uses one typed collection and distinct content routes; desktop links wrap in a separate full-width row — keeps additional menu items accessible without crowding the logo.
+- About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
