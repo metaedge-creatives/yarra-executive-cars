@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogsRouteImport } from './routes/blogs'
 import { Route as BookingRouteImport } from './routes/booking'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as ImageAttributionsRouteImport } from './routes/image-attributions'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -36,6 +37,11 @@ const BlogsRoute = BlogsRouteImport.update({
 const BookingRoute = BookingRouteImport.update({
   id: '/booking',
   path: '/booking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FleetRoute = FleetRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
+  '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/pricing': typeof PricingRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
+  '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/pricing': typeof PricingRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
+  '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/pricing': typeof PricingRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blogs'
     | '/booking'
+    | '/contact'
     | '/fleet'
     | '/image-attributions'
     | '/pricing'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blogs'
     | '/booking'
+    | '/contact'
     | '/fleet'
     | '/image-attributions'
     | '/pricing'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/blogs'
     | '/booking'
+    | '/contact'
     | '/fleet'
     | '/image-attributions'
     | '/pricing'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BlogsRoute: typeof BlogsRoute
   BookingRoute: typeof BookingRoute
+  ContactRoute: typeof ContactRoute
   FleetRoute: typeof FleetRoute
   ImageAttributionsRoute: typeof ImageAttributionsRoute
   PricingRoute: typeof PricingRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/booking'
       fullPath: '/booking'
       preLoaderRoute: typeof BookingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fleet': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BlogsRoute: BlogsRoute,
   BookingRoute: BookingRoute,
+  ContactRoute: ContactRoute,
   FleetRoute: FleetRoute,
   ImageAttributionsRoute: ImageAttributionsRoute,
   PricingRoute: PricingRoute,

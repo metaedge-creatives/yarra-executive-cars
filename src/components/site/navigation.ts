@@ -6,4 +6,5 @@ export const navigation = [
   { label: "Booking", to: "/booking" },
   { label: "Pricing", to: "/pricing" },
   { label: "Blogs", to: "/blogs" },
+  { label: "Contact Us", to: "/contact" },
 ] as const;
