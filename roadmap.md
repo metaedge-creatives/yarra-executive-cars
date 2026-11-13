@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Upgrade every service page with individual expanded content and sections, redesign Services submenu, remove office address and complete footer destination pages
 - [x] Add shared non-homepage scroll and hover motion with reduced-motion support; redesign homepage Fleet with optimized vehicle previews and detail controls
 - [x] Build all ten dedicated service pages with unique content, imagery, metadata and dropdown/card navigation
 - [x] Build editorial Blogs with readable stories, expanded transparent Fleet with company/type filters, and adaptive header spacing

@@ -6,6 +6,7 @@ import vclass from '@/assets/vclass-blank-plates.jpg';
 import ghost from '@/assets/ghost-blank-plates.jpg';
 import cabin from '@/assets/interior-cool.jpg';
 import { collection } from './collection';
+import { serviceEnrichment } from './service-enrichment';
 
 const pages = [
  {to:'/services/executive-cars-melbourne',kicker:'Private city transfers',accent:'A considered arrival.',hero:sclass,car:0,heading:'A private car for the moments that matter.',body:'An appointment in the CBD, an evening in Southbank or a guest arriving from interstate. Executive car travel brings your plans together in one personally arranged journey. Share your destination and preferred arrival time with Yarra Executive Cars so the team can prepare a transfer around your day.',uses:['City appointments and private visits','Dinner and evening arrivals','Interstate guest transport'],planning:'Tell us where the journey begins, the destination and when you need to arrive. Include stops or a return journey in your request so the complete itinerary can be considered.',secondary:'More than a destination.',secondBody:'A useful transfer starts with a clear plan. Provide the full address, building entrance and a contact number for the passenger. If you have a particular vehicle preference, include it in the request rather than assuming a model photograph guarantees that car.',faq:[['Can I request an executive sedan?','Yes. Include your preferred vehicle class when requesting a journey. The exact model and availability are confirmed by the team.'],['Can I arrange a return journey?','Choose a return journey in the booking form and provide the return date and time. Tell the team if the return addresses differ.']]},
@@ -22,7 +23,8 @@ const pages = [
 export const servicePages = pages.map((p,i)=>{
  const overview=serviceOverview[i]??serviceOverview[0];
  const vehicle=collection[p.car]??collection[0];
- return {...overview,...p,vehicle,editorial:overview.image??cabin};
+ const enrichment=serviceEnrichment[i]??serviceEnrichment[0];
+ return {...overview,...p,vehicle,enrichment,editorial:overview.image??cabin};
 });
 export type ServicePage = (typeof servicePages)[number];
 export function serviceHead(service:ServicePage){
