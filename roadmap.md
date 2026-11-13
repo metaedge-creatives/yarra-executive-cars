@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Design Pricing journey estimator and redesign the traditional desktop menu
+- [ ] Connect live route distance/map and fare calculation after Google Maps setup and owner rates are supplied
 - [x] Build advanced booking request wizard with return/hourly travel, vehicle selection, review and private saved requests
 - [x] Create Contact Us page with distinctive validated form, private saved enquiries and desktop/mobile checks
 - [ ] Enable contact owner emails after sender domain verification and owner recipient address are supplied
