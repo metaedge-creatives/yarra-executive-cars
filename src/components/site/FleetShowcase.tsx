@@ -27,7 +27,7 @@ export function FleetShowcase({ page = false }: { page?: boolean }) {
         <div id="fleet-display" role="tabpanel" aria-labelledby={`vehicle-tab-${selected}`} className="relative grid items-center gap-8 py-10 lg:grid-cols-[1.65fr_1fr] lg:gap-14 lg:py-14">
           <div className="relative min-w-0">
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-2 text-center font-serif-italic text-6xl text-accent/20 md:text-8xl">{car.name.split(" ")[1]}</span>
-            <img key={car.image} src={car.image} alt={car.model} className="relative aspect-[16/10] w-full animate-rise rounded-md object-cover" />
+            <img key={car.image} src={car.image} alt={car.model} className="relative aspect-[16/10] w-full animate-rise rounded-md object-contain" />
             <p className="mt-3 text-base text-muted-foreground">Photo: <a href={photoCredits[selected]?.source} target="_blank" rel="noreferrer" className="underline">{photoCredits[selected]?.author}</a> · <a href={photoCredits[selected]?.licenseUrl} target="_blank" rel="noreferrer" className="underline">{photoCredits[selected]?.license}</a></p>
             <div className="flex items-center justify-between border-t border-border pt-5">
               <span className="text-base text-muted-foreground">The collection <span className="ml-3 text-foreground">0{selected + 1} / 0{fleet.length}</span></span>

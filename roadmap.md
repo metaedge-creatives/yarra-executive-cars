@@ -1,7 +1,8 @@
 # Roadmap
-- [ ] Make riverbank green visible and add river-inspired motion
-- [ ] Replace Fleet images with licensed model-matched real photos and cool lifestyle imagery
-- [ ] Add Melbourne hotel setting and car-led opening animation
+- [x] Make riverbank green visible and add river-inspired motion
+- [x] Replace Fleet images with licensed model-matched real photos and cool lifestyle imagery
+- [x] Add Melbourne-inspired edited hotel setting and car-led opening animation
+- [ ] Verify latest model years and exact Melbourne hotel photography — needs owner fleet photos/years and licensed hotel photos
 - [x] Apply River Blue + Sage, preserve logo design, rename Airport and remove the line beneath the hero
 - [x] Enlarge section-name labels and the small micro-labels across the page
 - [x] Fix Fleet selection text, remove section numbers, refine CTA/header with subtle gradients and replace Lovable branding
