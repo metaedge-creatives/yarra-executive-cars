@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Plus, ArrowUpRight, Phone } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ArrowSquare, CountUp, Eyebrow, Reveal, SplitWords } from "./Reveal";
 import { clamp, ease, seg, tilt, useScrollFrame } from "./motion";
-import { contact, faqs, img, services, testimonials } from "./data";
+import { contact, faqs, img, testimonials } from "./data";
+import { servicePages } from "./service-pages";
 
 /* ───────────── Marquee ───────────── */
 export function Marquee() {
@@ -220,8 +222,8 @@ export function Journey() {
 /* ───────────── Services: panel slides up over the story ───────────── */
 
 export function Services() {
-  const featured = services.slice(0, 6);
-  const rest = services.slice(6);
+  const featured = servicePages.slice(0, 6);
+  const rest = servicePages.slice(6);
   return (
     <section id="services" className="relative z-10 -mt-[30vh] scroll-mt-0 rounded-t-[28px] bg-background px-5 pb-24 pt-20 shadow-[0_-30px_60px_-20px_oklch(0.3_0.03_70/0.25)] md:px-9 md:pb-32">
       <div className="mx-auto max-w-[1400px]">
@@ -240,7 +242,7 @@ export function Services() {
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((s, i) => (
             <Reveal key={s.title} delay={(i % 3) * 120}>
-              <a href="#book" {...tilt} className="group relative block h-[440px] overflow-hidden rounded-xl bg-espresso text-espresso-foreground transition-transform duration-300 ease-out will-change-transform">
+              <Link to={s.to} {...tilt} className="group relative block h-[440px] overflow-hidden rounded-xl bg-espresso text-espresso-foreground transition-transform duration-300 ease-out will-change-transform">
                 <img src={s.image} alt={s.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.07]" />
                 <div className="image-caption-shade absolute inset-0" />
                 <div className="absolute inset-x-5 top-5 flex items-center justify-end">
@@ -250,7 +252,7 @@ export function Services() {
                   <h3 className="text-[26px] font-medium leading-[1.05] tracking-[-0.03em]">{s.title}</h3>
                   <p className="max-h-0 overflow-hidden text-base leading-relaxed text-espresso-foreground transition-all duration-500 group-hover:mt-2 group-hover:max-h-40">{s.text}</p>
                 </div>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -258,9 +260,9 @@ export function Services() {
         <Reveal className="mt-6 flex flex-wrap items-center gap-3">
           <span className="mono mr-2 text-[16px] text-muted-foreground">Also available:</span>
           {rest.map((s) => (
-            <a key={s.title} href="#book" className="group mono flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[16px] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground">
+            <Link key={s.title} to={s.to} className="group mono flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[16px] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground">
               {s.title} <span className="transition-transform group-hover:translate-x-1">→</span>
-            </a>
+            </Link>
           ))}
         </Reveal>
 
