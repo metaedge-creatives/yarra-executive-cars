@@ -159,7 +159,7 @@ export function Journey() {
           <p className="mt-4 text-[clamp(22px,2.2vw,32px)] font-medium leading-[1.1] tracking-[-0.02em] [text-shadow:0_1px_20px_rgb(0_0_0/0.5)]">Every detail prepared before you open the door.</p>
         </div>
         {spots.map((h, i) => (
-          <div key={h.label} ref={(el) => { spotEls.current[i] = el; }} className="absolute z-10 origin-top-left" style={{ left: h.l, top: h.t, transform: "scale(0)" }}>
+          <div key={h.label} data-spot={i} ref={(el) => { spotEls.current[i] = el; }} className="cabin-spot absolute z-10 origin-top-left" style={{ left: h.l, top: h.t, transform: "scale(0)" }}>
             <Button variant="ghost"
               onClick={() => setActive(active === i ? null : i)}
               onMouseEnter={() => setActive(i)}
@@ -176,11 +176,11 @@ export function Journey() {
         ))}
 
         {/* Beat 3: station */}
-        <div ref={head} className="pointer-events-none absolute left-6 top-[13vh] max-w-sm text-espresso-foreground opacity-0 md:left-10">
+        <div ref={head} className="promise-head pointer-events-none absolute left-6 top-[13vh] max-w-sm text-espresso-foreground opacity-0 md:left-10">
           <span className="chip">✕ Our promise</span>
           <p className="mt-4 text-[clamp(24px,2.4vw,36px)] font-medium leading-[1.06] tracking-[-0.025em]">Reliability you can set your watch by.</p>
         </div>
-        <div ref={card} className="absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
+        <div ref={card} className="promise-metric absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
           <h4 className="text-[16px] font-medium leading-tight">On-time arrivals<br />this year</h4>
           <p className="mono mt-1 text-[16px] opacity-70">All bookings · 12 months</p>
           <p className="mt-3 flex items-center justify-between gap-2 text-[46px] font-medium leading-none tracking-[-0.04em]">

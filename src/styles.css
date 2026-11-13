@@ -403,8 +403,7 @@ html { scroll-behavior: smooth; }
 .river-wave { animation: river-flow 12s ease-in-out infinite alternate; }
 .drive-intro { animation: drive-reveal .45s ease 3.1s forwards; }
 .intro-convoy { animation: convoy-journey 3.4s cubic-bezier(.45,0,.3,1) forwards; }
-.intro-title { animation: intro-title-reveal 3.4s ease forwards; }
-@keyframes intro-title-reveal { 0% { opacity:0; transform:translateY(16px); } 28%,72% { opacity:1; transform:translateY(0); } 100% { opacity:0; transform:translateY(-10px); } }
+.intro-title { animation: name-journey 3.4s cubic-bezier(.45,0,.3,1) forwards; }
 .exhaust i { position:absolute; width:28px; height:22px; border-radius:50%; background:color-mix(in oklch,var(--muted-foreground) 30%,transparent); filter:blur(4px); animation:exhaust-puff .85s ease-out infinite; }
 .exhaust i:nth-child(2) { animation-delay:.2s; }
 .exhaust i:nth-child(3) { animation-delay:.4s; }
@@ -418,3 +417,23 @@ html { scroll-behavior: smooth; }
 @keyframes name-journey { 0%,55% { transform: translateX(0); opacity:1; } 70% { transform: translateX(15vw); opacity:1; } 100% { transform: translateX(110vw); opacity:0; } }
 @keyframes drive-reveal { to { opacity:0; visibility:hidden; } }
 @media (prefers-reduced-motion: reduce) { .drive-intro { display:none; } .river-wave { animation:none; } }
+
+/* Small-screen layouts retain all content without cramped floating labels. */
+@media (max-width:767px) {
+  #top h1 { font-size:52px; }
+  #top > div > div:first-child > div:first-child { flex-wrap:wrap; }
+  #book { width:100%; padding:20px; }
+  #book > div:first-child { gap:12px; flex-wrap:wrap; }
+  #book input, #book select { min-width:0; max-width:100%; }
+  #book form > div { gap:12px; }
+  #journey .cabin-spot { left:20px !important; right:20px; width:calc(100% - 40px); }
+  #journey .cabin-spot[data-spot="0"] { top:36% !important; }
+  #journey .cabin-spot[data-spot="1"] { top:47% !important; }
+  #journey .cabin-spot[data-spot="2"] { top:58% !important; }
+  #journey .cabin-spot[data-spot="3"] { top:69% !important; }
+  #journey .cabin-spot button { transform:none !important; }
+  #journey .cabin-spot button > span:last-child { white-space:normal; }
+  #journey .promise-head { top:14% !important; right:20px; }
+  #journey .promise-metric { bottom:10%; }
+  .chip { max-width:100%; height:auto; min-height:30px; white-space:normal; padding-block:5px; }
+}
