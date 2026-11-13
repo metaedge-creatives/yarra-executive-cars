@@ -29,7 +29,7 @@ export const services = [
   { title: "Executive Cars", text: "Fixed-price executive transfers for business travellers, day or night.", image: heroChauffeur },
   { title: "Corporate Cars", text: "Accounts, meetings and roadshows handled with discretion and precise timing.", image: corporate },
   { title: "Luxury Airport Transfers", text: "Flight-tracked, chauffeur-driven airport transfers in luxury vehicles.", image: airport },
-  { title: "Private Chauffeur Hire", text: "Your own chauffeur by the hour, half day or full day — on your schedule.", image: interior },
+  { title: "Private Chauffeur Hire", text: "Your own chauffeur by the hour, half day or full day. on your schedule.", image: interior },
   { title: "Business Chauffeur Hire", text: "Dependable transfers with fixed rates for busy corporate calendars.", image: corporate },
   { title: "Town Car Hire", text: "Classic chauffeured town cars for a refined arrival at any address.", image: fleetSedan },
   { title: "Hotel Transfers", text: "Seamless hotel-to-airport and hotel-to-venue transfers for guests and VIPs.", image: luggage },
@@ -47,10 +47,10 @@ export const fleet = [
 
 export const faqs = [
   { q: "How do I book a chauffeur?", a: "Call our reservations team, send an email or use the quote form. Share the date, pick-up, destination and passenger numbers and we confirm your car and fixed price in writing, usually within minutes." },
-  { q: "Are your prices fixed or metered?", a: "Every journey is quoted as a fixed fare before you travel. No meters, no surge pricing and no surprise extras — tolls, parking and airport fees are included." },
+  { q: "Are your prices fixed or metered?", a: "Every journey is quoted as a fixed fare before you travel. No meters, no surge pricing and no surprise extras. tolls, parking and airport fees are included." },
   { q: "Do you monitor flight arrivals?", a: "Yes. We track your flight in real time and adjust the pick-up for early or delayed landings. Your chauffeur waits in arrivals with a name board at no extra charge." },
   { q: "How far in advance should I book?", a: "We suggest 24 hours' notice for airport and corporate travel so we can allocate the right car and chauffeur, but we gladly take same-day requests whenever a car is free." },
-  { q: "Which vehicles are in your fleet?", a: "Executive sedans, premium saloons, luxury SUVs and people movers — all late model, immaculately presented and fully insured." },
+  { q: "Which vehicles are in your fleet?", a: "Executive sedans, premium saloons, luxury SUVs and people movers. all late model, immaculately presented and fully insured." },
   { q: "Do you offer hourly and full-day hire?", a: "We do. As-directed hire suits roadshows, meetings, events and tours, with your chauffeur and vehicle staying with you for the whole booking." },
   { q: "How can I pay? Do you offer corporate accounts?", a: "We accept card, bank transfer and monthly invoicing. Corporate accounts get consolidated billing, reporting and priority booking." },
 ];
