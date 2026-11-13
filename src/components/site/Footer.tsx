@@ -2,7 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo, Reveal } from "./Reveal";
-import { brand, contact, services } from "./data";
+import { brand, contact } from "./data";
+import { servicePages } from "./service-pages";
 import { RiverMotion } from "./RiverMotion";
 import cards from "@/assets/payment-card-marks.webp.asset.json";
 import mcafee from "@/assets/mcafee.webp.asset.json";
@@ -21,9 +22,9 @@ export function Footer() {
         </Reveal>
         <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
           <div><Logo /><p className="mt-5 max-w-xs text-base leading-relaxed text-muted-foreground">An elevated way to travel. Private chauffeurs, considered details and a memorable arrival.</p></div>
-          <div><h3 className="mb-5 text-base font-semibold">Our services</h3><ul className="space-y-3">{services.slice(0, 5).map((s) => <li key={s.title}><a href="/#services" className="text-base text-muted-foreground transition-colors hover:text-accent">{s.title}</a></li>)}</ul></div>
-          <div><h3 className="mb-5 text-base font-semibold">Explore</h3><ul className="space-y-3 text-base text-muted-foreground"><li><Link to="/fleet" className="hover:text-accent">The Fleet</Link></li><li><Link to="/contact" className="hover:text-accent">Contact Us</Link></li><li><a href="/#journey" className="hover:text-accent">The Yarra experience</a></li><li><a href="/#airport" className="hover:text-accent">Airport transfers</a></li><li><a href="/#faq" className="hover:text-accent">Frequently asked questions</a></li></ul></div>
-          <div className="min-w-0 border-l-2 border-primary pl-6"><h3 className="text-base font-semibold">A personal conversation</h3><a href={`mailto:${contact.email}`} className="mt-5 block break-words text-base text-accent">{contact.email}</a><a href={`tel:${contact.phone}`} className="mt-3 block text-base text-muted-foreground">{contact.phone}</a><p className="mt-3 text-base text-muted-foreground">{contact.address}</p></div>
+          <div><h3 className="mb-5 text-base font-semibold">Our services</h3><ul className="space-y-3">{servicePages.map((s) => <li key={s.title}><Link to={s.to} className="text-base text-muted-foreground transition-colors hover:text-accent">{s.title}</Link></li>)}</ul></div>
+          <div><h3 className="mb-5 text-base font-semibold">Explore</h3><ul className="space-y-3 text-base text-muted-foreground"><li><Link to="/fleet" className="hover:text-accent">The Fleet</Link></li><li><Link to="/contact" className="hover:text-accent">Contact Us</Link></li><li><Link to="/experience" className="hover:text-accent">The Yarra experience</Link></li><li><Link to="/services/luxury-melbourne-airport-transfers" className="hover:text-accent">Airport transfers</Link></li><li><Link to="/faq" className="hover:text-accent">Frequently asked questions</Link></li></ul></div>
+          <div className="min-w-0 border-l-2 border-primary pl-6"><h3 className="text-base font-semibold">A personal conversation</h3><a href={`mailto:${contact.email}`} className="mt-5 block break-words text-base text-accent">{contact.email}</a><a href={`tel:${contact.phone}`} className="mt-3 block text-base text-muted-foreground">{contact.phone}</a></div>
         </div>
         <div className="grid items-center gap-8 border-t border-border py-9 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div><p className="mb-4 text-base text-muted-foreground">Major credit cards</p><img src={cards.url} alt="Cirrus, Maestro, American Express, Visa and Mastercard" className="h-auto w-full max-w-[260px]" loading="lazy" /></div>
