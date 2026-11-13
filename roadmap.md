@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Create premium About us page with realistic Yarra riverside chauffeur/business travel scenes, no founder names
-- [ ] Remove em dashes from all website copy and metadata
+- [x] Create premium About us page with realistic Yarra riverside chauffeur/business travel scenes, no founder names
+- [x] Remove em dashes from all website copy and metadata
 - [x] Add Home, About us, Services, The Fleet, Booking, Pricing and Blogs navigation with working pages and flexible desktop/mobile layout
 - [x] Use a river-blue McLaren illustration in true right-facing side profile and restore original name exit
 - [x] Add optional engine sound synchronized with intro

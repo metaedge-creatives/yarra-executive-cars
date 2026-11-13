@@ -257,7 +257,7 @@ export function Services() {
         </div>
 
         <Reveal className="mt-6 flex flex-wrap items-center gap-3">
-          <span className="mono mr-2 text-[16px] text-muted-foreground">Also available —</span>
+          <span className="mono mr-2 text-[16px] text-muted-foreground">Also available:</span>
           {rest.map((s) => (
             <a key={s.title} href="#book" className="group mono flex items-center gap-2 rounded-full border border-border px-4 py-2.5 text-[16px] transition-all hover:border-primary hover:bg-primary hover:text-primary-foreground">
               {s.title} <span className="transition-transform group-hover:translate-x-1">→</span>
