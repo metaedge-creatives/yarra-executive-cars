@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Enhance homepage Fleet gallery, add illustrative testimonial portraits with sample disclosure and refine the header brand lockup without changing the logo
 - [x] Fill the hero through the header with slideshow photos and a subtle overlay; add a shared phone/email/social bar using existing placeholder contacts
 - [x] Move hero fare details to a separate journey page with private session-based readback, quotation terms and unavailable map/fare states; provide Google Maps setup instructions
 - [x] Promote Glass Arrival as the only hero, enlarge heading, restore blue brand label and simplify bottom-left controls with uncropped slideshow photos

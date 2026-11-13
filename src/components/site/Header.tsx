@@ -45,7 +45,7 @@ export function Header() {
           </div>
         </div>
         <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] header-layout lg:gap-4">
-          <div className="header-logo shrink-0"><Logo /></div>
+          <div className="header-logo header-brand-lockup relative shrink-0 py-2 pl-3 pr-6"><span aria-hidden="true" className="header-brand-line absolute bottom-0 left-0 top-0 w-px bg-primary/40"/><Logo /></div>
           <nav aria-label="Main navigation" className="header-nav ml-auto hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-5 gap-y-1 lg:flex xl:gap-x-8">
             {navigation.map(link => link.to === "/services" ? <ServicesDropdown key={link.to}/> : <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground" }} className="text-base font-medium transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{link.label}</Link>)}
           </nav>

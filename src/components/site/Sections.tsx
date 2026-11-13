@@ -8,6 +8,7 @@ import { ArrowSquare, CountUp, Eyebrow, Reveal, SplitWords } from "./Reveal";
 import { clamp, ease, seg, tilt, useScrollFrame } from "./motion";
 import { contact, faqs, img, testimonials } from "./data";
 import { servicePages } from "./service-pages";
+import { TestimonialPortrait } from './TestimonialPortrait';
 
 /* ───────────── Marquee ───────────── */
 export function Marquee() {
@@ -390,34 +391,32 @@ const QUOTE_MS = 7000;
 export function Testimonials() {
   const [i, setI] = useState(0);
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = setInterval(() => setI((x) => (x + 1) % testimonials.length), QUOTE_MS);
     return () => clearInterval(id);
   }, [i]);
   const t = testimonials[i] ?? testimonials[0];
   if (!t) return null;
   return (
-    <section className="px-5 py-24 md:px-9 md:py-36">
-      <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-border bg-[linear-gradient(135deg,var(--card),color-mix(in_oklch,var(--champagne)_40%,var(--background)))] px-6 py-16 text-center shadow-soft md:px-14 md:py-20">
-        <div aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-gold-glow/25 blur-3xl" />
-        <span aria-hidden className="pointer-events-none absolute left-6 top-2 font-serif-italic text-[180px] leading-none text-primary/20 md:left-12">“</span>
-        <Reveal><Eyebrow n="07" center>Client words</Eyebrow></Reveal>
-        <div className="mt-6 flex justify-center gap-1 text-accent">{"★★★★★".split("").map((s, k) => <span key={k}>{s}</span>)}</div>
-        <blockquote key={i} className="mt-8 min-h-[3.3em] text-[clamp(26px,3.4vw,50px)] font-medium leading-[1.12] tracking-[-0.035em]">
-          {`“${t.text}”`.split(" ").map((w, k) => (
-            <span key={k} className="animate-blur-in" style={{ animationDelay: `${k * 35}ms` }}>{w}&nbsp;</span>
-          ))}
+    <section id="testimonials" className="border-y border-border bg-secondary/40 px-5 py-20 md:px-9 md:py-28">
+      <div className="relative mx-auto max-w-[1300px]">
+        <Reveal><p className="text-base font-medium text-primary">Client words</p><h2 className="mt-4 text-4xl font-medium md:text-6xl">The people.<span className="font-serif-italic text-primary"> The journey.</span></h2></Reveal>
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
+        <div><TestimonialPortrait index={i} className="h-40 w-40 rounded-md object-cover md:h-60 md:w-60" /><p className="mt-5 text-lg font-semibold">{t.name}</p><p className="mt-1 text-base text-muted-foreground">{t.role}</p></div>
+        <blockquote key={i} className="fleet-switch min-h-[220px] text-3xl font-medium leading-snug md:text-4xl lg:text-5xl">
+          “{t.text}”
         </blockquote>
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Select testimonial">
           {testimonials.map((x, k) => (
-            <button key={x.name} onClick={() => setI(k)} className={cn("relative flex w-56 items-center gap-3 overflow-hidden rounded-xl border px-3 py-3 text-left transition-all", k === i ? "border-primary bg-card shadow-soft" : "border-border bg-card/50 hover:-translate-y-0.5 hover:border-primary/60")}>
-              <span className={cn("grid h-10 w-10 shrink-0 place-items-center rounded-full text-base font-semibold", k === i ? "gold-finish text-primary-foreground" : "bg-secondary text-accent")}>{x.name.split(" ").map((p) => p[0]).join("")}</span>
-              <span><span className="block text-base font-semibold">{x.name}</span>
-              <span className="mono block text-[16px] text-muted-foreground">{x.role}</span></span>
+            <Button key={x.name} variant="ghost" aria-pressed={k===i} aria-label={`Read ${x.name}'s testimonial`} onClick={() => setI(k)} className={cn("relative h-auto min-w-0 flex-col gap-3 overflow-hidden rounded-md border px-3 py-4 text-center text-foreground hover:bg-card hover:text-foreground", k === i ? "border-primary bg-card" : "border-border hover:-translate-y-1")}>
+              <TestimonialPortrait index={k} className="h-14 w-14 shrink-0 rounded-full object-cover" />
+              <span className="whitespace-normal text-base font-medium">{x.name}</span>
               {k === i && <span key={i} className="absolute inset-x-0 bottom-0 block h-[2px] origin-left animate-fill bg-primary" style={{ animationDuration: `${QUOTE_MS}ms` }} />}
-            </button>
+            </Button>
           ))}
         </div>
-        <p className="relative mt-8 text-base text-muted-foreground">Rated <span className="font-semibold text-accent">4.9 / 5</span> by our clients</p>
+        <p className="mt-6 text-base text-muted-foreground">Sample testimonials with illustrative portraits. Verified client reviews will replace these examples.</p>
       </div>
     </section>
   );
