@@ -28,17 +28,16 @@ export function Header() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <header className={cn("header-finish fixed inset-x-0 top-0 z-50 border-b border-border backdrop-blur-xl transition-all duration-500", scrolled && "shadow-soft")}>
-        <div className={cn("relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-5 transition-all md:px-8", scrolled ? "py-2" : "py-3")}>
+        <div className={cn("relative mx-auto flex max-w-[1600px] items-center justify-between gap-6 px-5 transition-all md:px-8", scrolled ? "py-3" : "py-5")}>
           <Logo />
-          <p className="hidden text-base text-muted-foreground lg:block">Melbourne & Victoria</p>
-          <div className="flex items-center gap-3 md:gap-5">
-            <Button asChild className="gold-finish group hidden h-11 rounded-md border border-primary/30 px-4 text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 sm:inline-flex"><Link to="/booking">Reserve a journey<ArrowUpRight className="transition-transform group-hover:translate-x-0.5" /></Link></Button>
+          <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:flex xl:gap-x-6">
+            {navigation.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground after:scale-x-0" }} className="group relative py-3 text-base font-medium transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:bg-primary after:transition-transform hover:text-primary hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{link.label}</Link>)}
+          </nav>
+          <div className="flex shrink-0 items-center gap-3 md:gap-5">
+            <Button asChild size="icon" title="Reserve a journey" aria-label="Reserve a journey" className="gold-finish group hidden h-12 w-12 rounded-full text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 lg:inline-flex"><Link to="/booking"><ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" /></Link></Button>
             <Dialog.Trigger asChild><Button variant="ghost" className="h-10 gap-3 px-2 hover:bg-secondary lg:hidden" aria-label="Open menu"><Menu className="h-5 w-5" /></Button></Dialog.Trigger>
           </div>
         </div>
-        <nav aria-label="Main navigation" className="hidden flex-wrap items-center justify-center gap-x-3 border-t border-border bg-card/60 px-5 lg:flex">
-          {navigation.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "border-primary text-primary bg-secondary" }} inactiveProps={{ className: "border-transparent text-foreground" }} className="border-b-2 px-5 py-3 text-base font-medium transition-colors hover:border-primary/40 hover:bg-secondary/60 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{link.label}</Link>)}
-        </nav>
         <div ref={bar} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
       </header>
       <Dialog.Portal>
