@@ -51,3 +51,4 @@ use the editor.
 - The selected Glass Arrival lives in Hero with one semantic heading, edge-to-edge cover slideshow, a light contrast overlay, bottom-left controls and GlassPricing; preserve the top/book anchors so shared navigation keeps working.
 - GlassPricing sends validated journey preferences to a dedicated noindex details page through sessionStorage rather than URL parameters, keeping addresses out of shared URLs; route and fare values remain unavailable until Maps and owner rates are supplied.
 - Homepage testimonials use separate illustrative portrait assets and explicitly label the existing reviews as samples; never present generated identities or ratings as verified clients.
+- Shared Button exposes data-slot, variant and size attributes for consistent pointer-only hover, keyboard focus and mobile wrapping; retain icon dimensions and avoid moving navigation tabs or the expanding reservation control.
