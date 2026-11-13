@@ -24,6 +24,6 @@ export function DriveIntro() {
         <img src={supercar} alt="" className="relative w-full" />
       </div>
     </div>
-    <Button variant="outline" size="icon" title="Replay with engine sound" aria-label="Replay with engine sound" className="pointer-events-auto absolute bottom-6 right-6 rounded-full" onClick={() => { setRun(x => x + 1); void playIntroEngine().catch(() => {}); }}><Volume2 /></Button>
+    <Button variant="outline" size="icon" title="Replay with engine sound" aria-label="Replay with engine sound" className="pointer-events-auto absolute bottom-6 right-6 rounded-full" onClick={() => { void playIntroEngine().then(() => setRun(x => x + 1)).catch(error => console.error("Intro sound unavailable", error)); }}><Volume2 /></Button>
   </div>;
 }
