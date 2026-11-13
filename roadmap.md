@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Create the ten-service overview with realistic imagery, category filters and desktop/mobile checks
 - [x] Design Pricing journey estimator and redesign the traditional desktop menu
 - [ ] Connect live route distance/map and fare calculation after Google Maps setup and owner rates are supplied
 - [x] Build advanced booking request wizard with return/hourly travel, vehicle selection, review and private saved requests

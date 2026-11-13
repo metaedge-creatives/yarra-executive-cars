@@ -39,6 +39,7 @@ use the editor.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
 - Primary navigation uses one typed collection and distinct routes; desktop links wrap in a flexible inline navigation beside the logo and icon CTA, keeping menus visible without a second traditional bar.
 - Pricing planner previews user-entered journeys and vehicle selection without fabricating fares, distances or maps; live calculation is deferred until provider setup and fare rules are supplied.
+- The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
 - Contact enquiries use a shared Zod schema on client and public server function; privileged insert-only code saves to an RLS-locked table with no visitor access, protecting personal details without requiring sign-in.
 - Booking wizard validates trip relationships and vehicle capacity through one shared schema, then inserts private requests server-side; review and receipt explicitly distinguish requests from confirmed reservations.
