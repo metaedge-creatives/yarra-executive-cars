@@ -159,7 +159,7 @@ export function Hero() {
       </div>
 
       {/* scroll hint */}
-      <a href="#journey" className="mono absolute bottom-6 right-9 hidden items-center gap-3 text-[16px] text-muted-foreground lg:flex">
+      <a href="#journey" className="mono relative z-10 mx-auto mb-6 hidden w-fit items-center gap-3 bg-background px-4 py-2 text-[16px] text-primary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary lg:flex">
         <span className="grid h-5 w-5 place-items-center rounded-full border-[1.3px] border-current"><span className="block h-1.5 w-1.5 -translate-y-px rotate-45 animate-nudge border-b border-r border-current" /></span>
         Scroll to explore
       </a>
