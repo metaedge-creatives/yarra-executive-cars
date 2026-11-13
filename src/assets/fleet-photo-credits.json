@@ -33,5 +33,26 @@
     "author": "Mathious Ier",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "key": "bentley",
+    "source": "https://commons.wikimedia.org/wiki/File:Bentley_Flying_Spur_Mulliner_(2024)_DSC_6973.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "bmw reference",
+    "source": "https://commons.wikimedia.org/wiki/File:2023_BMW_735i_G70_Pure_Excellence,_front_right.jpg",
+    "author": "Ethan Llamas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "ferrari reference",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferrari_F8_Tributo_DSC_7013.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   }
 ]

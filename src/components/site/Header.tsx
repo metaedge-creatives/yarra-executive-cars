@@ -31,14 +31,14 @@ export function Header() {
   }, []);
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <header className={cn("fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
-        <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] lg:gap-7">
+      <header data-reservation-open={reservationOpen} className={cn("fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
+        <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] header-layout lg:gap-4">
           <div className="header-logo shrink-0"><Logo /></div>
-          <nav aria-label="Main navigation" className="header-nav ml-auto hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-7 gap-y-1 lg:flex xl:gap-x-8">
+          <nav aria-label="Main navigation" className="header-nav ml-auto hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-4 gap-y-1 lg:flex xl:gap-x-5">
             {navigation.map(link => link.to === "/services" ? <ServicesDropdown key={link.to}/> : <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground" }} className="text-base font-medium transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{link.label}</Link>)}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
-            <div className="relative flex h-12 w-12 justify-end lg:h-14 lg:w-[232px]" onMouseEnter={() => setReservationOpen(true)} onMouseLeave={() => setReservationOpen(false)}>
+            <div className="relative flex h-12 w-12 justify-end lg:h-14 lg:w-14" onMouseEnter={() => setReservationOpen(true)} onMouseLeave={() => setReservationOpen(false)}>
               <Button title="Reserve your journey" aria-label="Reserve your journey" aria-expanded={reservationOpen} data-expanded={reservationOpen} className="header-reservation absolute right-0 rounded-full p-0 text-base" onFocus={() => setReservationOpen(true)} onBlur={() => setReservationOpen(false)} onClick={() => { void navigate({ to: "/booking" }); }}><span className="reservation-label">Reserve your journey</span><ArrowUpRight className="reservation-arrow h-6 w-6 shrink-0" /></Button>
             </div>
             <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 rounded-full lg:hidden" aria-label="Open menu"><Menu className="h-6 w-6" /></Button></Dialog.Trigger>

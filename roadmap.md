@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Build editorial Blogs with readable stories, expanded transparent Fleet with company/type filters, and adaptive header spacing
 - [x] Repair circle expansion and arrow rotation, increase navigation gaps, preload full car and synchronize replacement intro audio without sound icon
 - [x] Make contact a single-step form and correct reused Melbourne scenery using actual landmark photography
 - [x] Remove pricing passengers and vehicle sidebar; elevate booking presentation and verify wizard

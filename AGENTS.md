@@ -34,12 +34,13 @@ use the editor.
 - Homepage sections live in `src/components/site/` (Header, Hero, Sections, Footer) with shared copy/images in `data.ts`; `src/routes/index.tsx` only composes them — keeps content edits in one place.
 - Scroll-in animations use the `Reveal` component and CSS utilities in `src/styles.css`, no animation library — keeps the bundle light.
 - Scroll-driven effects (pinned stories, parallax, tilt) go through `useScrollFrame`/`tilt` in `src/components/site/motion.ts` writing styles via refs — avoids React re-renders every frame.
-- The homepage and dedicated Fleet route share `FleetShowcase` and the collection in `data.ts` — keeps vehicle selection and specifications consistent.
+- Homepage and booking use the shared bookable classes in `data.ts`; the Fleet route uses `collection.ts` reference models with brand/body filters, keeping unconfirmed models out of booking capacity rules.
 - Intro preloads the optimized car and supplied audio, starts motion after image decoding and playback permission, and stops audio at the 3.4-second reveal; no sound control, with silent fallback when browsers deny autoplay.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
 - Primary navigation uses one typed collection, right-aligned desktop links, a reserved-width hover/focus-expanding booking circle and an accessible Services dropdown sourced from the service catalog; CSS logo motion respects reduced motion, keeping navigation stable.
 - Pricing planner uses controlled transfer/hourly inputs with a journey summary, without passenger or vehicle selection or fabricated fares, distances or maps; live calculation waits for provider setup and fare rules.
 - The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
+- Journal content lives in `journal.ts` with a filtered editorial index and un-nested dynamic article routes, so every story has a readable page and unique metadata.
 - Contact enquiries use a single-step form and shared Zod validation on client and public server function; privileged insert-only code saves to an RLS-locked table with no visitor access, protecting personal details without requiring sign-in.
 - Booking wizard validates trip relationships and vehicle capacity through one shared schema, then inserts private requests server-side; review and receipt explicitly distinguish requests from confirmed reservations.
