@@ -38,7 +38,7 @@ use the editor.
 - Intro preloads the optimized car and supplied audio, starts motion after image decoding and playback permission, and stops audio at the 3.4-second reveal; no sound control, with silent fallback when browsers deny autoplay.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
 - Primary navigation uses one typed collection, right-aligned desktop links, a reserved-width hover/focus-expanding booking circle and an accessible Services dropdown sourced from the service catalog; CSS logo motion respects reduced motion, keeping navigation stable.
-- Pricing planner previews user-entered journeys and vehicle selection without fabricating fares, distances or maps; live calculation is deferred until provider setup and fare rules are supplied.
+- Pricing planner uses controlled transfer/hourly inputs with a journey summary, without passenger or vehicle selection or fabricated fares, distances or maps; live calculation waits for provider setup and fare rules.
 - The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
 - Contact enquiries use a single-step form and shared Zod validation on client and public server function; privileged insert-only code saves to an RLS-locked table with no visitor access, protecting personal details without requiring sign-in.
