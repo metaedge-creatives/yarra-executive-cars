@@ -37,3 +37,4 @@ use the editor.
 - The homepage and dedicated Fleet route share `FleetShowcase` and the collection in `data.ts` — keeps vehicle selection and specifications consistent.
 - River and car/name intro use CSS with reduced-motion fallback; optional engine sweep uses gesture-initiated Web Audio in `introSound` — keeps animation lightweight and respects browser audio consent.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
+- Primary navigation uses one typed collection and distinct content routes; desktop links wrap in a separate full-width row — keeps additional menu items accessible without crowding the logo.
