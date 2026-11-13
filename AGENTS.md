@@ -49,3 +49,4 @@ use the editor.
 - Dedicated service pages use explicit un-nested routes and a shared ServiceDetailExperience with individual service-pages.ts content and metadata, keeping each service independently crawlable without repeating page code.
 - Service-specific extended editorial sections live in service-enrichment.ts; footer Experience and FAQ destinations are dedicated public pages with searchable, categorized FAQ content, avoiding homepage-only anchors.
 - Temporary homepage hero comparisons live in HeroVariations, separate from the original Hero, so choosing a design later does not disturb the current opening.
+- GlassPricing is a presentation-only hero estimator with its own vehicle preferences, not booking capacity rules; route and fare values remain unavailable until Maps and owner rates are supplied.

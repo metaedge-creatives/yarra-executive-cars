@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Refine Glass Arrival into a date-free pricing planner with screenshot vehicle preferences and expandable journey/map/terms details; live values await Maps and fare rules
 - [x] Add two comparison hero variations below the unchanged original, with a glossy quote panel and an editorial arrival concept
 - [x] Upgrade every service page with individual expanded content and sections, redesign Services submenu, remove office address and complete footer destination pages
 - [x] Add shared non-homepage scroll and hover motion with reduced-motion support; redesign homepage Fleet with optimized vehicle previews and detail controls
