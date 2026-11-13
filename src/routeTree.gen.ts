@@ -18,6 +18,7 @@ import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as ImageAttributionsRouteImport } from './routes/image-attributions'
+import { Route as JourneyDetailsRouteImport } from './routes/journey-details'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as BlogsSlugRouteImport } from './routes/blogs_.$slug'
@@ -75,6 +76,11 @@ const FleetRoute = FleetRouteImport.update({
 const ImageAttributionsRoute = ImageAttributionsRouteImport.update({
   id: '/image-attributions',
   path: '/image-attributions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JourneyDetailsRoute = JourneyDetailsRouteImport.update({
+  id: '/journey-details',
+  path: '/journey-details',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
+  '/journey-details': typeof JourneyDetailsRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
+  '/journey-details': typeof JourneyDetailsRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
+  '/journey-details': typeof JourneyDetailsRoute
   '/pricing': typeof PricingRoute
   '/services': typeof ServicesRoute
   '/blogs_/$slug': typeof BlogsSlugRoute
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fleet'
     | '/image-attributions'
+    | '/journey-details'
     | '/pricing'
     | '/services'
     | '/blogs/$slug'
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fleet'
     | '/image-attributions'
+    | '/journey-details'
     | '/pricing'
     | '/services'
     | '/blogs/$slug'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fleet'
     | '/image-attributions'
+    | '/journey-details'
     | '/pricing'
     | '/services'
     | '/blogs_/$slug'
@@ -311,6 +323,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FleetRoute: typeof FleetRoute
   ImageAttributionsRoute: typeof ImageAttributionsRoute
+  JourneyDetailsRoute: typeof JourneyDetailsRoute
   PricingRoute: typeof PricingRoute
   ServicesRoute: typeof ServicesRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
@@ -389,6 +402,13 @@ declare module '@tanstack/react-router' {
       path: '/image-attributions'
       fullPath: '/image-attributions'
       preLoaderRoute: typeof ImageAttributionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journey-details': {
+      id: '/journey-details'
+      path: '/journey-details'
+      fullPath: '/journey-details'
+      preLoaderRoute: typeof JourneyDetailsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -495,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FleetRoute: FleetRoute,
   ImageAttributionsRoute: ImageAttributionsRoute,
+  JourneyDetailsRoute: JourneyDetailsRoute,
   PricingRoute: PricingRoute,
   ServicesRoute: ServicesRoute,
   BlogsSlugRoute: BlogsSlugRoute,
