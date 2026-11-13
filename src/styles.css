@@ -410,7 +410,7 @@ html { scroll-behavior: smooth; }
 .exhaust i:nth-child(4) { animation-delay:.6s; }
 .image-caption-shade { background:linear-gradient(to bottom,transparent 20%,color-mix(in oklch,var(--espresso) 35%,transparent) 55%,var(--espresso)); }
 @keyframes exhaust-puff { from { opacity:.7; transform:translateX(0) scale(.4); } to { opacity:0; transform:translate(-110px,-25px) scale(2.8); } }
-@keyframes convoy-journey { 0% { transform:translateX(-140%); } 40%,62% { transform:translateX(calc(50vw - 50%)); } 100% { transform:translateX(calc(100vw + 100%)); } }
+@keyframes convoy-journey { 0% { transform:translateX(-30%); } 28%,62% { transform:translateX(calc(50vw - 50%)); } 100% { transform:translateX(calc(100vw + 100%)); } }
 .editorial-cool { filter: saturate(.85) contrast(1.03); }
 @keyframes river-flow { to { transform: translateX(-35%) translateY(-7px); } }
 @keyframes car-journey { 0% { transform: translateX(-110%); } 48%,60% { transform: translateX(calc(50vw - 50%)); } 100% { transform: translateX(110vw); } }
