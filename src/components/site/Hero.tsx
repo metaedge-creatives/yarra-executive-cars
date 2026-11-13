@@ -25,11 +25,11 @@ export function Hero() {
     return () => { clearInterval(textTimer); clearInterval(photoTimer); };
   }, []);
 
-  return <section id="top" aria-label="Yarra Executive Cars" className="glass-main-hero relative isolate overflow-hidden bg-secondary pt-28 lg:pt-32">
+  return <section id="top" aria-label="Yarra Executive Cars" className="glass-main-hero relative isolate overflow-hidden bg-secondary">
     <div className="glass-slideshow overflow-hidden" aria-live="off">
-      {slides.map((image, i) => <img key={image.src} src={image.src} alt={image.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} className={cn('absolute inset-0 h-full w-full object-contain transition-[transform,opacity] duration-[1400ms] ease-out', slide === i ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0')} />)}
+      {slides.map((image, i) => <img key={image.src} src={image.src} alt={image.alt} loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} className={cn('absolute inset-0 h-full w-full object-cover object-center transition-[transform,opacity] duration-[1400ms] ease-out', slide === i ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0')} />)}
     </div>
-    <div className="hero-soft-wash absolute inset-0 -z-10" />
+    <div className="hero-photo-overlay absolute inset-0 -z-10" />
     <div className="glass-hero-layout relative mx-auto grid max-w-[1400px] gap-8 px-5 pb-8 md:px-9 lg:min-h-[740px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
       <div className="glass-hero-left flex min-w-0 flex-col justify-between">
         <div className="glass-hero-copy">
