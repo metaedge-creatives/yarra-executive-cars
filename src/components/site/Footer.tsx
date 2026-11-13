@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo, Reveal } from "./Reveal";
 import { brand, contact, services } from "./data";
+import { RiverMotion } from "./RiverMotion";
 import cards from "@/assets/payment-card-marks.webp.asset.json";
 import mcafee from "@/assets/mcafee.webp.asset.json";
 import australian from "@/assets/australian-owned.webp.asset.json";
@@ -10,7 +11,8 @@ import transport from "@/assets/victoria-transport.webp.asset.json";
 
 export function Footer() {
   return (
-    <footer id="contact" className="overflow-hidden bg-background">
+    <footer id="contact" className="relative overflow-hidden bg-secondary/60">
+      <RiverMotion className="absolute inset-x-0 bottom-0 h-36" />
       <div className="mx-auto max-w-[1400px] px-5 py-16 md:px-10 md:py-24">
         <Reveal className="relative grid items-center gap-8 overflow-hidden rounded-2xl border border-border bg-[linear-gradient(120deg,var(--card),color-mix(in_oklch,var(--champagne)_45%,var(--background)))] p-8 shadow-soft md:grid-cols-[1fr_auto] md:p-12">
           <div aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-gold-glow/30 blur-3xl" />

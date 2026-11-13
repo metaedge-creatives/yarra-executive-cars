@@ -5,12 +5,13 @@ import { Button } from "@/components/ui/button";
 import { ArrowSquare } from "./Reveal";
 import { useScrollFrame } from "./motion";
 import { img } from "./data";
+import { RiverMotion } from "./RiverMotion";
 
 const words = ["composed.", "on time.", "in style.", "unhurried."];
 const slides = [
   { src: img.heroChauffeur, tag: "Executive", v: "S-Class" },
   { src: img.airport, tag: "Airport Transfer", v: "S-Class" },
-  { src: img.corporate, tag: "Corporate", v: "7 Series" },
+  { src: img.corporate, tag: "Corporate", v: "Executive Sedan" },
   { src: img.luggage, tag: "Hotel", v: "S-Class" },
 ];
 const SLIDE_MS = 5200;
@@ -51,6 +52,7 @@ export function Hero() {
 
   return (
     <section ref={sec} id="top" className="relative overflow-hidden pt-32 lg:pt-36">
+      <RiverMotion className="absolute inset-x-0 bottom-0 h-24" />
       <div className="relative mx-auto grid max-w-[1400px] items-center gap-10 px-5 pb-12 md:px-9 lg:grid-cols-[0.95fr_1.05fr] lg:pb-16">
         {/* Copy */}
         <div ref={copy} className="relative z-10 will-change-transform">
@@ -78,7 +80,7 @@ export function Hero() {
               <span className="h-px w-8 bg-foreground transition-all duration-500 group-hover:w-14 group-hover:bg-accent" />
             </a>
           </div>
-          <div className="animate-rise mono mt-14 border-l-2 border-primary pl-4 text-[16px] leading-[1.9] text-muted-foreground" style={{ animationDelay: "2.4s" }}>
+          <div className="animate-rise mono mt-14 border-l-2 border-riverbank pl-4 text-[16px] leading-[1.9] text-riverbank" style={{ animationDelay: "2.4s" }}>
             Executive · Airport Transfer · Corporate
             <br />
             Hotels · Hourly hire · Events
@@ -96,7 +98,7 @@ export function Hero() {
                   alt="Yarra chauffeur service"
                   width={1200}
                   height={1500}
-                  className={cn("absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-out", i === s ? "scale-105 opacity-100" : "scale-[1.18] opacity-0")}
+                  className={cn("editorial-cool absolute inset-0 h-full w-full object-cover transition-all duration-[1600ms] ease-out", i === s ? "scale-105 opacity-100" : "scale-[1.18] opacity-0")}
                 />
               ))}
               <div className="absolute inset-0 bg-espresso/15" />
@@ -163,10 +165,10 @@ export function Hero() {
                   <Field icon={Calendar} label="Date"><input required type="date" className="w-full bg-transparent text-base outline-none" /></Field>
                   <Field icon={Users} label="Guests"><select className="w-full bg-transparent text-base outline-none">{[1, 2, 3, 4, 5, 6, 7].map((h) => <option key={h}>{h}</option>)}</select></Field>
                 </div>
-                <button type="submit" className="group mt-6 flex w-full items-center justify-between rounded-full bg-espresso py-2 pl-6 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
+                <Button type="submit" className="group mt-6 flex h-auto w-full items-center justify-between rounded-full bg-riverbank py-2 pl-6 pr-2 text-riverbank-foreground transition-colors hover:bg-primary">
                   <span className="mono text-[16px] tracking-[0.04em]">Get my fixed price</span>
                   <ArrowSquare className="h-9 w-9 rounded-full" />
-                </button>
+                </Button>
               </form>
             )}
           </div>

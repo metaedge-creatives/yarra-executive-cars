@@ -356,7 +356,7 @@ export function Process() {
     { t: "Travel in comfort", d: "Your chauffeur arrives early, handles the luggage and takes care of everything else." },
   ];
   return (
-    <section ref={wrap} className="bg-secondary/60 px-5 py-24 md:px-9 md:py-32">
+    <section ref={wrap} className="bg-secondary px-5 py-24 md:px-9 md:py-32">
       <div className="mx-auto grid max-w-[1400px] gap-14 lg:grid-cols-[1fr_1.2fr]">
         <div className="lg:sticky lg:top-32 lg:self-start">
           <Reveal><Eyebrow n="06">How it works</Eyebrow></Reveal>

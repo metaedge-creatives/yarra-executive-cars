@@ -1,13 +1,21 @@
-import heroChauffeur from "@/assets/hero-chauffeur.jpg";
-import airport from "@/assets/airport.jpg";
+import heroChauffeur from "@/assets/melbourne-hotel-chauffeur.jpg";
+import airport from "@/assets/airport-cool.jpg";
 import interior from "@/assets/interior.jpg";
-import luggage from "@/assets/luggage.jpg";
-import corporate from "@/assets/corporate.jpg";
+import luggage from "@/assets/luggage-cool.jpg";
+import corporate from "@/assets/corporate-cool.jpg";
 import rolls from "@/assets/hero-car-light.jpg";
-import fleetSedan from "@/assets/fleet-sedan.jpg";
-import fleetExec from "@/assets/fleet-exec.jpg";
-import fleetSuv from "@/assets/fleet-suv.jpg";
-import fleetMpv from "@/assets/fleet-mpv.jpg";
+import sedanPhoto from "@/assets/fleet-sclass-real.jpg.asset.json";
+import execPhoto from "@/assets/fleet-eclass-front.jpg.asset.json";
+import suvPhoto from "@/assets/fleet-suv-real.jpg.asset.json";
+import mpvPhoto from "@/assets/fleet-mpv-real.jpg.asset.json";
+import ghostPhoto from "@/assets/fleet-ghost-current.jpg.asset.json";
+import photoCredits from "@/assets/fleet-photo-credits.json";
+
+const fleetSedan = sedanPhoto.url;
+const fleetExec = execPhoto.url;
+const fleetSuv = suvPhoto.url;
+const fleetMpv = mpvPhoto.url;
+export { photoCredits };
 
 export const img = { heroChauffeur, airport, interior, luggage, corporate, rolls };
 
@@ -31,10 +39,10 @@ export const services = [
 
 export const fleet = [
   { name: "Premium Sedan", model: "Mercedes-Benz S-Class or similar", text: "Flagship comfort and quiet refinement for VIP guests and important arrivals.", pax: 3, bags: "2 large + 2 small", image: fleetSedan },
-  { name: "Executive Sedan", model: "BMW 7 Series or similar", text: "Discreet, polished and perfect for daily corporate travel and airport runs.", pax: 3, bags: "2 large + 2 small", image: fleetExec },
+  { name: "Executive Sedan", model: "Mercedes-Benz E-Class or similar", text: "Discreet, polished and perfect for daily corporate travel and airport runs.", pax: 3, bags: "2 large + 2 small", image: fleetExec },
   { name: "Luxury SUV", model: "Range Rover or similar", text: "Commanding presence and generous space for families and extra luggage.", pax: 4, bags: "4 large + 2 small", image: fleetSuv },
   { name: "Luxury MPV", model: "Mercedes-Benz V-Class or similar", text: "Facing seats and room for small groups, roadshows and airport transfers.", pax: 7, bags: "5 large + 4 small", image: fleetMpv },
-  { name: "Prestige Saloon", model: "Rolls-Royce Ghost or similar", text: "Exceptional refinement for VIP travel, important arrivals and private occasions.", pax: 3, bags: "2 large", image: rolls },
+  { name: "Prestige Saloon", model: "Rolls-Royce Ghost or similar", text: "Exceptional refinement for VIP travel, important arrivals and private occasions.", pax: 3, bags: "2 large", image: ghostPhoto.url },
 ];
 
 export const faqs = [
