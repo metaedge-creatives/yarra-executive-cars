@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Reveal";
 import { img } from "./data";
 import { navigation } from "./navigation";
+import { serviceOverview } from "./service-overview";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 const links = navigation.map(link => ({ ...link, image: link.to === "/fleet" ? img.rolls : img.corporate }));
 
@@ -33,7 +35,7 @@ export function Header() {
         <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] lg:gap-7">
           <div className="header-logo shrink-0"><Logo /></div>
           <nav aria-label="Main navigation" className="header-nav ml-auto hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-7 gap-y-1 lg:flex xl:gap-x-8">
-            {navigation.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground" }} className="text-base font-medium transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{link.label}</Link>)}
+            {navigation.map(link => link.to === "/services" ? <ServicesDropdown key={link.to}/> : <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground" }} className="text-base font-medium transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{link.label}</Link>)}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <div className="relative flex h-12 w-12 justify-end lg:h-14 lg:w-44">
@@ -53,6 +55,7 @@ export function Header() {
           <div className="grid md:min-h-[calc(100%-100px)] md:grid-cols-[1.1fr_1fr]">
             <div className="flex flex-col px-6 py-8 md:px-12 md:py-10">
               <p className="text-base text-accent">Explore Yarra</p>
+              <div className="mt-3 md:hidden"><ServicesDropdown onSelect={() => setOpen(false)} /></div>
               <nav aria-label="Explore navigation" className="mt-5 flex-1">
                 {links.map((l, i) => <Link key={l.label} to={l.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary" }} onClick={() => setOpen(false)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} className="group flex items-center gap-4 border-b border-border py-4"><span className="flex-1 text-2xl font-medium transition-all duration-300 group-hover:translate-x-2 group-hover:text-accent md:text-4xl">{l.label}</span><ArrowUpRight className="h-5 w-5 text-accent transition-transform group-hover:rotate-45" /></Link>)}
               </nav>
@@ -67,4 +70,8 @@ export function Header() {
       </Dialog.Portal>
     </Dialog.Root>
   );
+}
+
+function ServicesDropdown({ onSelect }: { onSelect?: () => void }) {
+  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" className="h-auto gap-2 rounded-none px-0 py-[15px] text-base font-medium hover:bg-transparent hover:text-primary data-[state=open]:text-primary">Services<ChevronDown className="h-4 w-4 transition-transform duration-300 [[data-state=open]_&]:rotate-180"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end" sideOffset={14} className="z-[90] w-[min(420px,calc(100vw-32px))] rounded-lg p-3 shadow-soft"><DropdownMenuItem asChild className="p-3 text-base"><Link to="/services" onClick={onSelect}>All services<ArrowUpRight className="ml-auto"/></Link></DropdownMenuItem><DropdownMenuSeparator/>{serviceOverview.map((service,i)=><DropdownMenuItem key={service.title} asChild className="p-3 text-base leading-snug"><Link to="/services" hash={`service-${i+1}`} onClick={onSelect}>{service.title}</Link></DropdownMenuItem>)}</DropdownMenuContent></DropdownMenu>;
 }
