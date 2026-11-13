@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, ArrowUpRight, MapPin, Route, Clock, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { JOURNEY_DETAILS_KEY, journeyDetailsSchema, type JourneyDetails } from '@/lib/journey-details';
+import { JOURNEY_DETAILS_KEY, pricedJourneyDetailsSchema, type JourneyDetails } from '@/lib/journey-details';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import cabin from '@/assets/hero-glass-hotel-soft.jpg';
@@ -13,7 +13,7 @@ export function JourneyDetailsExperience() {
   useEffect(() => {
     try {
       const saved = sessionStorage.getItem(JOURNEY_DETAILS_KEY);
-      const result = journeyDetailsSchema.safeParse(saved ? JSON.parse(saved) : null);
+      const result = pricedJourneyDetailsSchema.safeParse(saved ? JSON.parse(saved) : null);
       if (result.success) setDetails(result.data);
     } catch { /* A blocked or invalid session opens the empty journey state. */ }
     setReady(true);
@@ -47,7 +47,7 @@ export function JourneyDetailsExperience() {
           ].map(([title, text]) => <div key={title} className="py-5"><dt className="font-medium">{title}</dt><dd className="mt-2 text-muted-foreground">{text}</dd></div>)}</dl></div>
         </div>
         <aside className="self-start border-t-2 border-primary bg-secondary/50 p-6 lg:sticky lg:top-32">
-          <p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-3 text-3xl font-medium text-primary">Quote required</p><p className="mt-4 text-base leading-relaxed text-muted-foreground">A fare will be available once route calculation and vehicle rates are configured.</p>
+          <p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-3 text-3xl font-medium text-primary">{new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(details.estimatedFare ?? 0)}</p><p className="mt-4 text-base leading-relaxed text-muted-foreground">This estimate is not a confirmed reservation. Confirm inclusions and availability before booking.</p>
           <dl className="mt-7 space-y-5 text-base"><div><dt className="text-muted-foreground">Transfer type</dt><dd className="mt-1 font-medium">{details.mode}</dd></div><div><dt className="text-muted-foreground">Journey type</dt><dd className="mt-1 font-medium">{details.mode === 'Hourly hire' ? 'Hourly hire' : details.journey}</dd></div><div><dt className="text-muted-foreground">Vehicle preference</dt><dd className="mt-1 font-medium">{details.vehicle}</dd></div></dl>
           <Button asChild className="mt-8 h-12 w-full justify-between text-base"><Link to="/contact">Enquire about this journey<ArrowUpRight /></Link></Button><Button asChild variant="link" className="mt-3 h-11 w-full text-base"><Link to="/faq">Booking questions<ArrowUpRight /></Link></Button>
         </aside>
