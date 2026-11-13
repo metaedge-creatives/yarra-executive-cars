@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Remove visible photo credit text from images and intro; retain required attribution on a separate linked page
+- [x] Remove plate lettering, use standard S-Class photo and remove green tint
+- [x] Repair image-text contrast and remove text behind the quote form
+- [x] Add named Melbourne-inspired edited hotel scenes and real-photo BMW intro with smoke and travelling name
 - [x] Make riverbank green visible and add river-inspired motion
 - [x] Replace Fleet images with licensed model-matched real photos and cool lifestyle imagery
 - [x] Add Melbourne-inspired edited hotel setting and car-led opening animation

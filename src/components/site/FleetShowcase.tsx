@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Users, Briefcase, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { fleet, photoCredits } from "./data";
+import { fleet } from "./data";
 import { Eyebrow, Reveal } from "./Reveal";
 
 export function FleetShowcase({ page = false }: { page?: boolean }) {
@@ -26,9 +26,7 @@ export function FleetShowcase({ page = false }: { page?: boolean }) {
         </div>
         <div id="fleet-display" role="tabpanel" aria-labelledby={`vehicle-tab-${selected}`} className="relative grid items-center gap-8 py-10 lg:grid-cols-[1.65fr_1fr] lg:gap-14 lg:py-14">
           <div className="relative min-w-0">
-            <span aria-hidden className="pointer-events-none absolute inset-x-0 top-2 text-center font-serif-italic text-6xl text-accent/20 md:text-8xl">{car.name.split(" ")[1]}</span>
             <img key={car.image} src={car.image} alt={car.model} className="relative aspect-[16/10] w-full animate-rise rounded-md object-contain" />
-            <p className="mt-3 text-base text-muted-foreground">Photo: <a href={photoCredits[selected]?.source} target="_blank" rel="noreferrer" className="underline">{photoCredits[selected]?.author}</a> · <a href={photoCredits[selected]?.licenseUrl} target="_blank" rel="noreferrer" className="underline">{photoCredits[selected]?.license}</a></p>
             <div className="flex items-center justify-between border-t border-border pt-5">
               <span className="text-base text-muted-foreground">The collection <span className="ml-3 text-foreground">0{selected + 1} / 0{fleet.length}</span></span>
               <div className="flex gap-2"><Button variant="outline" size="icon" className="rounded-full" aria-label="Previous vehicle" onClick={() => move(-1)}><ArrowLeft /></Button><Button variant="outline" size="icon" className="rounded-full" aria-label="Next vehicle" onClick={() => move(1)}><ArrowRight /></Button></div>
@@ -48,7 +46,7 @@ export function FleetShowcase({ page = false }: { page?: boolean }) {
           </div>
         </div>
         <div className="grid grid-cols-5 gap-2 md:gap-4">
-          {fleet.map((f, i) => <Button key={f.name} variant="ghost" aria-label={`Select ${f.name}`} aria-pressed={selected === i} onClick={() => setSelected(i)} className={cn("group h-auto min-w-0 flex-col rounded-none border-t-2 px-1 py-3 text-foreground hover:bg-card hover:text-card-foreground focus-visible:bg-card focus-visible:text-card-foreground", selected === i ? "border-accent bg-card text-card-foreground" : "border-border")}><img src={f.image} alt="" className="aspect-[16/10] w-full object-contain mix-blend-multiply transition-transform group-hover:scale-105" /><span className="hidden whitespace-normal text-center text-base md:block">{f.name}</span></Button>)}
+          {fleet.map((f, i) => <Button key={f.name} variant="ghost" aria-label={`Select ${f.name}`} aria-pressed={selected === i} onClick={() => setSelected(i)} className={cn("group h-auto min-w-0 flex-col rounded-none border-t-2 px-1 py-3 text-foreground hover:bg-card hover:text-card-foreground focus-visible:bg-card focus-visible:text-card-foreground", selected === i ? "border-accent bg-card text-card-foreground" : "border-border")}><img src={f.image} alt="" className="aspect-[16/10] w-full object-contain transition-transform group-hover:scale-105" /><span className="hidden whitespace-normal text-center text-base md:block">{f.name}</span></Button>)}
         </div>
         {!page && <div className="mt-9 flex justify-end"><Button asChild variant="link" className="px-0 text-accent"><Link to="/fleet">Explore the full collection<ArrowUpRight /></Link></Button></div>}
       </div>

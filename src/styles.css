@@ -92,9 +92,9 @@
   --popover-foreground: var(--foreground);
   --primary: oklch(0.515784 0.083712 235.2805);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.911947 0.020597 131.4635);
-  --secondary-foreground: oklch(0.350544 0.065665 133.9941);
-  --riverbank: var(--secondary-foreground);
+  --secondary: oklch(0.966 0.005 235);
+  --secondary-foreground: var(--primary);
+  --riverbank: var(--primary);
   --riverbank-foreground: var(--background);
   --muted: color-mix(in oklch, var(--secondary) 45%, var(--background));
   --muted-foreground: oklch(0.498334 0.020463 214.5186);
@@ -129,7 +129,7 @@
 }
 
 .dark {
-  --riverbank: oklch(0.350544 0.065665 133.9941);
+  --riverbank: var(--primary);
   --riverbank-foreground: oklch(0.989001 0.003364 145.55);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
@@ -401,9 +401,15 @@
 
 html { scroll-behavior: smooth; }
 .river-wave { animation: river-flow 12s ease-in-out infinite alternate; }
-.drive-intro { animation: drive-reveal .5s ease 2.3s forwards; }
-.intro-car { animation: car-journey 2.6s cubic-bezier(.45,0,.3,1) forwards; }
-.intro-name { animation: name-journey 2.6s cubic-bezier(.45,0,.3,1) forwards; }
+.drive-intro { animation: drive-reveal .45s ease 3.1s forwards; }
+.intro-convoy { animation: convoy-journey 3.4s cubic-bezier(.45,0,.3,1) forwards; }
+.exhaust i { position:absolute; width:28px; height:22px; border-radius:50%; background:color-mix(in oklch,var(--muted-foreground) 30%,transparent); filter:blur(4px); animation:exhaust-puff .85s ease-out infinite; }
+.exhaust i:nth-child(2) { animation-delay:.2s; }
+.exhaust i:nth-child(3) { animation-delay:.4s; }
+.exhaust i:nth-child(4) { animation-delay:.6s; }
+.image-caption-shade { background:linear-gradient(to bottom,transparent 20%,color-mix(in oklch,var(--espresso) 35%,transparent) 55%,var(--espresso)); }
+@keyframes exhaust-puff { from { opacity:.7; transform:translateX(0) scale(.4); } to { opacity:0; transform:translate(-110px,-25px) scale(2.8); } }
+@keyframes convoy-journey { 0% { transform:translateX(-140%); } 40%,62% { transform:translateX(calc(50vw - 50%)); } 100% { transform:translateX(calc(100vw + 100%)); } }
 .editorial-cool { filter: saturate(.85) contrast(1.03); }
 @keyframes river-flow { to { transform: translateX(-35%) translateY(-7px); } }
 @keyframes car-journey { 0% { transform: translateX(-110%); } 48%,60% { transform: translateX(calc(50vw - 50%)); } 100% { transform: translateX(110vw); } }
