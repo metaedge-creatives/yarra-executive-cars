@@ -159,7 +159,7 @@ export function Journey() {
           <p className="mt-4 text-[clamp(22px,2.2vw,32px)] font-medium leading-[1.1] tracking-[-0.02em] [text-shadow:0_1px_20px_rgb(0_0_0/0.5)]">Every detail prepared before you open the door.</p>
         </div>
         {spots.map((h, i) => (
-          <div key={h.label} ref={(el) => { spotEls.current[i] = el; }} className="cabin-spot absolute z-10 origin-top-left" style={{ left: h.l, top: h.t, transform: "scale(0)" }}>
+          <div key={h.label} data-spot={i} ref={(el) => { spotEls.current[i] = el; }} className="cabin-spot absolute z-10 origin-top-left" style={{ left: h.l, top: h.t, transform: "scale(0)" }}>
             <Button variant="ghost"
               onClick={() => setActive(active === i ? null : i)}
               onMouseEnter={() => setActive(i)}

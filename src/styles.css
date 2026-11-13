@@ -427,10 +427,10 @@ html { scroll-behavior: smooth; }
   #book input, #book select { min-width:0; max-width:100%; }
   #book form > div { gap:12px; }
   #journey .cabin-spot { left:20px !important; right:20px; width:calc(100% - 40px); }
-  #journey .cabin-spot:nth-of-type(6) { top:36% !important; }
-  #journey .cabin-spot:nth-of-type(7) { top:47% !important; }
-  #journey .cabin-spot:nth-of-type(8) { top:58% !important; }
-  #journey .cabin-spot:nth-of-type(9) { top:69% !important; }
+  #journey .cabin-spot[data-spot="0"] { top:36% !important; }
+  #journey .cabin-spot[data-spot="1"] { top:47% !important; }
+  #journey .cabin-spot[data-spot="2"] { top:58% !important; }
+  #journey .cabin-spot[data-spot="3"] { top:69% !important; }
   #journey .cabin-spot button { transform:none; }
   #journey .cabin-spot button > span:last-child { white-space:normal; }
   #journey .promise-head { top:14% !important; right:20px; }
