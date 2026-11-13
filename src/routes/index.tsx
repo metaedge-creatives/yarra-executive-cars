@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { Airport, Cta, Faq, Fleet, Journey, Process, Services, Testimonials } from "@/components/site/Sections";
 import { Footer } from "@/components/site/Footer";
+import { DriveIntro } from "@/components/site/RiverMotion";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,28 +19,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Intro() {
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[100] grid animate-curtain place-items-center bg-background">
-      <div className="text-center">
-        <p className="flex overflow-hidden text-[clamp(48px,9vw,120px)] font-semibold leading-none tracking-[0.04em]">
-          {"YARRA".split("").map((c, i) => (
-            <span key={i} className="animate-word" style={{ animationDelay: `${i * 80}ms` }}>{c}</span>
-          ))}
-        </p>
-        <div className="mx-auto mt-6 h-px w-40 overflow-hidden bg-border">
-          <span className="block h-full origin-left animate-fill bg-primary" style={{ animationDuration: "1.3s" }} />
-        </div>
-        <p className="mono mt-4 text-[16px] text-muted-foreground">Executive Cars</p>
-      </div>
-    </div>
-  );
-}
-
 function Index() {
   return (
     <main className="font-sans text-foreground antialiased">
-      <Intro />
+      <DriveIntro />
       <Header />
       <Hero />
       <Journey />
