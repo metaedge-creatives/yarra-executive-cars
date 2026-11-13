@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, ArrowLeft, ArrowUpRight, Plus, Trash2, Check, MapPin, Users, BriefcaseBusiness, LoaderCircle, CheckCircle2 } from "lucide-react";
