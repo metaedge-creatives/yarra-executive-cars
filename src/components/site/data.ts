@@ -1,5 +1,5 @@
 import heroChauffeur from "@/assets/park-hyatt-melbourne-scene.jpg";
-import airport from "@/assets/airport-blank-plates.jpg";
+import airport from "@/assets/airport-fully-blank.jpg";
 import interior from "@/assets/interior-cool.jpg";
 import luggage from "@/assets/langham-melbourne-scene.jpg";
 import corporate from "@/assets/corporate-blank-plates.jpg";
