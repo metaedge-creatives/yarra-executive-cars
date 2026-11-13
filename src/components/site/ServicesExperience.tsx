@@ -8,7 +8,7 @@ import { Footer } from "./Footer";
 import { Reveal } from "./Reveal";
 import { RiverMotion } from "./RiverMotion";
 import { serviceOverview } from "./service-overview";
-import hero from "@/assets/services-corporate-arrival.jpg";
+import hero from "@/assets/corporate-southbank-grounded.jpg";
 
 const categories = ["All services", "City travel", "Business", "Airport & hotel"] as const;
 export function ServicesExperience() {

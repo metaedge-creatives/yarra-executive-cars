@@ -1,8 +1,8 @@
 import airport from "@/assets/services-airport-welcome.jpg";
-import corporate from "@/assets/services-corporate-arrival.jpg";
-import hotel from "@/assets/services-hotel-transfer.jpg";
-import riverside from "@/assets/yarra-riverside-chauffeur.jpg";
-import welcome from "@/assets/yarra-business-welcome-natural.jpg";
+import corporate from "@/assets/corporate-southbank-grounded.jpg";
+import hotel from "@/assets/silver-southbank-grounded.jpg";
+import riverside from "@/assets/yarra-southbank-grounded.jpg";
+import welcome from "@/assets/yarra-welcome-grounded.jpg";
 import { fleet, img } from "./data";
 
 export const serviceOverview = [
