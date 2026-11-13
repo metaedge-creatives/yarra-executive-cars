@@ -479,3 +479,7 @@ html { scroll-behavior: smooth; }
  header[data-reservation-open="true"] .header-nav { margin-right:150px; }
  .header-reservation[data-expanded="true"] { width:206px; font-size:14px; }
 }
+.hero-glass { background:color-mix(in oklch,var(--background) 86%,transparent); border:1px solid color-mix(in oklch,var(--background) 75%,var(--border)); backdrop-filter:blur(20px); box-shadow:0 12px 40px color-mix(in oklch,var(--foreground) 10%,transparent),inset 0 1px 0 var(--card); }
+.hero-soft-wash { background:linear-gradient(180deg,color-mix(in oklch,var(--background) 88%,transparent),transparent 57%),linear-gradient(90deg,color-mix(in oklch,var(--background) 42%,transparent),transparent 60%); }
+.hero-editorial-wash { background:linear-gradient(180deg,color-mix(in oklch,var(--background) 94%,transparent),color-mix(in oklch,var(--background) 70%,transparent) 35%,transparent 65%,color-mix(in oklch,var(--background) 35%,transparent)); }
+@media(max-width:1023px){ #hero-option-one { background:var(--secondary); } #hero-option-one > img { height:600px; object-position:40% center; } #hero-option-one .hero-soft-wash { background:linear-gradient(180deg,var(--background),transparent 40%,transparent 430px,var(--secondary) 600px); } }
