@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Promote Glass Arrival as the only hero, enlarge heading, restore blue brand label and simplify bottom-left controls with uncropped slideshow photos
 - [x] Refine Glass Arrival into a date-free pricing planner with screenshot vehicle preferences and expandable journey/map/terms details; live values await Maps and fare rules
 - [x] Add two comparison hero variations below the unchanged original, with a glossy quote panel and an editorial arrival concept
 - [x] Upgrade every service page with individual expanded content and sections, redesign Services submenu, remove office address and complete footer destination pages

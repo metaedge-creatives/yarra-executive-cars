@@ -483,11 +483,28 @@ html { scroll-behavior: smooth; }
 .pricing-glass { background:linear-gradient(145deg,color-mix(in oklch,var(--card) 94%,transparent),color-mix(in oklch,var(--background) 82%,transparent)); border-top:3px solid color-mix(in oklch,var(--primary) 65%,var(--card)); box-shadow:0 20px 55px color-mix(in oklch,var(--foreground) 16%,transparent),inset 0 1px 0 var(--card); }
 .glass-details:not([hidden]) { animation:fleet-change .4s ease both; }
 .hero-soft-wash { background:linear-gradient(90deg,var(--background) 0%,color-mix(in oklch,var(--background) 98%,transparent) 32%,color-mix(in oklch,var(--background) 87%,transparent) 48%,transparent 72%); }
-.glass-hero-copy { max-width:550px; padding:8px 0 0 12px; }
-.glass-arrive { font-size:88px; }
+.glass-hero-copy { max-width:620px; padding:8px 0 0 12px; }
+.glass-arrive { font-size:112px; }
+.glass-main-hero .glass-slideshow { position:absolute; inset:100px 0 0; z-index:-20; }
+.glass-hero-left { min-height:700px; padding-bottom:12px; }
+.glass-photo-controls { margin-top:40px; padding-left:8px; }
+.glass-photo-controls .glass-photo-dot:hover,.glass-photo-controls .glass-photo-dot:focus-visible { background:transparent; }
+.glass-photo-arrow:hover { background:var(--background); color:var(--primary); }
 .glass-changing-word { animation:glass-word-in .6s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes glass-word-in { from { transform:translateY(105%); opacity:0; } to { transform:translateY(0); opacity:1; } }
 .hero-editorial-wash { background:linear-gradient(180deg,color-mix(in oklch,var(--background) 94%,transparent),color-mix(in oklch,var(--background) 70%,transparent) 35%,transparent 65%,color-mix(in oklch,var(--background) 35%,transparent)); }
-@media(max-width:1023px){ #hero-option-one { background:var(--secondary); } #hero-option-one .glass-slideshow { height:750px; } #hero-option-one .hero-soft-wash { background:linear-gradient(180deg,var(--background),color-mix(in oklch,var(--background) 96%,transparent) 490px,color-mix(in oklch,var(--background) 75%,transparent) 620px,var(--secondary) 750px); } }
-@media(max-width:767px){ .glass-hero-copy { padding:0; } .glass-arrive { font-size:58px; } }
+@media(min-width:1024px) and (max-width:1199px){ .glass-arrive { font-size:96px; } }
+@media(max-width:1023px){
+ .glass-main-hero { display:flex; flex-direction:column; background:var(--background); }
+ .glass-main-hero .glass-hero-layout { display:contents; }
+ .glass-main-hero .glass-hero-left { order:1; min-height:0; padding:12px 36px 24px; }
+ .glass-main-hero .glass-slideshow { position:relative; inset:auto; order:2; z-index:0; width:100%; aspect-ratio:16/10; background:var(--secondary); }
+ .glass-main-hero .hero-soft-wash { display:none; }
+ .glass-main-hero .glass-hero-planner { order:3; padding:24px 36px 36px; }
+ .glass-hero-planner > div { margin-inline:auto; max-width:420px; }
+ .glass-arrive { font-size:96px; }
+ .glass-photo-controls { margin-top:24px; }
+}
+@media(max-width:767px){ .glass-hero-copy { padding:0; } .glass-main-hero .glass-hero-left { padding-inline:20px; } .glass-main-hero .glass-hero-planner { padding-inline:20px; } #top .glass-arrive { font-size:68px; } }
+@media(max-width:359px){ #top .glass-arrive { font-size:60px; } }
 @media(prefers-reduced-motion:reduce){ .glass-changing-word { animation:none; } .glass-slideshow img { transition:none; } }
