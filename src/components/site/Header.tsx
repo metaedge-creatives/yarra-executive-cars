@@ -8,6 +8,7 @@ import { Logo } from "./Reveal";
 import { img } from "./data";
 import { navigation } from "./navigation";
 import { servicePages } from "./service-pages";
+import { PageMotion } from "./PageMotion";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 const links = navigation.map(link => ({ ...link, image: link.to === "/fleet" ? img.rolls : img.corporate }));
@@ -31,6 +32,7 @@ export function Header() {
   }, []);
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
+      <PageMotion />
       <header data-reservation-open={reservationOpen} className={cn("fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
         <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] header-layout lg:gap-4">
           <div className="header-logo shrink-0"><Logo /></div>

@@ -18,6 +18,7 @@ export function useScrollFrame(
   const cbRef = useRef(cb);
   cbRef.current = cb;
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     let sp = -1;
     let sx = 0;
@@ -66,6 +67,7 @@ export function useScrollFrame(
 /** Pointer tilt for cards: perspective rotate following the cursor. */
 export const tilt = {
   onPointerMove(e: RPointerEvent<HTMLElement>) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
