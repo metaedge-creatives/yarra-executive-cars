@@ -19,7 +19,7 @@ export function PageMotion(){
   const first=main.querySelector('section');
   root.current=first;
   cover.current=first?.querySelector<HTMLImageElement>('img.absolute')??null;
-  const elements=Array.from(main.querySelectorAll<HTMLElement>('section h1,section h2,section h3,section article, main > article h1'))
+  const elements=Array.from(main.querySelectorAll<HTMLElement>('section > div,section h1,section h2,section h3,section article, main > article h1'))
    .filter(el=>!el.closest('form')&&!el.closest('.reveal'));
   elements.forEach((el,i)=>{el.classList.add('page-scroll-reveal');el.style.setProperty('--motion-delay',`${(i%3)*65}ms`)});
   const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('page-scroll-shown');observer.unobserve(entry.target)}}},{threshold:.08});

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add shared non-homepage scroll and hover motion with reduced-motion support; redesign homepage Fleet with optimized vehicle previews and detail controls
 - [x] Build all ten dedicated service pages with unique content, imagery, metadata and dropdown/card navigation
 - [x] Build editorial Blogs with readable stories, expanded transparent Fleet with company/type filters, and adaptive header spacing
 - [x] Repair circle expansion and arrow rotation, increase navigation gaps, preload full car and synchronize replacement intro audio without sound icon
