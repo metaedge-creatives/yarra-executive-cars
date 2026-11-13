@@ -410,6 +410,22 @@
 }
 
 html { scroll-behavior: smooth; }
+.motion-page section img { transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+.motion-page section article { transition:transform .45s ease,border-color .4s ease; }
+.motion-page section article:hover { border-color:var(--primary); }
+.motion-page section article:hover img { transform:scale(1.035); }
+.motion-page section a:not([data-slot="button"]) { transition:color .3s ease; }
+.motion-page section a:hover { color:var(--primary); }
+.motion-page section button:not([role="tab"]):hover svg,.motion-page section a[data-slot="button"]:hover svg { transform:translateX(3px); }
+.motion-page section button svg,.motion-page section a svg { transition:transform .3s ease; }
+.motion-page input,.motion-page textarea,.motion-page select { transition:border-color .3s ease,box-shadow .3s ease; }
+.motion-page input:focus,.motion-page textarea:focus,.motion-page select:focus { border-color:var(--primary); }
+.page-scroll-reveal { opacity:1; transform:translateY(16px); transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--motion-delay,0ms); }
+.page-scroll-shown { transform:translateY(0); }
+.fleet-switch { animation:fleet-change .65s cubic-bezier(.2,.8,.2,1) both; }
+.fleet-choice { transition:border-color .3s ease,background .3s ease; }
+@keyframes fleet-change { from { opacity:.35; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+@media (prefers-reduced-motion:reduce) { .page-scroll-reveal { transform:none; } .motion-page section article:hover img { transform:none; } .fleet-switch { animation:none; } }
 .river-wave { animation: river-flow 12s ease-in-out infinite alternate; }
 .drive-intro { animation: drive-reveal .15s ease 2.85s forwards; }
 .drive-intro[data-ready="false"], .drive-intro[data-ready="false"] .intro-convoy, .drive-intro[data-ready="false"] .intro-title { animation-play-state:paused; }

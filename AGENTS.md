@@ -34,6 +34,7 @@ use the editor.
 - Homepage sections live in `src/components/site/` (Header, Hero, Sections, Footer) with shared copy/images in `data.ts`; `src/routes/index.tsx` only composes them — keeps content edits in one place.
 - Scroll-in animations use the `Reveal` component and CSS utilities in `src/styles.css`, no animation library — keeps the bundle light.
 - Scroll-driven effects (pinned stories, parallax, tilt) go through `useScrollFrame`/`tilt` in `src/components/site/motion.ts` writing styles via refs — avoids React re-renders every frame.
+- Non-homepage presentation motion is coordinated by PageMotion through the shared header, excluding form fields and preserving visible content; it uses native observers and useScrollFrame with reduced-motion support.
 - Homepage and booking use the shared bookable classes in `data.ts`; the Fleet route uses `collection.ts` reference models with brand/body filters, keeping unconfirmed models out of booking capacity rules.
 - Intro bounds preload waiting, runs a three-second left/centre/right visual timeline without waiting for playback permission, aligns buffered audio to elapsed motion and stops it at reveal; silent fallback respects browser autoplay restrictions.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
