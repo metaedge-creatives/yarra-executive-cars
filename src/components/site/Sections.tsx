@@ -403,10 +403,8 @@ export function Testimonials() {
         <Reveal><p className="text-base font-medium text-primary">Client words</p><h2 className="mt-4 text-4xl font-medium md:text-6xl">The people.<span className="font-serif-italic text-primary"> The journey.</span></h2></Reveal>
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
         <div><TestimonialPortrait index={i} className="h-40 w-40 rounded-md object-cover md:h-60 md:w-60" /><p className="mt-5 text-lg font-semibold">{t.name}</p><p className="mt-1 text-base text-muted-foreground">{t.role}</p></div>
-        <blockquote key={i} className="min-h-[220px] text-3xl font-medium leading-snug md:text-4xl lg:text-5xl">
-          {`“${t.text}”`.split(" ").map((w, k) => (
-            <span key={k} className="animate-blur-in" style={{ animationDelay: `${k * 35}ms` }}>{w}&nbsp;</span>
-          ))}
+        <blockquote key={i} className="fleet-switch min-h-[220px] text-3xl font-medium leading-snug md:text-4xl lg:text-5xl">
+          “{t.text}”
         </blockquote>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Select testimonial">
