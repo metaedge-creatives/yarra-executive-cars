@@ -37,7 +37,7 @@ use the editor.
 - The homepage and dedicated Fleet route share `FleetShowcase` and the collection in `data.ts` — keeps vehicle selection and specifications consistent.
 - Intro preloads the optimized car and supplied audio, starts motion after image decoding and playback permission, and stops audio at the 3.4-second reveal; no sound control, with silent fallback when browsers deny autoplay.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
-- Primary navigation uses one typed collection with right-aligned spaced desktop links and a reserved-width circle-to-booking control; CSS logo motion respects reduced motion, keeping navigation stable during expansion.
+- Primary navigation uses one typed collection, right-aligned desktop links, a reserved-width circle-to-booking control and an accessible Services dropdown sourced from the service catalog; CSS logo motion respects reduced motion, keeping navigation stable.
 - Pricing planner previews user-entered journeys and vehicle selection without fabricating fares, distances or maps; live calculation is deferred until provider setup and fare rules are supplied.
 - The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
