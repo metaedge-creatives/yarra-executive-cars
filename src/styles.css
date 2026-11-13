@@ -507,7 +507,7 @@ html { scroll-behavior: smooth; }
  .glass-main-hero .glass-hero-layout { display:grid; }
  .glass-main-hero .glass-hero-left { order:1; min-height:0; padding:12px 36px 24px; }
  .glass-main-hero .glass-slideshow { position:absolute; inset:0; z-index:-20; }
- .glass-main-hero .glass-hero-planner { padding:0 36px 16px; }
+ .glass-main-hero .glass-hero-planner { order:2; padding:0 36px 16px; }
  .glass-hero-planner > div { margin-inline:auto; max-width:420px; }
  .glass-arrive { font-size:96px; }
  .glass-photo-controls { margin-top:24px; }
