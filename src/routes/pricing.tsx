@@ -1,0 +1,6 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ContentPage, pageHead } from "@/components/site/ContentPage";
+import { Button } from "@/components/ui/button";
+import { img } from "@/components/site/data";
+export const Route = createFileRoute("/pricing")({ head: () => pageHead("Pricing", "Request a tailored chauffeur quote for airport transfers, executive travel and hourly hire with Yarra Executive Cars."), component: Pricing });
+function Pricing() { return <ContentPage title="Pricing" intro="A quote tailored to your journey."><img src={img.airport} alt="Chauffeur and executive car at the airport" className="mb-10 aspect-[2/1] w-full rounded-lg object-cover" /><div className="max-w-2xl"><h2 className="text-3xl font-medium">Your journey, individually quoted.</h2><p className="mt-5 text-lg leading-relaxed text-muted-foreground">Share your pick-up, destination, travel date and preferred vehicle to request a price. For hourly hire, include how long you would like your chauffeur to stay with you.</p><Button asChild className="mt-8"><Link to="/booking">Request a quote</Link></Button></div></ContentPage>; }

@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Add Home, About us, Services, The Fleet, Booking, Pricing and Blogs navigation with working pages and flexible desktop/mobile layout
 - [x] Use a river-blue McLaren illustration in true right-facing side profile and restore original name exit
 - [x] Add optional engine sound synchronized with intro
 - [x] Check and repair full website layouts on small phones and tablets

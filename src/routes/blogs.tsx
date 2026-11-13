@@ -1,0 +1,6 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ContentPage, pageHead } from "@/components/site/ContentPage";
+import { img } from "@/components/site/data";
+import { Button } from "@/components/ui/button";
+export const Route = createFileRoute("/blogs")({ head: () => pageHead("Blogs", "Travel notes and updates from Yarra Executive Cars, covering Melbourne journeys and chauffeur travel."), component: Blogs });
+function Blogs() { return <ContentPage title="Blogs" intro="Notes from Melbourne and the road ahead."><img src={img.luggage} alt="Luxury car at a Melbourne-inspired hotel setting" className="aspect-[2/1] w-full rounded-lg object-cover" /><div className="mt-10 max-w-2xl"><h2 className="text-3xl font-medium">Our journal is on its way.</h2><p className="mt-4 text-lg text-muted-foreground">New stories and travel notes will appear here.</p><Button asChild variant="outline" className="mt-8"><Link to="/services">Explore our services</Link></Button></div></ContentPage>; }
