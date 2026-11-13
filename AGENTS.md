@@ -47,3 +47,4 @@ use the editor.
 - Booking wizard validates trip relationships and vehicle capacity through one shared schema, then inserts private requests server-side; review and receipt explicitly distinguish requests from confirmed reservations.
 
 - Dedicated service pages use explicit un-nested routes and a shared ServiceDetailExperience with individual service-pages.ts content and metadata, keeping each service independently crawlable without repeating page code.
+- Service-specific extended editorial sections live in service-enrichment.ts; footer Experience and FAQ destinations are dedicated public pages with searchable, categorized FAQ content, avoiding homepage-only anchors.
