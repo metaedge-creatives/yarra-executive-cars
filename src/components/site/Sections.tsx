@@ -234,7 +234,7 @@ export function Services() {
             </h2>
           </div>
           <Reveal delay={200} className="max-w-sm text-[16px] leading-relaxed text-muted-foreground">
-            Every service is quoted at a fixed price, driven by a career chauffeur and tracked live by our dispatch team — from the first call to the final door.
+            Every service is quoted at a fixed price, driven by a career chauffeur and tracked live by our dispatch team. from the first call to the final door.
           </Reveal>
         </div>
 
@@ -317,7 +317,7 @@ export function Airport() {
           <h2 className="mt-6 text-[clamp(40px,4.6vw,70px)] font-medium leading-[0.98] tracking-[-0.045em]">
             <SplitWords text="Landed, met and on the move." italic={["move"]} />
           </h2>
-          <Reveal delay={150}><p className="mt-6 max-w-md text-[16px] leading-relaxed text-muted-foreground">We watch your flight and adjust the pick-up automatically, so your chauffeur is waiting whether you land early or late — name board, luggage and a direct ride to your door.</p></Reveal>
+          <Reveal delay={150}><p className="mt-6 max-w-md text-[16px] leading-relaxed text-muted-foreground">We watch your flight and adjust the pick-up automatically, so your chauffeur is waiting whether you land early or late. name board, luggage and a direct ride to your door.</p></Reveal>
           <div className="mt-10">
             {list.map((l, i) => (
               <Reveal key={l} delay={200 + i * 90}>
