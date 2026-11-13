@@ -11,7 +11,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { RiverMotion } from "./RiverMotion";
 import { cn } from "@/lib/utils";
-import bookingWelcome from "@/assets/services-hotel-transfer.jpg";
+import bookingWelcome from "@/assets/silver-southbank-grounded.jpg";
 
 const steps = ["Your journey", "Your vehicle", "Your details", "Review & send"];
 const defaults: BookingInput = { journey: "One way", pickup: "", destination: "", pickupKind: "Address", date: "", time: "", returnDate: "", returnTime: "", hours: 2, stops: [], flight: "", vehicle: "Premium Sedan", passengers: 1, luggage: 0, childSeats: 0, name: "", email: "", phone: "", otherPassenger: false, passengerName: "", passengerPhone: "", payment: "Discuss with team", notes: "" };
