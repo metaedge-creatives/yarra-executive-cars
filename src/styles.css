@@ -203,6 +203,12 @@
   transition: transform 250ms ease;
 }
 .header-nav a:hover::after, .header-nav a:focus-visible::after { transform: scaleX(1); }
+.header-logo svg { animation: logo-breathe 5s ease-in-out infinite; }
+.header-logo svg circle:nth-child(2) { transform-origin: center; animation: spin 24s linear infinite; }
+.header-reservation { overflow: hidden; animation: reservation-open .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes logo-breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.04); } }
+@keyframes reservation-open { from { width: 48px; padding-inline: 12px; } to { width: 160px; padding-inline: 20px; } }
+@media (min-width:1024px) { @keyframes reservation-open { from { width: 56px; padding-inline: 16px; } to { width: 176px; padding-inline: 20px; } } }
 @utility shadow-soft {
   box-shadow: var(--shadow-soft);
 }
