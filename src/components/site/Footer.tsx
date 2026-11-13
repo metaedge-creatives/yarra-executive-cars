@@ -32,6 +32,7 @@ export function Footer() {
           <div><img src={transport.url} alt="Victoria Department of Transport" className="h-16 w-full max-w-[190px] object-contain" loading="lazy" /><p className="mt-2 text-base text-muted-foreground">Accredited service provider</p></div>
         </div>
         <Reveal variant="mask" className="border-y border-border py-9 md:py-12"><div className="grid grid-cols-5 text-center font-serif text-7xl leading-none text-accent md:text-[150px] lg:text-[200px]" aria-label="Yarra">{"YARRA".split("").map((letter, i) => <span key={i} className="transition-transform duration-500 hover:-translate-y-2">{letter}</span>)}</div><p className="mt-5 text-center text-base text-muted-foreground">Executive Cars · Private Chauffeur Services</p></Reveal>
+        <p className="mt-6 text-base text-muted-foreground">Opening BMW photograph: <a className="underline" href="https://commons.wikimedia.org/wiki/File:2023_BMW_735i_G70_Pure_Excellence,_front_right.jpg" target="_blank" rel="noreferrer">Ethan Llamas</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noreferrer">CC BY-SA 4.0</a> · background and plate retouched.</p>
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><p className="text-base text-muted-foreground">© {new Date().getFullYear()} {brand}. All rights reserved.</p><Button asChild variant="outline" size="icon" className="rounded-full"><a href="#top" aria-label="Back to top"><ArrowUp /></a></Button></div>
       </div>
     </footer>

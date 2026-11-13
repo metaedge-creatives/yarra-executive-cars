@@ -64,7 +64,7 @@ export function Hero() {
               <span className="block animate-word" style={{ animationDelay: "1.8s" }}>Arrive</span>
             </span>
             <span className="relative block h-[1.22em] overflow-hidden">
-              <span key={w} className="absolute left-0 top-0 block animate-word whitespace-nowrap font-serif-italic text-[1.04em] text-accent" style={{ animationDelay: w === 0 ? "1.95s" : "0s" }}>
+              <span key={w} className="absolute left-0 top-0 block whitespace-nowrap font-serif-italic text-[1.04em] text-accent">
                 {words[w]}
               </span>
             </span>
