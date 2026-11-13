@@ -59,7 +59,7 @@ export function Journey() {
   useScrollFrame(wrap, (sp, sx, sy) => {
     const vp = ease(seg(sp, 0, 0.95));
     if (cam.current) cam.current.style.transform = `translate3d(${-sx * 18}px, ${-sy * 12}px, 0) scale(${1.32 - vp * 0.28})`;
-    if (shade.current) shade.current.style.opacity = String(0.25 + seg(sp, 0.62, 0.72) * 0.3);
+    if (shade.current) shade.current.style.opacity = String(0.62 + seg(sp, 0.62, 0.72) * 0.12);
 
     const h = seg(sp, 0.02, 0.1);
     if (intro.current) {
@@ -129,14 +129,14 @@ export function Journey() {
         <div ref={cam} className="absolute -inset-[4%] will-change-transform">
           <img src={img.interior} alt="Inside a Yarra executive car" loading="lazy" className="h-full w-full object-cover" />
         </div>
-        <div ref={shade} className="absolute inset-0 bg-espresso" style={{ opacity: 0.25 }} />
+        <div ref={shade} className="absolute inset-0 bg-espresso" style={{ opacity: 0.62 }} />
 
         {/* Beat 0: intro */}
         <div ref={intro} className="absolute inset-0 grid place-items-center px-6 text-center text-espresso-foreground">
           <div>
             <Eyebrow n="02" light>The Yarra experience</Eyebrow>
             <h2 className="mt-6 text-[clamp(48px,8vw,128px)] font-medium leading-[0.92] tracking-[-0.05em] [text-shadow:0_2px_40px_rgb(0_0_0/0.35)]">
-              Step <span className="font-serif-italic text-primary">inside</span>
+              Step <span className="font-serif-italic text-espresso-foreground">inside</span>
             </h2>
             <p className="mono mt-6 text-[16px] text-espresso-foreground/80">Keep scrolling</p>
           </div>
@@ -146,7 +146,7 @@ export function Journey() {
         <div className="pointer-events-none absolute left-1/2 top-1/2 w-[min(900px,90vw)] -translate-x-1/2 -translate-y-1/2 text-center text-espresso-foreground">
           <p className="text-[clamp(32px,4.6vw,68px)] font-medium leading-[1.02] tracking-[-0.04em] [text-shadow:0_2px_40px_rgb(0_0_0/0.5)]">
             {words.map((w, i) => (
-              <span key={i} ref={(el) => { wordEls.current[i] = el; }} className={cn("inline-block opacity-0", (w === "unhurried" || w === "you.") && "font-serif-italic text-primary")}>
+              <span key={i} ref={(el) => { wordEls.current[i] = el; }} className={cn("inline-block opacity-0", (w === "unhurried" || w === "you.") && "font-serif-italic text-espresso-foreground")}>
                 {w}&nbsp;
               </span>
             ))}
@@ -243,13 +243,13 @@ export function Services() {
             <Reveal key={s.title} delay={(i % 3) * 120}>
               <a href="#book" {...tilt} className="group relative block h-[440px] overflow-hidden rounded-xl bg-espresso text-espresso-foreground transition-transform duration-300 ease-out will-change-transform">
                 <img src={s.image} alt={s.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.07]" />
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,oklch(0.2_0.015_65/0.25)_65%,oklch(0.2_0.015_65/0.7))]" />
+                <div className="image-caption-shade absolute inset-0" />
                 <div className="absolute inset-x-5 top-5 flex items-center justify-end">
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-500 group-hover:-rotate-45">→</span>
                 </div>
                 <div className="absolute inset-x-5 bottom-5">
                   <h3 className="text-[26px] font-medium leading-[1.05] tracking-[-0.03em]">{s.title}</h3>
-                  <p className="max-h-0 overflow-hidden text-[13.5px] leading-relaxed text-espresso-foreground/80 transition-all duration-500 group-hover:mt-2 group-hover:max-h-20">{s.text}</p>
+                  <p className="max-h-0 overflow-hidden text-base leading-relaxed text-espresso-foreground transition-all duration-500 group-hover:mt-2 group-hover:max-h-40">{s.text}</p>
                 </div>
               </a>
             </Reveal>
@@ -304,7 +304,7 @@ export function Airport() {
       <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
         <div ref={box} className="relative h-[520px] overflow-hidden rounded-3xl md:h-[640px]" style={{ clipPath: "inset(14% 10% round 24px)" }}>
           <img ref={pic} src={img.airport} alt="Chauffeur waiting beside a Mercedes and private jet" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
-          <div className="absolute bottom-8 left-8 animate-float rounded-xl border border-espresso-foreground/25 bg-espresso/45 p-5 text-espresso-foreground backdrop-blur-xl">
+          <div className="absolute bottom-8 left-5 right-5 animate-float rounded-lg border border-border bg-card p-5 text-card-foreground md:left-8 md:right-auto">
             <div className="flex items-center gap-3">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
               <span className="mono text-[16px]">Live · Flight tracked</span>
@@ -476,11 +476,11 @@ export function Cta() {
     <section ref={wrap} className="relative overflow-hidden">
       <div className="relative grid min-h-[680px] place-items-center overflow-hidden px-5 py-28 text-center text-espresso-foreground">
         <img ref={pic} src={img.airport} alt="Executive car and chauffeur beside a private jet" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
-        <div className="absolute inset-0 bg-espresso/45" />
+        <div className="absolute inset-0 bg-espresso/75" />
         <div className="relative">
           <Eyebrow n="09" center light>Your chauffeur awaits</Eyebrow>
           <h2 className="mx-auto mt-8 max-w-5xl text-5xl font-medium leading-[1.06] md:text-7xl lg:text-8xl">
-            <SplitWords text="Your next journey. Beautifully arranged." italic={["Beautifully"]} />
+            <Reveal><span>Your next journey.</span><br /><span className="font-serif-italic text-espresso-foreground">Beautifully arranged.</span></Reveal>
           </h2>
           <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-espresso-foreground/90">From the first pick-up to the final destination, leave every detail to Yarra.</p>
           <Reveal delay={300} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
