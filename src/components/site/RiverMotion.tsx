@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import supercar from "@/assets/mclaren-intro.webp";
 import { prepareIntroEngine } from "./introSound";
+import { INTRO_DURATION_MS, INTRO_PRELOAD_LIMIT_MS, introAudioPosition } from "./intro-timing";
 
 export function RiverMotion({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`river-motion pointer-events-none overflow-hidden ${className}`}>
@@ -19,20 +20,37 @@ export function DriveIntro() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setFinished(true); return; }
     let cancelled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    let preloadTimer: ReturnType<typeof setTimeout> | undefined;
     const audio = prepareIntroEngine();
     const image = new Image();
     image.src = supercar;
     const start = async () => {
-      await image.decode().catch(() => {});
+      // A slow asset must never hold a blank opening screen indefinitely.
+      await Promise.race([
+        Promise.all([image.decode().catch(() => {}), new Promise<void>(resolve => {
+          if (audio.readyState >= 3) { resolve(); return; }
+          audio.addEventListener("canplay", () => resolve(), { once: true });
+          audio.addEventListener("error", () => resolve(), { once: true });
+        })]),
+        new Promise<void>(resolve => { preloadTimer = setTimeout(resolve, INTRO_PRELOAD_LIMIT_MS); }),
+      ]);
       if (cancelled) return;
-      // Playback begins on the same frame as motion when autoplay is allowed.
-      await audio.play().catch(() => {});
-      if (cancelled) { audio.pause(); return; }
+      const startedAt = performance.now();
+      // Sound permission or buffering must not postpone the visual timeline.
+      audio.addEventListener("playing", () => {
+        if (cancelled) { audio.pause(); return; }
+        const elapsed = performance.now() - startedAt;
+        if (elapsed >= INTRO_DURATION_MS) { audio.pause(); return; }
+        if (Math.abs(audio.currentTime - introAudioPosition(elapsed)) > 0.15) {
+          audio.currentTime = introAudioPosition(elapsed);
+        }
+      }, { once: true });
       setReady(true);
-      timer = setTimeout(() => { audio.pause(); audio.currentTime = 0; setFinished(true); }, 3400);
+      void audio.play().catch(() => {});
+      timer = setTimeout(() => { cancelled = true; audio.pause(); audio.currentTime = 0; setFinished(true); }, INTRO_DURATION_MS);
     };
     void start();
-    return () => { cancelled = true; clearTimeout(timer); audio.pause(); };
+    return () => { cancelled = true; clearTimeout(timer); clearTimeout(preloadTimer); audio.pause(); };
   }, []);
   if (finished) return null;
   return <div data-ready={ready} className="drive-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-background">

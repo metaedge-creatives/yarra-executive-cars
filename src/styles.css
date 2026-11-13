@@ -411,17 +411,17 @@
 
 html { scroll-behavior: smooth; }
 .river-wave { animation: river-flow 12s ease-in-out infinite alternate; }
-.drive-intro { animation: drive-reveal .3s ease 3.1s forwards; }
+.drive-intro { animation: drive-reveal .15s ease 2.85s forwards; }
 .drive-intro[data-ready="false"], .drive-intro[data-ready="false"] .intro-convoy, .drive-intro[data-ready="false"] .intro-title { animation-play-state:paused; }
-.intro-convoy { animation: convoy-journey 3.4s cubic-bezier(.45,0,.3,1) forwards; }
-.intro-title { animation: name-journey 3.4s cubic-bezier(.45,0,.3,1) forwards; }
+.intro-convoy { transform:translateX(-110%); animation: convoy-journey 3s cubic-bezier(.45,0,.3,1) both; }
+.intro-title { animation: name-journey 3s cubic-bezier(.45,0,.3,1) both; }
 .exhaust i { position:absolute; width:28px; height:22px; border-radius:50%; background:color-mix(in oklch,var(--muted-foreground) 30%,transparent); filter:blur(4px); animation:exhaust-puff .85s ease-out infinite; }
 .exhaust i:nth-child(2) { animation-delay:.2s; }
 .exhaust i:nth-child(3) { animation-delay:.4s; }
 .exhaust i:nth-child(4) { animation-delay:.6s; }
 .image-caption-shade { background:linear-gradient(to bottom,transparent 20%,color-mix(in oklch,var(--espresso) 35%,transparent) 55%,var(--espresso)); }
 @keyframes exhaust-puff { from { opacity:.7; transform:translateX(0) scale(.4); } to { opacity:0; transform:translate(-110px,-25px) scale(2.8); } }
-@keyframes convoy-journey { 0%,62% { transform:translateX(calc(50vw - 50%)); } 100% { transform:translateX(calc(100vw + 100%)); } }
+@keyframes convoy-journey { 0% { transform:translateX(-110%); } 35%,60% { transform:translateX(calc(50vw - 50%)); } 100% { transform:translateX(calc(100vw + 100%)); } }
 .editorial-cool { filter: saturate(.85) contrast(1.03); }
 @keyframes river-flow { to { transform: translateX(-35%) translateY(-7px); } }
 @keyframes car-journey { 0% { transform: translateX(-110%); } 48%,60% { transform: translateX(calc(50vw - 50%)); } 100% { transform: translateX(110vw); } }
