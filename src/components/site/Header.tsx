@@ -27,15 +27,15 @@ export function Header() {
   }, []);
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <header className={cn("header-finish fixed inset-x-0 top-0 z-50 border-b border-border backdrop-blur-xl transition-all duration-500", scrolled && "shadow-soft")}>
-        <div className={cn("relative mx-auto flex max-w-[1600px] items-center justify-between gap-6 px-5 transition-all md:px-8", scrolled ? "py-3" : "py-5")}>
-          <Logo />
-          <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-x-5 gap-y-1 lg:flex xl:gap-x-6">
-            {navigation.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground after:scale-x-0" }} className="group relative py-3 text-base font-medium transition-colors after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:bg-primary after:transition-transform hover:text-primary hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{link.label}</Link>)}
+      <header className={cn("fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
+        <div className="relative mx-auto flex max-w-[1600px] items-stretch justify-between lg:min-h-[112px]">
+          <div className="flex shrink-0 items-center border-primary/20 px-5 py-4 md:px-8 lg:border-r lg:px-9"><Logo /></div>
+          <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 grid-cols-4 content-center gap-x-4 gap-y-1 px-7 py-3 lg:grid xl:gap-x-7 xl:px-10">
+            {navigation.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary [&_span]:translate-x-2 [&_svg]:opacity-100" }} inactiveProps={{ className: "text-foreground" }} className="group relative flex min-h-10 items-center justify-between gap-2 border-b border-border/60 py-2 text-base font-medium transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><span className="transition-transform duration-300 group-hover:translate-x-2 motion-reduce:transition-none">{link.label}</span><ArrowUpRight className="h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100"/></Link>)}
           </nav>
-          <div className="flex shrink-0 items-center gap-3 md:gap-5">
-            <Button asChild size="icon" title="Reserve a journey" aria-label="Reserve a journey" className="gold-finish group hidden h-12 w-12 rounded-full text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 lg:inline-flex"><Link to="/booking"><ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" /></Link></Button>
-            <Dialog.Trigger asChild><Button variant="ghost" className="h-10 gap-3 px-2 hover:bg-secondary lg:hidden" aria-label="Open menu"><Menu className="h-5 w-5" /></Button></Dialog.Trigger>
+          <div className="flex shrink-0 items-stretch">
+            <Button asChild title="Reserve a journey" className="group hidden h-auto w-36 flex-col items-start justify-between rounded-none border-l border-primary/20 bg-primary px-6 py-5 text-primary-foreground hover:bg-primary/90 lg:flex xl:w-40"><Link to="/booking"><ArrowUpRight className="h-7 w-7 self-end transition-transform duration-300 group-hover:rotate-45"/><span className="text-left text-base font-medium leading-snug">Reserve<br/>a journey</span></Link></Button>
+            <Dialog.Trigger asChild><Button variant="ghost" className="h-auto w-16 rounded-none border-l border-border bg-secondary/60 px-4 hover:bg-secondary lg:hidden" aria-label="Open menu"><Menu className="h-6 w-6" /></Button></Dialog.Trigger>
           </div>
         </div>
         <div ref={bar} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-primary" style={{ transform: "scaleX(0)" }} />
