@@ -1,4 +1,8 @@
-import supercar from "@/assets/ferrari-intro-cutout.png";
+import { useState } from "react";
+import { Volume2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import supercar from "@/assets/mclaren-side-blue.png";
+import { playIntroEngine } from "./introSound";
 
 export function RiverMotion({ className = "" }: { className?: string }) {
   return <div aria-hidden className={`river-motion pointer-events-none overflow-hidden ${className}`}>
@@ -11,13 +15,15 @@ export function RiverMotion({ className = "" }: { className?: string }) {
 }
 
 export function DriveIntro() {
-  return <div aria-hidden className="drive-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-background">
-    <div className="intro-title absolute inset-x-5 top-[25%] text-center"><p className="text-5xl font-semibold text-primary md:text-7xl">YARRA</p><p className="mt-3 text-lg text-primary">Executive Cars</p></div>
-    <div className="intro-convoy absolute left-0 top-[47%] w-[300px] md:w-[520px]">
+  const [run, setRun] = useState(0);
+  return <div key={run} className="drive-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-background">
+    <div aria-hidden className="intro-title absolute inset-x-5 top-[30%] text-center"><p className="text-6xl font-semibold text-primary md:text-8xl">YARRA</p><p className="mt-4 text-2xl font-medium text-primary md:text-3xl">Executive Cars</p></div>
+    <div aria-hidden className="intro-convoy absolute left-0 top-[57%] w-[min(560px,84vw)]">
       <div className="relative">
         <div className="exhaust absolute bottom-[24%] left-[3%]" aria-hidden><i /><i /><i /><i /></div>
         <img src={supercar} alt="" className="relative w-full" />
       </div>
     </div>
+    <Button variant="outline" size="icon" title="Replay with engine sound" aria-label="Replay with engine sound" className="pointer-events-auto absolute bottom-6 right-6 rounded-full" onClick={() => { setRun(x => x + 1); void playIntroEngine().catch(() => {}); }}><Volume2 /></Button>
   </div>;
 }
