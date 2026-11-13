@@ -208,8 +208,8 @@
 .header-reservation { width:48px; height:48px; overflow:hidden; transition:width .55s cubic-bezier(.2,.8,.2,1), top .55s ease; top:0; }
 .reservation-label { max-width:0; opacity:0; overflow:hidden; white-space:nowrap; transition:max-width .55s ease,opacity .3s ease; }
 .reservation-arrow { transition:transform .55s ease; }
-.header-reservation[data-expanded="true"] { width:176px; top:56px; gap:12px; }
-.header-reservation[data-expanded="true"] .reservation-label { max-width:125px; opacity:1; }
+.header-reservation[data-expanded="true"] { width:232px; top:56px; gap:12px; }
+.header-reservation[data-expanded="true"] .reservation-label { max-width:180px; opacity:1; }
 .header-reservation[data-expanded="true"] .reservation-arrow { transform:rotate(45deg); }
 @keyframes logo-breathe { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.04); } }
 @media (min-width:1024px) { .header-reservation { width:56px; height:56px; } .header-reservation[data-expanded="true"] { top:0; } }
