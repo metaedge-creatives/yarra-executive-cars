@@ -36,12 +36,12 @@ export function Header() {
       <PageMotion />
       <header data-reservation-open={reservationOpen} data-over-hero={isHome && !scrolled} className={cn("site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
         <div className="header-contact-bar border-b border-border bg-primary text-primary-foreground">
-          <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-1 md:px-8">
+          <div className="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-1 sm:flex sm:justify-between md:px-8">
             <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 text-base">
               <span title="Temporary phone number" className="inline-flex items-center gap-2"><Phone className="h-4 w-4" /><span>{contact.phone}</span></span>
               <a href={`mailto:${contact.email}`} className="inline-flex min-w-0 items-center gap-2 hover:underline"><Mail className="h-4 w-4 shrink-0" /><span className="break-all">{contact.email}</span></a>
             </div>
-            <div className="flex items-center gap-1" aria-label="Social accounts pending">{[{name:'Facebook',Icon:Facebook},{name:'Instagram',Icon:Instagram},{name:'LinkedIn',Icon:Linkedin}].map(({name,Icon})=><Button key={name} variant="ghost" size="icon" disabled title={`${name} link coming soon`} aria-label={`${name} link coming soon`} className="h-8 w-8 rounded-full text-primary-foreground disabled:opacity-70"><Icon className="h-4 w-4" /></Button>)}</div>
+            <div className="flex shrink-0 items-center gap-1" aria-label="Social accounts pending">{[{name:'Facebook',Icon:Facebook},{name:'Instagram',Icon:Instagram},{name:'LinkedIn',Icon:Linkedin}].map(({name,Icon})=><Button key={name} variant="ghost" size="icon" disabled title={`${name} link coming soon`} aria-label={`${name} link coming soon`} className="h-8 w-8 rounded-full text-primary-foreground disabled:opacity-70"><Icon className="h-4 w-4" /></Button>)}</div>
           </div>
         </div>
         <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] header-layout lg:gap-4">

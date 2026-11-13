@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Refine shared button hover/focus/press feedback and audit every public page at phone/tablet widths, fixing layout issues
 - [x] Enhance homepage Fleet gallery, add illustrative testimonial portraits with sample disclosure and refine the header brand lockup without changing the logo
 - [x] Fill the hero through the header with slideshow photos and a subtle overlay; add a shared phone/email/social bar using existing placeholder contacts
 - [x] Move hero fare details to a separate journey page with private session-based readback, quotation terms and unavailable map/fare states; provide Google Maps setup instructions
