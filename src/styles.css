@@ -60,6 +60,8 @@
   --color-espresso: var(--espresso);
   --color-espresso-foreground: var(--espresso-foreground);
   --color-champagne: var(--champagne);
+  --color-riverbank: var(--riverbank);
+  --color-riverbank-foreground: var(--riverbank-foreground);
   --font-display: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -92,6 +94,8 @@
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.911947 0.020597 131.4635);
   --secondary-foreground: oklch(0.350544 0.065665 133.9941);
+  --riverbank: var(--secondary-foreground);
+  --riverbank-foreground: var(--background);
   --muted: color-mix(in oklch, var(--secondary) 45%, var(--background));
   --muted-foreground: oklch(0.498334 0.020463 214.5186);
   --accent: var(--primary);
@@ -125,6 +129,8 @@
 }
 
 .dark {
+  --riverbank: oklch(0.350544 0.065665 133.9941);
+  --riverbank-foreground: oklch(0.989001 0.003364 145.55);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -394,3 +400,13 @@
 }
 
 html { scroll-behavior: smooth; }
+.river-wave { animation: river-flow 12s ease-in-out infinite alternate; }
+.drive-intro { animation: drive-reveal .5s ease 2.3s forwards; }
+.intro-car { animation: car-journey 2.6s cubic-bezier(.45,0,.3,1) forwards; }
+.intro-name { animation: name-journey 2.6s cubic-bezier(.45,0,.3,1) forwards; }
+.editorial-cool { filter: saturate(.85) contrast(1.03); }
+@keyframes river-flow { to { transform: translateX(-35%) translateY(-7px); } }
+@keyframes car-journey { 0% { transform: translateX(-110%); } 48%,60% { transform: translateX(calc(50vw - 50%)); } 100% { transform: translateX(110vw); } }
+@keyframes name-journey { 0%,55% { transform: translateX(0); opacity:1; } 70% { transform: translateX(15vw); opacity:1; } 100% { transform: translateX(110vw); opacity:0; } }
+@keyframes drive-reveal { to { opacity:0; visibility:hidden; } }
+@media (prefers-reduced-motion: reduce) { .drive-intro { display:none; } .river-wave { animation:none; } }

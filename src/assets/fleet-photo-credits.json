@@ -1,0 +1,37 @@
+[
+  {
+    "key": "sclass",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_S_63_(W223)_IMG_8215.jpg",
+    "author": "Alexander-93",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "eclass",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_W214_1X7A0885.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "suv",
+    "source": "https://commons.wikimedia.org/wiki/File:LAND_ROVER_RANGE_ROVER_(L460)_China.jpg",
+    "author": "Dinkun Chen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "mpv",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_V-Class_(W447,_2023)_DSC_7977.jpg",
+    "author": "Alexander Migl",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "key": "ghost",
+    "source": "https://commons.wikimedia.org/wiki/File:Rolls-Royce_Ghost_in_Paris.jpg",
+    "author": "Mathious Ier",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  }
+]

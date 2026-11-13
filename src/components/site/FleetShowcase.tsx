@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Users, Briefcase, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { fleet } from "./data";
+import { fleet, photoCredits } from "./data";
 import { Eyebrow, Reveal } from "./Reveal";
 
 export function FleetShowcase({ page = false }: { page?: boolean }) {
@@ -12,7 +12,7 @@ export function FleetShowcase({ page = false }: { page?: boolean }) {
   if (!car) return null;
   const move = (direction: number) => setSelected((selected + direction + fleet.length) % fleet.length);
   return (
-    <section id="fleet" className={cn("overflow-hidden border-y border-border bg-secondary/40 px-5 pb-20 scroll-mt-28 md:px-10", page ? "pt-40" : "pt-20")}>
+    <section id="fleet" className={cn("overflow-hidden border-y border-border bg-secondary px-5 pb-20 scroll-mt-28 md:px-10", page ? "pt-40" : "pt-20")}>
       <div className="mx-auto max-w-[1400px]">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -27,16 +27,17 @@ export function FleetShowcase({ page = false }: { page?: boolean }) {
         <div id="fleet-display" role="tabpanel" aria-labelledby={`vehicle-tab-${selected}`} className="relative grid items-center gap-8 py-10 lg:grid-cols-[1.65fr_1fr] lg:gap-14 lg:py-14">
           <div className="relative min-w-0">
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-2 text-center font-serif-italic text-6xl text-accent/20 md:text-8xl">{car.name.split(" ")[1]}</span>
-            <img key={car.image} src={car.image} alt={car.model} className="relative aspect-[16/10] w-full animate-rise object-contain mix-blend-multiply" />
+            <img key={car.image} src={car.image} alt={car.model} className="relative aspect-[16/10] w-full animate-rise rounded-md object-contain" />
+            <p className="mt-3 text-base text-muted-foreground">Photo: <a href={photoCredits[selected]?.source} target="_blank" rel="noreferrer" className="underline">{photoCredits[selected]?.author}</a> · <a href={photoCredits[selected]?.licenseUrl} target="_blank" rel="noreferrer" className="underline">{photoCredits[selected]?.license}</a></p>
             <div className="flex items-center justify-between border-t border-border pt-5">
               <span className="text-base text-muted-foreground">The collection <span className="ml-3 text-foreground">0{selected + 1} / 0{fleet.length}</span></span>
               <div className="flex gap-2"><Button variant="outline" size="icon" className="rounded-full" aria-label="Previous vehicle" onClick={() => move(-1)}><ArrowLeft /></Button><Button variant="outline" size="icon" className="rounded-full" aria-label="Next vehicle" onClick={() => move(1)}><ArrowRight /></Button></div>
             </div>
           </div>
           <div key={car.name} className="animate-rise">
-            <p className="text-base text-accent">Chauffeur-driven / {car.name}</p>
+            <p className="text-base text-riverbank">Chauffeur-driven / {car.name}</p>
             <h3 className="mt-4 text-3xl font-medium leading-tight md:text-4xl">{car.model.replace(" or similar", "")}</h3>
-            <p className="mt-2 text-base text-muted-foreground">Or a comparable vehicle in the same class</p>
+            <p className="mt-2 text-base text-muted-foreground">Reference vehicle photography · exact model and year confirmed when booking</p>
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">{car.text}</p>
             <div className="mt-8 grid grid-cols-2 gap-4 border-y border-border py-5">
               <div><Users className="mb-3 h-5 w-5 text-accent" /><p className="text-lg font-medium">{car.pax} passengers</p><p className="mt-1 text-base text-muted-foreground">Private cabin</p></div>

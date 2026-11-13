@@ -35,3 +35,5 @@ use the editor.
 - Scroll-in animations use the `Reveal` component and CSS utilities in `src/styles.css`, no animation library — keeps the bundle light.
 - Scroll-driven effects (pinned stories, parallax, tilt) go through `useScrollFrame`/`tilt` in `src/components/site/motion.ts` writing styles via refs — avoids React re-renders every frame.
 - The homepage and dedicated Fleet route share `FleetShowcase` and the collection in `data.ts` — keeps vehicle selection and specifications consistent.
+- Decorative river motion and the car-led intro use browser-safe SVG/CSS in `RiverMotion`, with reduced-motion fallback — keeps animation lightweight and accessible.
+- Real Fleet photos retain per-image source and licence attribution in the shared data — prevents licensed photography losing its credits.
