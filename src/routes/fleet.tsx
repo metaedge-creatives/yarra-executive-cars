@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { FleetShowcase } from "@/components/site/FleetShowcase";
+import { FleetExperience } from "@/components/site/FleetExperience";
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({ meta: [
@@ -16,5 +16,5 @@ export const Route = createFileRoute("/fleet")({
 });
 
 function FleetPage() {
-  return <main id="top" className="font-sans text-foreground antialiased"><Header /><FleetShowcase page /><Footer /></main>;
+  return <FleetExperience />;
 }

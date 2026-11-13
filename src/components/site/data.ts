@@ -3,11 +3,11 @@ import airport from "@/assets/airport-fully-blank.jpg";
 import interior from "@/assets/interior-cool.jpg";
 import luggage from "@/assets/silver-southbank-grounded.jpg";
 import corporate from "@/assets/yarra-southbank-grounded.jpg";
-import sedanPhoto from "@/assets/sclass-standard-blank.jpg";
-import execPhoto from "@/assets/eclass-fully-blank.jpg";
-import suvPhoto from "@/assets/range-rover-blank-plates.jpg";
-import mpvPhoto from "@/assets/vclass-blank-plates.jpg";
-import ghostPhoto from "@/assets/ghost-blank-plates.jpg";
+import sedanPhoto from "@/assets/collection-sclass.png";
+import execPhoto from "@/assets/collection-eclass.png";
+import suvPhoto from "@/assets/collection-range-rover.png";
+import mpvPhoto from "@/assets/collection-vclass.png";
+import ghostPhoto from "@/assets/collection-ghost.png";
 import photoCredits from "@/assets/fleet-photo-credits.json";
 
 const fleetSedan = sedanPhoto;
