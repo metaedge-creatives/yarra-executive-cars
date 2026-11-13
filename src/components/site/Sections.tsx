@@ -447,8 +447,8 @@ export function Faq() {
                     <span className="mono text-[16px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
                     <span className="min-w-0">{f.q}</span>
                   </span>
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border transition-all duration-500 group-hover:border-primary group-data-[state=open]:rotate-45 group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground">
-                    <Plus className="h-4 w-4" />
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border transition-all duration-500 group-hover:border-primary group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground">
+                    <Plus className="h-4 w-4 transition-transform duration-300 group-data-[state=open]:rotate-45" />
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pb-6 pl-11 pr-12 text-[16px] leading-relaxed text-muted-foreground">{f.a}</AccordionContent>
