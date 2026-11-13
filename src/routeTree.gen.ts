@@ -14,6 +14,8 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as BlogsRouteImport } from './routes/blogs'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ExperienceRouteImport } from './routes/experience'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as ImageAttributionsRouteImport } from './routes/image-attributions'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -53,6 +55,16 @@ const BookingRoute = BookingRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienceRoute = ExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FleetRoute = FleetRouteImport.update({
@@ -147,6 +159,8 @@ export interface FileRoutesByFullPath {
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
+  '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/pricing': typeof PricingRoute
@@ -169,6 +183,8 @@ export interface FileRoutesByTo {
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
+  '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/pricing': typeof PricingRoute
@@ -192,6 +208,8 @@ export interface FileRoutesById {
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/experience': typeof ExperienceRoute
+  '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/pricing': typeof PricingRoute
@@ -216,6 +234,8 @@ export interface FileRouteTypes {
     | '/blogs'
     | '/booking'
     | '/contact'
+    | '/experience'
+    | '/faq'
     | '/fleet'
     | '/image-attributions'
     | '/pricing'
@@ -238,6 +258,8 @@ export interface FileRouteTypes {
     | '/blogs'
     | '/booking'
     | '/contact'
+    | '/experience'
+    | '/faq'
     | '/fleet'
     | '/image-attributions'
     | '/pricing'
@@ -260,6 +282,8 @@ export interface FileRouteTypes {
     | '/blogs'
     | '/booking'
     | '/contact'
+    | '/experience'
+    | '/faq'
     | '/fleet'
     | '/image-attributions'
     | '/pricing'
@@ -283,6 +307,8 @@ export interface RootRouteChildren {
   BlogsRoute: typeof BlogsRoute
   BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
+  ExperienceRoute: typeof ExperienceRoute
+  FaqRoute: typeof FaqRoute
   FleetRoute: typeof FleetRoute
   ImageAttributionsRoute: typeof ImageAttributionsRoute
   PricingRoute: typeof PricingRoute
@@ -335,6 +361,20 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experience': {
+      id: '/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof ExperienceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fleet': {
@@ -451,6 +491,8 @@ const rootRouteChildren: RootRouteChildren = {
   BlogsRoute: BlogsRoute,
   BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
+  ExperienceRoute: ExperienceRoute,
+  FaqRoute: FaqRoute,
   FleetRoute: FleetRoute,
   ImageAttributionsRoute: ImageAttributionsRoute,
   PricingRoute: PricingRoute,
