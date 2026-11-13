@@ -36,7 +36,7 @@ export function Header() {
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <div className="relative flex h-12 w-12 justify-end lg:h-14 lg:w-44">
-              {reservationOpen ? <Button asChild className="header-reservation absolute right-0 h-12 w-40 justify-between rounded-full px-5 text-base lg:h-14 lg:w-44"><Link to="/booking" onClick={() => setReservationOpen(false)}>Book a journey<ArrowUpRight className="h-5 w-5 shrink-0" /></Link></Button> : <Button title="Open booking button" aria-label="Open booking button" aria-expanded={false} className="h-12 w-12 rounded-full p-0 lg:h-14 lg:w-14" onClick={() => setReservationOpen(true)}><ArrowUpRight className="h-6 w-6" /></Button>}
+              {reservationOpen ? <Button asChild className="header-reservation absolute right-0 top-14 h-12 w-40 justify-between rounded-full px-5 text-base shadow-soft lg:top-0 lg:h-14 lg:w-44"><Link to="/booking" onClick={() => setReservationOpen(false)}>Book a journey<ArrowUpRight className="h-5 w-5 shrink-0" /></Link></Button> : <Button title="Open booking button" aria-label="Open booking button" aria-expanded={false} className="h-12 w-12 rounded-full p-0 lg:h-14 lg:w-14" onClick={() => setReservationOpen(true)}><ArrowUpRight className="h-6 w-6" /></Button>}
             </div>
             <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 rounded-full lg:hidden" aria-label="Open menu"><Menu className="h-6 w-6" /></Button></Dialog.Trigger>
           </div>
