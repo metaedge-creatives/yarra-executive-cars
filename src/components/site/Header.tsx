@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, Menu, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { navigation } from "./navigation";
 const links = navigation.map(link => ({ ...link, image: link.to === "/fleet" ? img.rolls : img.corporate }));
 
 export function Header() {
+  const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [reservationOpen, setReservationOpen] = useState(false);
@@ -31,12 +32,12 @@ export function Header() {
       <header className={cn("fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
         <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] lg:gap-7">
           <div className="header-logo shrink-0"><Logo /></div>
-          <nav aria-label="Main navigation" className="header-nav ml-auto hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-5 gap-y-1 lg:flex xl:gap-x-6">
+          <nav aria-label="Main navigation" className="header-nav ml-auto hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-7 gap-y-1 lg:flex xl:gap-x-8">
             {navigation.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground" }} className="text-base font-medium transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{link.label}</Link>)}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <div className="relative flex h-12 w-12 justify-end lg:h-14 lg:w-44">
-              {reservationOpen ? <Button asChild className="header-reservation absolute right-0 top-14 h-12 w-40 justify-between rounded-full px-5 text-base shadow-soft lg:top-0 lg:h-14 lg:w-44"><Link to="/booking" onClick={() => setReservationOpen(false)}>Book a journey<ArrowUpRight className="h-5 w-5 shrink-0" /></Link></Button> : <Button title="Open booking button" aria-label="Open booking button" aria-expanded={false} className="h-12 w-12 rounded-full p-0 lg:h-14 lg:w-14" onClick={() => setReservationOpen(true)}><ArrowUpRight className="h-6 w-6" /></Button>}
+              <Button title={reservationOpen ? "Book a journey" : "Open booking button"} aria-label={reservationOpen ? "Book a journey" : "Open booking button"} aria-expanded={reservationOpen} data-expanded={reservationOpen} className="header-reservation absolute right-0 rounded-full p-0 text-base" onClick={() => { if (reservationOpen) { setReservationOpen(false); void navigate({ to: "/booking" }); } else setReservationOpen(true); }}><span className="reservation-label">Book a journey</span><ArrowUpRight className="reservation-arrow h-6 w-6 shrink-0" /></Button>
             </div>
             <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 rounded-full lg:hidden" aria-label="Open menu"><Menu className="h-6 w-6" /></Button></Dialog.Trigger>
           </div>

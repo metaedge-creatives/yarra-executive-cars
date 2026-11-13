@@ -35,7 +35,7 @@ use the editor.
 - Scroll-in animations use the `Reveal` component and CSS utilities in `src/styles.css`, no animation library — keeps the bundle light.
 - Scroll-driven effects (pinned stories, parallax, tilt) go through `useScrollFrame`/`tilt` in `src/components/site/motion.ts` writing styles via refs — avoids React re-renders every frame.
 - The homepage and dedicated Fleet route share `FleetShowcase` and the collection in `data.ts` — keeps vehicle selection and specifications consistent.
-- River and car/name intro use CSS with reduced-motion fallback and wait for the car asset; supplied audio uses HTMLAudio with autoplay rejection handled and a persistent gesture replay button, respecting browser audio consent.
+- Intro preloads the optimized car and supplied audio, starts motion after image decoding and playback permission, and stops audio at the 3.4-second reveal; no sound control, with silent fallback when browsers deny autoplay.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
 - Primary navigation uses one typed collection with right-aligned spaced desktop links and a reserved-width circle-to-booking control; CSS logo motion respects reduced motion, keeping navigation stable during expansion.
 - Pricing planner previews user-entered journeys and vehicle selection without fabricating fares, distances or maps; live calculation is deferred until provider setup and fare rules are supplied.
