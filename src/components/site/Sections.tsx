@@ -442,10 +442,10 @@ export function Faq() {
           <Accordion type="single" collapsible defaultValue="0">
             {faqs.map((f, i) => (
               <AccordionItem key={f.q} value={String(i)} className="border-border">
-                <AccordionTrigger className="group gap-6 py-6 text-left text-[18px] font-medium tracking-tight hover:no-underline [&>svg]:hidden">
-                  <span className="flex items-baseline gap-5 transition-transform duration-300 group-hover:translate-x-1.5">
+                <AccordionTrigger className="group gap-3 py-6 text-left text-[18px] font-medium tracking-tight hover:no-underline [&>svg]:hidden md:gap-6">
+                  <span className="flex min-w-0 items-baseline gap-3 md:gap-5">
                     <span className="mono text-[16px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                    {f.q}
+                    <span className="min-w-0">{f.q}</span>
                   </span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border transition-all duration-500 group-hover:border-primary group-data-[state=open]:rotate-45 group-data-[state=open]:bg-primary group-data-[state=open]:text-primary-foreground">
                     <Plus className="h-4 w-4" />

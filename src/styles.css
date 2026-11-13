@@ -425,6 +425,15 @@ html { scroll-behavior: smooth; }
  main [data-slot="button"]:not([data-size="icon"]):not([role="tab"]):not(.glass-photo-dot):not(.glass-photo-arrow) { white-space:normal; height:auto; min-height:44px; padding-block:10px; }
  main h1,main h2,main h3 { overflow-wrap:break-word; }
 }
+@media(max-width:359px){
+ .header-layout { gap:8px; padding-inline:12px; }
+ .header-brand-lockup { padding-left:8px; padding-right:0; }
+ .header-brand-lockup svg { width:32px; height:32px; }
+ .header-brand-lockup a { gap:8px; }
+ .header-brand-lockup a > span > span:first-child { font-size:17px; }
+ .header-brand-lockup a > span > span:last-child { font-size:14px; }
+ .header-contact-bar > div { padding-inline:12px; gap:8px; }
+}
 .motion-page section img { transition:transform .8s cubic-bezier(.2,.8,.2,1); }
 .motion-page section article { transition:transform .45s ease,border-color .4s ease; }
 .motion-page section article:hover { border-color:var(--primary); }
