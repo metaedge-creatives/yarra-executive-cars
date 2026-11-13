@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Move hero fare details to a separate journey page with private session-based readback, quotation terms and unavailable map/fare states; provide Google Maps setup instructions
 - [x] Promote Glass Arrival as the only hero, enlarge heading, restore blue brand label and simplify bottom-left controls with uncropped slideshow photos
 - [x] Refine Glass Arrival into a date-free pricing planner with screenshot vehicle preferences and expandable journey/map/terms details; live values await Maps and fare rules
 - [x] Add two comparison hero variations below the unchanged original, with a glossy quote panel and an editorial arrival concept
