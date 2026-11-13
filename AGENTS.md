@@ -40,3 +40,4 @@ use the editor.
 - Primary navigation uses one typed collection and distinct content routes; desktop links wrap in a separate full-width row — keeps additional menu items accessible without crowding the logo.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
 - Contact enquiries use a shared Zod schema on client and public server function; privileged insert-only code saves to an RLS-locked table with no visitor access, protecting personal details without requiring sign-in.
+- Booking wizard validates trip relationships and vehicle capacity through one shared schema, then inserts private requests server-side; review and receipt explicitly distinguish requests from confirmed reservations.
