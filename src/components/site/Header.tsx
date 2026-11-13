@@ -35,7 +35,7 @@ export function Header() {
       <header className={cn("header-finish fixed inset-x-0 top-0 z-50 border-b border-border backdrop-blur-xl transition-all duration-500", scrolled && "shadow-soft")}>
         <div className={cn("relative mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-5 transition-all md:px-8", scrolled ? "py-3" : "py-5")}>
           <Logo />
-          <nav aria-label="Main navigation" className="header-nav hidden items-center gap-4 rounded-md border border-border bg-card/60 px-4 lg:flex xl:gap-6 xl:px-6">
+          <nav aria-label="Main navigation" className="header-nav hidden items-center gap-3 rounded-md border border-border bg-card/60 px-3 lg:flex xl:gap-5 xl:px-5">
             <a href="/" className="text-base transition-colors hover:text-accent">Home</a>
             <div className="group relative">
               <a href="/#services" className="flex items-center gap-1.5 py-4 text-base hover:text-accent">Services<ChevronDown className="h-3 w-3 transition-transform group-hover:rotate-180" /></a>
@@ -46,7 +46,7 @@ export function Header() {
             </div>
             <Link to="/fleet" className="text-base transition-colors hover:text-accent">The Fleet</Link>
             <a href="/#journey" className="text-base transition-colors hover:text-accent">Experience</a>
-            <a href="/#airport" className="text-base transition-colors hover:text-accent">Airport</a>
+            <a href="/#airport" className="text-base transition-colors hover:text-accent">Airport Transfer</a>
             <a href="/#contact" className="text-base transition-colors hover:text-accent">Contact</a>
           </nav>
           <div className="flex items-center gap-3 md:gap-5">

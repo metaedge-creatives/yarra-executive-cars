@@ -9,7 +9,7 @@ import { img } from "./data";
 const words = ["composed.", "on time.", "in style.", "unhurried."];
 const slides = [
   { src: img.heroChauffeur, tag: "Executive", v: "S-Class" },
-  { src: img.airport, tag: "Airport", v: "S-Class" },
+  { src: img.airport, tag: "Airport Transfer", v: "S-Class" },
   { src: img.corporate, tag: "Corporate", v: "7 Series" },
   { src: img.luggage, tag: "Hotel", v: "S-Class" },
 ];
@@ -79,7 +79,7 @@ export function Hero() {
             </a>
           </div>
           <div className="animate-rise mono mt-14 border-l-2 border-primary pl-4 text-[16px] leading-[1.9] text-muted-foreground" style={{ animationDelay: "2.4s" }}>
-            Executive · Airport · Corporate
+            Executive · Airport Transfer · Corporate
             <br />
             Hotels · Hourly hire · Events
           </div>
