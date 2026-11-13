@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Apply River Blue + Sage, preserve logo design, rename Airport and remove the line beneath the hero
+- [x] Apply River Blue + Sage, preserve logo design, rename Airport and remove the line beneath the hero
 - [x] Enlarge section-name labels and the small micro-labels across the page
 - [x] Fix Fleet selection text, remove section numbers, refine CTA/header with subtle gradients and replace Lovable branding
 - [x] Remove wedding content and images from the website
