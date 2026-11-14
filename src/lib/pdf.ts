@@ -70,8 +70,10 @@ async function newDoc(company: Company | null | undefined, title: string, number
   const startY = Math.max(y + 30, y + 12 + names.length * 5 + emails.length * 4);
   const continuation = () => {
     if (d.getCurrentPageInfo().pageNumber === 1) return;
+    const font = d.getFont(); const size = d.getFontSize(); const color = d.getTextColor();
     d.setFont("Jakarta", "bold"); d.setFontSize(9); d.setTextColor(...colors.blue);
     d.text("YARRA EXECUTIVE CARS", 15, 14); d.text(`${title} ${number}`, 195, 14, { align: "right" });
+    d.setFont(font.fontName, font.fontStyle); d.setFontSize(size); d.setTextColor(color);
   };
   const finish = () => {
     const count = d.getNumberOfPages();

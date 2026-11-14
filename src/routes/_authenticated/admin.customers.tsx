@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { Download, Search, Users, Repeat, CircleDollarSign, TrendingUp, Upload, FileDown, FileText, X, Plus } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, PieChart, Pie, Cell } from "recharts";
@@ -37,13 +38,13 @@ function Customers() {
   return (
     <div>
       {showImport && <CustomerImport existingEmails={all.map((c) => c.email).filter(Boolean)} onClose={() => setShowImport(false)} onDone={() => { setShowImport(false); qc.invalidateQueries({ queryKey: ["admin", "customers"] }); }} />}
-      {selected && !creating && <div className="fixed inset-0 z-50 flex justify-end bg-foreground/30 p-3 sm:p-5" onClick={() => setSelected(null)}>
+      {selected && !creating && createPortal(<div className="admin-portal fixed inset-0 z-[100] flex justify-end bg-foreground/30 p-3 sm:p-5" onClick={() => setSelected(null)}>
         <section role="dialog" aria-modal="true" aria-label="Customer documents" className="h-full w-full max-w-xl overflow-y-auto rounded-lg bg-card p-5 text-foreground sm:p-8" onClick={e => e.stopPropagation()}>
           <div className="flex items-start justify-between gap-3"><div><h2 className="break-words font-display text-2xl">{selected.name}</h2><p className="break-all text-muted-foreground">{selected.email}</p></div><Button variant="ghost" size="icon" aria-label="Close customer documents" onClick={() => setSelected(null)}><X className="size-5" /></Button></div>
           <div className="my-6 flex items-center justify-between gap-3 border-b border-border pb-4"><h3 className="font-semibold">Quotes & invoices</h3><Button onClick={() => setCreating(true)}><Plus className="size-4" /> New invoice</Button></div>
           {invoiceQuery.isPending ? <p role="status">Loading documents...</p> : invoiceQuery.isError ? <div role="alert"><p>Documents could not be loaded.</p><Button onClick={() => void invoiceQuery.refetch()}>Try again</Button></div> : !documents.length ? <p className="text-muted-foreground">No documents for this customer.</p> : documents.map(inv => <div key={inv.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-4"><div><Link to="/admin/invoices/$id" params={{ id: inv.id }} className="font-semibold text-primary">{inv.number}</Link><p className="text-sm text-muted-foreground">{inv.kind} · {inv.issued_at} · {inv.status}</p><p>{money(inv.total)}</p></div><InvoicePdfButton invoice={inv} company={companyQuery.data} paid={paidFor(inv.id, paymentQuery.data ?? [])} disabled={companyQuery.isPending || companyQuery.isError || paymentQuery.isPending || paymentQuery.isError} /></div>)}
         </section>
-      </div>}
+      </div>, document.body)}
       {creating && selected && <DocEditor kind="invoice" customer={selected} onClose={() => { setCreating(false); setSelected(null); }} />}
       <PageTitle eyebrow="Relationships" title="Customers" action={
         <div className="flex flex-wrap gap-2">
