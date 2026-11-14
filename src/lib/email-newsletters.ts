@@ -31,7 +31,7 @@ export const NEWSLETTERS: Newsletter[] = [
     B("Book your first ride"),
   ]) },
   { key: "monthly", name: "Monthly newsletter", category: "Newsletter", subject: "Yarra news - this month", design: () => d("What's new at Yarra this month", [
-    H("This month at Yarra"), T("<p>Hi {{first_name}}, here's a quick look at what's new - from our fleet to upcoming events around Melbourne.</p>"),
+    H("This month at Yarra"), T("<p>Hi {{first_name}}, here's a quick look at what's new - from our fleet to upcoming events.</p>"),
     IT("New: Mercedes-Benz V-Class", "<p>Our new people mover seats up to 7 in executive comfort - perfect for teams and families.</p>", "See the fleet"),
     IT("Spring racing season", "<p>Book early for Cup week - our most popular dates fill fast.</p>", "Reserve now", "right"),
     DV, TS("Always on time and the car is spotless. Yarra is our go-to for client pickups.", "Daniel K.", "Operations Manager"), B("Book a chauffeur"),
@@ -99,7 +99,7 @@ export const NEWSLETTERS: Newsletter[] = [
   ]) },
   { key: "invite", name: "Event invitation", category: "Events", subject: "You're invited", design: () => d("Join us for an exclusive event", [
     H("You're invited", "center"), { id: "", type: "image", src: "", alt: "Event" },
-    { id: "", type: "details", rows: [{ label: "Date", value: "Friday 14 November" }, { label: "Time", value: "6:00 pm" }, { label: "Venue", value: "Southbank, Melbourne" }] },
+    { id: "", type: "details", rows: [{ label: "Date", value: "Friday 14 November" }, { label: "Time", value: "6:00 pm" }, { label: "Venue", value: "City Centre Venue" }] },
     B("RSVP", "/contact"),
   ]) },
   { key: "survey", name: "Survey / feedback", category: "Feedback", subject: "2 minutes to help us improve?", design: () => d("Tell us what matters to you", [

@@ -33,7 +33,7 @@ export type BlockType = Block["type"];
 export type EmailDesign = { v: 2; preheader: string; style: EmailStyle; blocks: Block[] };
 
 const SANS = "'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-const DISPLAY = "'Outfit', Helvetica, Arial, sans-serif";
+const DISPLAY = "'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
 const LOGO_PATH = "/__l5e/assets-v1/382c7648-32ef-4792-8032-66f8cf9bba33/yarra-email-icon.png";
 // Image only: served by the main server (static hosting cannot serve it).
 export const LOGO_URL = "https://yarra-executive-cars.metaedgecreatives.com" + LOGO_PATH;
@@ -44,7 +44,7 @@ export const DEFAULT_STYLE: EmailStyle = {
 
 export const FONTS = [
   { label: "Plus Jakarta Sans (website)", value: "'Plus Jakarta Sans', Helvetica, Arial, sans-serif" },
-  { label: "Outfit (website headings)", value: "'Outfit', Helvetica, Arial, sans-serif" },
+  { label: "Outfit (website headings)", value: "'Plus Jakarta Sans', Helvetica, Arial, sans-serif" },
   { label: "Elegant serif", value: "Georgia, 'Times New Roman', serif" },
   { label: "Clean sans", value: "Helvetica, Arial, sans-serif" },
   { label: "Modern", value: "'Trebuchet MS', Verdana, sans-serif" },
@@ -75,7 +75,7 @@ export function newBlock(type: BlockType): Block {
     case "note": return { id, type, text: "Please note: write the important message here." };
     case "divider": return { id, type };
     case "spacer": return { id, type, size: 24 };
-    case "footer": return { id, type, text: "Yarra Executive Cars · Melbourne, Victoria\n+61 1300 YARRA (465 394) · +61 412 312 219\ninfo@yarraexecutivecars.com" };
+    case "footer": return { id, type, text: "Yarra Executive Cars · Executive chauffeur service\n+00 000 000 000\nbookings@yarraexecutivecars.com" };
     case "columns": return { id, type, cols: [newCol("Airport transfers"), newCol("Corporate travel")] };
     case "imageText": return { id, type, src: "", title: "A better way to travel", html: "<p>Describe your service or news here.</p>", label: "Find out more", url: `${SITE}/services`, side: "left" };
     case "social": return { id, type, links: [{ name: "Facebook", url: "https://facebook.com" }, { name: "Instagram", url: "https://instagram.com" }, { name: "LinkedIn", url: "https://linkedin.com" }] };
@@ -108,7 +108,7 @@ export function renderBlocks(d: EmailDesign, data: Record<string, string> = {}, 
   const img = (src: string, r = s.radius - 4) => src ? `<img src="${esc(f(src))}" alt="" style="display:block;width:100%;height:auto;border-radius:${Math.max(0, r)}px" />` : `<div style="background:#E3EDF2;height:140px;border-radius:${Math.max(0, r)}px"></div>`;
   const out = d.blocks.map((b) => {
     switch (b.type) {
-      case "header": return `<tr><td style="background-color:${s.brandDark};background-image:linear-gradient(135deg,${s.brandDark} 0%,#2A5F7D 60%,#306F91 100%);padding:30px 40px;border-radius:${s.radius}px ${s.radius}px 0 0;border-bottom:3px solid ${s.brand}"><table cellpadding="0" cellspacing="0"><tr><td style="padding-right:16px;vertical-align:middle"><img src="${LOGO_URL}" width="44" alt="Yarra" style="display:block;height:auto;border:0" /></td><td style="vertical-align:middle"><div style="font-family:${s.headingFont};font-size:24px;letter-spacing:5px;color:${s.brand};font-weight:600;line-height:1">${esc(f(b.title))}</div><div style="font-family:${s.headingFont};font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:#D6E4EC;margin-top:7px">${esc(f(b.subtitle))}</div></td></tr></table></td></tr>`;
+      case "header": return `<tr><td style="background-color:${s.brandDark};background-image:linear-gradient(135deg,${s.brandDark} 0%,#2A5F7D 60%,#306F91 100%);padding:30px 40px;border-radius:${s.radius}px ${s.radius}px 0 0;border-bottom:3px solid ${s.brand}"><table cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle"><div style="font-family:${s.headingFont};font-size:24px;letter-spacing:5px;color:#FFFFFF;font-weight:600;line-height:1">${esc(f(b.title))}</div><div style="font-family:${s.headingFont};font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:#D6E4EC;margin-top:7px">${esc(f(b.subtitle))}</div></td></tr></table></td></tr>`;
       case "heading": return cell(`<h1 style="margin:22px 0 0;font-family:${s.headingFont};font-weight:600;font-size:28px;line-height:1.25;letter-spacing:-0.3px;color:${s.heading};text-align:${b.align}">${esc(f(b.text))}</h1><div style="height:3px;width:48px;background:${s.brand};border-radius:3px;margin:14px ${b.align === "center" ? "auto" : "0"} 6px"></div>`);
       case "text": return cell(`<div style="font-size:15px;line-height:1.7;color:${s.text}">${f(b.html)}</div>`);
       case "button": return cell(`<div style="text-align:${b.align};padding:10px 0">${btn(b.label, b.url)}</div>`);
@@ -145,7 +145,7 @@ export const SAMPLE_DATA: Record<string, string> = {
   details: "Passenger name: Sarah Mitchell\nReturn date: 4 Oct 2026",
   booking_number: "YE-1024",
   name: "Sarah Mitchell", email: "sarah@example.com", phone: "+61 412 000 111",
-  pickup: "Melbourne Airport (MEL)", dropoff: "Crown Towers, Southbank", date: "Fri 3 Oct, 7:30 am",
+  pickup: "City Airport, Terminal 1", dropoff: "Grand Hotel, City Centre", date: "Fri 3 Oct, 7:30 am",
   fare: "$149.50", chauffeur: "James R.", vehicle: "Mercedes-Benz E-Class", number: "YE-1024",
   total: "$164.45", amount: "$164.45", due_date: "17 Oct 2026", valid_until: "10 Oct 2026",
   message: "Hi, I need a car from the airport next Friday.", subject: "Airport transfer", source: "Contact page", method: "Card (Stripe)", receipt: "RC-1042", pay_url: "https://checkout.stripe.com/pay/example", provider: "Stripe", passengers: "2", status: "Confirmed",
@@ -173,8 +173,8 @@ export type NotifSettings = Record<string, { on: boolean; templateId?: string | 
 
 /** Default staff address lists (editable in Email center). Main list gets every notification; booking list gets booking alerts only. */
 export const RECIPIENT_DEFAULTS: Record<"notify_form_emails" | "notify_booking_emails", string> = {
-  notify_form_emails: "info@yarraexecutivecars.com, info.yarracars@gmail.com, angel.yarracars@gmail.com, admin.yarracars@gmail.com",
-  notify_booking_emails: "bookings@yarraexecutivecars.com, bookings.yarracars@gmail.com",
+  notify_form_emails: "bookings@yarraexecutivecars.com",
+  notify_booking_emails: "bookings@yarraexecutivecars.com",
 };
 export const splitEmails = (v: string) => [...new Set(v.split(/[,;\s]+/).map((x) => x.trim().toLowerCase()).filter((x) => x.includes("@")))];
 
