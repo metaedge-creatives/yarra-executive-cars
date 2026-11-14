@@ -582,7 +582,7 @@ html { scroll-behavior: smooth; }
 
 .home-reservation .home-booking { border-top:3px solid var(--primary); border-radius:6px; }
 .home-reservation .home-booking #booking-workspace { padding:28px; }
-.home-reservation .home-booking #booking-workspace > div:first-of-type { display:none; }
+.home-reservation .home-booking .booking-section-heading { display:none; }
 .home-reservation .home-booking input,.home-reservation .home-booking select,.home-reservation .home-booking textarea { transition:border-color .25s,background .25s,box-shadow .25s; }
 @media(hover:hover) and (pointer:fine){
  .home-reservation .home-booking input:hover,.home-reservation .home-booking select:hover,.home-reservation .home-booking textarea:hover { box-shadow:0 3px 0 color-mix(in oklch,var(--primary) 12%,transparent); }
@@ -590,3 +590,11 @@ html { scroll-behavior: smooth; }
 }
 @media(max-width:639px){ .home-reservation .home-booking #booking-workspace { padding:20px 16px; } }
 @media(prefers-reduced-motion:reduce){ .reservation-photo img { transform:none !important; } .reservation-photo { transition:none; } }
+
+@media(hover:hover) and (pointer:fine){
+ .rear-hover:hover img:first-of-type { opacity:0 !important; }
+ .rear-hover:hover img:nth-of-type(2) { opacity:1 !important; }
+}
+.rear-hover { cursor:default; }
+.rear-hover:focus img:first-of-type { opacity:0 !important; }
+.rear-hover:focus img:nth-of-type(2) { opacity:1 !important; }
