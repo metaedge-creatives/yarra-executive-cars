@@ -4,7 +4,7 @@ export function PageTitle({ eyebrow, title, action }: { eyebrow: string; title: 
   return (
     <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
-        <p className="font-display text-[0.65rem] uppercase tracking-[0.28em] text-primary">{eyebrow}</p>
+        <p className="font-display text-sm font-medium text-primary">{eyebrow}</p>
         <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">{title}</h1>
       </div>
       {action}
@@ -17,7 +17,7 @@ export function Panel({ children, className = "" }: { children: ReactNode; class
 }
 
 export function Empty({ text }: { text: string }) {
-  return <p className="px-6 py-16 text-center text-sm text-muted-foreground/50">{text}</p>;
+  return <p className="px-6 py-12 text-center text-base text-muted-foreground">{text}</p>;
 }
 
 export const STATUS_STYLES: Record<string, string> = {
