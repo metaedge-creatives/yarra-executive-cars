@@ -1054,6 +1054,7 @@ export type Database = {
           first_name: string
           id: string
           last_name: string
+          lead_id: string | null
           notes: string | null
           phone: string | null
           source: string
@@ -1069,6 +1070,7 @@ export type Database = {
           first_name?: string
           id?: string
           last_name?: string
+          lead_id?: string | null
           notes?: string | null
           phone?: string | null
           source?: string
@@ -1084,6 +1086,7 @@ export type Database = {
           first_name?: string
           id?: string
           last_name?: string
+          lead_id?: string | null
           notes?: string | null
           phone?: string | null
           source?: string
@@ -1760,6 +1763,10 @@ export type Database = {
     }
     Functions: {
       can_edit_site: { Args: { _user_id: string }; Returns: boolean }
+      collect_booking_cash: {
+        Args: { bid: string; charge: number }
+        Returns: string
+      }
       has_module: {
         Args: { _module: string; _user_id: string }
         Returns: boolean
@@ -1772,6 +1779,14 @@ export type Database = {
         Returns: boolean
       }
       is_team_member: { Args: { _user_id: string }; Returns: boolean }
+      prepare_booking_invoice: {
+        Args: { bid: string; charge: number; payment_method_value: string }
+        Returns: string
+      }
+      settle_stripe_link: {
+        Args: { charge: number; external: string; ref: string }
+        Returns: string
+      }
       yarra_upsert_customer: {
         Args: { _email: string; _name: string; _note: string; _phone: string }
         Returns: undefined

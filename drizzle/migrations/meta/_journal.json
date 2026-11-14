@@ -50,6 +50,13 @@
       "when": 1794677070315,
       "tag": "0006_payments_cash_card_and_gateway_secrets",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794684030903,
+      "tag": "0007_lead_audience_and_booking_payment_workflows",
+      "breakpoints": true
     }
   ]
 }
