@@ -1,0 +1,10 @@
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
+import type { Company, Invoice, Payment } from "@/lib/admin-data";
+const palette = { blue: [48,111,145] as [number,number,number], ink: [43,56,63] as [number,number,number] };
+function document(title: string, company: Company | null | undefined) { const d = new jsPDF(); d.setTextColor(...palette.blue); d.setFontSize(18); d.text("YARRA EXECUTIVE CARS",15,20); d.setTextColor(...palette.ink); d.setFontSize(10); d.text(title,15,32); d.text([company?.abn ? `ABN ${company.abn}` : "",company?.email ?? "",company?.phone ?? ""].filter(Boolean),140,20); return d; }
+export async function invoicePdf(inv: Invoice, company: Company | null | undefined, paid=0) { const d=document(`${inv.kind === "quote" ? "Quote" : "Tax invoice"} ${inv.number}`,company); d.text([inv.customer_name,inv.customer_email ?? "",`Issued ${inv.issued_at}`],15,43); const items=inv.items as {description:string;qty:number;price:number}[]; autoTable(d,{startY:62,head:[["Description","Qty","Price","Amount"]],body:items.map(i=>[i.description,i.qty,i.price.toFixed(2),(i.qty*i.price).toFixed(2)]),headStyles:{fillColor:palette.blue}}); d.text(`Total AUD ${Number(inv.total).toFixed(2)} | Paid ${paid.toFixed(2)}`,15,230); if (company?.payment_terms) d.text(d.splitTextToSize(company.payment_terms,180),15,245); return d; }
+export async function receiptPdf(p:Payment,inv:Invoice|undefined,company:Company|null|undefined){const d=document(`Receipt ${p.receipt_number ?? ""}`,company);d.text([inv?.customer_name ?? "",`Amount AUD ${Number(p.amount).toFixed(2)}`,`Date ${p.paid_at}`,`Method ${p.method}`,p.reference ?? ""],15,50);return d;}
+export const pdfBase64=(d:jsPDF)=>d.output("datauristring").split(",")[1] ?? "";
+const escape=(s:string)=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] ?? c));
+export function docEmailHtml(o:{name:string;heading:string;body:string;amount?:string;company?:string|null}){return `<h1>${escape(o.company ?? "Yarra Executive Cars")}</h1><h2>${escape(o.heading)}</h2><p>Hi ${escape(o.name)},</p><p>${escape(o.body)}</p><p>${escape(o.amount ?? "")}</p>`;}
