@@ -25,7 +25,7 @@ function EmailCenter() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [tab, setTab] = useState<"sent" | "notifications" | "templates">("templates");
-  const { data: templates = [] } = useQuery({
+  const { data: templates = [], isSuccess: tplLoaded } = useQuery({
     queryKey: ["admin", "email_templates"],
     queryFn: async () => (await supabase.from("email_templates").select("*").order("created_at")).data ?? [],
   });
@@ -45,11 +45,11 @@ function EmailCenter() {
   });
   const seeded = useRef(false);
   useEffect(() => {
-    if (seeded.current || !templates.length) return;
+    if (seeded.current || !tplLoaded) return;
     seeded.current = true;
     const missing = Object.entries(BUILTINS).filter(([n]) => !templates.some((t) => t.name === n));
     if (missing.length) void supabase.from("email_templates").insert(missing.map(([name, b]) => ({ name, subject: b.subject, body: JSON.stringify(b.design()) }))).then(() => qc.invalidateQueries({ queryKey: ["admin", "email_templates"] }));
-  }, [templates, qc]);
+  }, [templates, tplLoaded, qc]);
   const [settings, setSettings] = useState<NotifSettings>({});
   const [saved, setSaved] = useState("");
   useEffect(() => { if (content) setSettings(content.settings); }, [content]);
