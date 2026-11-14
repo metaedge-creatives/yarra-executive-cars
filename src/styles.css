@@ -132,7 +132,8 @@
 
 /* Private admin styles do not alter public presentation. */
 .admin-portal { --radius: .5rem; --background:oklch(.965 .007 235); --border:oklch(.88 .016 235); --admin-chart-secondary: oklch(0.6 0.09 180); --admin-tone-blue: oklch(0.94 0.028 235); --admin-tone-teal: oklch(0.95 0.018 190); --admin-tone-amber: oklch(0.96 0.025 85); --admin-tone-rose: oklch(0.95 0.021 20); --admin-gloss:linear-gradient(145deg,color-mix(in oklch,var(--card) 96%,transparent),color-mix(in oklch,var(--secondary) 85%,transparent)); --admin-primary-gloss:linear-gradient(180deg,color-mix(in oklch,var(--primary) 76%,var(--card)),var(--primary) 62%,color-mix(in oklch,var(--primary) 90%,var(--foreground))); --admin-panel-shadow:0 8px 24px -16px color-mix(in oklch,var(--foreground) 32%,transparent),inset 0 1px 0 var(--card); --admin-button-shadow:inset 0 1px 0 color-mix(in oklch,var(--card) 45%,transparent),0 3px 7px -4px var(--primary); font-size: 16px; }
-.admin-sidebar { width:244px; top:12px; bottom:12px; left:12px; border:1px solid var(--border); border-radius:8px; background:var(--admin-gloss); box-shadow:var(--admin-panel-shadow); transition:width .3s ease, transform .3s ease; }
+.admin-sidebar { width:244px; top:12px; bottom:12px; left:12px; border:1px solid var(--border); border-radius:8px; background:linear-gradient(145deg,var(--card),var(--secondary)); box-shadow:var(--admin-panel-shadow); transition:width .3s ease, transform .3s ease; }
+.admin-portal > .site-button { position:fixed; inset:0; width:100%; height:100%; min-height:100%; max-width:none; border:0; border-radius:0; padding:0; margin:0; translate:none!important; transform:none!important; background:color-mix(in oklch,var(--foreground) 28%,transparent); box-shadow:none; }
 .admin-workspace { margin-left:264px; transition:margin-left .3s ease; }
 .admin-collapsed .admin-sidebar { width:76px; }
 .admin-collapsed .admin-workspace { margin-left:96px; }
