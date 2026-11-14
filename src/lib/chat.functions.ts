@@ -25,6 +25,7 @@ export const startChat = createServerFn({ method: "POST" })
     const { data: s, error } = await db.from("chat_sessions").insert({ ...data, status: "waiting", admin_unread: true }).select("id,token").single();
     if (error || !s) { console.error("startChat failed", error); throw new Error("Could not start chat"); }
     await db.from("chat_messages").insert({ session_id: s.id, role: "system", content: `Hi ${data.name.split(" ")[0]}, thanks for reaching out. A Yarra team member will reply here shortly.` });
+    try { const n = await import("./notify.server"); await n.sendEvent("chat_started", "admin", { name: data.name, email: data.email, phone: data.phone ?? "-", message: "", link: "/admin/chats?id=" + s.id }, s.id); } catch (e) { console.error("chat email failed", e); }
     return { id: s.id, token: s.token };
   });
 

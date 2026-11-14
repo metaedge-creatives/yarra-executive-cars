@@ -4,5 +4,10 @@ export const submitBooking = createServerFn({ method: "POST" }).inputValidator((
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: row, error } = await supabaseAdmin.from("booking_requests").insert({ name: data.name, email: data.email, phone: data.phone, details: data }).select("id").single();
   if (error || !row) throw new Error("Your request could not be saved. Please try again.");
+  try {
+    const n = await import("./notify.server");
+    const { data: b } = await supabaseAdmin.from("bookings").select("*").eq("request_id", row.id).maybeSingle();
+    if (b) { const d = n.bookingData(b as never); await n.sendEvent("booking_received", b.email, d, b.id); await n.sendEvent("booking_admin", "admin", d, b.id); }
+  } catch (e) { console.error("booking emails failed", e); }
   return { reference: row.id.slice(0, 8).toUpperCase() };
 });
