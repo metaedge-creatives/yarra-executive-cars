@@ -1,7 +1,8 @@
 # Roadmap
-- [ ] Improve the admin Bookings page and verify booking details and status controls
-- [ ] Check form submissions, including received enquiries and read/unread controls
-- [ ] Audit portal pages and key save flows; identify blocked provider-dependent operations
+- [x] Improve the admin Bookings page and verify booking details and status controls
+- [x] Check form submissions, including received enquiries and read/unread controls
+- [x] Audit 27 portal pages and verify enquiry, booking status and lead saves; fix identified silent save failures
+- [ ] Verify live card charging, email delivery and map-based fares; waiting on Stripe, Resend, Maps setup and approved rates
 - [x] Add individual booking pages showing all saved customer form selections and operational details
 - [x] Remove the performance assistant and correct collapsed sidebar icon spacing
 - [x] Improve readability and control sizes throughout private CRM; check key pages and phone layouts
