@@ -1,4 +1,8 @@
 # Roadmap
+- [ ] Automatically sync leads into Audience without overriding subscription choices
+- [ ] Generate and email unpaid cash invoices, allow cash collection, and send confirmed card receipts
+- [ ] Repair and verify the admin fare estimator using configured rates and real route measurements
+- [ ] Recheck portal sections and key saves, documenting provider-dependent checks
 - [x] Create branded invoice and quote PDFs after saves, match receipt styling and add customer document downloads; verify saved invoice, reload, downloads and five-page output
 - [x] Improve the admin Bookings page and verify booking details and status controls
 - [x] Check form submissions, including received enquiries and read/unread controls
