@@ -203,8 +203,7 @@
   transition: transform 250ms ease;
 }
 .header-nav a:hover::after, .header-nav a:focus-visible::after { transform: scaleX(1); }
-.header-logo svg { animation: logo-breathe 5s ease-in-out infinite; }
-.header-logo svg circle:nth-child(2) { transform-origin: center; animation: spin 24s linear infinite; }
+.header-logo svg { transform:none; }
 .site-button.header-reservation { position:absolute; flex-shrink:0; width:48px; max-width:none; height:48px; overflow:hidden; transition:width .55s cubic-bezier(.2,.8,.2,1), top .55s ease; top:0; }
 .reservation-label { position:absolute; left:20px; right:48px; opacity:0; visibility:hidden; white-space:nowrap; transition:opacity .15s ease,visibility 0s .15s; }
 .header-reservation .reservation-arrow { position:absolute; right:16px; width:16px; height:16px; transition:transform .55s ease; }
@@ -548,3 +547,16 @@ html { scroll-behavior: smooth; }
 @media(max-width:767px){ .glass-hero-copy { padding:0; } .glass-main-hero .glass-hero-left { padding-inline:0; } .glass-main-hero .glass-hero-planner { padding-inline:0; } #top .glass-arrive { font-size:68px; } .header-contact-bar > div { flex-wrap:nowrap; } .header-contact-bar > div > div:first-child { font-size:12px; gap:3px; } .header-contact-bar svg { width:13px; height:13px; } .header-contact-bar button { width:24px; height:28px; } }
 @media(max-width:359px){ #top .glass-arrive { font-size:60px; } }
 @media(prefers-reduced-motion:reduce){ .glass-changing-word { animation:none; } .glass-slideshow img { transition:none; } }
+.home-booking #booking-workspace { padding-block:48px; }
+.home-booking #booking-workspace > div:first-of-type { margin-bottom:24px; padding-bottom:24px; }
+.home-booking #booking-workspace > div:last-of-type { grid-template-columns:minmax(0,1fr); max-width:860px; }
+.home-booking nav[aria-label="Booking steps"] { grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.home-booking nav[aria-label="Booking steps"] button { min-height:64px; gap:8px; }
+.home-booking form { margin-top:24px; }
+.home-booking form > div:not([hidden]):not(:last-child) { animation:booking-step-in .4s ease both; margin-top:20px; }
+.home-booking form input,.home-booking form select { height:48px; margin-top:8px; }
+.home-booking form .space-y-7 > :not([hidden]) ~ :not([hidden]),.home-booking form .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top:16px; }
+.home-booking form > div:last-child { margin-top:24px; padding-top:20px; }
+@keyframes booking-step-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:639px){ .home-booking nav[aria-label="Booking steps"] { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(prefers-reduced-motion:reduce){ .home-booking form > div:not([hidden]) { animation:none; } }

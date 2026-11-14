@@ -116,7 +116,7 @@ export function Eyebrow({ children, center = false }: { children: ReactNode; n?:
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="group flex items-center gap-3" aria-label="Yarra Executive Cars home">
-      <svg viewBox="0 0 40 40" className="h-10 w-10 text-primary transition-transform duration-700 group-hover:rotate-[360deg]" fill="none" stroke="currentColor">
+      <svg viewBox="0 0 40 40" className="h-10 w-10 text-primary" fill="none" stroke="currentColor">
         <circle cx="20" cy="20" r="18.5" strokeWidth="1" />
         <circle cx="20" cy="20" r="15" strokeWidth="0.5" strokeDasharray="1 2.2" />
         <path d="M13 11l7 9 7-9M20 20v9" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
