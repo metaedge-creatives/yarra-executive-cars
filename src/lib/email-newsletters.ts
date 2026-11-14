@@ -27,7 +27,7 @@ export type Newsletter = { key: string; name: string; category: string; subject:
 export const NEWSLETTERS: Newsletter[] = [
   { key: "welcome", name: "Welcome to Yarra", category: "Welcome", subject: "Welcome to Yarra, {{first_name}}", design: () => d("Your chauffeur, whenever you need one", [
     H("Welcome aboard, {{first_name}}", "center"), T("<p style=\"text-align:center\">Thank you for joining Yarra Executive Cars. From airport runs to board meetings, we make every journey calm, punctual and comfortable.</p>"),
-    C([["Airport transfers", "Flight tracking and meet & greet at every terminal."], ["Corporate travel", "Accounts, invoicing and priority booking."], ["Special events", "Weddings, galas and race days in style."]]),
+    C([["Airport transfers", "Flight tracking and meet & greet at every terminal."], ["Corporate travel", "Accounts, invoicing and priority booking."], ["Special events", "Galas, conferences and race days in style."]]),
     B("Book your first ride"),
   ]) },
   { key: "monthly", name: "Monthly newsletter", category: "Newsletter", subject: "Yarra news - this month", design: () => d("What's new at Yarra this month", [
@@ -50,10 +50,10 @@ export const NEWSLETTERS: Newsletter[] = [
     C([["Monthly invoicing", "One tidy invoice with every trip itemised."], ["Priority booking", "Guaranteed availability for your account."]]),
     TS("Yarra has made client hospitality effortless for our firm.", "Rachel T.", "Executive Assistant, Law firm"), B("Open a corporate account", "/contact"),
   ]) },
-  { key: "wedding", name: "Wedding cars", category: "Events", subject: "Arrive beautifully on your wedding day", design: () => d("Luxury wedding cars with professional chauffeurs", [
-    H("Your day, perfectly driven", "center"), { id: "", type: "image", src: "", alt: "Wedding car" },
-    T("<p style=\"text-align:center\">Immaculate Mercedes-Benz vehicles, ribbons included, and chauffeurs who keep the day running on time.</p>"),
-    B("Request a wedding quote", "/contact"),
+  { key: "roadshow", name: "Roadshow & conference", category: "Events", subject: "Your roadshow, handled end to end", design: () => d("Multi-stop executive travel with one dedicated chauffeur", [
+    H("Every meeting, right on time", "center"), { id: "", type: "image", src: "", alt: "Executive car" },
+    T("<p style=\"text-align:center\">One chauffeur, one vehicle and a single itinerary for every stop of your day.</p>"),
+    B("Plan my roadshow", "/contact"),
   ]) },
   { key: "raceday", name: "Event / race day", category: "Events", subject: "Race day in style - book your chauffeur", design: () => d("Skip the parking and the queues", [
     H("Race day, done properly"), T("<p>Door-to-gate drop-off and pickup for you and your group. Enjoy the day - we'll handle the drive.</p>"),
