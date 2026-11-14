@@ -15,7 +15,7 @@ async function provider() {
 
 async function companyLine() {
   const { data } = await supabaseAdmin.from("company_settings").select("company_name,address").eq("id", 1).maybeSingle();
-  return [data?.company_name || "Yarra Executive Cars", data?.address || "Melbourne, Victoria"].filter(Boolean).join(" · ");
+  return [data?.company_name || "Yarra Executive Cars", data?.address || ""].filter(Boolean).join(" · ");
 }
 
 export function renderFor(c: Campaign, contact: Pick<Contact, "first_name" | "last_name" | "email" | "company" | "unsub_token">, opts: { base: string; sendId?: string; company: string }) {

@@ -197,7 +197,7 @@ export function AdminLayout() {
           </div>
         </header>
         <main key={path} className="admin-page-enter px-6 py-8 sm:px-10 sm:py-10">
-          {path.startsWith("/admin/email-center") && <nav aria-label="Email center views" className="mb-6 flex flex-wrap gap-2">{([["/admin/email-center","Delivery log"],["/admin/email-center/templates","Templates"],["/admin/email-center/settings","Sender settings"]] as const).map(([to,label])=><Link key={to} to={to} className={`admin-tab ${path===to ? "admin-tab-on" : ""}`}>{label}</Link>)}</nav>}
+          
           {path.startsWith("/admin/website") && <nav aria-label="Website editor views" className="mb-6 flex flex-wrap gap-2">{([["/admin/website","Pages"],["/admin/website/blogs","Blogs"],["/admin/website/media","Media"]] as const).map(([to,label])=><Link key={to} to={to} className={`admin-tab ${path===to ? "admin-tab-on" : ""}`}>{label}</Link>)}</nav>}
           <Outlet />
         </main>

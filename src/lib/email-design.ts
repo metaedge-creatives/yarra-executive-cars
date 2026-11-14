@@ -65,7 +65,7 @@ export const newCol = (title = "Column title"): Col => ({ src: "", title, text: 
 export function newBlock(type: BlockType): Block {
   const id = uid();
   switch (type) {
-    case "header": return { id, type, title: "YARRA", subtitle: "Executive Corporate Cars" };
+    case "header": return { id, type, title: "YARRA", subtitle: "Executive Cars" };
     case "heading": return { id, type, text: "Your heading", align: "left" };
     case "text": return { id, type, html: "<p>Write your message here.</p>" };
     case "button": return { id, type, label: "Book your chauffeur", url: `${SITE}/booking`, align: "center" };
