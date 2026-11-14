@@ -702,3 +702,4 @@ html { scroll-behavior: smooth; }
 .admin-pop-item { display: flex; align-items: center; gap: 12px; padding: 11px 16px; font-size: 15px; font-weight: 500; color: color-mix(in oklch, var(--foreground) 80%, transparent); transition: background .2s, color .2s; }
 .admin-pop-item:hover { background: color-mix(in oklch, var(--primary) 8%, transparent); color: var(--primary); }
 .is-rail .admin-profile-pop { right: auto; width: 200px; }
+.admin-pop-item.is-danger { color: var(--destructive); }

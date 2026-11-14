@@ -163,7 +163,7 @@ export function AdminLayout() {
             <div className="admin-glass admin-profile-pop absolute bottom-full left-0 right-0 z-50 mb-2 overflow-hidden rounded-2xl border border-primary/20 py-1.5 shadow-xl">
               <Link to="/admin/profile" onClick={() => { setMenuOpen(false); setMobile(false); }} className="admin-pop-item"><UserRound className="size-[18px]" /> Profile</Link>
               <Link to="/admin/settings" onClick={() => { setMenuOpen(false); setMobile(false); }} className="admin-pop-item"><Settings className="size-[18px]" /> Settings</Link>
-              <button onClick={signOut} className="admin-pop-item w-full text-destructive"><LogOut className="size-[18px]" /> Log out</button>
+              <button onClick={signOut} className="admin-pop-item is-danger w-full"><LogOut className="size-[18px]" /> Log out</button>
             </div>
           )}
           <button onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-label="Account menu" title={displayName} className="admin-side-me">
