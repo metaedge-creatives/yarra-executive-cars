@@ -38,13 +38,14 @@ use the editor.
 - Homepage and booking use the shared bookable classes in `data.ts`; the Fleet route uses `collection.ts` reference models with brand/body filters, keeping unconfirmed models out of booking capacity rules.
 - Intro bounds preload waiting, runs a three-second left/centre/right visual timeline without waiting for playback permission, aligns buffered audio to elapsed motion and stops it at reveal; silent fallback respects browser autoplay restrictions.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
-- Primary navigation uses one typed collection, right-aligned desktop links, a reserved-width hover/focus-expanding booking circle and an accessible Services dropdown sourced from the service catalog; CSS logo motion respects reduced motion, keeping navigation stable.
+- Primary navigation uses one typed collection, right-aligned desktop links, a reserved-width hover/focus-expanding booking circle and an accessible Services dropdown sourced from the service catalog; the logo remains stationary, including on hover, keeping navigation stable.
 - Pricing planner uses controlled transfer/hourly inputs with a journey summary, without passenger or vehicle selection or fabricated fares, distances or maps; live calculation waits for provider setup and fare rules.
 - The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
 - Journal content lives in `journal.ts` with a filtered editorial index and un-nested dynamic article routes, so every story has a readable page and unique metadata.
 - Contact enquiries use a single-step form and shared Zod validation on client and public server function; privileged insert-only code saves to an RLS-locked table with no visitor access, protecting personal details without requiring sign-in.
 - Booking wizard validates trip relationships and vehicle capacity through one shared schema, then inserts private requests server-side; review and receipt explicitly distinguish requests from confirmed reservations.
+- Homepage booking uses the compact mode of the same BookingExperience wizard, without its cover, vehicle photos or sidebar, retaining shared validation and submission to avoid diverging booking flows.
 
 - Dedicated service pages use explicit un-nested routes and a shared ServiceDetailExperience with individual service-pages.ts content and metadata, keeping each service independently crawlable without repeating page code.
 - Service-specific extended editorial sections live in service-enrichment.ts; footer Experience and FAQ destinations are dedicated public pages with searchable, categorized FAQ content, avoiding homepage-only anchors.
