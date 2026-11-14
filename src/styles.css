@@ -171,8 +171,8 @@
 .admin-portal .admin-sidebar nav > div > p { font-size:14px; }
 .admin-portal .admin-sidebar-brand .admin-nav-label { white-space:normal; }
 .admin-portal .admin-sidebar-footer .site-button { font-size:16px; }
-.admin-portal .admin-input { display:block; width:100%; min-width:0; min-height:44px; padding:10px 12px; border:1px solid var(--input); border-radius:6px; background:var(--card); color:var(--foreground); font-size:16px; }
-.admin-portal .admin-input-wrap { display:flex; align-items:center; gap:10px; border:1px solid var(--input); background:var(--card); padding:10px 12px; border-radius:6px; }
+:where(.admin-portal) .admin-input { display:block; width:100%; min-width:0; min-height:44px; padding:10px 12px; border:1px solid var(--input); border-radius:6px; background:var(--card); color:var(--foreground); font-size:16px; }
+:where(.admin-portal) .admin-input-wrap { display:flex; align-items:center; gap:10px; border:1px solid var(--input); background:var(--card); padding:10px 12px; border-radius:6px; }
 .admin-portal .admin-input-bare { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--foreground); font-size:16px; }
 .admin-portal input:focus-visible,.admin-portal select:focus-visible,.admin-portal textarea:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
 .admin-portal .btn-gold,.admin-portal .btn-outline-light { display:inline-flex; gap:8px; align-items:center; justify-content:center; min-height:40px; padding:8px 16px; border-radius:6px; font-size:14px; letter-spacing:0; }
