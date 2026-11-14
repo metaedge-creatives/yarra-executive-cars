@@ -77,7 +77,7 @@ function InvoiceView() {
         {inv.kind === "quote" && <Button variant="ghost" onClick={toInvoice} className="btn-gold"><Repeat className="size-4" /> Convert to invoice</Button>}
         {inv.kind === "invoice" && inv.status !== "paid" && inv.status !== "void" && <>
           <Button variant="ghost" onClick={() => setPaying(true)} className="btn-outline-light"><Wallet className="size-4" /> Record payment</Button>
-          <Button variant="ghost" onClick={async () => { await markPaid(inv, allPayments); refresh(); toast.success("Marked as paid"); }} className="btn-gold"><CheckCircle2 className="size-4" /> Mark as paid</Button>
+          <Button variant="ghost" onClick={() => setPaying(true)} className="btn-gold"><CheckCircle2 className="size-4" /> Mark as paid</Button>
         </>}
         {inv.status !== "void" && <Button variant="ghost" title="Void" onClick={async () => { if ((await appConfirm("Void this document?"))) { await supabase.from("invoices").update({ status: "void" }).eq("id", inv.id); refresh(); } }} className="btn-outline-light"><Ban className="size-4" /></Button>}
         <Button variant="ghost" title="Delete" onClick={del} className="btn-outline-light !text-destructive"><Trash2 className="size-4" /></Button>

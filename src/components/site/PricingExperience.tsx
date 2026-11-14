@@ -6,6 +6,8 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { RiverMotion } from "./RiverMotion";
 import { cn } from "@/lib/utils";
+import { useServerFn } from "@tanstack/react-start";
+import { estimateFare } from "@/lib/fare.functions";
 import journeyImage from "@/assets/silver-southbank-grounded.jpg";
 
 export function PricingExperience() {
@@ -16,7 +18,11 @@ export function PricingExperience() {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [preview, setPreview] = useState(false);
-  const clearPreview = () => setPreview(false);
+  const estimate=useServerFn(estimateFare);
+  const [busy,setBusy]=useState(false);const [error,setError]=useState("");
+  const [estimateResult,setEstimateResult]=useState<{fare:number;distanceKm:number;minutes:number}|null>(null);
+  const clearPreview = () => {setPreview(false);setEstimateResult(null);setError("");};
+  async function calculate(){setPreview(true);setEstimateResult(null);setError("");setBusy(true);try{setEstimateResult(await estimate({data:{pickup,destination,vehicle:"Executive Sedan",isReturn:false,...(mode==="Hourly"?{hours}:{})}}));}catch(e){setError(e instanceof Error?e.message:"Fare could not be calculated.");}finally{setBusy(false);}}
   const inputClass = "mt-3 h-12 w-full min-w-0 bg-transparent text-lg text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-primary";
   return <main id="top" className="font-sans text-foreground"><Header />
     <section className="relative mt-24 min-h-[410px] overflow-hidden bg-espresso">
@@ -32,7 +38,7 @@ export function PricingExperience() {
       <div className="grid lg:grid-cols-[1.25fr_1fr]">
         <div className="min-w-0 py-8 lg:pr-12">
           <div role="group" aria-label="Journey type" className="grid grid-cols-2 gap-3">{(["Transfer", "Hourly"] as const).map(m => <Button key={m} type="button" variant="outline" aria-pressed={mode === m} className={cn("h-auto min-h-24 min-w-0 items-start justify-between gap-2 whitespace-normal rounded-md p-3 text-left text-base hover:bg-secondary hover:text-foreground", mode === m ? "border-primary bg-secondary text-primary" : "text-muted-foreground")} onClick={() => { setMode(m); clearPreview(); }}><span className="flex flex-col gap-2">{m === "Transfer" ? "Point to point" : "By the hour"}<span className="font-normal">{m === "Transfer" ? "One destination" : "Your own itinerary"}</span></span>{m === "Transfer" ? <ArrowUpRight className="h-5 w-5" /> : <Clock3 className="h-5 w-5" />}</Button>)}</div>
-          <form className="mt-8" onSubmit={e => { e.preventDefault(); setPreview(true); document.getElementById("journey-preview")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }}>
+          <form className="mt-8" onSubmit={e => { e.preventDefault(); void calculate(); document.getElementById("journey-preview")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); }}>
             <div className="relative pl-9">
               <div aria-hidden className="absolute bottom-9 left-[9px] top-7 border-l border-dashed border-primary/40" />
               <label className="relative block border-b border-border pb-4 text-base text-primary"><MapPin className="absolute -left-9 top-1 h-5 w-5" />Starting point<input required minLength={3} maxLength={250} value={pickup} onChange={e => { setPickup(e.target.value); clearPreview(); }} placeholder="Airport, hotel or street address" className={inputClass} /></label>
@@ -40,8 +46,8 @@ export function PricingExperience() {
               {mode === "Transfer" && <Button type="button" variant="outline" size="icon" title="Swap pick-up and destination" aria-label="Swap pick-up and destination" className="absolute right-0 top-[88px] h-10 w-10 rounded-full bg-background" onClick={() => { setPickup(destination); setDestination(pickup); clearPreview(); }}><ArrowDownUp /></Button>}
             </div>
             <div className="mt-7 grid gap-6 sm:grid-cols-2"><label className="border-b border-border pb-2 text-base text-muted-foreground"><span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-primary" />Travel date · optional</span><input type="date" value={date} onChange={e => { setDate(e.target.value); clearPreview(); }} className={inputClass} /></label><label className="border-b border-border pb-2 text-base text-muted-foreground"><span className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-primary" />Pick-up time · optional</span><input type="time" value={time} onChange={e => { setTime(e.target.value); clearPreview(); }} className={inputClass} /></label></div>
-            <Button type="submit" className="mt-8 h-14 w-full justify-between rounded-md px-5 text-base">Preview my journey<ArrowRight /></Button>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">Online estimates are coming soon. Our team can provide a tailored quote today.</p>
+            <Button type="submit" disabled={busy} className="mt-8 h-14 w-full justify-between rounded-md px-5 text-base">{busy?"Calculating...":"Calculate my fare"}<ArrowRight /></Button>
+            {error&&<p role="alert" className="mt-4 text-base leading-relaxed text-destructive">{error}</p>}
           </form>
         </div>
         <div id="journey-preview" aria-live="polite" className="relative min-w-0 overflow-hidden border-t border-border bg-secondary/50 px-6 py-9 lg:border-l lg:border-t-0 lg:px-9">
@@ -49,7 +55,7 @@ export function PricingExperience() {
           <div className="relative"><div className="flex items-center justify-between gap-4"><p className="text-base font-medium text-primary">{preview ? "Your journey preview" : "The journey ahead"}</p>{preview ? <Check className="h-5 w-5 text-primary" /> : <Route className="h-5 w-5 text-primary" />}</div>
             <h3 className="mt-6 text-3xl font-medium">{mode === "Transfer" ? "From here. To there." : "A day at your pace."}</h3>
             <div className="mt-8 border-l-2 border-primary pl-5"><p className="text-base text-muted-foreground">Pick-up</p><p className="mt-2 break-words text-xl font-medium">{preview ? pickup : "Your starting point"}</p><ArrowRight className="my-5 h-5 w-5 text-primary" /><p className="text-base text-muted-foreground">{mode === "Transfer" ? "Destination" : "Chauffeur hire"}</p><p className="mt-2 break-words text-xl font-medium">{preview ? (mode === "Transfer" ? destination : `${hours} hours, as directed`) : (mode === "Transfer" ? "Your next destination" : "An itinerary of your own")}</p>{preview && (date || time) && <p className="mt-5 text-base text-muted-foreground">{[date, time].filter(Boolean).join(" · ")}</p>}</div>
-            <div className="mt-8 grid grid-cols-2 gap-5 border-y border-border py-5"><div><p className="text-base text-muted-foreground">Distance</p><p className="mt-2 text-lg font-medium">Not calculated</p></div><div><p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-2 text-lg font-medium text-primary">Tailored quote</p></div></div>
+            <div className="mt-8 grid grid-cols-2 gap-5 border-y border-border py-5"><div><p className="text-base text-muted-foreground">{mode==="Hourly"?"Duration":"Distance"}</p><p className="mt-2 text-lg font-medium">{estimateResult?(mode==="Hourly"?`${hours} hours`:`${estimateResult.distanceKm.toFixed(1)} km`):"Not calculated"}</p></div><div><p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-2 text-lg font-medium text-primary">{estimateResult?`AUD $${estimateResult.fare.toFixed(2)}`:"Tailored quote"}</p>{estimateResult&&<p className="mt-2 text-sm text-muted-foreground">Excluding GST</p>}</div></div>
             <Button asChild variant={preview ? "default" : "outline"} className="mt-7 h-12 w-full justify-between px-4 text-base"><Link to="/contact">Request a personal quote<ArrowUpRight /></Link></Button>
           </div>
         </div>
