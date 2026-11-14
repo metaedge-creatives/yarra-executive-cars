@@ -38,12 +38,12 @@ export const NEWSLETTERS: Newsletter[] = [
   ]) },
   { key: "offer", name: "Special offer", category: "Promotions", subject: "{{first_name}}, 15% off your next ride", design: () => d("A thank-you offer just for you", [
     H("A little thank-you", "center"), T("<p style=\"text-align:center\">Enjoy 15% off your next booking with Yarra Executive Cars.</p>"),
-    CP("15% off your next ride", "GOLD15", "Valid on all bookings made before the end of the month."), B("Claim my discount"),
+    CP("15% off your next ride", "YARRA15", "Valid on all bookings made before the end of the month."), B("Claim my discount"),
   ]) },
   { key: "airport", name: "Airport transfer promo", category: "Promotions", subject: "Stress-free airport transfers from $95", design: () => d("Flight tracking, meet & greet, free waiting time", [
     H("Land relaxed. We'll be waiting."), T("<p>Our chauffeurs track your flight and meet you at arrivals with a name board - no queues, no surge pricing.</p>"),
     L(["Flight tracking on every booking", "Complimentary waiting time", "Fixed, upfront fares (Excl. GST)", "Bottled water and phone chargers"]),
-    BB("Book airport transfer", "Call 1300 YARRA"),
+    BB("Book airport transfer", "Call +00 000 000 000"),
   ]) },
   { key: "corporate", name: "Corporate accounts", category: "Business", subject: "A chauffeur service built for your business", design: () => d("Monthly invoicing, priority booking, dedicated support", [
     H("Executive travel, simplified"), T("<p>Give your team and clients a dependable chauffeur service with one monthly invoice.</p>"),
@@ -81,7 +81,7 @@ export const NEWSLETTERS: Newsletter[] = [
   ]) },
   { key: "hours", name: "Holiday hours / notice", category: "Announcements", subject: "Holiday booking notice", design: () => d("Important booking information", [
     H("Holiday booking notice"), T("<p>We're operating 24/7 through the holidays. To guarantee your preferred vehicle, please book at least 48 hours ahead.</p>"),
-    { id: "", type: "details", rows: [{ label: "Office hours", value: "8am - 6pm" }, { label: "Bookings", value: "24/7 online & phone" }, { label: "Phone", value: "1300 YARRA" }] }, B("Book ahead"),
+    { id: "", type: "details", rows: [{ label: "Office hours", value: "8am - 6pm" }, { label: "Bookings", value: "24/7 online & phone" }, { label: "Phone", value: "+00 000 000 000" }] }, B("Book ahead"),
   ]) },
   { key: "blog", name: "Blog digest", category: "Newsletter", subject: "Travel tips from the Yarra journal", design: () => d("Our latest articles", [
     H("From the Yarra journal"), IT("How to beat airport stress", "<p>Five tips from our chauffeurs for a smoother trip.</p>", "Read article"),
