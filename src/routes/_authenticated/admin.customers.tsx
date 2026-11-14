@@ -42,7 +42,7 @@ function Customers() {
       </div>
       <div className="mb-6 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <Panel className="p-6"><p className="admin-label">Top customers by value</p>
-          {top.length ? <div className="mt-4 h-64"><ResponsiveContainer><BarChart data={top}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="#e7dcc3" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis axisLine={false} tickLine={false} /><Tooltip formatter={(v) => money(Number(v))} /><Bar dataKey="value" fill="#b8862b" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div> : <Empty text="Appears once bookings arrive." />}
+          {top.length ? <div className="mt-4 h-64"><ResponsiveContainer><BarChart data={top}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="var(--primary)" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis axisLine={false} tickLine={false} /><Tooltip formatter={(v) => money(Number(v))} /><Bar dataKey="value" fill="var(--primary)" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div> : <Empty text="Appears once bookings arrive." />}
         </Panel>
         <Panel className="p-6"><p className="admin-label">Customer mix</p>
           <div className="mt-4 h-64"><ResponsiveContainer><PieChart><Pie data={mix} dataKey="value" nameKey="label" innerRadius={55} outerRadius={90} paddingAngle={4}>{mix.map((m, i) => <Cell key={m.label} fill={CHART_COLORS[i] ?? "var(--primary)"} />)}</Pie><Tooltip /></PieChart></ResponsiveContainer></div>

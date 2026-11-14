@@ -53,7 +53,7 @@ export function AssignPanel({ booking, drivers, vehicles, bookings, onSaved }: {
             const car = vehicles.find((v) => v.default_chauffeur_id === d.id);
             return (
               <Button variant="ghost" key={d.id} type="button" onClick={() => pickDriver(d)} className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-all duration-500 ${sel ? "border-primary bg-primary/10" : "border-primary/15 hover:border-primary/50"}`}>
-                {d.photo_url ? <img src={d.photo_url} alt="" className="size-10 rounded-full object-cover" /> : <span className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground font-display text-foreground">{d.name.charAt(0)}</span>}
+                {d.photo_url ? <img src={d.photo_url} alt="" className="size-10 rounded-full object-cover" /> : <span className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground font-display">{d.name.charAt(0)}</span>}
                 <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-2 text-sm text-foreground"><span className={`size-2 rounded-full ${STATUS_DOT[d.status] ?? "bg-primary"}`} />{d.name}</p>
                   <p className="truncate text-xs text-muted-foreground/55">{cap(d.status)}{car ? ` · drives ${car.model}` : ""}</p>
