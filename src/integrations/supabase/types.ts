@@ -1742,6 +1742,10 @@ export type Database = {
         Returns: boolean
       }
       is_team_member: { Args: { _user_id: string }; Returns: boolean }
+      yarra_upsert_customer: {
+        Args: { _email: string; _name: string; _note: string; _phone: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin"
