@@ -23,7 +23,7 @@ export const startChat = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const db = await admin();
     const { data: s, error } = await db.from("chat_sessions").insert({ ...data, status: "waiting", admin_unread: true }).select("id,token").single();
-    if (error || !s) throw new Error("Could not start chat");
+    if (error || !s) { console.error("startChat failed", error); throw new Error("Could not start chat"); }
     await db.from("chat_messages").insert({ session_id: s.id, role: "system", content: `Hi ${data.name.split(" ")[0]}, thanks for reaching out. A Yarra team member will reply here shortly.` });
     return { id: s.id, token: s.token };
   });
