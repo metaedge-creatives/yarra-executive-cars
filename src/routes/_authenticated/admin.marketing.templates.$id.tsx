@@ -27,8 +27,8 @@ function TemplateEditor() {
 
   async function save() {
     const { error } = await supabase.from("mkt_templates").update({ ...f, design: design as never, updated_at: new Date().toISOString() }).eq("id", id);
-    if (error) return void toast.error(error.message);
-    qc.invalidateQueries({ queryKey: ["admin"] }); toast.success("Template saved");
+    if (error) { toast.error(error.message); return false; }
+    qc.invalidateQueries({ queryKey: ["admin"] }); toast.success("Template saved"); return true;
   }
 
   return (
@@ -36,8 +36,8 @@ function TemplateEditor() {
       <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div><Link to="/admin/marketing/templates" className="inline-flex items-center gap-1 text-sm text-muted-foreground/60 hover:text-primary"><ArrowLeft className="size-4" /> Templates</Link><h1 className="mt-2 font-display text-3xl text-foreground">{f.name || "Template"}</h1></div>
         <div className="flex flex-wrap gap-2">
-          <button onClick={async () => { if (!(await appConfirm("Delete this template?"))) return; await supabase.from("mkt_templates").delete().eq("id", id); qc.invalidateQueries({ queryKey: ["admin"] }); navigate({ to: "/admin/marketing/templates" }); }} className="btn-outline-light text-destructive"><Trash2 className="size-4" /></button>
-          <button onClick={async () => { await save(); const cid = await createCampaign({ name: f.name, subject: f.subject, design }); navigate({ to: "/admin/marketing/campaigns/$id", params: { id: cid } }); }} className="btn-outline-light"><Send className="size-4" /> Use in campaign</button>
+          <button onClick={async () => { if (!(await appConfirm("Delete this template?"))) return; const { error } = await supabase.from("mkt_templates").delete().eq("id", id); if (error) { toast.error("The template could not be deleted."); return; } qc.invalidateQueries({ queryKey: ["admin"] }); navigate({ to: "/admin/marketing/templates" }); }} className="btn-outline-light text-destructive"><Trash2 className="size-4" /></button>
+          <button onClick={async () => { if (!(await save())) return; const cid = await createCampaign({ name: f.name, subject: f.subject, design }); navigate({ to: "/admin/marketing/campaigns/$id", params: { id: cid } }); }} className="btn-outline-light"><Send className="size-4" /> Use in campaign</button>
           <button onClick={save} className="btn-gold"><Save className="size-4" /> Save template</button>
         </div>
       </div>
