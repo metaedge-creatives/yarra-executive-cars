@@ -684,3 +684,6 @@ html { scroll-behavior: smooth; }
   .is-rail .admin-side-head { flex-direction: row; }
   .admin-main, .admin-main.is-rail { margin-left: 0; }
 }
+.admin-portal .admin-input-bare:focus, .admin-portal .admin-input-bare:focus-visible { outline: none; box-shadow: none; }
+:where(.admin-portal) select.admin-input { min-height: 48px; border-radius: 999px; padding: 0 16px; border-color: color-mix(in oklch, var(--primary) 16%, var(--border)); font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+:where(.admin-portal) select.admin-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 14%, transparent); }
