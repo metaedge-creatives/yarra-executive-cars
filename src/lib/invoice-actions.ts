@@ -1,6 +1,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { Company, Invoice, Payment } from "@/lib/admin-data";
-import { invoicePdf, receiptPdf, pdfBase64, docEmailHtml } from "@/lib/pdf";
+import { invoicePdf, receiptPdf, pdfBase64, docEmailHtml, prepareInvoicePdf } from "@/lib/pdf";
+import { deliverFile } from "@/lib/file-download";
 
 export type Item = { description: string; qty: number; price: number };
 export const money2 = (n: number | string | null | undefined) => "$" + Number(n ?? 0).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -24,7 +25,7 @@ export function nextNumber(prefix: string, existing: { number: string | null }[]
 }
 
 export async function downloadInvoice(inv: Invoice, company: Company | null | undefined, paid: number) {
-  (await invoicePdf(inv, company, paid)).save(`${inv.number}.pdf`);
+  await deliverFile(await prepareInvoicePdf(inv, company, paid), `${inv.number}.pdf`);
 }
 
 type Sender = (a: { data: { to: string; subject: string; html: string; filename: string; pdfBase64: string } }) => Promise<{ ok: boolean; error?: string }>;
