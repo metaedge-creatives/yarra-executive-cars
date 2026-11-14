@@ -35,12 +35,12 @@ function Templates() {
     <div>
       <PageTitle eyebrow="Email marketing" title="Templates" action={<button onClick={() => customise("New template", "", blank())} className="btn-gold"><Plus className="size-4" /> Create template</button>} />
       <div className="mb-5 flex gap-2">
-        <button onClick={() => setTab("gallery")} className={`rounded-full px-4 py-2 text-sm ${tab === "gallery" ? "bg-gold-gradient text-onyx" : "text-champagne/70 hover:bg-gold/10"}`}>Goldwing templates ({NEWSLETTERS.length})</button>
-        <button onClick={() => setTab("mine")} className={`rounded-full px-4 py-2 text-sm ${tab === "mine" ? "bg-gold-gradient text-onyx" : "text-champagne/70 hover:bg-gold/10"}`}>My templates ({mine.length})</button>
+        <button onClick={() => setTab("gallery")} className={`rounded-full px-4 py-2 text-sm ${tab === "gallery" ? "bg-primary text-primary-foreground text-foreground" : "text-muted-foreground/70 hover:bg-primary/10"}`}>Yarra templates ({NEWSLETTERS.length})</button>
+        <button onClick={() => setTab("mine")} className={`rounded-full px-4 py-2 text-sm ${tab === "mine" ? "bg-primary text-primary-foreground text-foreground" : "text-muted-foreground/70 hover:bg-primary/10"}`}>My templates ({mine.length})</button>
       </div>
       {tab === "gallery" ? (
         <>
-          <div className="mb-5 flex flex-wrap gap-1.5">{NEWSLETTER_CATEGORIES.map((c) => <button key={c} onClick={() => setCat(c)} className={`rounded-full border px-3 py-1 text-xs ${cat === c ? "border-gold bg-gold/15 text-onyx" : "border-gold/20 text-champagne/60"}`}>{c}</button>)}</div>
+          <div className="mb-5 flex flex-wrap gap-1.5">{NEWSLETTER_CATEGORIES.map((c) => <button key={c} onClick={() => setCat(c)} className={`rounded-full border px-3 py-1 text-xs ${cat === c ? "border-primary bg-primary/15 text-foreground" : "border-primary/20 text-muted-foreground/60"}`}>{c}</button>)}</div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
             {list.map((n) => (
               <div key={n.key}>
@@ -53,7 +53,7 @@ function Templates() {
             ))}
           </div>
         </>
-      ) : mine.length === 0 ? <Panel><Empty text="No saved templates yet. Customise a Goldwing template or create your own." /></Panel> : (
+      ) : mine.length === 0 ? <Panel><Empty text="No saved templates yet. Customise a Yarra template or create your own." /></Panel> : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {mine.map((t) => (
             <div key={t.id}>

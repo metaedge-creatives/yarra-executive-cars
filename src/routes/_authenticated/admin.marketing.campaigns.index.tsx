@@ -41,35 +41,35 @@ function Campaigns() {
     <div>
       <PageTitle eyebrow="Email marketing" title="Campaigns" action={<button onClick={create} className="btn-gold"><Plus className="size-4" /> Create campaign</button>} />
       <Panel className="overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-gold/10 p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3 border-b border-primary/10 p-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-1">
-            {TABS.map((t) => <button key={t} onClick={() => setTab(t)} className={`rounded-full px-3.5 py-1.5 text-xs capitalize transition-all duration-500 ${tab === t ? "bg-gold-gradient text-onyx" : "text-champagne/60 hover:bg-gold/10"}`}>{t} <span className="opacity-60">({t === "all" ? camps.length : camps.filter((c) => c.status === t).length})</span></button>)}
+            {TABS.map((t) => <button key={t} onClick={() => setTab(t)} className={`rounded-full px-3.5 py-1.5 text-xs capitalize transition-all duration-500 ${tab === t ? "bg-primary text-primary-foreground text-foreground" : "text-muted-foreground/60 hover:bg-primary/10"}`}>{t} <span className="opacity-60">({t === "all" ? camps.length : camps.filter((c) => c.status === t).length})</span></button>)}
           </div>
           <div className="flex gap-2">
             {sel.size > 0 && <button onClick={() => del([...sel])} className="btn-outline-light text-destructive"><Trash2 className="size-4" /> Delete {sel.size}</button>}
-            <label className="relative"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-champagne/40" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search campaigns" className="admin-input !pl-9" /></label>
+            <label className="relative"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/40" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search campaigns" className="admin-input !pl-9" /></label>
           </div>
         </div>
         {rows.length === 0 ? <Empty text="No campaigns here yet." /> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="text-left text-[0.65rem] uppercase tracking-[0.16em] text-champagne/50">
-                <th className="w-10 px-4 py-3"><input type="checkbox" checked={sel.size === rows.length} onChange={(e) => setSel(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())} className="accent-[#c9a227]" /></th>
+              <thead><tr className="text-left text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground/50">
+                <th className="w-10 px-4 py-3"><input type="checkbox" checked={sel.size === rows.length} onChange={(e) => setSel(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())} className="accent-[#306F91]" /></th>
                 <th className="px-3 py-3">Campaign</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">Recipients</th><th className="px-3 py-3 text-right">Opens</th><th className="px-3 py-3 text-right">Clicks</th><th className="px-3 py-3">Date</th><th className="px-3 py-3" />
               </tr></thead>
               <tbody>
                 {rows.map((c) => {
                   const s = campaignStats(sends.filter((x) => x.campaign_id === c.id));
                   return (
-                    <tr key={c.id} className="border-t border-gold/10 hover:bg-gold/5">
-                      <td className="px-4 py-3"><input type="checkbox" checked={sel.has(c.id)} onChange={(e) => { const n = new Set(sel); if (e.target.checked) n.add(c.id); else n.delete(c.id); setSel(n); }} className="accent-[#c9a227]" /></td>
-                      <td className="px-3 py-3"><Link to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="text-ivory hover:text-gold">{c.name}</Link><p className="max-w-xs truncate text-xs text-champagne/50">{c.subject || "No subject yet"}</p></td>
+                    <tr key={c.id} className="border-t border-primary/10 hover:bg-primary/5">
+                      <td className="px-4 py-3"><input type="checkbox" checked={sel.has(c.id)} onChange={(e) => { const n = new Set(sel); if (e.target.checked) n.add(c.id); else n.delete(c.id); setSel(n); }} className="accent-[#306F91]" /></td>
+                      <td className="px-3 py-3"><Link to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="text-card hover:text-primary">{c.name}</Link><p className="max-w-xs truncate text-xs text-muted-foreground/50">{c.subject || "No subject yet"}</p></td>
                       <td className="px-3 py-3"><span className={`rounded-full border px-2.5 py-0.5 text-[0.65rem] capitalize ${STATUS_BADGE[c.status] ?? ""}`}>{c.status}</span></td>
-                      <td className="px-3 py-3 text-right text-champagne/80">{s.sent || c.total_recipients || "—"}</td>
-                      <td className="px-3 py-3 text-right text-champagne/80">{s.sent ? `${pct(s.opened, s.sent)}%` : "—"}</td>
-                      <td className="px-3 py-3 text-right text-champagne/80">{s.sent ? `${pct(s.clicked, s.sent)}%` : "—"}</td>
-                      <td className="px-3 py-3 text-xs text-champagne/60">{c.sent_at ? `Sent ${format(new Date(c.sent_at), "d MMM yyyy")}` : c.scheduled_at && c.status === "scheduled" ? `Scheduled ${format(new Date(c.scheduled_at), "d MMM, h:mm a")}` : `Edited ${format(new Date(c.updated_at), "d MMM")}`}</td>
-                      <td className="px-3 py-3"><div className="flex justify-end gap-2"><button title="Duplicate" onClick={() => duplicate(c.id)} className="text-champagne/50 hover:text-gold"><Copy className="size-4" /></button><button title="Delete" onClick={() => del([c.id])} className="text-destructive/60 hover:text-destructive"><Trash2 className="size-4" /></button></div></td>
+                      <td className="px-3 py-3 text-right text-muted-foreground/80">{s.sent || c.total_recipients || "-"}</td>
+                      <td className="px-3 py-3 text-right text-muted-foreground/80">{s.sent ? `${pct(s.opened, s.sent)}%` : "-"}</td>
+                      <td className="px-3 py-3 text-right text-muted-foreground/80">{s.sent ? `${pct(s.clicked, s.sent)}%` : "-"}</td>
+                      <td className="px-3 py-3 text-xs text-muted-foreground/60">{c.sent_at ? `Sent ${format(new Date(c.sent_at), "d MMM yyyy")}` : c.scheduled_at && c.status === "scheduled" ? `Scheduled ${format(new Date(c.scheduled_at), "d MMM, h:mm a")}` : `Edited ${format(new Date(c.updated_at), "d MMM")}`}</td>
+                      <td className="px-3 py-3"><div className="flex justify-end gap-2"><button title="Duplicate" onClick={() => duplicate(c.id)} className="text-muted-foreground/50 hover:text-primary"><Copy className="size-4" /></button><button title="Delete" onClick={() => del([c.id])} className="text-destructive/60 hover:text-destructive"><Trash2 className="size-4" /></button></div></td>
                     </tr>
                   );
                 })}

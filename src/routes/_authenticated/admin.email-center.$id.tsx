@@ -29,7 +29,7 @@ function Editor() {
     if (tpl) { setName(tpl.name); setSubject(tpl.subject); setDesign(parseDesign(tpl.body)); }
   }, [tpl]);
 
-  if (!design) return <p className="py-20 text-center text-sm text-champagne/50">Loading…</p>;
+  if (!design) return <p className="py-20 text-center text-sm text-muted-foreground/50">Loading…</p>;
 
   async function save() {
     if (!name.trim()) return void appAlert("Please give the template a name.");
@@ -39,7 +39,7 @@ function Editor() {
   }
   async function resetDefault() {
     const b = BUILTINS[name];
-    if (!(await appConfirm(b ? "Restore the original Goldwing design for this template?" : "Reset to a blank Goldwing design?"))) return;
+    if (!(await appConfirm(b ? "Restore the original Yarra design for this template?" : "Reset to a blank Yarra design?"))) return;
     if (b) { setSubject(b.subject); setDesign(b.design()); }
     else setDesign({ v: 2, preheader: "", style: DEFAULT_STYLE, blocks: [newBlock("header"), newBlock("heading"), newBlock("text"), newBlock("footer")] });
   }
@@ -54,11 +54,11 @@ function Editor() {
     <div>
       <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <h1 className="font-display text-3xl text-ivory">{name || "Template"}</h1>
-          <p className="mt-1 text-sm text-champagne/60">Drag elements into the email, click any part to edit it, and check the preview.</p>
+          <h1 className="font-display text-3xl text-card">{name || "Template"}</h1>
+          <p className="mt-1 text-sm text-muted-foreground/60">Drag elements into the email, click any part to edit it, and check the preview.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          {saved && <span className="inline-flex items-center gap-1.5 text-sm text-gold"><CheckCircle2 className="size-4" />Saved</span>}
+          {saved && <span className="inline-flex items-center gap-1.5 text-sm text-primary"><CheckCircle2 className="size-4" />Saved</span>}
           <Link to="/admin/email-center" className="btn-outline-light"><ArrowLeft className="size-4" /> Back</Link>
           <button onClick={resetDefault} className="btn-outline-light"><RotateCcw className="size-4" /> Default design</button>
           <button onClick={save} className="btn-gold"><Save className="size-4" /> Save template</button>
@@ -76,7 +76,7 @@ function Editor() {
             <button onClick={() => appAlert("Test emails will work once your email domain is connected.")} className="btn-outline-light shrink-0"><Send className="size-4" /> Send test</button>
           </div>
         </div>
-        <p className="text-xs text-champagne/50 md:col-span-3">Placeholders: {"{{name}} {{email}} {{phone}} {{pickup}} {{dropoff}} {{date}} {{fare}} {{chauffeur}} {{vehicle}} {{number}} {{total}} {{amount}} {{due_date}}"}</p>
+        <p className="text-xs text-muted-foreground/50 md:col-span-3">Placeholders: {"{{name}} {{email}} {{phone}} {{pickup}} {{dropoff}} {{date}} {{fare}} {{chauffeur}} {{vehicle}} {{number}} {{total}} {{amount}} {{due_date}}"}</p>
       </Panel>
 
       <EmailDesigner design={design} setDesign={setDesign} sample={SAMPLE_DATA} subject={subject} />

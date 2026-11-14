@@ -6,7 +6,7 @@ import { NOTIFICATION_EVENTS, fill, parseDesign, renderBlocks, resolveRecipients
 import { BUILTINS } from "./email-builtins";
 import { bookingDetailTags } from "./booking-tags";
 
-const aud = (n: unknown) => (n === null || n === undefined || n === "" ? "—" : "$" + Number(n).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const aud = (n: unknown) => (n === null || n === undefined || n === "" ? "-" : "$" + Number(n).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
 
 export async function logEmail(event: string, to: string, subject: string, error?: string, ref?: string) {
   await supabaseAdmin.from("email_log").insert({ event, to_email: to, subject: subject.slice(0, 300), status: error ? "failed" : "sent", error: error?.slice(0, 500) ?? null, ref: ref ?? null });
@@ -65,9 +65,9 @@ export async function sendEvent(key: string, to: string | "admin", data: Record<
 type Booking = { id: string; name: string; email: string; phone: string | null; pickup: string | null; dropoff: string | null; pickup_date: string | null; pickup_time: string | null; vehicle: string | null; passengers: string | null; fare: number | null; status?: string; details?: unknown };
 export const bookingData = (b: Booking): Record<string, string> => ({
   ...bookingDetailTags(b.details),
-  booking_number: "GW-" + b.id.replace(/-/g, "").slice(0, 8).toUpperCase(), name: b.name, email: b.email, phone: b.phone ?? "—", pickup: b.pickup ?? "—", dropoff: b.dropoff ?? "—",
-  date: [b.pickup_date, b.pickup_time].filter(Boolean).join(" ") || "—", vehicle: b.vehicle ?? "—", passengers: b.passengers ?? "—",
-  fare: b.fare ? `${aud(b.fare)} (Excl. GST)` : "To be confirmed", chauffeur: "Your Goldwing chauffeur", status: b.status ?? "",
+  booking_number: "YE-" + b.id.replace(/-/g, "").slice(0, 8).toUpperCase(), name: b.name, email: b.email, phone: b.phone ?? "-", pickup: b.pickup ?? "-", dropoff: b.dropoff ?? "-",
+  date: [b.pickup_date, b.pickup_time].filter(Boolean).join(" ") || "-", vehicle: b.vehicle ?? "-", passengers: b.passengers ?? "-",
+  fare: b.fare ? `${aud(b.fare)} (Excl. GST)` : "To be confirmed", chauffeur: "Your Yarra chauffeur", status: b.status ?? "",
 });
 
 /** Emails for a payment (receipt to customer, alert to admin). */
@@ -75,7 +75,7 @@ export async function paymentEmails(paymentId: string) {
   const { data: p } = await supabaseAdmin.from("payments").select("*").eq("id", paymentId).maybeSingle();
   if (!p) return;
   const { data: inv } = p.invoice_id ? await supabaseAdmin.from("invoices").select("number,customer_name,customer_email").eq("id", p.invoice_id).maybeSingle() : { data: null };
-  const d = { name: inv?.customer_name ?? "Customer", amount: aud(p.amount), number: inv?.number ?? "—", method: p.method, receipt: p.receipt_number ?? "—" };
+  const d = { name: inv?.customer_name ?? "Customer", amount: aud(p.amount), number: inv?.number ?? "-", method: p.method, receipt: p.receipt_number ?? "-" };
   if (inv?.customer_email) await sendEvent("payment_receipt", inv.customer_email, d, p.id);
   await sendEvent("payment_admin", "admin", d, p.id);
 }

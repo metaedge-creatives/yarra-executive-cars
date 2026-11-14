@@ -32,18 +32,18 @@ export type BlockType = Block["type"];
 
 export type EmailDesign = { v: 2; preheader: string; style: EmailStyle; blocks: Block[] };
 
-const SANS = "'Manrope', Helvetica, Arial, sans-serif";
+const SANS = "'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
 const DISPLAY = "'Outfit', Helvetica, Arial, sans-serif";
-const LOGO_PATH = "/__l5e/assets-v1/382c7648-32ef-4792-8032-66f8cf9bba33/goldwing-email-icon.png";
+const LOGO_PATH = "/__l5e/assets-v1/382c7648-32ef-4792-8032-66f8cf9bba33/yarra-email-icon.png";
 // Image only: served by the main server (static hosting cannot serve it).
-export const LOGO_URL = "https://goldwing-executive-cars.metaedgecreatives.com" + LOGO_PATH;
+export const LOGO_URL = "https://yarra-executive-cars.metaedgecreatives.com" + LOGO_PATH;
 export const DEFAULT_STYLE: EmailStyle = {
-  pageBg: "#F5F0E6", contentBg: "#FFFFFF", brand: "#C9A227", brandDark: "#1F1B14",
+  pageBg: "#EEF4F7", contentBg: "#FFFFFF", brand: "#306F91", brandDark: "#1E4A63",
   heading: "#1A1A1A", text: "#4A4A4A", font: SANS, headingFont: DISPLAY, radius: 18,
 };
 
 export const FONTS = [
-  { label: "Manrope (website)", value: "'Manrope', Helvetica, Arial, sans-serif" },
+  { label: "Plus Jakarta Sans (website)", value: "'Plus Jakarta Sans', Helvetica, Arial, sans-serif" },
   { label: "Outfit (website headings)", value: "'Outfit', Helvetica, Arial, sans-serif" },
   { label: "Elegant serif", value: "Georgia, 'Times New Roman', serif" },
   { label: "Clean sans", value: "Helvetica, Arial, sans-serif" },
@@ -59,13 +59,13 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   testimonial: "Testimonial", card: "Vehicle / product card", buttons: "Two buttons", html: "Custom HTML",
 };
 
-const SITE = "https://goldwingexecutivecars.com.au";
+const SITE = "https://yarraexecutivecars.com";
 export const newCol = (title = "Column title"): Col => ({ src: "", title, text: "A short description goes here.", label: "Learn more", url: `${SITE}/booking` });
 
 export function newBlock(type: BlockType): Block {
   const id = uid();
   switch (type) {
-    case "header": return { id, type, title: "GOLDWING", subtitle: "Executive Corporate Cars" };
+    case "header": return { id, type, title: "YARRA", subtitle: "Executive Corporate Cars" };
     case "heading": return { id, type, text: "Your heading", align: "left" };
     case "text": return { id, type, html: "<p>Write your message here.</p>" };
     case "button": return { id, type, label: "Book your chauffeur", url: `${SITE}/booking`, align: "center" };
@@ -75,7 +75,7 @@ export function newBlock(type: BlockType): Block {
     case "note": return { id, type, text: "Please note: write the important message here." };
     case "divider": return { id, type };
     case "spacer": return { id, type, size: 24 };
-    case "footer": return { id, type, text: "Goldwing Executive Cars · Melbourne, Victoria\n+61 1300 GOLDWING (465 394) · +61 412 312 219\ninfo@goldwingexecutivecars.com.au" };
+    case "footer": return { id, type, text: "Yarra Executive Cars · Melbourne, Victoria\n+61 1300 YARRA (465 394) · +61 412 312 219\ninfo@yarraexecutivecars.com" };
     case "columns": return { id, type, cols: [newCol("Airport transfers"), newCol("Corporate travel")] };
     case "imageText": return { id, type, src: "", title: "A better way to travel", html: "<p>Describe your service or news here.</p>", label: "Find out more", url: `${SITE}/services`, side: "left" };
     case "social": return { id, type, links: [{ name: "Facebook", url: "https://facebook.com" }, { name: "Instagram", url: "https://instagram.com" }, { name: "LinkedIn", url: "https://linkedin.com" }] };
@@ -104,21 +104,21 @@ export function renderBlocks(d: EmailDesign, data: Record<string, string> = {}, 
   const f = (t: string) => fill(t, data);
   const L = (u: string) => esc(opts.link ? opts.link(f(u)) : f(u));
   const cell = (inner: string, pad = "8px 40px") => `<tr><td style="padding:${pad}">${inner}</td></tr>`;
-  const btn = (label: string, url: string, ghost = false) => `<a href="${L(url)}" style="display:inline-block;${ghost ? `border:2px solid ${s.brand};color:${s.heading};` : `background:${s.brand};background-image:linear-gradient(135deg,#f3dc8a,${s.brand});color:${s.brandDark};`}text-decoration:none;font-family:${s.headingFont};font-weight:600;padding:13px 28px;border-radius:999px;font-size:12px;letter-spacing:2px;text-transform:uppercase">${esc(f(label))}</a>`;
-  const img = (src: string, r = s.radius - 4) => src ? `<img src="${esc(f(src))}" alt="" style="display:block;width:100%;height:auto;border-radius:${Math.max(0, r)}px" />` : `<div style="background:#efe6d0;height:140px;border-radius:${Math.max(0, r)}px"></div>`;
+  const btn = (label: string, url: string, ghost = false) => `<a href="${L(url)}" style="display:inline-block;${ghost ? `border:2px solid ${s.brand};color:${s.heading};` : `background:${s.brand};background-image:linear-gradient(135deg,#9CC3D8,${s.brand});color:${s.brandDark};`}text-decoration:none;font-family:${s.headingFont};font-weight:600;padding:13px 28px;border-radius:999px;font-size:12px;letter-spacing:2px;text-transform:uppercase">${esc(f(label))}</a>`;
+  const img = (src: string, r = s.radius - 4) => src ? `<img src="${esc(f(src))}" alt="" style="display:block;width:100%;height:auto;border-radius:${Math.max(0, r)}px" />` : `<div style="background:#E3EDF2;height:140px;border-radius:${Math.max(0, r)}px"></div>`;
   const out = d.blocks.map((b) => {
     switch (b.type) {
-      case "header": return `<tr><td style="background-color:${s.brandDark};background-image:linear-gradient(135deg,${s.brandDark} 0%,#2e2819 60%,#3d3322 100%);padding:30px 40px;border-radius:${s.radius}px ${s.radius}px 0 0;border-bottom:3px solid ${s.brand}"><table cellpadding="0" cellspacing="0"><tr><td style="padding-right:16px;vertical-align:middle"><img src="${LOGO_URL}" width="44" alt="Goldwing" style="display:block;height:auto;border:0" /></td><td style="vertical-align:middle"><div style="font-family:${s.headingFont};font-size:24px;letter-spacing:5px;color:${s.brand};font-weight:600;line-height:1">${esc(f(b.title))}</div><div style="font-family:${s.headingFont};font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:#e8dcc0;margin-top:7px">${esc(f(b.subtitle))}</div></td></tr></table></td></tr>`;
+      case "header": return `<tr><td style="background-color:${s.brandDark};background-image:linear-gradient(135deg,${s.brandDark} 0%,#2A5F7D 60%,#306F91 100%);padding:30px 40px;border-radius:${s.radius}px ${s.radius}px 0 0;border-bottom:3px solid ${s.brand}"><table cellpadding="0" cellspacing="0"><tr><td style="padding-right:16px;vertical-align:middle"><img src="${LOGO_URL}" width="44" alt="Yarra" style="display:block;height:auto;border:0" /></td><td style="vertical-align:middle"><div style="font-family:${s.headingFont};font-size:24px;letter-spacing:5px;color:${s.brand};font-weight:600;line-height:1">${esc(f(b.title))}</div><div style="font-family:${s.headingFont};font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:#D6E4EC;margin-top:7px">${esc(f(b.subtitle))}</div></td></tr></table></td></tr>`;
       case "heading": return cell(`<h1 style="margin:22px 0 0;font-family:${s.headingFont};font-weight:600;font-size:28px;line-height:1.25;letter-spacing:-0.3px;color:${s.heading};text-align:${b.align}">${esc(f(b.text))}</h1><div style="height:3px;width:48px;background:${s.brand};border-radius:3px;margin:14px ${b.align === "center" ? "auto" : "0"} 6px"></div>`);
       case "text": return cell(`<div style="font-size:15px;line-height:1.7;color:${s.text}">${f(b.html)}</div>`);
       case "button": return cell(`<div style="text-align:${b.align};padding:10px 0">${btn(b.label, b.url)}</div>`);
       case "image": return b.src ? cell(`<img src="${esc(f(b.src))}" alt="${esc(b.alt)}" style="display:block;width:100%;height:auto;border-radius:${Math.max(0, s.radius - 4)}px" />`) : "";
-      case "details": return cell(`<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #eadfc6;border-radius:${s.radius}px;border-collapse:separate;overflow:hidden;background:#fbf7ee">${b.rows.map((r, i) => `<tr><td style="padding:12px 18px;font-size:13px;color:#8a7a55;text-transform:uppercase;letter-spacing:1px;width:38%;${i ? "border-top:1px solid #eadfc6;" : ""}">${esc(f(r.label))}</td><td style="padding:12px 18px;font-size:15px;color:${s.heading};font-weight:bold;${i ? "border-top:1px solid #eadfc6;" : ""}">${esc(f(r.value))}</td></tr>`).join("")}</table>`);
+      case "details": return cell(`<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #D6E4EC;border-radius:${s.radius}px;border-collapse:separate;overflow:hidden;background:#F3F8FA">${b.rows.map((r, i) => `<tr><td style="padding:12px 18px;font-size:13px;color:#5E7A8A;text-transform:uppercase;letter-spacing:1px;width:38%;${i ? "border-top:1px solid #D6E4EC;" : ""}">${esc(f(r.label))}</td><td style="padding:12px 18px;font-size:15px;color:${s.heading};font-weight:bold;${i ? "border-top:1px solid #D6E4EC;" : ""}">${esc(f(r.value))}</td></tr>`).join("")}</table>`);
       case "list": return cell(`<table cellpadding="0" cellspacing="0">${b.items.map((it) => `<tr><td style="padding:4px 10px 4px 0;color:${s.brand};font-size:16px;vertical-align:top">✦</td><td style="padding:4px 0;font-size:15px;color:${s.text};line-height:1.6">${esc(f(it))}</td></tr>`).join("")}</table>`);
-      case "note": return cell(`<div style="border-left:4px solid ${s.brand};background:#fbf3dc;padding:14px 18px;border-radius:8px;font-size:14px;color:${s.heading};line-height:1.6">${esc(f(b.text))}</div>`);
-      case "divider": return cell(`<hr style="border:none;border-top:1px solid #eadfc6;margin:12px 0" />`);
+      case "note": return cell(`<div style="border-left:4px solid ${s.brand};background:#EAF2F6;padding:14px 18px;border-radius:8px;font-size:14px;color:${s.heading};line-height:1.6">${esc(f(b.text))}</div>`);
+      case "divider": return cell(`<hr style="border:none;border-top:1px solid #D6E4EC;margin:12px 0" />`);
       case "spacer": return `<tr><td style="height:${b.size}px;line-height:${b.size}px">&nbsp;</td></tr>`;
-      case "footer": return `<tr><td style="padding:26px 40px;background:#fbf7ee;font-size:12px;line-height:1.8;color:#8a7a55;text-align:center;border-top:3px solid ${s.brand};border-radius:0 0 ${s.radius}px ${s.radius}px">${esc(f(b.text)).replace(/\n/g, "<br/>")}</td></tr>`;
+      case "footer": return `<tr><td style="padding:26px 40px;background:#F3F8FA;font-size:12px;line-height:1.8;color:#5E7A8A;text-align:center;border-top:3px solid ${s.brand};border-radius:0 0 ${s.radius}px ${s.radius}px">${esc(f(b.text)).replace(/\n/g, "<br/>")}</td></tr>`;
       case "columns": {
         const w = Math.floor(100 / b.cols.length);
         return cell(`<table width="100%" cellpadding="0" cellspacing="0"><tr>${b.cols.map((c) => `<td width="${w}%" style="vertical-align:top;padding:6px">${img(c.src)}<div style="font-family:${s.headingFont};font-weight:600;font-size:17px;color:${s.heading};margin:12px 0 6px">${esc(f(c.title))}</div><div style="font-size:14px;line-height:1.6;color:${s.text}">${esc(f(c.text))}</div>${c.label ? `<div style="margin-top:10px"><a href="${L(c.url)}" style="color:${s.brand};font-weight:bold;font-size:13px;text-decoration:none">${esc(f(c.label))} →</a></div>` : ""}</td>`).join("")}</tr></table>`, "8px 34px");
@@ -130,23 +130,23 @@ export function renderBlocks(d: EmailDesign, data: Record<string, string> = {}, 
       }
       case "social": return cell(`<div style="text-align:center;padding:6px 0">${b.links.map((l) => `<a href="${L(l.url)}" style="display:inline-block;margin:4px;padding:8px 16px;border-radius:999px;background:${s.brandDark};color:${s.brand};font-size:12px;font-weight:bold;text-decoration:none;letter-spacing:1px">${esc(l.name)}</a>`).join("")}</div>`);
       case "video": return cell(`<a href="${L(b.url)}" style="display:block;text-decoration:none;position:relative">${b.thumb ? `<img src="${esc(b.thumb)}" alt="" style="display:block;width:100%;border-radius:${s.radius - 4}px" />` : `<div style="background:${s.brandDark};height:240px;border-radius:${s.radius - 4}px"></div>`}<div style="text-align:center;margin-top:-150px;height:150px"><span style="display:inline-block;width:64px;height:64px;line-height:64px;border-radius:50%;background:${s.brand};color:${s.brandDark};font-size:26px">▶</span></div></a><p style="text-align:center;font-size:13px;color:${s.text};margin:8px 0 0">${esc(f(b.caption))}</p>`);
-      case "coupon": return cell(`<div style="border:2px dashed ${s.brand};border-radius:${s.radius}px;padding:24px;text-align:center;background:#fffaf0"><div style="font-family:${s.headingFont};font-size:22px;font-weight:600;color:${s.heading}">${esc(f(b.title))}</div><div style="display:inline-block;margin:14px 0;padding:10px 26px;background:${s.brandDark};color:${s.brand};font-family:monospace;font-size:22px;letter-spacing:4px;border-radius:8px">${esc(f(b.code))}</div><div style="font-size:13px;color:${s.text}">${esc(f(b.text))}</div></div>`);
-      case "testimonial": return cell(`<div style="background:#fbf7ee;border-radius:${s.radius}px;padding:26px 28px;text-align:center"><div style="font-size:38px;color:${s.brand};line-height:1">“</div><div style="font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.6;color:${s.heading}">${esc(f(b.quote))}</div><div style="margin-top:12px;font-size:13px;color:${s.brand};font-weight:bold">${esc(f(b.author))}</div><div style="font-size:12px;color:#8a7a55">${esc(f(b.role))}</div></div>`);
-      case "card": return cell(`<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #eadfc6;border-radius:${s.radius}px;border-collapse:separate;overflow:hidden"><tr><td>${img(b.src, 0)}</td></tr><tr><td style="padding:18px 22px"><div style="font-family:${s.headingFont};font-weight:600;font-size:19px;color:${s.heading}">${esc(f(b.title))}</div><div style="font-size:14px;color:${s.text};margin:6px 0 12px;line-height:1.6">${esc(f(b.text))}</div><table width="100%"><tr><td style="font-size:18px;font-weight:bold;color:${s.brand}">${esc(f(b.price))}</td><td align="right">${btn(b.label, b.url)}</td></tr></table></td></tr></table>`);
+      case "coupon": return cell(`<div style="border:2px dashed ${s.brand};border-radius:${s.radius}px;padding:24px;text-align:center;background:#F7FAFB"><div style="font-family:${s.headingFont};font-size:22px;font-weight:600;color:${s.heading}">${esc(f(b.title))}</div><div style="display:inline-block;margin:14px 0;padding:10px 26px;background:${s.brandDark};color:${s.brand};font-family:monospace;font-size:22px;letter-spacing:4px;border-radius:8px">${esc(f(b.code))}</div><div style="font-size:13px;color:${s.text}">${esc(f(b.text))}</div></div>`);
+      case "testimonial": return cell(`<div style="background:#F3F8FA;border-radius:${s.radius}px;padding:26px 28px;text-align:center"><div style="font-size:38px;color:${s.brand};line-height:1">“</div><div style="font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.6;color:${s.heading}">${esc(f(b.quote))}</div><div style="margin-top:12px;font-size:13px;color:${s.brand};font-weight:bold">${esc(f(b.author))}</div><div style="font-size:12px;color:#5E7A8A">${esc(f(b.role))}</div></div>`);
+      case "card": return cell(`<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #D6E4EC;border-radius:${s.radius}px;border-collapse:separate;overflow:hidden"><tr><td>${img(b.src, 0)}</td></tr><tr><td style="padding:18px 22px"><div style="font-family:${s.headingFont};font-weight:600;font-size:19px;color:${s.heading}">${esc(f(b.title))}</div><div style="font-size:14px;color:${s.text};margin:6px 0 12px;line-height:1.6">${esc(f(b.text))}</div><table width="100%"><tr><td style="font-size:18px;font-weight:bold;color:${s.brand}">${esc(f(b.price))}</td><td align="right">${btn(b.label, b.url)}</td></tr></table></td></tr></table>`);
       case "buttons": return cell(`<div style="text-align:center;padding:8px 0">${btn(b.a.label, b.a.url)}&nbsp;&nbsp;${btn(b.b.label, b.b.url, true)}</div>`);
       case "html": return cell(f(b.html));
     }
   }).join("");
-  return `<!doctype html><html><head><meta charset="utf-8"/><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head><body style="margin:0;background:${s.pageBg};font-family:${s.font}"><div style="display:none;max-height:0;overflow:hidden">${esc(f(d.preheader))}</div><table width="100%" cellpadding="0" cellspacing="0" style="background:${s.pageBg};padding:32px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${s.contentBg};border-radius:${s.radius}px;box-shadow:0 10px 30px rgba(60,45,10,.08)">${out}<tr><td style="height:16px"></td></tr></table>${opts.after ?? ""}</td></tr></table></body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"/><link href="https://fonts.googleapis.com/css2?family=Plus Jakarta Sans:wght@400;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head><body style="margin:0;background:${s.pageBg};font-family:${s.font}"><div style="display:none;max-height:0;overflow:hidden">${esc(f(d.preheader))}</div><table width="100%" cellpadding="0" cellspacing="0" style="background:${s.pageBg};padding:32px 12px"><tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:${s.contentBg};border-radius:${s.radius}px;box-shadow:0 10px 30px rgba(60,45,10,.08)">${out}<tr><td style="height:16px"></td></tr></table>${opts.after ?? ""}</td></tr></table></body></html>`;
 }
 
 export const SAMPLE_DATA: Record<string, string> = {
   ...Object.fromEntries(Object.keys(BOOKING_FIELD_TAGS).map((key) => [key, "Example value"])),
   details: "Passenger name: Sarah Mitchell\nReturn date: 4 Oct 2026",
-  booking_number: "GW-1024",
+  booking_number: "YE-1024",
   name: "Sarah Mitchell", email: "sarah@example.com", phone: "+61 412 000 111",
   pickup: "Melbourne Airport (MEL)", dropoff: "Crown Towers, Southbank", date: "Fri 3 Oct, 7:30 am",
-  fare: "$149.50", chauffeur: "James R.", vehicle: "Mercedes-Benz E-Class", number: "GW-1024",
+  fare: "$149.50", chauffeur: "James R.", vehicle: "Mercedes-Benz E-Class", number: "YE-1024",
   total: "$164.45", amount: "$164.45", due_date: "17 Oct 2026", valid_until: "10 Oct 2026",
   message: "Hi, I need a car from the airport next Friday.", subject: "Airport transfer", source: "Contact page", method: "Card (Stripe)", receipt: "RC-1042", pay_url: "https://checkout.stripe.com/pay/example", provider: "Stripe", passengers: "2", status: "Confirmed",
 };
@@ -173,8 +173,8 @@ export type NotifSettings = Record<string, { on: boolean; templateId?: string | 
 
 /** Default staff address lists (editable in Email center). Main list gets every notification; booking list gets booking alerts only. */
 export const RECIPIENT_DEFAULTS: Record<"notify_form_emails" | "notify_booking_emails", string> = {
-  notify_form_emails: "info@goldwingexecutivecars.com.au, info.goldwingcars@gmail.com, angel.goldwingcars@gmail.com, admin.goldwingcars@gmail.com",
-  notify_booking_emails: "bookings@goldwingexecutivecars.com.au, bookings.goldwingcars@gmail.com",
+  notify_form_emails: "info@yarraexecutivecars.com, info.yarracars@gmail.com, angel.yarracars@gmail.com, admin.yarracars@gmail.com",
+  notify_booking_emails: "bookings@yarraexecutivecars.com, bookings.yarracars@gmail.com",
 };
 export const splitEmails = (v: string) => [...new Set(v.split(/[,;\s]+/).map((x) => x.trim().toLowerCase()).filter((x) => x.includes("@")))];
 

@@ -13,9 +13,9 @@ export const Route = createFileRoute("/_authenticated/admin/marketing/")({ compo
 function Stat({ icon: I, label, value, sub }: { icon: typeof Users; label: string; value: string | number; sub?: string }) {
   return (
     <Panel className="p-5">
-      <div className="flex items-center justify-between"><p className="text-xs uppercase tracking-[0.18em] text-champagne/55">{label}</p><I className="size-4 text-gold" /></div>
-      <p className="mt-3 font-display text-3xl text-ivory">{value}</p>
-      {sub && <p className="mt-1 text-xs text-champagne/50">{sub}</p>}
+      <div className="flex items-center justify-between"><p className="text-xs uppercase tracking-[0.18em] text-muted-foreground/55">{label}</p><I className="size-4 text-primary" /></div>
+      <p className="mt-3 font-display text-3xl text-card">{value}</p>
+      {sub && <p className="mt-1 text-xs text-muted-foreground/50">{sub}</p>}
     </Panel>
   );
 }
@@ -64,8 +64,8 @@ function Overview() {
         <Panel className="p-6">
           <p className="admin-label">Emails sent, opens and clicks</p>
           {st.sent || series.some((r) => r.opens) ? (
-            <div className="mt-4 h-72"><ResponsiveContainer><AreaChart data={series}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="#e7dcc3" /><XAxis dataKey="label" axisLine={false} tickLine={false} fontSize={11} /><YAxis axisLine={false} tickLine={false} allowDecimals={false} fontSize={11} /><Tooltip /><Legend />
-              <Area dataKey="sent" name="Sent" stroke="#b8862b" fill="#b8862b" fillOpacity={0.15} strokeWidth={2} isAnimationActive={false} />
+            <div className="mt-4 h-72"><ResponsiveContainer><AreaChart data={series}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="#D6E4EC" /><XAxis dataKey="label" axisLine={false} tickLine={false} fontSize={11} /><YAxis axisLine={false} tickLine={false} allowDecimals={false} fontSize={11} /><Tooltip /><Legend />
+              <Area dataKey="sent" name="Sent" stroke="#24597A" fill="#24597A" fillOpacity={0.15} strokeWidth={2} isAnimationActive={false} />
               <Area dataKey="opens" name="Opens" stroke="#2e7d32" fill="transparent" strokeWidth={2} isAnimationActive={false} />
               <Area dataKey="clicks" name="Clicks" stroke="#1565c0" fill="transparent" strokeWidth={2} isAnimationActive={false} />
             </AreaChart></ResponsiveContainer></div>
@@ -73,7 +73,7 @@ function Overview() {
         </Panel>
         <Panel className="p-6">
           <p className="admin-label">New contacts</p>
-          <div className="mt-4 h-72"><ResponsiveContainer><BarChart data={series}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="#e7dcc3" /><XAxis dataKey="label" axisLine={false} tickLine={false} fontSize={11} /><YAxis axisLine={false} tickLine={false} allowDecimals={false} fontSize={11} /><Tooltip /><Bar dataKey="contacts" name="New contacts" fill="#c9a227" radius={[6, 6, 0, 0]} isAnimationActive={false} /></BarChart></ResponsiveContainer></div>
+          <div className="mt-4 h-72"><ResponsiveContainer><BarChart data={series}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="#D6E4EC" /><XAxis dataKey="label" axisLine={false} tickLine={false} fontSize={11} /><YAxis axisLine={false} tickLine={false} allowDecimals={false} fontSize={11} /><Tooltip /><Bar dataKey="contacts" name="New contacts" fill="#306F91" radius={[6, 6, 0, 0]} isAnimationActive={false} /></BarChart></ResponsiveContainer></div>
         </Panel>
       </div>
 
@@ -83,10 +83,10 @@ function Overview() {
           {campaigns.length === 0 ? <Empty text="No campaigns yet." /> : campaigns.slice(0, 6).map((c) => {
             const s = campaignStats(sends.filter((x) => x.campaign_id === c.id));
             return (
-              <Link key={c.id} to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="flex items-center gap-4 border-t border-gold/10 px-6 py-3 transition-colors hover:bg-gold/5">
-                <div className="min-w-0 flex-1"><p className="truncate text-sm text-ivory">{c.name}</p><p className="text-xs text-champagne/50">{c.sent_at ? format(new Date(c.sent_at), "d MMM yyyy") : c.scheduled_at ? `Scheduled ${format(new Date(c.scheduled_at), "d MMM, h:mm a")}` : "Not sent"}</p></div>
+              <Link key={c.id} to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="flex items-center gap-4 border-t border-primary/10 px-6 py-3 transition-colors hover:bg-primary/5">
+                <div className="min-w-0 flex-1"><p className="truncate text-sm text-card">{c.name}</p><p className="text-xs text-muted-foreground/50">{c.sent_at ? format(new Date(c.sent_at), "d MMM yyyy") : c.scheduled_at ? `Scheduled ${format(new Date(c.scheduled_at), "d MMM, h:mm a")}` : "Not sent"}</p></div>
                 <span className={`rounded-full border px-2.5 py-0.5 text-[0.65rem] capitalize ${STATUS_BADGE[c.status] ?? ""}`}>{c.status}</span>
-                <span className="w-20 text-right text-xs text-champagne/60">{s.sent ? `${pct(s.opened, s.sent)}% open` : "—"}</span>
+                <span className="w-20 text-right text-xs text-muted-foreground/60">{s.sent ? `${pct(s.opened, s.sent)}% open` : "-"}</span>
               </Link>
             );
           })}
@@ -94,9 +94,9 @@ function Overview() {
         <Panel className="overflow-hidden">
           <p className="admin-label px-6 pt-6">Best performing</p>
           {best.length === 0 ? <Empty text="Send a campaign to see results here." /> : best.map(({ c, s }) => (
-            <Link key={c.id} to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="block border-t border-gold/10 px-6 py-3 hover:bg-gold/5">
-              <div className="flex justify-between text-sm"><span className="truncate text-ivory">{c.name}</span><span className="text-gold">{pct(s.opened, s.sent)}% opens · {pct(s.clicked, s.sent)}% clicks</span></div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-gold/10"><div className="h-full bg-gold-gradient" style={{ width: `${pct(s.opened, s.sent)}%` }} /></div>
+            <Link key={c.id} to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="block border-t border-primary/10 px-6 py-3 hover:bg-primary/5">
+              <div className="flex justify-between text-sm"><span className="truncate text-card">{c.name}</span><span className="text-primary">{pct(s.opened, s.sent)}% opens · {pct(s.clicked, s.sent)}% clicks</span></div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-primary/10"><div className="h-full bg-primary text-primary-foreground" style={{ width: `${pct(s.opened, s.sent)}%` }} /></div>
             </Link>
           ))}
         </Panel>

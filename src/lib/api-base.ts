@@ -11,8 +11,8 @@ export function apiOrigin() {
 
 // Website addresses allowed to call the server from another domain.
 export const ALLOWED_REMOTE_ORIGINS = [
-  "https://goldwingexecutivecars.com.au",
-  "https://www.goldwingexecutivecars.com.au",
-  "http://goldwingexecutivecars.com.au",
-  "http://www.goldwingexecutivecars.com.au",
+  "https://yarraexecutivecars.com",
+  "https://www.yarraexecutivecars.com",
+  "http://yarraexecutivecars.com",
+  "http://www.yarraexecutivecars.com",
 ];

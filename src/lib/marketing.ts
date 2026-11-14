@@ -71,9 +71,9 @@ export const contactData = (c: Pick<Contact, "first_name" | "last_name" | "email
 export const pct = (a: number, b: number) => (b ? Math.round((a / b) * 1000) / 10 : 0);
 
 export const STATUS_BADGE: Record<string, string> = {
-  draft: "bg-champagne/10 text-champagne/70 border-champagne/25",
+  draft: "bg-muted/10 text-muted-foreground/70 border-champagne/25",
   scheduled: "bg-sky-100 text-sky-700 border-sky-200",
-  sending: "bg-gold/20 text-gold-bright border-gold/40",
-  sent: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  sending: "bg-primary/20 text-primary border-primary/40",
+  sent: "bg-success-50 text-success-700 border-success-200",
   failed: "bg-destructive/15 text-destructive border-destructive/40",
 };

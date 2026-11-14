@@ -9,5 +9,5 @@ export const BOOKING_FIELD_TAGS: Record<string, string> = {
 export function bookingDetailTags(details: unknown): Record<string, string> {
   const entries = details && typeof details === "object" && !Array.isArray(details) ? Object.entries(details) : [];
   const values = Object.fromEntries(entries.filter((entry): entry is [string, string] => typeof entry[1] === "string"));
-  return { ...Object.fromEntries(Object.entries(BOOKING_FIELD_TAGS).map(([tag, field]) => [tag, values[field] ?? "—"])), details: entries.filter(([, value]) => typeof value === "string").map(([label, value]) => `${label}: ${value}`).join("\n") || "—" };
+  return { ...Object.fromEntries(Object.entries(BOOKING_FIELD_TAGS).map(([tag, field]) => [tag, values[field] ?? "-"])), details: entries.filter(([, value]) => typeof value === "string").map(([label, value]) => `${label}: ${value}`).join("\n") || "-" };
 }

@@ -15,8 +15,8 @@ const SETTINGS_KEY = "email_notifications";
 function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)}
-      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-gold-gradient" : "bg-champagne/20"}`}>
-      <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all duration-500 ${on ? "left-6" : "left-1"}`} />
+      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-primary text-primary-foreground" : "bg-muted/20"}`}>
+      <span className={`absolute top-1 size-5 rounded-full bg-card shadow transition-all duration-500 ${on ? "left-6" : "left-1"}`} />
     </button>
   );
 }
@@ -79,35 +79,35 @@ function EmailCenter() {
     { icon: BellRing, value: `${onCount}/${NOTIFICATION_EVENTS.length}`, label: "Notifications on" },
   ];
   const groups = [...new Set(NOTIFICATION_EVENTS.map((e) => e.group))];
-  const input = "w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-onyx outline-none transition-colors duration-500 focus:border-gold";
+  const input = "w-full rounded-xl border border-primary/25 bg-card px-4 py-2.5 text-sm text-foreground outline-none transition-colors duration-500 focus:border-primary";
 
   return (
     <div>
       <div className="mb-8">
-        <p className="font-display text-[0.65rem] uppercase tracking-[0.28em] text-gold">Communication</p>
-        <h1 className="mt-2 font-display text-3xl text-ivory sm:text-4xl">Email center</h1>
-        <p className="mt-2 text-sm text-champagne/60">Every email the portal sends, which actions send them, and how they look.</p>
+        <p className="font-display text-[0.65rem] uppercase tracking-[0.28em] text-primary">Communication</p>
+        <h1 className="mt-2 font-display text-3xl text-card sm:text-4xl">Email center</h1>
+        <p className="mt-2 text-sm text-muted-foreground/60">Every email the portal sends, which actions send them, and how they look.</p>
       </div>
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {stats.map((s) => (
           <Panel key={s.label} className="flex items-center gap-4 p-6">
-            <span className="grid size-12 place-items-center rounded-2xl bg-gold/15 text-gold"><s.icon className="size-5" /></span>
-            <div><p className="font-display text-3xl text-ivory">{s.value}</p><p className="text-sm text-champagne/60">{s.label}</p></div>
+            <span className="grid size-12 place-items-center rounded-2xl bg-primary/15 text-primary"><s.icon className="size-5" /></span>
+            <div><p className="font-display text-3xl text-card">{s.value}</p><p className="text-sm text-muted-foreground/60">{s.label}</p></div>
           </Panel>
         ))}
       </div>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex rounded-2xl border border-gold/15 bg-gold/[0.06] p-1">
+        <div className="inline-flex rounded-2xl border border-primary/15 bg-primary/[0.06] p-1">
           {([["sent", "Sent emails", Inbox], ["notifications", "Notifications", BellRing], ["templates", "Templates", LayoutTemplate]] as const).map(([k, l, I]) => (
-            <button key={k} onClick={() => setTab(k)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm transition-all duration-500 ${tab === k ? "bg-white text-onyx shadow-sm" : "text-champagne/65 hover:text-ivory"}`}>
+            <button key={k} onClick={() => setTab(k)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm transition-all duration-500 ${tab === k ? "bg-card text-foreground shadow-sm" : "text-muted-foreground/65 hover:text-card"}`}>
               <I className="size-4" />{l}
             </button>
           ))}
         </div>
         <div className="flex items-center gap-3">
-          {saved && <span className="inline-flex items-center gap-1.5 text-sm text-gold"><CheckCircle2 className="size-4" />{saved}</span>}
+          {saved && <span className="inline-flex items-center gap-1.5 text-sm text-primary"><CheckCircle2 className="size-4" />{saved}</span>}
           {tab === "templates" && <button onClick={createTemplate} className="btn-gold"><Plus className="size-4" /> New template</button>}
         </div>
       </div>
@@ -117,14 +117,14 @@ function EmailCenter() {
         log.length === 0 ? <Panel><Empty text="No emails sent yet. Connect Resend in Settings → Email (Resend) and emails will appear here." /></Panel> : (
           <Panel className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="text-left text-xs uppercase tracking-wider text-champagne/50"><th className="px-5 py-3">When</th><th className="px-5 py-3">Email</th><th className="px-5 py-3">To</th><th className="px-5 py-3">Subject</th><th className="px-5 py-3">Status</th></tr></thead>
+              <thead><tr className="text-left text-xs uppercase tracking-wider text-muted-foreground/50"><th className="px-5 py-3">When</th><th className="px-5 py-3">Email</th><th className="px-5 py-3">To</th><th className="px-5 py-3">Subject</th><th className="px-5 py-3">Status</th></tr></thead>
               <tbody>{log.map((l) => (
-                <tr key={l.id} className="border-t border-gold/10">
-                  <td className="whitespace-nowrap px-5 py-3 text-champagne/60">{new Date(l.created_at).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" })}</td>
-                  <td className="px-5 py-3 text-champagne/75">{NOTIFICATION_EVENTS.find((e) => e.key === l.event)?.title ?? ({ document: "Invoice / quote / receipt", test: "Test email", password_reset: "Password reset code" } as Record<string, string>)[l.event] ?? l.event}</td>
-                  <td className="px-5 py-3 text-ivory">{l.to_email}</td>
-                  <td className="max-w-xs truncate px-5 py-3 text-champagne/75">{l.subject}</td>
-                  <td className="px-5 py-3">{l.status === "sent" ? <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs text-gold">Sent</span> : <span title={l.error ?? ""} className="rounded-full bg-destructive/15 px-2.5 py-0.5 text-xs text-destructive">Failed</span>}{l.status !== "sent" && l.error && <p className="mt-1 max-w-xs text-xs text-destructive/80">{l.error}</p>}</td>
+                <tr key={l.id} className="border-t border-primary/10">
+                  <td className="whitespace-nowrap px-5 py-3 text-muted-foreground/60">{new Date(l.created_at).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" })}</td>
+                  <td className="px-5 py-3 text-muted-foreground/75">{NOTIFICATION_EVENTS.find((e) => e.key === l.event)?.title ?? ({ document: "Invoice / quote / receipt", test: "Test email", password_reset: "Password reset code" } as Record<string, string>)[l.event] ?? l.event}</td>
+                  <td className="px-5 py-3 text-card">{l.to_email}</td>
+                  <td className="max-w-xs truncate px-5 py-3 text-muted-foreground/75">{l.subject}</td>
+                  <td className="px-5 py-3">{l.status === "sent" ? <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs text-primary">Sent</span> : <span title={l.error ?? ""} className="rounded-full bg-destructive/15 px-2.5 py-0.5 text-xs text-destructive">Failed</span>}{l.status !== "sent" && l.error && <p className="mt-1 max-w-xs text-xs text-destructive/80">{l.error}</p>}</td>
                 </tr>))}</tbody>
             </table>
           </Panel>
@@ -139,21 +139,21 @@ function EmailCenter() {
           </div>
           {groups.map((g) => (
             <div key={g}>
-              <p className="mb-3 font-display text-xs uppercase tracking-[0.22em] text-champagne/55">{g}</p>
-              <Panel className="divide-y divide-gold/10">
+              <p className="mb-3 font-display text-xs uppercase tracking-[0.22em] text-muted-foreground/55">{g}</p>
+              <Panel className="divide-y divide-primary/10">
                 {NOTIFICATION_EVENTS.filter((e) => e.group === g).map((e) => {
                   const st = stateOf(e.key, e.template);
                   return (
                     <div key={e.key} className="flex flex-col gap-4 p-5 lg:flex-row lg:items-center">
                       <div className="flex-1">
-                        <p className="flex flex-wrap items-center gap-2 font-display text-lg text-ivory">{e.title}
-                          <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-[0.65rem] font-sans text-gold">{e.to}</span></p>
-                        <p className="mt-1 text-sm text-champagne/60">{e.desc}</p>
+                        <p className="flex flex-wrap items-center gap-2 font-display text-lg text-card">{e.title}
+                          <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[0.65rem] font-sans text-primary">{e.to}</span></p>
+                        <p className="mt-1 text-sm text-muted-foreground/60">{e.desc}</p>
                       </div>
                       {(() => { const r = resolveRecipients(e.key, content?.lists ?? { main: [], booking: [] }, settings[e.key]?.recipients); return (
-                        <Link to="/admin/email-center/notifications/$key" params={{ key: e.key }} className="btn-outline-light whitespace-nowrap"><Users className="size-4" /> {r.admin ? `${r.list.length} recipient${r.list.length === 1 ? "" : "s"}` : `Customer${r.list.length ? ` + ${r.list.length}` : ""}`}{r.isCustom && <span className="text-[0.6rem] text-gold">custom</span>}</Link>); })()}
+                        <Link to="/admin/email-center/notifications/$key" params={{ key: e.key }} className="btn-outline-light whitespace-nowrap"><Users className="size-4" /> {r.admin ? `${r.list.length} recipient${r.list.length === 1 ? "" : "s"}` : `Customer${r.list.length ? ` + ${r.list.length}` : ""}`}{r.isCustom && <span className="text-[0.6rem] text-primary">custom</span>}</Link>); })()}
                       <select value={st.templateId ?? ""} onChange={(ev) => persist({ ...settings, [e.key]: { ...st, templateId: ev.target.value } })}
-                        className="h-11 w-full rounded-xl border border-gold/25 bg-white px-3 text-sm text-onyx outline-none lg:w-64">
+                        className="h-11 w-full rounded-xl border border-primary/25 bg-card px-3 text-sm text-foreground outline-none lg:w-64">
                         {templates.map((t) => <option key={t.id} value={t.id}>{t.name}{t.name === e.template ? " (default)" : ""}</option>)}
                       </select>
                       {st.templateId && <Link to="/admin/email-center/$id" params={{ id: st.templateId }} className="btn-outline-light"><Pencil className="size-4" /> Edit</Link>}
@@ -174,15 +174,15 @@ function EmailCenter() {
               const html = renderBlocks(parseDesign(t.body), SAMPLE_DATA);
               return (
                 <Panel key={t.id} className="overflow-hidden">
-                  <div className="relative h-44 overflow-hidden bg-[#f5f0e6]">
+                  <div className="relative h-44 overflow-hidden bg-[#EEF4F7]">
                     <iframe title={t.name} srcDoc={html} className="pointer-events-none absolute left-0 top-0 h-[700px] w-[200%] origin-top-left scale-50 border-0" tabIndex={-1} />
                   </div>
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="font-display text-lg text-ivory">{t.name}</p>
-                      {BUILTINS[t.name] && <span className="shrink-0 rounded-full bg-gold/15 px-2.5 py-0.5 text-[0.65rem] text-gold">Built-in</span>}
+                      <p className="font-display text-lg text-card">{t.name}</p>
+                      {BUILTINS[t.name] && <span className="shrink-0 rounded-full bg-primary/15 px-2.5 py-0.5 text-[0.65rem] text-primary">Built-in</span>}
                     </div>
-                    <p className="mt-1 truncate text-sm text-champagne/60">{t.subject || "No subject"}</p>
+                    <p className="mt-1 truncate text-sm text-muted-foreground/60">{t.subject || "No subject"}</p>
                     <Link to="/admin/email-center/$id" params={{ id: t.id }} className="btn-gold mt-4 w-full justify-center"><Pencil className="size-4" /> Edit</Link>
                   </div>
                 </Panel>
@@ -218,20 +218,20 @@ function RecipientList({ k, title, desc, onSaved }: { k: "notify_form_emails" | 
   }
   return (
     <Panel className="min-w-0 p-6">
-      <p className="flex items-center gap-2 font-display text-base text-ivory">{title}{msg && <span className="text-xs text-gold">{msg}</span>}</p>
-      <p className="mt-1 text-xs text-champagne/55">{desc}</p>
+      <p className="flex items-center gap-2 font-display text-base text-card">{title}{msg && <span className="text-xs text-primary">{msg}</span>}</p>
+      <p className="mt-1 text-xs text-muted-foreground/55">{desc}</p>
       <ul className="mt-4 space-y-2">
         {list.map((e, i) => (
-          <li key={e} className="flex items-center gap-2 rounded-xl border border-gold/20 bg-white px-3 py-2">
+          <li key={e} className="flex items-center gap-2 rounded-xl border border-primary/20 bg-card px-3 py-2">
             <input defaultValue={e} onBlur={(ev) => { const v = ev.target.value.trim().toLowerCase(); if (v === e) return; if (!EMAIL_RE.test(v)) { ev.target.value = e; return void appAlert("Please enter a valid email address."); } const n = [...list]; n[i] = v; void save([...new Set(n)]); }}
-              className="min-w-0 flex-1 bg-transparent text-sm text-onyx outline-none" />
-            <button type="button" onClick={() => save(list.filter((x) => x !== e))} aria-label={`Remove ${e}`} className="text-champagne/50 transition-colors duration-500 hover:text-destructive"><Trash2 className="size-4" /></button>
+              className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none" />
+            <button type="button" onClick={() => save(list.filter((x) => x !== e))} aria-label={`Remove ${e}`} className="text-muted-foreground/50 transition-colors duration-500 hover:text-destructive"><Trash2 className="size-4" /></button>
           </li>
         ))}
-        {list.length === 0 && <li className="text-xs text-champagne/50">No addresses in this list.</li>}
+        {list.length === 0 && <li className="text-xs text-muted-foreground/50">No addresses in this list.</li>}
       </ul>
       <div className="mt-3 flex gap-2">
-        <input value={add} onChange={(e) => setAdd(e.target.value)} onKeyDown={(e) => e.key === "Enter" && onAdd()} placeholder="Add another email" className="min-w-0 flex-1 rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-onyx outline-none focus:border-gold" />
+        <input value={add} onChange={(e) => setAdd(e.target.value)} onKeyDown={(e) => e.key === "Enter" && onAdd()} placeholder="Add another email" className="min-w-0 flex-1 rounded-xl border border-primary/25 bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary" />
         <button type="button" onClick={onAdd} className="btn-gold"><Plus className="size-4" /> Add</button>
       </div>
     </Panel>

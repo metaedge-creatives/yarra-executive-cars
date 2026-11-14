@@ -15,14 +15,14 @@ async function provider() {
 
 async function companyLine() {
   const { data } = await supabaseAdmin.from("company_settings").select("company_name,address").eq("id", 1).maybeSingle();
-  return [data?.company_name || "Goldwing Executive Cars", data?.address || "Melbourne, Victoria"].filter(Boolean).join(" · ");
+  return [data?.company_name || "Yarra Executive Cars", data?.address || "Melbourne, Victoria"].filter(Boolean).join(" · ");
 }
 
 export function renderFor(c: Campaign, contact: Pick<Contact, "first_name" | "last_name" | "email" | "company" | "unsub_token">, opts: { base: string; sendId?: string; company: string }) {
   const data = contactData(contact);
   const unsub = `${opts.base}/api/public/mkt/unsubscribe/${contact.unsub_token}`;
   const link = opts.sendId ? (u: string) => (/^https?:\/\//i.test(u) ? `${opts.base}/api/public/mkt/click/${opts.sendId}?u=${encodeURIComponent(u)}&s=${signUrl(opts.sendId!, u)}` : u) : undefined;
-  const after = `<p style="font-family:Arial,sans-serif;font-size:11px;color:#9a8a65;line-height:1.7;margin:16px 0 0;text-align:center">${opts.company}<br/>You are receiving this email because you are a Goldwing client or subscriber.<br/><a href="${unsub}" style="color:#9a8a65">Unsubscribe</a></p>${opts.sendId ? `<img src="${opts.base}/api/public/mkt/open/${opts.sendId}" width="1" height="1" alt="" style="display:block;border:0" />` : ""}`;
+  const after = `<p style="font-family:Arial,sans-serif;font-size:11px;color:#6B8796;line-height:1.7;margin:16px 0 0;text-align:center">${opts.company}<br/>You are receiving this email because you are a Yarra client or subscriber.<br/><a href="${unsub}" style="color:#6B8796">Unsubscribe</a></p>${opts.sendId ? `<img src="${opts.base}/api/public/mkt/open/${opts.sendId}" width="1" height="1" alt="" style="display:block;border:0" />` : ""}`;
   const html = renderBlocks({ ...campaignDesign(c), preheader: c.preheader || campaignDesign(c).preheader }, { ...data, unsubscribe_url: unsub }, { after, ...(link ? { link } : {}) });
   return { html, subject: fill(c.subject, data), unsub };
 }
@@ -34,7 +34,7 @@ export async function sendTest(campaignId: string, to: string, base: string) {
   const { html, subject } = renderFor(c, { first_name: "Test", last_name: "Recipient", email: to, company: "", unsub_token: "00000000-0000-0000-0000-000000000000" }, { base, company: await companyLine() });
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { Authorization: `Bearer ${p.resend_api_key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: `${c.from_name || p.from_name || "Goldwing"} <${p.from_email}>`, to: [to], subject: `[Test] ${subject}`, html, ...(c.reply_to ? { reply_to: c.reply_to } : {}) }),
+    body: JSON.stringify({ from: `${c.from_name || p.from_name || "Yarra"} <${p.from_email}>`, to: [to], subject: `[Test] ${subject}`, html, ...(c.reply_to ? { reply_to: c.reply_to } : {}) }),
   });
   if (!res.ok) throw new Error(`Email provider error [${res.status}]: ${await res.text()}`);
 }
@@ -64,7 +64,7 @@ export async function sendBatch(campaignId: string) {
   if (!c || c.status !== "sending") return { remaining: 0, sent: 0 };
   const p = await provider();
   const company = await companyLine();
-  const base = c.base_url || "https://goldwingexecutivecars.com.au";
+  const base = c.base_url || "https://yarraexecutivecars.com";
   const { data: rows } = await supabaseAdmin.from("mkt_sends").select("id,email,contact_id,mkt_contacts(first_name,last_name,email,company,unsub_token,status)").eq("campaign_id", c.id).eq("status", "queued").limit(50);
   const batch = (rows ?? []).filter((r) => r.mkt_contacts && r.mkt_contacts.status === "subscribed");
   const skipped = (rows ?? []).filter((r) => !batch.includes(r)).map((r) => r.id);
@@ -72,7 +72,7 @@ export async function sendBatch(campaignId: string) {
   if (batch.length) {
     const payload = batch.map((r) => {
       const { html, subject, unsub } = renderFor(c, r.mkt_contacts!, { base, sendId: r.id, company });
-      return { from: `${c.from_name || p.from_name || "Goldwing"} <${p.from_email}>`, to: [r.email], subject, html, headers: { "List-Unsubscribe": `<${unsub}>` }, ...(c.reply_to ? { reply_to: c.reply_to } : {}) };
+      return { from: `${c.from_name || p.from_name || "Yarra"} <${p.from_email}>`, to: [r.email], subject, html, headers: { "List-Unsubscribe": `<${unsub}>` }, ...(c.reply_to ? { reply_to: c.reply_to } : {}) };
     });
     const res = await fetch("https://api.resend.com/emails/batch", { method: "POST", headers: { Authorization: `Bearer ${p.resend_api_key}`, "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     const ids = batch.map((r) => r.id);
@@ -93,7 +93,7 @@ export async function runScheduled() {
   const now = new Date().toISOString();
   const { data: due } = await supabaseAdmin.from("mkt_campaigns").select("id,base_url").eq("status", "scheduled").lte("scheduled_at", now);
   for (const c of due ?? []) {
-    try { await queueCampaign(c.id, c.base_url || "https://goldwingexecutivecars.com.au"); }
+    try { await queueCampaign(c.id, c.base_url || "https://yarraexecutivecars.com"); }
     catch (e) { await supabaseAdmin.from("mkt_campaigns").update({ status: "failed", error: (e as Error).message }).eq("id", c.id); }
   }
   const { data: sending } = await supabaseAdmin.from("mkt_campaigns").select("id").eq("status", "sending");

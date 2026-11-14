@@ -41,11 +41,11 @@ function MarketingLayout() {
   return (
     <div>
       {!editing && (
-        <div className="mb-8 flex gap-1 overflow-x-auto rounded-2xl border border-gold/15 bg-white/60 p-1.5">
+        <div className="mb-8 flex gap-1 overflow-x-auto rounded-2xl border border-primary/15 bg-card/60 p-1.5">
           {MKT_TABS.map((t) => {
             const active = "exact" in t ? path === t.to : path.startsWith(t.to);
             return (
-              <Link key={t.to} to={t.to} className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-display tracking-wide transition-all duration-500 ${active ? "bg-gold-gradient text-onyx shadow-gold" : "text-champagne/70 hover:bg-gold/10 hover:text-ivory"}`}>
+              <Link key={t.to} to={t.to} className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-display tracking-wide transition-all duration-500 ${active ? "bg-primary text-primary-foreground text-foreground shadow-primary" : "text-muted-foreground/70 hover:bg-primary/10 hover:text-card"}`}>
                 <t.icon className="size-4" />{t.label}
               </Link>
             );

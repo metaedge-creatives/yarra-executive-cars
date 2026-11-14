@@ -18,8 +18,8 @@ const ELEMENTS: { type: BlockType; icon: typeof Type }[] = [
   { type: "divider", icon: Minus }, { type: "spacer", icon: MoveVertical }, { type: "html", icon: Code2 }, { type: "footer", icon: PanelBottom },
 ];
 
-export const inputCls = "w-full rounded-xl border border-gold/25 bg-white px-3 py-2.5 text-sm text-onyx outline-none transition-colors duration-500 focus:border-gold";
-export const lblCls = "mb-1.5 block text-xs font-medium text-champagne/70";
+export const inputCls = "w-full rounded-xl border border-primary/25 bg-card px-3 py-2.5 text-sm text-foreground outline-none transition-colors duration-500 focus:border-primary";
+export const lblCls = "mb-1.5 block text-xs font-medium text-muted-foreground/70";
 const input = inputCls, lbl = lblCls;
 
 export function EmailDesigner({ design, setDesign, sample, subject }: { design: EmailDesign; setDesign: (d: EmailDesign) => void; sample: Record<string, string>; subject?: string }) {
@@ -57,37 +57,37 @@ export function EmailDesigner({ design, setDesign, sample, subject }: { design: 
   return (
     <div className="grid gap-6 xl:grid-cols-[200px_minmax(0,1fr)_280px]">
       <Panel className="h-fit p-5 xl:sticky xl:top-24">
-        <p className="font-display text-xs uppercase tracking-[0.2em] text-champagne/60">Elements</p>
-        <p className="mt-1 text-xs text-champagne/50">Drag onto the email, or click to add at the end.</p>
+        <p className="font-display text-xs uppercase tracking-[0.2em] text-muted-foreground/60">Elements</p>
+        <p className="mt-1 text-xs text-muted-foreground/50">Drag onto the email, or click to add at the end.</p>
         <div className="mt-4 grid max-h-[65vh] grid-cols-2 gap-2 overflow-y-auto admin-scroll pr-1">
           {ELEMENTS.map((el) => (
             <button key={el.type} draggable onDragStart={(e) => e.dataTransfer.setData("new-block", el.type)} onClick={() => insertAt(el.type, blocks.length)}
-              className="flex cursor-grab flex-col items-center gap-1.5 rounded-2xl border border-gold/20 bg-white px-2 py-3 text-center text-[0.68rem] text-onyx/80 transition-all duration-500 hover:-translate-y-0.5 hover:border-gold hover:shadow-md">
-              <el.icon className="size-4 text-gold" />{BLOCK_LABELS[el.type]}
+              className="flex cursor-grab flex-col items-center gap-1.5 rounded-2xl border border-primary/20 bg-card px-2 py-3 text-center text-[0.68rem] text-foreground/80 transition-all duration-500 hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
+              <el.icon className="size-4 text-primary" />{BLOCK_LABELS[el.type]}
             </button>
           ))}
         </div>
       </Panel>
 
       <Panel className="overflow-hidden">
-        <div className="flex items-center justify-between gap-2 border-b border-gold/15 p-3">
-          <div className="inline-flex rounded-xl bg-gold/[0.08] p-1">
+        <div className="flex items-center justify-between gap-2 border-b border-primary/15 p-3">
+          <div className="inline-flex rounded-xl bg-primary/[0.08] p-1">
             {(["design", "preview"] as const).map((m) => (
-              <button key={m} onClick={() => setMode(m)} className={`rounded-lg px-4 py-1.5 text-sm capitalize transition-all duration-500 ${mode === m ? "bg-white text-onyx shadow-sm" : "text-champagne/60"}`}>{m}</button>
+              <button key={m} onClick={() => setMode(m)} className={`rounded-lg px-4 py-1.5 text-sm capitalize transition-all duration-500 ${mode === m ? "bg-card text-foreground shadow-sm" : "text-muted-foreground/60"}`}>{m}</button>
             ))}
           </div>
           <div className="flex gap-1">
-            <button onClick={undo} disabled={!past.length} title="Undo" className="grid size-9 place-items-center rounded-full text-champagne/60 hover:bg-gold/10 disabled:opacity-30"><Undo2 className="size-4" /></button>
-            <button onClick={redo} disabled={!future.length} title="Redo" className="grid size-9 place-items-center rounded-full text-champagne/60 hover:bg-gold/10 disabled:opacity-30"><Redo2 className="size-4" /></button>
+            <button onClick={undo} disabled={!past.length} title="Undo" className="grid size-9 place-items-center rounded-full text-muted-foreground/60 hover:bg-primary/10 disabled:opacity-30"><Undo2 className="size-4" /></button>
+            <button onClick={redo} disabled={!future.length} title="Redo" className="grid size-9 place-items-center rounded-full text-muted-foreground/60 hover:bg-primary/10 disabled:opacity-30"><Redo2 className="size-4" /></button>
             {([["desktop", Monitor], ["mobile", Smartphone]] as const).map(([d, I]) => (
-              <button key={d} onClick={() => setDevice(d)} title={d} className={`grid size-9 place-items-center rounded-full transition-all duration-500 ${device === d ? "bg-gold-gradient text-onyx" : "text-champagne/60 hover:bg-gold/10"}`}><I className="size-4" /></button>
+              <button key={d} onClick={() => setDevice(d)} title={d} className={`grid size-9 place-items-center rounded-full transition-all duration-500 ${device === d ? "bg-primary text-primary-foreground text-foreground" : "text-muted-foreground/60 hover:bg-primary/10"}`}><I className="size-4" /></button>
             ))}
           </div>
         </div>
         <div className="max-h-[80vh] overflow-y-auto p-5" style={{ background: design.style.pageBg }}>
-          {subject !== undefined && <div className="mb-3 rounded-xl border border-gold/20 bg-white px-4 py-2.5 text-sm text-onyx/60">Subject: <strong className="text-onyx">{subject.replace(/\{\{(\w+)\}\}/g, (m, k) => sample[k] ?? m)}</strong></div>}
+          {subject !== undefined && <div className="mb-3 rounded-xl border border-primary/20 bg-card px-4 py-2.5 text-sm text-foreground/60">Subject: <strong className="text-foreground">{subject.replace(/\{\{(\w+)\}\}/g, (m, k) => sample[k] ?? m)}</strong></div>}
           {mode === "preview" ? (
-            <iframe title="Preview" srcDoc={html} className={`mx-auto block h-[900px] rounded-xl border-0 bg-white transition-all duration-500 ${device === "mobile" ? "w-[375px]" : "w-full"}`} />
+            <iframe title="Preview" srcDoc={html} className={`mx-auto block h-[900px] rounded-xl border-0 bg-card transition-all duration-500 ${device === "mobile" ? "w-[375px]" : "w-full"}`} />
           ) : (
             <div className={`mx-auto transition-all duration-500 ${device === "mobile" ? "max-w-[375px]" : "max-w-[600px]"}`}>
               {blocks.map((b, i) => (
@@ -98,8 +98,8 @@ export function EmailDesigner({ design, setDesign, sample, subject }: { design: 
                     <iframe title={b.type} srcDoc={renderBlocks({ ...design, preheader: "", blocks: [b] }, sample).replace("padding:32px 12px", "padding:0").replace('<tr><td style="height:16px"></td></tr>', "")}
                       className="pointer-events-none block w-full border-0" onLoad={(e) => { const f = e.currentTarget; const h = f.contentDocument?.body.scrollHeight; if (h) f.style.height = h + "px"; }} />
                     {sel === b.id && (
-                      <div className="absolute -right-2 top-2 flex flex-col gap-1 rounded-xl border border-gold/30 bg-white p-1 shadow-lg">
-                        <span className="grid size-7 cursor-grab place-items-center text-onyx/40"><GripVertical className="size-4" /></span>
+                      <div className="absolute -right-2 top-2 flex flex-col gap-1 rounded-xl border border-primary/30 bg-card p-1 shadow-lg">
+                        <span className="grid size-7 cursor-grab place-items-center text-foreground/40"><GripVertical className="size-4" /></span>
                         <IconBtn t="Move up" on={() => move(i, -1)}><ChevronUp className="size-4" /></IconBtn>
                         <IconBtn t="Move down" on={() => move(i, 1)}><ChevronDown className="size-4" /></IconBtn>
                         <IconBtn t="Duplicate" on={() => { const n = [...blocks]; n.splice(i + 1, 0, { ...structuredClone(b), id: uid() }); setBlocks(n); }}><Copy className="size-4" /></IconBtn>
@@ -119,8 +119,8 @@ export function EmailDesigner({ design, setDesign, sample, subject }: { design: 
         {selected ? (
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <p className="font-display text-base text-ivory">{BLOCK_LABELS[selected.type]}</p>
-              <button onClick={() => setSel(null)} className="text-champagne/50 hover:text-ivory" aria-label="Close"><X className="size-4" /></button>
+              <p className="font-display text-base text-card">{BLOCK_LABELS[selected.type]}</p>
+              <button onClick={() => setSel(null)} className="text-muted-foreground/50 hover:text-card" aria-label="Close"><X className="size-4" /></button>
             </div>
             <BlockSettings b={selected} update={(p) => update(selected.id, p)} />
           </div>
@@ -133,13 +133,13 @@ export function EmailDesigner({ design, setDesign, sample, subject }: { design: 
 }
 
 function IconBtn({ t, on, children }: { t: string; on: () => void; children: React.ReactNode }) {
-  return <button type="button" title={t} aria-label={t} onClick={(e) => { e.stopPropagation(); on(); }} className="grid size-7 place-items-center rounded-lg text-onyx/70 hover:bg-gold/15">{children}</button>;
+  return <button type="button" title={t} aria-label={t} onClick={(e) => { e.stopPropagation(); on(); }} className="grid size-7 place-items-center rounded-lg text-foreground/70 hover:bg-primary/15">{children}</button>;
 }
 
 function DropZone({ active, onOver, onLeave, onDrop, tall }: { active: boolean; onOver: () => void; onLeave: () => void; onDrop: (e: React.DragEvent) => void; tall?: boolean }) {
   return (
     <div onDragOver={(e) => { e.preventDefault(); onOver(); }} onDragLeave={onLeave} onDrop={onDrop}
-      className={`rounded-lg transition-all duration-300 ${active ? "my-1 h-10 border-2 border-dashed border-gold bg-gold/10" : tall ? "h-32 border-2 border-dashed border-gold/30" : "h-2"}`} />
+      className={`rounded-lg transition-all duration-300 ${active ? "my-1 h-10 border-2 border-dashed border-primary bg-primary/10" : tall ? "h-32 border-2 border-dashed border-primary/30" : "h-2"}`} />
   );
 }
 
@@ -148,7 +148,7 @@ function Color({ label, value, onChange }: { label: string; value: string; onCha
     <label className="block">
       <span className={lbl}>{label}</span>
       <div className="flex gap-2">
-        <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="h-10 w-12 cursor-pointer rounded-lg border border-gold/25 bg-white p-1" />
+        <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="h-10 w-12 cursor-pointer rounded-lg border border-primary/25 bg-card p-1" />
         <input className={`${input} font-mono uppercase`} value={value} onChange={(e) => onChange(e.target.value)} />
       </div>
     </label>
@@ -158,8 +158,8 @@ function Color({ label, value, onChange }: { label: string; value: string; onCha
 function StylePanel({ s, set }: { s: EmailStyle; set: (p: Partial<EmailStyle>) => void }) {
   return (
     <div className="space-y-4">
-      <p className="font-display text-base text-ivory">Email style</p>
-      <p className="text-xs text-champagne/50">Click any part of the email to edit it. These settings change the whole email.</p>
+      <p className="font-display text-base text-card">Email style</p>
+      <p className="text-xs text-muted-foreground/50">Click any part of the email to edit it. These settings change the whole email.</p>
       <Color label="Page background" value={s.pageBg} onChange={(v) => set({ pageBg: v })} />
       <Color label="Content background" value={s.contentBg} onChange={(v) => set({ contentBg: v })} />
       <Color label="Brand colour (gold)" value={s.brand} onChange={(v) => set({ brand: v })} />
@@ -173,7 +173,7 @@ function StylePanel({ s, set }: { s: EmailStyle; set: (p: Partial<EmailStyle>) =
         <select className={input} value={s.font} onChange={(e) => set({ font: e.target.value })}>{FONTS.map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}</select>
       </label>
       <label className="block"><span className={lbl}>Corner roundness: {s.radius}px</span>
-        <input type="range" min={0} max={32} value={s.radius} onChange={(e) => set({ radius: Number(e.target.value) })} className="w-full accent-[#c9a227]" />
+        <input type="range" min={0} max={32} value={s.radius} onChange={(e) => set({ radius: Number(e.target.value) })} className="w-full accent-[#306F91]" />
       </label>
     </div>
   );
@@ -238,16 +238,16 @@ function BlockSettings({ b, update }: { b: Block; update: (p: Partial<Block>) =>
     );
     case "note": return <T label="Note text" value={b.text} on={(v) => update({ text: v })} area={4} />;
     case "footer": return <T label="Footer text" value={b.text} on={(v) => update({ text: v })} area={5} />;
-    case "spacer": return <label className="block"><span className={lbl}>Height: {b.size}px</span><input type="range" min={8} max={96} value={b.size} onChange={(e) => update({ size: Number(e.target.value) })} className="w-full accent-[#c9a227]" /></label>;
-    case "divider": return <p className="text-sm text-champagne/60">A thin line to separate sections.</p>;
+    case "spacer": return <label className="block"><span className={lbl}>Height: {b.size}px</span><input type="range" min={8} max={96} value={b.size} onChange={(e) => update({ size: Number(e.target.value) })} className="w-full accent-[#306F91]" /></label>;
+    case "divider": return <p className="text-sm text-muted-foreground/60">A thin line to separate sections.</p>;
     case "columns": return (
       <div className="space-y-5">
-        <div className="flex gap-2">{[2, 3].map((n) => <button key={n} onClick={() => update({ cols: n > b.cols.length ? [...b.cols, ...Array.from({ length: n - b.cols.length }, () => newCol())] : b.cols.slice(0, n) })} className={`flex-1 rounded-xl border px-3 py-2 text-sm ${b.cols.length === n ? "border-gold bg-gold/15 text-onyx" : "border-gold/25 text-champagne/70"}`}>{n} columns</button>)}</div>
+        <div className="flex gap-2">{[2, 3].map((n) => <button key={n} onClick={() => update({ cols: n > b.cols.length ? [...b.cols, ...Array.from({ length: n - b.cols.length }, () => newCol())] : b.cols.slice(0, n) })} className={`flex-1 rounded-xl border px-3 py-2 text-sm ${b.cols.length === n ? "border-primary bg-primary/15 text-foreground" : "border-primary/25 text-muted-foreground/70"}`}>{n} columns</button>)}</div>
         {b.cols.map((c, i) => {
           const set = (p: Partial<typeof c>) => update({ cols: b.cols.map((x, j) => (j === i ? { ...x, ...p } : x)) });
           return (
-            <div key={i} className="space-y-3 rounded-2xl border border-gold/15 p-3">
-              <p className="text-xs font-semibold text-gold">Column {i + 1}</p>
+            <div key={i} className="space-y-3 rounded-2xl border border-primary/15 p-3">
+              <p className="text-xs font-semibold text-primary">Column {i + 1}</p>
               <Img value={c.src} on={(v) => set({ src: v })} />
               <T label="Title" value={c.title} on={(v) => set({ title: v })} />
               <T label="Text" value={c.text} on={(v) => set({ text: v })} area={3} />

@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Panel } from "@/components/admin/ui";
 import { sendResendTest, checkResendConnection } from "@/lib/email-provider.functions";
 
-const input = "w-full rounded-xl border border-gold/25 bg-white px-4 py-2.5 text-sm text-onyx outline-none transition-colors duration-500 focus:border-gold";
+const input = "w-full rounded-xl border border-primary/25 bg-card px-4 py-2.5 text-sm text-foreground outline-none transition-colors duration-500 focus:border-primary";
 
 export function ResendSettings() {
   const qc = useQueryClient();
@@ -50,44 +50,44 @@ export function ResendSettings() {
     if (!isEmail(testTo)) return setMsg("Enter a valid email to send the test to.");
     setMsg("Sending…");
     const r = await test({ data: { to: testTo.trim() } });
-    setMsg(r.ok ? "Test email sent — check the inbox." : r.error); qc.invalidateQueries({ queryKey: ["admin", "email_log"] });
+    setMsg(r.ok ? "Test email sent - check the inbox." : r.error); qc.invalidateQueries({ queryKey: ["admin", "email_log"] });
   }
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <Panel className="space-y-4 p-6">
         <div className="flex items-center justify-between">
-          <p className="font-display text-lg text-ivory">Resend connection</p>
-          <span className={`rounded-full px-3 py-1 text-xs ${connected ? "bg-gold/20 text-gold" : "bg-champagne/10 text-champagne/60"}`}>{connected ? "Connected" : "Not connected"}</span>
+          <p className="font-display text-lg text-card">Resend connection</p>
+          <span className={`rounded-full px-3 py-1 text-xs ${connected ? "bg-primary/20 text-primary" : "bg-muted/10 text-muted-foreground/60"}`}>{connected ? "Connected" : "Not connected"}</span>
         </div>
         {status?.ok ? (
-          <div className="rounded-xl border border-gold/30 bg-gold/10 p-4 text-sm text-ivory">
-            <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="size-4 text-gold" /> Resend connected successfully</p>
-            <p className="mt-1 text-xs text-champagne/70">Sending from: {status.from}{status.domains.length ? ` · Domains: ${status.domains.join(", ")}` : ""}</p>
-            {status.from === "onboarding@resend.dev" && <p className="mt-1 text-xs text-champagne/70">Add a sender email on your verified domain below so emails reach customers.</p>}
+          <div className="rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm text-card">
+            <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="size-4 text-primary" /> Resend connected successfully</p>
+            <p className="mt-1 text-xs text-muted-foreground/70">Sending from: {status.from}{status.domains.length ? ` · Domains: ${status.domains.join(", ")}` : ""}</p>
+            {status.from === "onboarding@resend.dev" && <p className="mt-1 text-xs text-muted-foreground/70">Add a sender email on your verified domain below so emails reach customers.</p>}
           </div>
         ) : status && !checking ? <p className="rounded-xl bg-destructive/10 p-3 text-xs text-destructive">{status.error}</p> : null}
         <label className="block"><span className="admin-label">Resend API key (leave empty to use the saved secure key)</span>
           <div className="relative">
             <input type={showKey ? "text" : "password"} value={f.resend_api_key} onChange={(e) => setF({ ...f, resend_api_key: e.target.value })} placeholder="re_..." className={`${input} pr-10`} />
-            <button type="button" onClick={() => setShowKey((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-champagne/60" aria-label="Show key">{showKey ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button>
+            <button type="button" onClick={() => setShowKey((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/60" aria-label="Show key">{showKey ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</button>
           </div>
         </label>
-        <label className="block"><span className="admin-label">Sender email (verified domain in Resend)</span><input value={f.from_email} onChange={(e) => setF({ ...f, from_email: e.target.value })} placeholder="noreply@goldwingexecutivecars.com.au" className={input} /></label>
+        <label className="block"><span className="admin-label">Sender email (verified domain in Resend)</span><input value={f.from_email} onChange={(e) => setF({ ...f, from_email: e.target.value })} placeholder="noreply@yarraexecutivecars.com" className={input} /></label>
         <label className="block"><span className="admin-label">Sender name</span><input value={f.from_name} onChange={(e) => setF({ ...f, from_name: e.target.value })} className={input} /></label>
         <label className="block"><span className="admin-label">Reply-to email (optional)</span><input value={f.reply_to} onChange={(e) => setF({ ...f, reply_to: e.target.value })} placeholder="Where customer replies should go, e.g. info@..." className={input} /></label>
         <label className="block"><span className="admin-label">Password recovery email</span><input value={f.recovery_email} onChange={(e) => setF({ ...f, recovery_email: e.target.value })} placeholder="Where reset codes are sent" className={input} />
-          <span className="mt-1 block text-xs text-champagne/50">"Forgot password" 6-digit codes go here. Empty = admin login email.</span></label>
+          <span className="mt-1 block text-xs text-muted-foreground/50">"Forgot password" 6-digit codes go here. Empty = admin login email.</span></label>
         <button onClick={save} className="btn-gold"><Save className="size-4" /> Save settings</button>
       </Panel>
       <Panel className="space-y-4 p-6">
-        <p className="font-display text-lg text-ivory">Test the connection</p>
-        <p className="text-sm text-champagne/60">Save your settings first, then send a test email.</p>
+        <p className="font-display text-lg text-card">Test the connection</p>
+        <p className="text-sm text-muted-foreground/60">Save your settings first, then send a test email.</p>
         <input value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="you@example.com" className={input} />
         <button onClick={sendTest} className="btn-outline-light"><Send className="size-4" /> Send test email</button>
-        {msg && <p className="flex items-center gap-1.5 text-sm text-champagne/75"><CheckCircle2 className="size-4 text-gold" />{msg}</p>}
-        <div className="rounded-xl bg-gold/[0.06] p-4 text-xs leading-relaxed text-champagne/65">
-          <p className="mb-1 font-semibold text-ivory">How to connect Resend</p>
+        {msg && <p className="flex items-center gap-1.5 text-sm text-muted-foreground/75"><CheckCircle2 className="size-4 text-primary" />{msg}</p>}
+        <div className="rounded-xl bg-primary/[0.06] p-4 text-xs leading-relaxed text-muted-foreground/65">
+          <p className="mb-1 font-semibold text-card">How to connect Resend</p>
           1. Sign up at resend.com → Domains → add and verify your domain.<br />
           2. API Keys → Create API key (Sending access) → paste it above.<br />
           3. Use an address on that verified domain as the sender email.<br />

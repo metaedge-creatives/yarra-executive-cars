@@ -11,9 +11,9 @@ export const Route = createFileRoute("/_authenticated/admin/marketing/integratio
 
 function Toggle({ on, onChange, label, desc }: { on: boolean; onChange: (v: boolean) => void; label: string; desc: string }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-t border-gold/10 py-4 first:border-0">
-      <div><p className="text-sm text-ivory">{label}</p><p className="text-xs text-champagne/55">{desc}</p></div>
-      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-gold-gradient" : "bg-champagne/20"}`}><span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all duration-500 ${on ? "left-6" : "left-1"}`} /></button>
+    <div className="flex items-center justify-between gap-4 border-t border-primary/10 py-4 first:border-0">
+      <div><p className="text-sm text-card">{label}</p><p className="text-xs text-muted-foreground/55">{desc}</p></div>
+      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-primary text-primary-foreground" : "bg-muted/20"}`}><span className={`absolute top-1 size-5 rounded-full bg-card shadow transition-all duration-500 ${on ? "left-6" : "left-1"}`} /></button>
     </div>
   );
 }
@@ -36,11 +36,11 @@ function Integrations() {
       <div className="grid gap-6 xl:grid-cols-2">
         <div className="space-y-6">
           <Panel className="p-6">
-            <div className="mb-4 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-onyx font-display text-lg font-bold text-ivory" style={{ background: "#111" }}>R</span><div><p className="font-display text-lg text-ivory">Resend — email sending</p><p className="text-xs text-champagne/55">Sends your campaigns. Your sender email must be on a domain verified in Resend.</p></div></div>
+            <div className="mb-4 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-foreground font-display text-lg font-bold text-card" style={{ background: "#111" }}>R</span><div><p className="font-display text-lg text-card">Resend - email sending</p><p className="text-xs text-muted-foreground/55">Sends your campaigns. Your sender email must be on a domain verified in Resend.</p></div></div>
             <ResendSettings />
           </Panel>
           <Panel className="p-6">
-            <p className="font-display text-lg text-ivory">Campaign defaults</p>
+            <p className="font-display text-lg text-card">Campaign defaults</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <label><span className="admin-label">Default sender name</span><input className="admin-input" value={s.default_from_name} onChange={(e) => setS({ ...s, default_from_name: e.target.value })} /></label>
               <label><span className="admin-label">Default reply-to</span><input className="admin-input" value={s.default_reply_to} onChange={(e) => setS({ ...s, default_reply_to: e.target.value })} placeholder="bookings@…" /></label>
@@ -50,19 +50,19 @@ function Integrations() {
         </div>
         <div className="space-y-6">
           <Panel className="p-6">
-            <p className="flex items-center gap-2 font-display text-lg text-ivory"><RefreshCw className="size-4 text-gold" /> Automatic contact sync</p>
-            <p className="mb-2 text-xs text-champagne/55">New people are added to your contacts automatically. Anyone who unsubscribed stays unsubscribed.</p>
+            <p className="flex items-center gap-2 font-display text-lg text-card"><RefreshCw className="size-4 text-primary" /> Automatic contact sync</p>
+            <p className="mb-2 text-xs text-muted-foreground/55">New people are added to your contacts automatically. Anyone who unsubscribed stays unsubscribed.</p>
             <Toggle on={s.sync_bookings} onChange={flip("sync_bookings")} label="Website bookings" desc="Add everyone who makes a booking (tag: booking)." />
             <Toggle on={s.sync_leads} onChange={flip("sync_leads")} label="New leads" desc="Add new leads from the CRM (tag: lead)." />
             <Toggle on={s.sync_forms} onChange={flip("sync_forms")} label="Contact & footer forms" desc="Add people who send a website form (tag: form)." />
           </Panel>
           <Panel className="p-6">
-            <p className="flex items-center gap-2 font-display text-lg text-ivory"><Globe className="size-4 text-gold" /> Tracking & unsubscribe</p>
-            <p className="mt-2 text-sm text-champagne/70">Open and click tracking, unsubscribe links and scheduled sending run on your server-hosted website address. They don't work on static hosting such as Crazy Domains.</p>
+            <p className="flex items-center gap-2 font-display text-lg text-card"><Globe className="size-4 text-primary" /> Tracking & unsubscribe</p>
+            <p className="mt-2 text-sm text-muted-foreground/70">Open and click tracking, unsubscribe links and scheduled sending run on your server-hosted website address. They don't work on static hosting such as Crazy Domains.</p>
           </Panel>
           <div className="grid gap-4 sm:grid-cols-2">
             {[{ i: Download, t: "Mailchimp import", d: "Bring your Mailchimp audience across. For now, export a CSV from Mailchimp and import it under Audience." }, { i: Zap, t: "Zapier", d: "Connect thousands of apps." }].map((x) => (
-              <Panel key={x.t} className="p-5 opacity-80"><x.i className="size-5 text-gold" /><p className="mt-2 font-display text-ivory">{x.t}</p><p className="mt-1 text-xs text-champagne/55">{x.d}</p><span className="mt-3 inline-block rounded-full border border-gold/30 px-2.5 py-0.5 text-[0.65rem] text-gold">Coming soon</span></Panel>
+              <Panel key={x.t} className="p-5 opacity-80"><x.i className="size-5 text-primary" /><p className="mt-2 font-display text-card">{x.t}</p><p className="mt-1 text-xs text-muted-foreground/55">{x.d}</p><span className="mt-3 inline-block rounded-full border border-primary/30 px-2.5 py-0.5 text-[0.65rem] text-primary">Coming soon</span></Panel>
             ))}
           </div>
         </div>
