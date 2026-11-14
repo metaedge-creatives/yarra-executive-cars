@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Improve readability and control sizes throughout private CRM; check key pages and phone layouts
 - [x] Enlarge admin menu width and text, smooth collapse/expand motion and verify desktop/mobile navigation
 - [x] Refine dashboard into Ardena-inspired floating navigation, glossy light cards/buttons, animated live charts and desktop/mobile verification
 - [x] Enhance private dashboard with reference-inspired light Yarra navigation, data charts, notification centre and reduced-motion-safe animations; verify desktop and mobile
