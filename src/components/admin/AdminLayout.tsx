@@ -18,7 +18,6 @@ const GROUPS = [
     { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
     { to: "/admin/reports", label: "Reports", icon: BarChart3 },
     { to: "/admin/traffic", label: "Website traffic", icon: Activity },
-    { to: "/admin/performance", label: "Performance assistant", icon: Search },
   ] },
   { group: "Sales & operations", items: [
     { to: "/admin/leads", label: "Leads", icon: Contact2 },
