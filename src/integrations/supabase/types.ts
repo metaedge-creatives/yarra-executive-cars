@@ -14,6 +14,132 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_notifications: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          is_read: boolean
+          link: string | null
+          ref_id: string | null
+          title: string
+          type: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          link?: string | null
+          ref_id?: string | null
+          title: string
+          type: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          is_read?: boolean
+          link?: string | null
+          ref_id?: string | null
+          title?: string
+          type?: string
+        }
+        Relationships: []
+      }
+      ai_settings: {
+        Row: {
+          gemini_model: string
+          id: number
+          instructions: string
+          knowledge: string
+          updated_at: string
+        }
+        Insert: {
+          gemini_model?: string
+          id?: number
+          instructions?: string
+          knowledge?: string
+          updated_at?: string
+        }
+        Update: {
+          gemini_model?: string
+          id?: number
+          instructions?: string
+          knowledge?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      app_secrets: {
+        Row: {
+          key: string
+          updated_at: string
+          value: string
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: string
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      blog_posts: {
+        Row: {
+          category: string
+          content: string
+          cover_url: string | null
+          created_at: string
+          excerpt: string
+          featured: boolean
+          id: string
+          published: boolean
+          published_at: string | null
+          read_minutes: number | null
+          slug: string
+          sort_order: number
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          content?: string
+          cover_url?: string | null
+          created_at?: string
+          excerpt?: string
+          featured?: boolean
+          id?: string
+          published?: boolean
+          published_at?: string | null
+          read_minutes?: number | null
+          slug: string
+          sort_order?: number
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          content?: string
+          cover_url?: string | null
+          created_at?: string
+          excerpt?: string
+          featured?: boolean
+          id?: string
+          published?: boolean
+          published_at?: string | null
+          read_minutes?: number | null
+          slug?: string
+          sort_order?: number
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       booking_requests: {
         Row: {
           created_at: string
@@ -41,6 +167,332 @@ export type Database = {
           name?: string
           phone?: string
           status?: string
+        }
+        Relationships: []
+      }
+      bookings: {
+        Row: {
+          captcha_token: string | null
+          chauffeur_id: string | null
+          created_at: string
+          details: Json
+          distance_km: number | null
+          dropoff: string | null
+          email: string
+          fare: number | null
+          flight: string | null
+          id: string
+          journey: string | null
+          lead_id: string | null
+          luggage: string | null
+          name: string
+          notes: string | null
+          passengers: string | null
+          phone: string | null
+          pickup: string | null
+          pickup_date: string | null
+          pickup_time: string | null
+          request_id: string | null
+          service: string | null
+          status: string
+          vehicle: string | null
+          vehicle_id: string | null
+        }
+        Insert: {
+          captcha_token?: string | null
+          chauffeur_id?: string | null
+          created_at?: string
+          details?: Json
+          distance_km?: number | null
+          dropoff?: string | null
+          email: string
+          fare?: number | null
+          flight?: string | null
+          id?: string
+          journey?: string | null
+          lead_id?: string | null
+          luggage?: string | null
+          name: string
+          notes?: string | null
+          passengers?: string | null
+          phone?: string | null
+          pickup?: string | null
+          pickup_date?: string | null
+          pickup_time?: string | null
+          request_id?: string | null
+          service?: string | null
+          status?: string
+          vehicle?: string | null
+          vehicle_id?: string | null
+        }
+        Update: {
+          captcha_token?: string | null
+          chauffeur_id?: string | null
+          created_at?: string
+          details?: Json
+          distance_km?: number | null
+          dropoff?: string | null
+          email?: string
+          fare?: number | null
+          flight?: string | null
+          id?: string
+          journey?: string | null
+          lead_id?: string | null
+          luggage?: string | null
+          name?: string
+          notes?: string | null
+          passengers?: string | null
+          phone?: string | null
+          pickup?: string | null
+          pickup_date?: string | null
+          pickup_time?: string | null
+          request_id?: string | null
+          service?: string | null
+          status?: string
+          vehicle?: string | null
+          vehicle_id?: string | null
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          role: string
+          session_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          role: string
+          session_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          role?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "chat_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_sessions: {
+        Row: {
+          admin_unread: boolean
+          created_at: string
+          email: string
+          handoff_at: string | null
+          id: string
+          last_message_at: string
+          name: string
+          phone: string
+          status: string
+          token: string
+        }
+        Insert: {
+          admin_unread?: boolean
+          created_at?: string
+          email: string
+          handoff_at?: string | null
+          id?: string
+          last_message_at?: string
+          name: string
+          phone: string
+          status?: string
+          token?: string
+        }
+        Update: {
+          admin_unread?: boolean
+          created_at?: string
+          email?: string
+          handoff_at?: string | null
+          id?: string
+          last_message_at?: string
+          name?: string
+          phone?: string
+          status?: string
+          token?: string
+        }
+        Relationships: []
+      }
+      chauffeurs: {
+        Row: {
+          address: string | null
+          created_at: string
+          da_expiry: string | null
+          da_number: string | null
+          email: string | null
+          emergency_contact: string | null
+          hourly_rate: number
+          id: string
+          languages: string | null
+          licence: string | null
+          licence_expiry: string | null
+          name: string
+          notes: string | null
+          phone: string | null
+          photo_url: string | null
+          rating: number
+          status: string
+          wwcc_expiry: string | null
+        }
+        Insert: {
+          address?: string | null
+          created_at?: string
+          da_expiry?: string | null
+          da_number?: string | null
+          email?: string | null
+          emergency_contact?: string | null
+          hourly_rate?: number
+          id?: string
+          languages?: string | null
+          licence?: string | null
+          licence_expiry?: string | null
+          name: string
+          notes?: string | null
+          phone?: string | null
+          photo_url?: string | null
+          rating?: number
+          status?: string
+          wwcc_expiry?: string | null
+        }
+        Update: {
+          address?: string | null
+          created_at?: string
+          da_expiry?: string | null
+          da_number?: string | null
+          email?: string | null
+          emergency_contact?: string | null
+          hourly_rate?: number
+          id?: string
+          languages?: string | null
+          licence?: string | null
+          licence_expiry?: string | null
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          photo_url?: string | null
+          rating?: number
+          status?: string
+          wwcc_expiry?: string | null
+        }
+        Relationships: []
+      }
+      company_settings: {
+        Row: {
+          abn: string
+          address: string
+          admin_fee_percent: number
+          bank_details: string
+          company_name: string
+          date_format: string
+          default_due_days: number
+          email: string
+          gst_percent: number
+          id: number
+          invoice_footer: string
+          invoice_prefix: string
+          payment_terms: string
+          phone: string
+          prices_include_gst: boolean
+          quote_prefix: string
+          session_timeout_minutes: number
+          updated_at: string
+          website: string
+        }
+        Insert: {
+          abn?: string
+          address?: string
+          admin_fee_percent?: number
+          bank_details?: string
+          company_name?: string
+          date_format?: string
+          default_due_days?: number
+          email?: string
+          gst_percent?: number
+          id?: number
+          invoice_footer?: string
+          invoice_prefix?: string
+          payment_terms?: string
+          phone?: string
+          prices_include_gst?: boolean
+          quote_prefix?: string
+          session_timeout_minutes?: number
+          updated_at?: string
+          website?: string
+        }
+        Update: {
+          abn?: string
+          address?: string
+          admin_fee_percent?: number
+          bank_details?: string
+          company_name?: string
+          date_format?: string
+          default_due_days?: number
+          email?: string
+          gst_percent?: number
+          id?: number
+          invoice_footer?: string
+          invoice_prefix?: string
+          payment_terms?: string
+          phone?: string
+          prices_include_gst?: boolean
+          quote_prefix?: string
+          session_timeout_minutes?: number
+          updated_at?: string
+          website?: string
+        }
+        Relationships: []
+      }
+      contact_messages: {
+        Row: {
+          captcha_token: string | null
+          created_at: string
+          email: string
+          id: string
+          is_read: boolean
+          message: string
+          name: string
+          phone: string | null
+          source: string
+          subject: string | null
+          submission_id: string | null
+        }
+        Insert: {
+          captcha_token?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          is_read?: boolean
+          message: string
+          name: string
+          phone?: string | null
+          source?: string
+          subject?: string | null
+          submission_id?: string | null
+        }
+        Update: {
+          captcha_token?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          is_read?: boolean
+          message?: string
+          name?: string
+          phone?: string | null
+          source?: string
+          subject?: string | null
+          submission_id?: string | null
         }
         Relationships: []
       }
@@ -74,15 +526,1225 @@ export type Database = {
         }
         Relationships: []
       }
+      customers: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string | null
+          id: string
+          name: string
+          notes: string | null
+          phone: string | null
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          phone?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          phone?: string | null
+        }
+        Relationships: []
+      }
+      editor_access: {
+        Row: {
+          active: boolean
+          created_at: string
+          email: string
+          granted_by: string | null
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          email?: string
+          granted_by?: string | null
+          id?: string
+          name?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          email?: string
+          granted_by?: string | null
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      email_campaigns: {
+        Row: {
+          audience: string
+          body: string
+          created_at: string
+          id: string
+          name: string
+          status: string
+          subject: string
+        }
+        Insert: {
+          audience?: string
+          body?: string
+          created_at?: string
+          id?: string
+          name: string
+          status?: string
+          subject?: string
+        }
+        Update: {
+          audience?: string
+          body?: string
+          created_at?: string
+          id?: string
+          name?: string
+          status?: string
+          subject?: string
+        }
+        Relationships: []
+      }
+      email_log: {
+        Row: {
+          created_at: string
+          error: string | null
+          event: string
+          id: string
+          ref: string | null
+          status: string
+          subject: string
+          to_email: string
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          event: string
+          id?: string
+          ref?: string | null
+          status?: string
+          subject?: string
+          to_email: string
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          event?: string
+          id?: string
+          ref?: string | null
+          status?: string
+          subject?: string
+          to_email?: string
+        }
+        Relationships: []
+      }
+      email_provider_settings: {
+        Row: {
+          from_email: string
+          from_name: string
+          id: number
+          recovery_email: string
+          reply_to: string
+          updated_at: string
+        }
+        Insert: {
+          from_email?: string
+          from_name?: string
+          id?: number
+          recovery_email?: string
+          reply_to?: string
+          updated_at?: string
+        }
+        Update: {
+          from_email?: string
+          from_name?: string
+          id?: number
+          recovery_email?: string
+          reply_to?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      email_templates: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          name: string
+          subject: string
+        }
+        Insert: {
+          body?: string
+          created_at?: string
+          id?: string
+          name: string
+          subject?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          name?: string
+          subject?: string
+        }
+        Relationships: []
+      }
+      fleet_maintenance: {
+        Row: {
+          cost: number
+          created_at: string
+          done_on: string
+          id: string
+          kind: string
+          notes: string | null
+          odometer: number | null
+          vehicle_id: string
+          vendor: string | null
+        }
+        Insert: {
+          cost?: number
+          created_at?: string
+          done_on?: string
+          id?: string
+          kind?: string
+          notes?: string | null
+          odometer?: number | null
+          vehicle_id: string
+          vendor?: string | null
+        }
+        Update: {
+          cost?: number
+          created_at?: string
+          done_on?: string
+          id?: string
+          kind?: string
+          notes?: string | null
+          odometer?: number | null
+          vehicle_id?: string
+          vendor?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fleet_maintenance_vehicle_id_fkey"
+            columns: ["vehicle_id"]
+            isOneToOne: false
+            referencedRelation: "vehicles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          admin_fee_percent: number
+          booking_id: string | null
+          created_at: string
+          customer_email: string | null
+          customer_name: string
+          discount: number
+          due_at: string | null
+          gst_percent: number
+          id: string
+          issued_at: string
+          items: Json
+          kind: string
+          notes: string | null
+          number: string
+          paid_at: string | null
+          sent_at: string | null
+          status: string
+          subtotal: number
+          total: number
+        }
+        Insert: {
+          admin_fee_percent?: number
+          booking_id?: string | null
+          created_at?: string
+          customer_email?: string | null
+          customer_name: string
+          discount?: number
+          due_at?: string | null
+          gst_percent?: number
+          id?: string
+          issued_at?: string
+          items?: Json
+          kind?: string
+          notes?: string | null
+          number: string
+          paid_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subtotal?: number
+          total?: number
+        }
+        Update: {
+          admin_fee_percent?: number
+          booking_id?: string | null
+          created_at?: string
+          customer_email?: string | null
+          customer_name?: string
+          discount?: number
+          due_at?: string | null
+          gst_percent?: number
+          id?: string
+          issued_at?: string
+          items?: Json
+          kind?: string
+          notes?: string | null
+          number?: string
+          paid_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subtotal?: number
+          total?: number
+        }
+        Relationships: []
+      }
+      lead_activities: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          kind: string
+          lead_id: string
+        }
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          kind?: string
+          lead_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          lead_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_activities_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          created_at: string
+          email: string | null
+          estimated_value: number
+          id: string
+          message_id: string | null
+          name: string
+          notes: string | null
+          phone: string | null
+          service: string | null
+          source: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          estimated_value?: number
+          id?: string
+          message_id?: string | null
+          name: string
+          notes?: string | null
+          phone?: string | null
+          service?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          estimated_value?: number
+          id?: string
+          message_id?: string | null
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          service?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      media_assets: {
+        Row: {
+          alt: string
+          created_at: string
+          id: string
+          name: string
+          path: string | null
+          size: number
+          url: string
+        }
+        Insert: {
+          alt?: string
+          created_at?: string
+          id?: string
+          name?: string
+          path?: string | null
+          size?: number
+          url: string
+        }
+        Update: {
+          alt?: string
+          created_at?: string
+          id?: string
+          name?: string
+          path?: string | null
+          size?: number
+          url?: string
+        }
+        Relationships: []
+      }
+      mkt_campaigns: {
+        Row: {
+          audience: Json
+          base_url: string | null
+          created_at: string
+          design: Json | null
+          error: string | null
+          from_email: string
+          from_name: string
+          id: string
+          legacy_body: string | null
+          name: string
+          preheader: string
+          reply_to: string
+          scheduled_at: string | null
+          sent_at: string | null
+          status: string
+          subject: string
+          total_recipients: number
+          updated_at: string
+        }
+        Insert: {
+          audience?: Json
+          base_url?: string | null
+          created_at?: string
+          design?: Json | null
+          error?: string | null
+          from_email?: string
+          from_name?: string
+          id?: string
+          legacy_body?: string | null
+          name: string
+          preheader?: string
+          reply_to?: string
+          scheduled_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          total_recipients?: number
+          updated_at?: string
+        }
+        Update: {
+          audience?: Json
+          base_url?: string | null
+          created_at?: string
+          design?: Json | null
+          error?: string | null
+          from_email?: string
+          from_name?: string
+          id?: string
+          legacy_body?: string | null
+          name?: string
+          preheader?: string
+          reply_to?: string
+          scheduled_at?: string | null
+          sent_at?: string | null
+          status?: string
+          subject?: string
+          total_recipients?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mkt_clicks: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          id: string
+          send_id: string
+          url: string
+        }
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          id?: string
+          send_id: string
+          url: string
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          send_id?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_clicks_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mkt_clicks_send_id_fkey"
+            columns: ["send_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_sends"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_contacts: {
+        Row: {
+          company: string | null
+          created_at: string
+          email: string
+          first_name: string
+          id: string
+          last_name: string
+          notes: string | null
+          phone: string | null
+          source: string
+          status: string
+          tags: string[]
+          unsub_token: string
+          unsubscribed_at: string | null
+        }
+        Insert: {
+          company?: string | null
+          created_at?: string
+          email: string
+          first_name?: string
+          id?: string
+          last_name?: string
+          notes?: string | null
+          phone?: string | null
+          source?: string
+          status?: string
+          tags?: string[]
+          unsub_token?: string
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          company?: string | null
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: string
+          last_name?: string
+          notes?: string | null
+          phone?: string | null
+          source?: string
+          status?: string
+          tags?: string[]
+          unsub_token?: string
+          unsubscribed_at?: string | null
+        }
+        Relationships: []
+      }
+      mkt_group_members: {
+        Row: {
+          contact_id: string
+          created_at: string
+          group_id: string
+        }
+        Insert: {
+          contact_id: string
+          created_at?: string
+          group_id: string
+        }
+        Update: {
+          contact_id?: string
+          created_at?: string
+          group_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_group_members_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_contacts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mkt_group_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_groups: {
+        Row: {
+          color: string
+          created_at: string
+          description: string
+          id: string
+          kind: string
+          name: string
+          rules: Json
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          description?: string
+          id?: string
+          kind?: string
+          name: string
+          rules?: Json
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          description?: string
+          id?: string
+          kind?: string
+          name?: string
+          rules?: Json
+        }
+        Relationships: []
+      }
+      mkt_sends: {
+        Row: {
+          campaign_id: string
+          click_count: number
+          clicked_at: string | null
+          contact_id: string | null
+          created_at: string
+          email: string
+          error: string | null
+          id: string
+          open_count: number
+          opened_at: string | null
+          sent_at: string | null
+          status: string
+          unsubscribed_at: string | null
+        }
+        Insert: {
+          campaign_id: string
+          click_count?: number
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          email: string
+          error?: string | null
+          id?: string
+          open_count?: number
+          opened_at?: string | null
+          sent_at?: string | null
+          status?: string
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          campaign_id?: string
+          click_count?: number
+          clicked_at?: string | null
+          contact_id?: string | null
+          created_at?: string
+          email?: string
+          error?: string | null
+          id?: string
+          open_count?: number
+          opened_at?: string | null
+          sent_at?: string | null
+          status?: string
+          unsubscribed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mkt_sends_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mkt_sends_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "mkt_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mkt_settings: {
+        Row: {
+          default_from_name: string
+          default_reply_to: string
+          id: number
+          sync_bookings: boolean
+          sync_forms: boolean
+          sync_leads: boolean
+          updated_at: string
+        }
+        Insert: {
+          default_from_name?: string
+          default_reply_to?: string
+          id?: number
+          sync_bookings?: boolean
+          sync_forms?: boolean
+          sync_leads?: boolean
+          updated_at?: string
+        }
+        Update: {
+          default_from_name?: string
+          default_reply_to?: string
+          id?: number
+          sync_bookings?: boolean
+          sync_forms?: boolean
+          sync_leads?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mkt_templates: {
+        Row: {
+          category: string
+          created_at: string
+          design: Json
+          id: string
+          name: string
+          subject: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          design?: Json
+          id?: string
+          name: string
+          subject?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          design?: Json
+          id?: string
+          name?: string
+          subject?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payment_gateways: {
+        Row: {
+          enabled: boolean
+          location_id: string | null
+          mode: string
+          provider: string
+          public_key: string | null
+          updated_at: string
+        }
+        Insert: {
+          enabled?: boolean
+          location_id?: string | null
+          mode?: string
+          provider: string
+          public_key?: string | null
+          updated_at?: string
+        }
+        Update: {
+          enabled?: boolean
+          location_id?: string | null
+          mode?: string
+          provider?: string
+          public_key?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      payment_links: {
+        Row: {
+          amount: number
+          booking_id: string | null
+          created_at: string
+          external_id: string
+          id: string
+          invoice_id: string
+          paid: boolean
+          paid_at: string | null
+          provider: string
+          send_count: number
+          sent_at: string | null
+          sent_by: string | null
+          sent_to: string | null
+          url: string
+        }
+        Insert: {
+          amount: number
+          booking_id?: string | null
+          created_at?: string
+          external_id: string
+          id?: string
+          invoice_id: string
+          paid?: boolean
+          paid_at?: string | null
+          provider: string
+          send_count?: number
+          sent_at?: string | null
+          sent_by?: string | null
+          sent_to?: string | null
+          url: string
+        }
+        Update: {
+          amount?: number
+          booking_id?: string | null
+          created_at?: string
+          external_id?: string
+          id?: string
+          invoice_id?: string
+          paid?: boolean
+          paid_at?: string | null
+          provider?: string
+          send_count?: number
+          sent_at?: string | null
+          sent_by?: string | null
+          sent_to?: string | null
+          url?: string
+        }
+        Relationships: []
+      }
+      payments: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          invoice_id: string | null
+          method: string
+          notes: string | null
+          paid_at: string
+          receipt_number: string | null
+          reference: string | null
+        }
+        Insert: {
+          amount?: number
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          method?: string
+          notes?: string | null
+          paid_at?: string
+          receipt_number?: string | null
+          reference?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          invoice_id?: string | null
+          method?: string
+          notes?: string | null
+          paid_at?: string
+          receipt_number?: string | null
+          reference?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          full_name: string
+          id: string
+          phone: string | null
+          preferences: Json
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          full_name?: string
+          id: string
+          phone?: string | null
+          preferences?: Json
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          full_name?: string
+          id?: string
+          phone?: string | null
+          preferences?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_content: {
+        Row: {
+          key: string
+          updated_at: string
+          value: string
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: string
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      site_page_revisions: {
+        Row: {
+          blocks: Json
+          created_at: string
+          id: string
+          page_id: string
+          seo: Json
+        }
+        Insert: {
+          blocks: Json
+          created_at?: string
+          id?: string
+          page_id: string
+          seo?: Json
+        }
+        Update: {
+          blocks?: Json
+          created_at?: string
+          id?: string
+          page_id?: string
+          seo?: Json
+        }
+        Relationships: [
+          {
+            foreignKeyName: "site_page_revisions_page_id_fkey"
+            columns: ["page_id"]
+            isOneToOne: false
+            referencedRelation: "site_pages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      site_pages: {
+        Row: {
+          blocks: Json
+          builtin: boolean
+          created_at: string
+          draft_blocks: Json
+          id: string
+          published_at: string | null
+          seo: Json
+          slug: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          blocks?: Json
+          builtin?: boolean
+          created_at?: string
+          draft_blocks?: Json
+          id?: string
+          published_at?: string | null
+          seo?: Json
+          slug: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          blocks?: Json
+          builtin?: boolean
+          created_at?: string
+          draft_blocks?: Json
+          id?: string
+          published_at?: string | null
+          seo?: Json
+          slug?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_redirects: {
+        Row: {
+          code: number
+          created_at: string
+          from_path: string
+          id: string
+          to_path: string
+        }
+        Insert: {
+          code?: number
+          created_at?: string
+          from_path: string
+          id?: string
+          to_path: string
+        }
+        Update: {
+          code?: number
+          created_at?: string
+          from_path?: string
+          id?: string
+          to_path?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          deposit_percent: number
+          extra_km: number
+          extra_per_km: number
+          id: number
+          min_fare: number
+          min_km: number
+          mpv_percent: number
+          payments_enabled: boolean
+          people_mover_multiplier: number
+          per_km: number
+          premium_percent: number
+          return_multiplier: number
+          suv_surcharge: number
+          tier_km: number
+          tier_per_km: number
+          updated_at: string
+          vehicle_adjustments: Json | null
+        }
+        Insert: {
+          deposit_percent?: number
+          extra_km?: number
+          extra_per_km?: number
+          id?: number
+          min_fare?: number
+          min_km?: number
+          mpv_percent?: number
+          payments_enabled?: boolean
+          people_mover_multiplier?: number
+          per_km?: number
+          premium_percent?: number
+          return_multiplier?: number
+          suv_surcharge?: number
+          tier_km?: number
+          tier_per_km?: number
+          updated_at?: string
+          vehicle_adjustments?: Json | null
+        }
+        Update: {
+          deposit_percent?: number
+          extra_km?: number
+          extra_per_km?: number
+          id?: number
+          min_fare?: number
+          min_km?: number
+          mpv_percent?: number
+          payments_enabled?: boolean
+          people_mover_multiplier?: number
+          per_km?: number
+          premium_percent?: number
+          return_multiplier?: number
+          suv_surcharge?: number
+          tier_km?: number
+          tier_per_km?: number
+          updated_at?: string
+          vehicle_adjustments?: Json | null
+        }
+        Relationships: []
+      }
+      team_members: {
+        Row: {
+          active: boolean
+          created_at: string
+          email: string
+          id: string
+          invited_at: string
+          modules: string[]
+          name: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          email: string
+          id?: string
+          invited_at?: string
+          modules?: string[]
+          name?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          email?: string
+          id?: string
+          invited_at?: string
+          modules?: string[]
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+      vehicles: {
+        Row: {
+          category: string | null
+          colour: string | null
+          created_at: string
+          default_chauffeur_id: string | null
+          engine: string | null
+          features: string | null
+          fuel_type: string | null
+          id: string
+          image_url: string | null
+          insurance_expiry: string | null
+          luggage: number
+          make: string | null
+          model: string
+          notes: string | null
+          odometer: number
+          purchase_date: string | null
+          purchase_price: number | null
+          rego: string | null
+          rego_expiry: string | null
+          seats: number
+          service_due: string | null
+          service_km: number | null
+          status: string
+          transmission: string | null
+          vin: string | null
+          year: number | null
+        }
+        Insert: {
+          category?: string | null
+          colour?: string | null
+          created_at?: string
+          default_chauffeur_id?: string | null
+          engine?: string | null
+          features?: string | null
+          fuel_type?: string | null
+          id?: string
+          image_url?: string | null
+          insurance_expiry?: string | null
+          luggage?: number
+          make?: string | null
+          model: string
+          notes?: string | null
+          odometer?: number
+          purchase_date?: string | null
+          purchase_price?: number | null
+          rego?: string | null
+          rego_expiry?: string | null
+          seats?: number
+          service_due?: string | null
+          service_km?: number | null
+          status?: string
+          transmission?: string | null
+          vin?: string | null
+          year?: number | null
+        }
+        Update: {
+          category?: string | null
+          colour?: string | null
+          created_at?: string
+          default_chauffeur_id?: string | null
+          engine?: string | null
+          features?: string | null
+          fuel_type?: string | null
+          id?: string
+          image_url?: string | null
+          insurance_expiry?: string | null
+          luggage?: number
+          make?: string | null
+          model?: string
+          notes?: string | null
+          odometer?: number
+          purchase_date?: string | null
+          purchase_price?: number | null
+          rego?: string | null
+          rego_expiry?: string | null
+          seats?: number
+          service_due?: string | null
+          service_km?: number | null
+          status?: string
+          transmission?: string | null
+          vin?: string | null
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicles_default_chauffeur_id_fkey"
+            columns: ["default_chauffeur_id"]
+            isOneToOne: false
+            referencedRelation: "chauffeurs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      can_edit_site: { Args: { _user_id: string }; Returns: boolean }
+      has_module: {
+        Args: { _module: string; _user_id: string }
+        Returns: boolean
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_team_member: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -209,6 +1871,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin"],
+    },
   },
 } as const

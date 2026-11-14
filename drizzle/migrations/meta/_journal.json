@@ -15,6 +15,13 @@
       "when": 1794600976638,
       "tag": "0001_create_booking_requests",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794651165278,
+      "tag": "0002_yarra_admin_crm_schema",
+      "breakpoints": true
     }
   ]
 }
