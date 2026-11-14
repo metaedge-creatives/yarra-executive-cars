@@ -579,3 +579,14 @@ html { scroll-behavior: smooth; }
 @keyframes booking-step-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 @media(max-width:639px){ .home-booking nav[aria-label="Booking steps"] { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(prefers-reduced-motion:reduce){ .home-booking form > div:not([hidden]) { animation:none; } }
+
+.home-reservation .home-booking { border-top:3px solid var(--primary); border-radius:6px; }
+.home-reservation .home-booking #booking-workspace { padding:28px; }
+.home-reservation .home-booking #booking-workspace > div:first-of-type { display:none; }
+.home-reservation .home-booking input,.home-reservation .home-booking select,.home-reservation .home-booking textarea { transition:border-color .25s,background .25s,box-shadow .25s; }
+@media(hover:hover) and (pointer:fine){
+ .home-reservation .home-booking input:hover,.home-reservation .home-booking select:hover,.home-reservation .home-booking textarea:hover { box-shadow:0 3px 0 color-mix(in oklch,var(--primary) 12%,transparent); }
+ .reservation-photo { transition:border-radius .6s; } .reservation-photo:hover { border-radius:32px 6px 32px 6px; }
+}
+@media(max-width:639px){ .home-reservation .home-booking #booking-workspace { padding:20px 16px; } }
+@media(prefers-reduced-motion:reduce){ .reservation-photo img { transform:none !important; } .reservation-photo { transition:none; } }
