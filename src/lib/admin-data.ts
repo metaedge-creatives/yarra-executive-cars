@@ -40,7 +40,7 @@ export const useVehicles = () => useTable<Vehicle>("vehicles");
 export function useCompany() {
   return useQuery({
     queryKey: ["admin", "company_settings"],
-    queryFn: async () => (await supabase.from("company_settings").select("*").eq("id", 1).maybeSingle()).data,
+    queryFn: async () => { const { data, error } = await supabase.from("company_settings").select("*").eq("id", 1).maybeSingle(); if (error) throw error; return data; },
   });
 }
 

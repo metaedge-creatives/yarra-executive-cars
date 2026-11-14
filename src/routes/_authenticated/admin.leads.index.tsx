@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageTitle, Panel, Empty, fmtDate } from "@/components/admin/ui";
 import { useLeads, LEAD_STAGES, LEAD_SOURCES, money, cap, downloadCsv } from "@/lib/admin-data";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/leads/")({ head: () => ({ meta: [{ title: "Leads | Yarra Admin" },{ name: "description", content: "Private Yarra Executive Cars leads management." },{ property: "og:title", content: "Leads | Yarra Admin" },{ property: "og:description", content: "Private Yarra Executive Cars leads management." },{ property: "og:type", content: "website" },{ name: "twitter:card", content: "summary" },{ name: "robots", content: "noindex, nofollow" }] }), component: Leads });
 
@@ -54,22 +55,28 @@ function Leads() {
 
   async function bulkMove(stage: string) {
     if (!stage || !sel.size) return;
-    await supabase.from("leads").update({ status: stage }).in("id", [...sel]);
+    const { error } = await supabase.from("leads").update({ status: stage }).in("id", [...sel]);
+    if (error) return void toast.error("The selected leads could not be updated.");
     setSel(new Set());
     refresh();
   }
   async function bulkDelete() {
     if (!sel.size || !(await appConfirm(`Delete ${sel.size} lead(s)? This cannot be undone.`))) return;
     const ids = [...sel];
-    await supabase.from("lead_activities").delete().in("lead_id", ids);
-    await supabase.from("bookings").update({ lead_id: null }).in("lead_id", ids);
-    await supabase.from("leads").delete().in("id", ids);
+    const activities = await supabase.from("lead_activities").delete().in("lead_id", ids);
+    if (activities.error) return void toast.error("Lead history could not be removed. Deletion stopped.");
+    const bookings = await supabase.from("bookings").update({ lead_id: null }).in("lead_id", ids);
+    if (bookings.error) return void toast.error("Linked bookings could not be updated. Deletion stopped.");
+    const leads = await supabase.from("leads").delete().in("id", ids);
+    if (leads.error) return void toast.error("The leads could not be deleted.");
     setSel(new Set());
     refresh();
   }
   async function setStage(id: string, s: string) {
-    await supabase.from("leads").update({ status: s, updated_at: new Date().toISOString() }).eq("id", id);
-    await supabase.from("lead_activities").insert({ lead_id: id, kind: "stage", body: `Stage changed to ${cap(s)}` });
+    const result = await supabase.from("leads").update({ status: s, updated_at: new Date().toISOString() }).eq("id", id);
+    if (result.error) return void toast.error("The lead stage could not be saved.");
+    const activity = await supabase.from("lead_activities").insert({ lead_id: id, kind: "stage", body: `Stage changed to ${cap(s)}` });
+    if (activity.error) toast.error("Stage saved, but its history entry could not be saved.");
     refresh();
   }
   const exportRows = (list: typeof data) => downloadCsv("leads.csv", list.map(({ id: _id, message_id: _m, ...r }) => r));
@@ -159,9 +166,12 @@ function NewLead({ onClose, onSaved }: { onClose: () => void; onSaved: () => voi
     e.preventDefault();
     if (!f.name.trim()) return;
     setBusy(true);
-    await supabase.from("leads").insert({ ...f, estimated_value: Number(f.estimated_value) || 0 });
-    setBusy(false);
-    onSaved();
+    try {
+      const { error } = await supabase.from("leads").insert({ ...f, name: f.name.trim(), email: f.email.trim(), estimated_value: Number(f.estimated_value) || 0 });
+      if (error) { toast.error("The lead could not be saved. Your details have been kept."); return; }
+      onSaved();
+    } catch { toast.error("The lead could not be saved. Please try again."); }
+    finally { setBusy(false); }
   }
   const inp = (k: keyof typeof f, label: string, type = "text") => (
     <label className="block"><span className="admin-label">{label}</span><input type={type} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} className="admin-input" /></label>

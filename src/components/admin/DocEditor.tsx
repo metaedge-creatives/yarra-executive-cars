@@ -8,7 +8,13 @@ import { supabase } from "@/integrations/supabase/client";
 import { useBookings, useCompany, useCustomerRows, useInvoices, money, type Invoice } from "@/lib/admin-data";
 import { invoiceTotals, nextNumber, type Item } from "@/lib/invoice-actions";
 
-export function DocEditor({ kind, existing, onClose }: { kind: "invoice" | "quote"; existing?: Invoice; onClose: () => void }) {
+type DocEditorProps = { kind: "invoice" | "quote"; existing?: Invoice; onClose: () => void };
+export function DocEditor(props: DocEditorProps) {
+  const query = useCompany();
+  if (query.isPending || query.isError) return <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-6"><div className="space-y-4 rounded-lg bg-card p-6"><p role={query.isError ? "alert" : "status"}>{query.isError ? "Company settings could not be loaded." : "Loading document settings..."}</p>{query.isError && <Button onClick={() => void query.refetch()}>Try again</Button>}<Button variant="outline" onClick={props.onClose}>Close</Button></div></div>;
+  return <DocEditorForm {...props} />;
+}
+function DocEditorForm({ kind, existing, onClose }: DocEditorProps) {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const bookings = useBookings().data ?? [];
