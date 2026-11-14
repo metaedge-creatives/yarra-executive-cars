@@ -1,0 +1,15 @@
+CREATE OR REPLACE FUNCTION public.bridge_yarra_booking() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.bookings(id,created_at,status,name,email,phone,service,vehicle,pickup,dropoff,pickup_date,pickup_time,passengers,luggage,flight,journey,notes,details,request_id) VALUES(NEW.id,NEW.created_at,'new',NEW.name,NEW.email,NEW.phone,NEW.details->>'journey',NEW.details->>'vehicle',NEW.details->>'pickup',NEW.details->>'destination',NEW.details->>'date',NEW.details->>'time',NEW.details->>'passengers',NEW.details->>'luggage',NEW.details->>'flight',NEW.details->>'journey',NEW.details->>'notes',NEW.details,NEW.id) ON CONFLICT(request_id) DO NOTHING; RETURN NEW; END $$;
+UPDATE public.bookings SET pickup=details->>'pickup',dropoff=details->>'destination',pickup_date=details->>'date',pickup_time=details->>'time',vehicle=details->>'vehicle',service=details->>'journey',journey=details->>'journey',passengers=details->>'passengers',luggage=details->>'luggage',flight=details->>'flight',notes=details->>'notes' WHERE request_id IS NOT NULL;
+CREATE FUNCTION public.crm_notify() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.admin_notifications(type,title,body,link,ref_id) VALUES(CASE WHEN TG_TABLE_NAME='bookings' THEN 'booking' ELSE 'form' END,CASE WHEN TG_TABLE_NAME='bookings' THEN 'New journey request' ELSE 'New enquiry' END,NEW.name,CASE WHEN TG_TABLE_NAME='bookings' THEN '/admin/bookings' ELSE '/admin/messages' END,NEW.id); RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.crm_notify() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER yarra_booking_notifications AFTER INSERT ON public.bookings FOR EACH ROW EXECUTE FUNCTION public.crm_notify();
+CREATE TRIGGER yarra_contact_notifications AFTER INSERT ON public.contact_messages FOR EACH ROW EXECUTE FUNCTION public.crm_notify();
+CREATE POLICY pipeline_activities ON public.lead_activities FOR ALL TO authenticated USING(public.has_module(auth.uid(),'pipeline')) WITH CHECK(public.has_module(auth.uid(),'pipeline'));
+CREATE POLICY leads_read_bookings ON public.bookings FOR SELECT TO authenticated USING(public.has_module(auth.uid(),'leads'));
+CREATE POLICY leads_convert_bookings ON public.bookings FOR INSERT TO authenticated WITH CHECK(public.has_module(auth.uid(),'leads') AND status='new');
+CREATE POLICY finance_read_company ON public.company_settings FOR SELECT TO authenticated USING(public.has_module(auth.uid(),'invoices') OR public.has_module(auth.uid(),'receipts'));
+CREATE SEQUENCE public.receipt_sequence START WITH 1001;
+GRANT USAGE ON SEQUENCE public.receipt_sequence TO service_role;
+CREATE FUNCTION public.allocate_receipt() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF NEW.receipt_number IS NULL OR NEW.receipt_number='' THEN NEW.receipt_number := 'RC-' || nextval('public.receipt_sequence'); END IF; RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.allocate_receipt() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER yarra_receipt_number BEFORE INSERT ON public.payments FOR EACH ROW EXECUTE FUNCTION public.allocate_receipt();
