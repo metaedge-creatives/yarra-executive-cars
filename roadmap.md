@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Enlarge admin menu width and text, smooth collapse/expand motion and verify desktop/mobile navigation
 - [x] Refine dashboard into Ardena-inspired floating navigation, glossy light cards/buttons, animated live charts and desktop/mobile verification
 - [x] Enhance private dashboard with reference-inspired light Yarra navigation, data charts, notification centre and reduced-motion-safe animations; verify desktop and mobile
 - [x] Make Fleet car images non-clickable with rear-view hover, relocate homepage booking to a right-side editorial section and link a hero button to it
