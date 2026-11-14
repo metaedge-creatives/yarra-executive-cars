@@ -267,7 +267,7 @@ function Dispatch({ drivers, vehicles, bookings, refresh }: { drivers: Chauffeur
 function Toolbar({ q, setQ, status, setStatus, options, onExport }: { q: string; setQ: (s: string) => void; status: string; setStatus: (s: string) => void; options: string[]; onExport: () => void }) {
   return (
     <div className="flex flex-wrap items-center gap-3 p-6 pb-3">
-      <div className="relative flex-1"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground/40" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="admin-input !mt-0 !pl-9" /></div>
+      <div className="relative flex-1"><span className="admin-input-wrap"><Search className="size-4" /><input aria-label="Search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="admin-input-bare" /></span></div>
       <select value={status} onChange={(e) => setStatus(e.target.value)} className="admin-input !mt-0 w-40"><option value="">All statuses</option>{options.map((s) => <option key={s} value={s}>{cap(s)}</option>)}</select>
       <Button variant="ghost" onClick={onExport} className="btn-outline-light !py-2 text-xs"><Download className="size-4" /> CSV</Button>
     </div>);
