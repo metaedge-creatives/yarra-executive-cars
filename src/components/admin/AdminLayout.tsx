@@ -211,7 +211,7 @@ function TopSearch() {
   const navigate = useNavigate();
   const [q, setQ] = useState("");
   const ref = useRef<HTMLInputElement>(null);
-  const all = GROUPS.flatMap((g) => g.items);
+  const all = (GROUPS as unknown as { items: { to: string; label: string; icon: typeof Search }[] }[]).flatMap((g) => g.items);
   const hits = q.trim() ? all.filter((i) => i.label.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 6) : [];
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); ref.current?.focus(); } };
