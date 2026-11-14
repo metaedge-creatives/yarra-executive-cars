@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { CalendarCheck, Mail, PenSquare, ArrowUpRight, DollarSign, Calculator, CreditCard, Sparkles, TrendingUp, TrendingDown, Receipt } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CalendarCheck, Mail, PenSquare, ArrowUpRight, DollarSign, Calculator, CreditCard, Sparkles, TrendingUp, TrendingDown, Receipt, FileText, UserPlus, MessagesSquare } from "lucide-react";
 import { addDays, addMonths, differenceInCalendarDays, format, startOfMonth } from "date-fns";
 import { DateRangePicker, presetRange, previousRange, inRange, type DateRange } from "@/components/admin/DateRangePicker";
 import { Area, AreaChart, CartesianGrid, ComposedChart, Line, Pie, PieChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -60,12 +60,13 @@ export function Dashboard() {
   const { data } = useQuery({
     queryKey: ["admin", "dashboard-overview"],
     queryFn: async () => {
-      const [b, m, p] = await Promise.all([
+      const [b, m, p, c] = await Promise.all([
         supabase.from("bookings").select("id,created_at,name,pickup,dropoff,fare,status").order("created_at", { ascending: false }),
         supabase.from("contact_messages").select("id,created_at,name,source,is_read,message").order("created_at", { ascending: false }),
         supabase.from("blog_posts").select("id", { count: "exact", head: true }),
+        supabase.from("chat_sessions").select("id", { count: "exact", head: true }).eq("admin_unread", true).neq("status", "closed"),
       ]);
-      return { bookings: b.data ?? [], messages: m.data ?? [], posts: p.count ?? 0 };
+      return { bookings: b.data ?? [], messages: m.data ?? [], posts: p.count ?? 0, chats: c.count ?? 0 };
     },
   });
   const allBookings = data?.bookings ?? [];
@@ -105,54 +106,84 @@ export function Dashboard() {
     { label: "Payment settings", icon: CreditCard, to: "/admin/payments" as const },
   ];
 
+  const chatsWaiting = data?.chats ?? 0;
+  const activity = [
+    ...allBookings.slice(0, 6).map((b) => ({ id: "b" + b.id, at: b.created_at, kind: "booking" as const, title: `${b.name} requested a booking`, sub: `${b.pickup ?? "Pickup"} → ${b.dropoff ?? "Destination"}`, to: "/admin/bookings" as const })),
+    ...allMessages.slice(0, 6).map((m) => ({ id: "m" + m.id, at: m.created_at, kind: "message" as const, title: `${m.name} sent an enquiry`, sub: m.message, to: "/admin/messages" as const })),
+  ].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 7);
+  const statusCounts = STATUS_ORDER.map((st) => ({ st, n: bookings.filter((b) => b.status === st).length }));
+
   return (
-    <div className="space-y-6">
-      {/* Welcome banner */}
-      <div className="relative overflow-hidden rounded-[2rem] admin-banner p-8 sm:p-10">
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="font-display text-[0.65rem] uppercase tracking-[0.28em] text-primary-foreground/80">{today}</p>
-            <h1 className="mt-3 font-display text-3xl font-semibold text-primary-foreground sm:text-4xl">{greeting}</h1>
-            <p className="mt-2 max-w-lg text-sm text-primary-foreground/85">
-              {newBookings || unread
-                ? `You have ${newBookings} new booking${newBookings === 1 ? "" : "s"} and ${unread} unread message${unread === 1 ? "" : "s"} waiting.`
-                : "Everything is up to date. New bookings and messages will appear here."}
+    <div className="admin-dash space-y-6">
+      {/* Command deck */}
+      <div className="grid gap-5 xl:grid-cols-[1.55fr_1fr]">
+        <section className="admin-deck relative overflow-hidden rounded-[2rem] p-8 sm:p-10">
+          <svg aria-hidden className="admin-deck-waves" viewBox="0 0 1200 220" preserveAspectRatio="none">
+            <path d="M0 140 C 200 90 400 190 600 140 S 1000 90 1200 140 V220 H0Z" />
+            <path d="M0 165 C 250 120 450 210 700 165 S 1050 125 1200 165 V220 H0Z" />
+            <path d="M0 190 C 300 160 500 225 800 190 S 1100 165 1200 190 V220 H0Z" />
+          </svg>
+          <div className="relative">
+            <p className="admin-deck-kicker"><span className="admin-live-dot" /> Live · {today}</p>
+            <h1 className="mt-4 font-display text-4xl font-semibold text-primary-foreground sm:text-5xl">{greeting}</h1>
+            <p className="mt-3 max-w-xl text-base text-primary-foreground/85">
+              {newBookings || unread || chatsWaiting ? "Here is what needs your attention right now." : "Everything is up to date. New bookings, messages and chats appear here instantly."}
             </p>
+            <div className="mt-8 grid grid-cols-3 gap-3 sm:max-w-xl">
+              {([["New bookings", newBookings, "/admin/bookings"], ["Unread enquiries", unread, "/admin/messages"], ["Chats waiting", chatsWaiting, "/admin/chats"]] as const).map(([l, n, to]) => (
+                <Link key={l} to={to} className="admin-deck-tile">
+                  <CountUp value={n} className="block font-display text-3xl font-semibold" />
+                  <span className="mt-1 block text-sm opacity-85">{l}</span>
+                  <ArrowUpRight className="admin-deck-arrow size-4" />
+                </Link>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            {quick.map((q) => (
-              <Link key={q.label} to={q.to}
-                className="inline-flex items-center gap-2 rounded-full admin-banner-chip px-4 py-2.5 text-xs font-medium text-primary-foreground transition-all duration-500 hover:-translate-y-0.5">
-                <q.icon className="size-4" /> {q.label}
+        </section>
+
+        <section className="admin-glass flex flex-col rounded-[2rem] p-6">
+          <div className="flex items-center justify-between">
+            <div><p className="font-display text-lg text-foreground">Quick actions</p><p className="text-sm text-muted-foreground">Jump straight into work</p></div>
+            <Sparkles className="size-5 text-primary" />
+          </div>
+          <div className="mt-5 grid flex-1 grid-cols-2 gap-3">
+            {([
+              ["New invoice", FileText, "/admin/invoices"], ["Record payment", Receipt, "/admin/receipts"],
+              ["Add lead", UserPlus, "/admin/leads"], ["Live chat", MessagesSquare, "/admin/chats"],
+              ["Adjust fares", Calculator, "/admin/fares"], ["Website blogs", PenSquare, "/admin/website/blogs"],
+            ] as const).map(([l, Icon, to], i) => (
+              <Link key={l} to={to} className="admin-action" style={{ animationDelay: `${i * 50}ms` }}>
+                <span className="admin-action-ico"><Icon className="size-5" /></span>
+                <span className="text-[15px] font-semibold text-foreground">{l}</span>
               </Link>
             ))}
           </div>
-        </div>
+        </section>
       </div>
 
       {/* Date range bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-display text-lg text-foreground">Performance</p>
-          <p className="text-xs text-muted-foreground">Compared with the previous {differenceInCalendarDays(range.to, range.from) + 1} day{differenceInCalendarDays(range.to, range.from) ? "s" : ""} ({format(prevRange.from, "d MMM")} to {format(prevRange.to, "d MMM yyyy")})</p>
+          <p className="font-display text-xl text-foreground">Performance</p>
+          <p className="text-sm text-muted-foreground">Compared with the previous {differenceInCalendarDays(range.to, range.from) + 1} day{differenceInCalendarDays(range.to, range.from) ? "s" : ""} ({format(prevRange.from, "d MMM")} to {format(prevRange.to, "d MMM yyyy")})</p>
         </div>
         <DateRangePicker value={range} onChange={setRange} />
       </div>
 
       {/* Stats */}
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label} className="admin-glass group relative overflow-hidden rounded-3xl p-6 transition-all duration-700 hover:-translate-y-1 hover:border-primary/60">
+        {stats.map((s, i) => (
+          <Spotlight key={s.label} className="admin-kpi" style={{ animationDelay: `${i * 70}ms` }}>
             <div className="flex items-start justify-between">
-              <span className="grid size-11 place-items-center rounded-2xl admin-accent text-primary-foreground admin-accent-shadow"><s.icon className="size-5" /></span>
+              <span className="admin-kpi-ico"><s.icon className="size-5" /></span>
               <Delta cur={s.cur} prev={s.prev} />
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">{s.label}</p>
+            <p className="mt-5 text-sm font-medium text-muted-foreground">{s.label}</p>
             <div className="mt-1 flex items-end justify-between gap-2">
-              <p className="font-display text-3xl font-semibold text-foreground">{s.value}</p>
+              <CountUp value={s.cur} format={s.k === "value" ? money : (n) => String(Math.round(n))} className="font-display text-3xl font-semibold text-foreground" />
               <Spark data={s.spark} k={s.k} />
             </div>
-          </div>
+          </Spotlight>
         ))}
       </div>
 
@@ -163,15 +194,16 @@ export function Dashboard() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-display text-lg text-foreground">{metric === "value" ? "Booking value over time" : "Bookings over time"}</p>
-              <p className="text-xs text-muted-foreground">{range.label === "Custom" ? `${format(range.from, "d MMM")} to ${format(range.to, "d MMM yyyy")}` : range.label} vs previous period</p>
+              <p className="text-sm text-muted-foreground">{range.label === "Custom" ? `${format(range.from, "d MMM")} to ${format(range.to, "d MMM yyyy")}` : range.label} vs previous period</p>
             </div>
-            <div className="inline-flex rounded-full border border-primary/20 bg-primary/[0.06] p-1">
+            <div className="relative inline-flex rounded-full border border-primary/20 bg-primary/[0.06] p-1">
+              <span aria-hidden className="admin-seg-pill" style={{ transform: metric === "value" ? "translateX(0)" : "translateX(100%)" }} />
               {([["value", "Value"], ["count", "Bookings"]] as const).map(([k, l]) => (
-                <button key={k} onClick={() => setMetric(k)} className={`rounded-full px-3 py-1 text-xs transition-all duration-500 ${metric === k ? "admin-accent text-primary-foreground admin-accent-shadow" : "text-muted-foreground"}`}>{l}</button>
+                <button key={k} onClick={() => setMetric(k)} className={`relative z-10 w-24 rounded-full py-1.5 text-sm font-medium transition-colors duration-300 ${metric === k ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}>{l}</button>
               ))}
             </div>
           </div>
-          <div className="mt-4 flex gap-5 text-xs text-muted-foreground">
+          <div className="mt-4 flex gap-5 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded bg-primary" /> Current</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-0 w-4 border-t-2 border-dashed border-muted-foreground/40" /> Previous</span>
           </div>
@@ -185,12 +217,12 @@ export function Dashboard() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid vertical={false} strokeDasharray="3 6" stroke="var(--border)" />
-                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} minTickGap={18} />
-                <YAxis allowDecimals={false} stroke="var(--muted-foreground)" fontSize={11} tickLine={false} axisLine={false} tickFormatter={(v) => (metric === "value" ? `$${v}` : String(v))} />
+                <XAxis dataKey="label" stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={false} minTickGap={18} />
+                <YAxis allowDecimals={false} stroke="var(--muted-foreground)" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v) => (metric === "value" ? `$${v}` : String(v))} />
                 <Tooltip contentStyle={tooltipStyle} cursor={{ stroke: "var(--primary)", strokeDasharray: "4 4" }}
                   formatter={(v, n) => [metric === "value" ? money(Number(v)) : String(v), n === "prev" ? "Previous" : "Current"]} />
-                <Area type="monotone" dataKey={metric} name="cur" stroke="var(--primary)" strokeWidth={2.5} fill="url(#g)" activeDot={{ r: 5, strokeWidth: 2, stroke: "var(--card)" }} animationDuration={900} />
-                <Line type="monotone" dataKey={metric === "value" ? "prevValue" : "prevCount"} name="prev" stroke="var(--admin-chart-secondary)" strokeWidth={1.8} strokeDasharray="5 5" dot={false} animationDuration={900} />
+                <Area type="monotone" dataKey={metric} name="cur" stroke="var(--primary)" strokeWidth={2.5} fill="url(#g)" activeDot={{ r: 6, strokeWidth: 3, stroke: "var(--card)" }} animationDuration={1100} />
+                <Line type="monotone" dataKey={metric === "value" ? "prevValue" : "prevCount"} name="prev" stroke="var(--admin-chart-secondary)" strokeWidth={1.8} strokeDasharray="5 5" dot={false} animationDuration={1100} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -198,32 +230,26 @@ export function Dashboard() {
 
         <Panel className="p-6">
           <p className="font-display text-lg text-foreground">Booking status</p>
-          <p className="text-xs text-muted-foreground">For the selected dates</p>
-          {bookings.length === 0 ? <Empty text="No bookings in this period." /> : (
-            <div className="relative mt-2 h-44">
-              <ResponsiveContainer><PieChart>
-                <Pie data={STATUS_ORDER.map((st) => ({ name: st, value: bookings.filter((b) => b.status === st).length }))} dataKey="value" nameKey="name" innerRadius={52} outerRadius={78} paddingAngle={3} stroke="none">
-                  {STATUS_ORDER.map((st) => <Cell key={st} fill={STATUS_BAR[st]} />)}
-                </Pie><Tooltip contentStyle={tooltipStyle} />
-              </PieChart></ResponsiveContainer>
-              <div className="pointer-events-none absolute inset-0 grid place-items-center text-center"><div><p className="font-display text-2xl text-foreground">{bookings.length}</p><p className="text-[0.6rem] uppercase tracking-widest text-muted-foreground">bookings</p></div></div>
-            </div>
-          )}
-          <div className="mt-4 space-y-4">
-            {STATUS_ORDER.map((st) => {
-              const n = bookings.filter((b) => b.status === st).length;
-              const p = bookings.length ? (n / bookings.length) * 100 : 0;
-              return (
-                <div key={st}>
-                  <div className="flex justify-between text-sm"><span className="inline-flex items-center gap-2 capitalize text-foreground/80"><span className="size-2 rounded-full" style={{ background: STATUS_BAR[st] }} />{st}</span><span className="font-display text-foreground">{n} <span className="text-xs text-muted-foreground">· {Math.round(p)}%</span></span></div>
-                  <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-primary/10">
-                    <div className="h-full rounded-full transition-all duration-1000" style={{ width: `${p}%`, background: STATUS_BAR[st] }} />
-                  </div>
-                </div>
-              );
-            })}
+          <p className="text-sm text-muted-foreground">For the selected dates</p>
+          <div className="relative mx-auto mt-4 grid size-52 place-items-center">
+            <svg viewBox="0 0 200 200" className="absolute inset-0 -rotate-90">
+              {statusCounts.map(({ st, n }, i) => {
+                const r = 88 - i * 18, c = 2 * Math.PI * r, p = bookings.length ? n / bookings.length : 0;
+                return <g key={st}><circle cx="100" cy="100" r={r} fill="none" stroke="var(--border)" strokeWidth="10" opacity=".6" /><circle cx="100" cy="100" r={r} fill="none" stroke={STATUS_BAR[st]} strokeWidth="10" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - p)} className="admin-ring" style={{ animationDelay: `${i * 120}ms` }} /></g>;
+              })}
+            </svg>
+            <div className="text-center"><CountUp value={bookings.length} className="block font-display text-3xl text-foreground" /><p className="text-xs uppercase tracking-widest text-muted-foreground">bookings</p></div>
           </div>
-          <div className="mt-6 flex items-center gap-3 rounded-2xl bg-primary/10 p-4 text-xs text-foreground/80">
+          <div className="mt-6 grid grid-cols-2 gap-2">
+            {statusCounts.map(({ st, n }) => (
+              <div key={st} className="admin-status-chip">
+                <span className="size-2.5 rounded-full" style={{ background: STATUS_BAR[st] }} />
+                <span className="flex-1 capitalize text-foreground/80">{st}</span>
+                <span className="font-display font-semibold text-foreground">{n}</span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-4 flex items-center gap-3 rounded-2xl bg-primary/10 p-4 text-sm text-foreground/80">
             <Sparkles className="size-4 shrink-0 text-primary" /> {data?.posts ?? 0} blog posts on your website
           </div>
         </Panel>
@@ -233,51 +259,66 @@ export function Dashboard() {
         <Panel className="overflow-hidden">
           <div className="flex items-center justify-between p-6 pb-3">
             <p className="font-display text-lg text-foreground">Recent bookings</p>
-            <Link to="/admin/bookings" className="inline-flex items-center gap-1 text-xs text-primary hover:underline">All bookings <ArrowUpRight className="size-3" /></Link>
+            <Link to="/admin/bookings" className="admin-link-arrow">All bookings <ArrowUpRight className="size-4" /></Link>
           </div>
           {bookings.length === 0 ? <Empty text="No bookings yet, they will appear here as soon as a customer books." /> : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead><tr className="text-left text-[0.65rem] uppercase tracking-widest text-muted-foreground"><th className="px-6 py-2 font-medium">Customer</th><th className="px-6 py-2 font-medium">Route</th><th className="px-6 py-2 font-medium">Fare</th><th className="px-6 py-2 font-medium">Status</th><th className="px-6 py-2 font-medium">Date</th></tr></thead>
-                <tbody>
-                  {bookings.slice(0, 6).map((b) => (
-                    <tr key={b.id} className="border-t border-primary/10 transition-colors duration-500 hover:bg-primary/5">
-                      <td className="px-6 py-3 font-medium text-foreground">{b.name}</td>
-                      <td className="max-w-xs truncate px-6 py-3 text-muted-foreground">{b.pickup} → {b.dropoff}</td>
-                      <td className="px-6 py-3 text-primary">{b.fare ? <>${Number(b.fare).toFixed(2)} <span className="text-[0.65rem] text-muted-foreground">excl. GST</span></> : "Not set"}</td>
-                      <td className="px-6 py-3"><span className={`rounded-full border px-2.5 py-1 text-[0.65rem] uppercase tracking-widest ${STATUS_STYLES[b.status] ?? ""}`}>{b.status}</span></td>
-                      <td className="px-6 py-3 text-xs text-muted-foreground">{fmtDate(b.created_at)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div className="space-y-2 px-4 pb-4">
+              {bookings.slice(0, 6).map((b) => (
+                <Link key={b.id} to="/admin/bookings" className="admin-row">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full admin-accent font-display text-primary-foreground">{b.name.charAt(0).toUpperCase()}</span>
+                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold text-foreground">{b.name}</span><span className="block truncate text-sm text-muted-foreground">{b.pickup} → {b.dropoff}</span></span>
+                  <span className="hidden text-sm text-primary sm:block">{b.fare ? money(Number(b.fare)) : "Fare not set"}</span>
+                  <span className={`rounded-full border px-2.5 py-1 text-xs uppercase tracking-wider ${STATUS_STYLES[b.status] ?? ""}`}>{b.status}</span>
+                  <span className="hidden text-sm text-muted-foreground md:block">{fmtDate(b.created_at)}</span>
+                </Link>
+              ))}
             </div>
           )}
         </Panel>
 
         <Panel className="p-6">
           <div className="flex items-center justify-between">
-            <p className="font-display text-lg text-foreground">Latest messages</p>
-            <Link to="/admin/messages" className="text-xs text-primary hover:underline">View all</Link>
+            <p className="font-display text-lg text-foreground">Activity</p>
+            <Link to="/admin/notifications" className="admin-link-arrow">View all <ArrowUpRight className="size-4" /></Link>
           </div>
-          {messages.length === 0 ? <Empty text="No messages yet." /> : (
-            <ul className="mt-4 space-y-2">
-              {messages.slice(0, 5).map((m) => (
-                <li key={m.id} className="flex gap-3 rounded-2xl p-3 transition-colors duration-500 hover:bg-primary/5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full admin-accent font-display text-sm text-primary-foreground">{m.name.charAt(0).toUpperCase()}</span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-3">
-                      <p className="truncate text-sm font-medium text-foreground">{m.name}{!m.is_read && <span className="ml-2 inline-block size-2 rounded-full bg-primary" />}</p>
-                      <span className="shrink-0 text-[0.6rem] uppercase tracking-widest text-muted-foreground">{m.source}</span>
-                    </div>
-                    <p className="mt-0.5 truncate text-xs text-muted-foreground">{m.message}</p>
-                  </div>
+          {activity.length === 0 ? <Empty text="No activity yet." /> : (
+            <ol className="admin-timeline mt-5">
+              {activity.map((a) => (
+                <li key={a.id}>
+                  <Link to={a.to} className="admin-timeline-item">
+                    <span className="admin-timeline-dot">{a.kind === "booking" ? <CalendarCheck className="size-3.5" /> : <Mail className="size-3.5" />}</span>
+                    <span className="min-w-0 flex-1"><span className="block truncate text-[15px] font-semibold text-foreground">{a.title}</span><span className="block truncate text-sm text-muted-foreground">{a.sub}</span><span className="mt-0.5 block text-xs text-muted-foreground">{fmtDate(a.at)}</span></span>
+                  </Link>
                 </li>
               ))}
-            </ul>
+            </ol>
           )}
         </Panel>
       </div>
+    </div>
+  );
+}
+
+function CountUp({ value, format: fmt = (n: number) => String(Math.round(n)), className = "" }: { value: number; format?: (n: number) => string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(value); return; }
+    let raf = 0; const t0 = performance.now(); const dur = 900;
+    const tick = (t: number) => { const k = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(value * e); if (k < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+  return <span ref={ref} className={className}>{fmt(value)}</span>;
+}
+
+function Spotlight({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={ref} style={style} className={className}
+      onPointerMove={(e) => { const el = ref.current; if (!el) return; const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); }}>
+      {children}
     </div>
   );
 }
@@ -298,10 +339,10 @@ function CrmStrip() {
   return (
     <div className="grid gap-5 sm:grid-cols-3">
       {cards.map((c) => (
-        <Link key={c.label} to={c.to} className="admin-glass rounded-3xl p-5 transition-all duration-700 hover:-translate-y-1 hover:border-primary/60">
+        <Link key={c.label} to={c.to} className="admin-crm-card">
           <p className="admin-label">{c.label}</p>
           <p className="mt-2 font-display text-3xl text-foreground">{c.value}</p>
-          <p className="mt-1 truncate text-xs text-muted-foreground">{c.sub}</p>
+          <p className="mt-1 truncate text-sm text-muted-foreground">{c.sub}</p><ArrowUpRight className="admin-deck-arrow size-4 text-primary" />
         </Link>
       ))}
     </div>
