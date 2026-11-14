@@ -60,3 +60,4 @@ use the editor.
 - Homepage testimonials use separate illustrative portrait assets and explicitly label the existing reviews as samples; never present generated identities or ratings as verified clients.
 - Shared Button exposes data-slot, variant and size attributes for consistent pointer-only hover, keyboard focus and mobile wrapping; retain icon dimensions and avoid moving navigation tabs or the expanding reservation control.
 - Public live chat starts with validated name/email/phone through token-checked server functions; visitors never read chat tables directly, and database triggers sync chats, bookings and enquiries into Customers and admin notifications.
+- Email center and marketing use the shared block EmailDesigner, code-defined built-in/newsletter templates and notify.server sendEvent (per-event on/off and recipients in site_content); Resend key is read only from the RESEND_API_KEY server secret, never stored in tables.

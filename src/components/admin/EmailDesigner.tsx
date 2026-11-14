@@ -94,7 +94,7 @@ export function EmailDesigner({ design, setDesign, sample, subject }: { design: 
                 <div key={b.id}>
                   <DropZone active={dragOver === i} onOver={() => setDragOver(i)} onLeave={() => setDragOver(null)} onDrop={(e) => onDrop(e, i)} />
                   <div draggable onDragStart={(e) => e.dataTransfer.setData("move-block", b.id)} onClick={() => setSel(b.id)}
-                    className={`group relative cursor-pointer transition-all duration-300 ${sel === b.id ? "outline outline-2 outline-gold" : "hover:outline hover:outline-1 hover:outline-gold/50"}`}>
+                    className={`group relative cursor-pointer transition-all duration-300 ${sel === b.id ? "outline outline-2 outline-primary" : "hover:outline hover:outline-1 hover:outline-primary/50"}`}>
                     <iframe title={b.type} srcDoc={renderBlocks({ ...design, preheader: "", blocks: [b] }, sample).replace("padding:32px 12px", "padding:0").replace('<tr><td style="height:16px"></td></tr>', "")}
                       className="pointer-events-none block w-full border-0" onLoad={(e) => { const f = e.currentTarget; const h = f.contentDocument?.body.scrollHeight; if (h) f.style.height = h + "px"; }} />
                     {sel === b.id && (
