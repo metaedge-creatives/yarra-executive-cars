@@ -6,7 +6,7 @@ export function moduleForPath(p: string): string | null {
   const map: Record<string, string | null> = {
     bookings: "bookings", chats: "chats", messages: "messages", leads: "leads", pipeline: "pipeline", customers: "customers",
     invoices: "invoices", website: "website", receipts: "receipts", "email-center": "email", marketing: "email", notifications: "*", profile: "*",
-    fleet: "fleet", payments: null, fares: null, settings: null, team: null, traffic: null,
+    fleet: "fleet", payments: null, fares: null, settings: null, team: null, traffic: null, performance: null,
   };
   return map[seg] ?? null;
 }
