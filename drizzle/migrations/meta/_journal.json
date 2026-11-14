@@ -64,6 +64,13 @@
       "when": 1794684099254,
       "tag": "0008_approved_hourly_fare",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794684794984,
+      "tag": "0009_booking_invoice_document_consistency",
+      "breakpoints": true
     }
   ]
 }
