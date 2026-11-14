@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, CalendarCheck, Mail, Calculator, CreditCard, Globe, LogOut, PanelLeftClose, PanelLeftOpen, ExternalLink,
-  Activity, Contact2, KanbanSquare, Users, CarFront, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox,
+  Activity, Contact2, KanbanSquare, Users, CarFront, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox, Search, Plus,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { canOpen } from "@/lib/access";
@@ -191,9 +191,10 @@ export function AdminLayout() {
             </div>
           </div>
           <div className="flex items-center gap-2.5">
-          <span className="admin-topbar-date hidden md:inline-flex"><CalendarCheck className="size-4 text-primary" />{today}</span>
-          <Link to="/admin/bookings" className="admin-topbar-cta hidden sm:inline-flex"><CalendarCheck className="size-4" />Bookings</Link>
-          <Notifications />
+            <TopSearch />
+            <Link to="/admin/bookings" className="admin-topbar-icon hidden md:grid" aria-label={`Bookings calendar, ${today}`} title={today}><CalendarCheck className="size-[19px]" /></Link>
+            <Notifications />
+            <Link to="/admin/invoices" className="admin-topbar-cta hidden sm:inline-flex"><Plus className="size-[18px]" />New</Link>
           </div>
         </header>
         <main key={path} className="admin-page-enter px-6 py-8 sm:px-10 sm:py-10">
@@ -202,6 +203,27 @@ export function AdminLayout() {
           <Outlet />
         </main>
       </div>
+    </div>
+  );
+}
+
+function TopSearch() {
+  const navigate = useNavigate();
+  const [q, setQ] = useState("");
+  const ref = useRef<HTMLInputElement>(null);
+  const all = (GROUPS as unknown as { items: { to: string; label: string; icon: typeof Search }[] }[]).flatMap((g) => g.items);
+  const hits = q.trim() ? all.filter((i) => i.label.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 6) : [];
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); ref.current?.focus(); } };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k);
+  }, []);
+  const go = (to: string) => { setQ(""); ref.current?.blur(); navigate({ to }); };
+  return (
+    <div className="admin-topsearch relative hidden lg:block">
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-muted-foreground" />
+      <input ref={ref} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && hits[0]) go(hits[0].to); if (e.key === "Escape") setQ(""); }} placeholder="Search the portal..." aria-label="Search the portal" />
+      <kbd>Ctrl K</kbd>
+      {hits.length > 0 && <div className="admin-topsearch-menu">{hits.map((h) => { const I = h.icon; return <button key={h.to} type="button" onMouseDown={(e) => { e.preventDefault(); go(h.to); }}><I className="size-4 text-primary" />{h.label}</button>; })}</div>}
     </div>
   );
 }
