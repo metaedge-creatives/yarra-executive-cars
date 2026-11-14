@@ -121,7 +121,7 @@ export function Dashboard() {
           </div>
           <div className="flex flex-wrap gap-3">
             {quick.map((q) => (
-              <Link key={q.label} to={q.to} params={("params" in q ? q.params : {}) as never}
+              <Link key={q.label} to={q.to}
                 className="inline-flex items-center gap-2 rounded-full admin-banner-chip px-4 py-2.5 text-xs font-medium text-primary-foreground transition-all duration-500 hover:-translate-y-0.5">
                 <q.icon className="size-4" /> {q.label}
               </Link>
@@ -244,7 +244,7 @@ export function Dashboard() {
                     <tr key={b.id} className="border-t border-primary/10 transition-colors duration-500 hover:bg-primary/5">
                       <td className="px-6 py-3 font-medium text-foreground">{b.name}</td>
                       <td className="max-w-xs truncate px-6 py-3 text-muted-foreground">{b.pickup} → {b.dropoff}</td>
-                      <td className="px-6 py-3 text-primary">{b.fare ? <>${Number(b.fare).toFixed(2)} <span className="text-[0.65rem] text-muted-foreground">excl. GST</span></> : "None"}</td>
+                      <td className="px-6 py-3 text-primary">{b.fare ? <>${Number(b.fare).toFixed(2)} <span className="text-[0.65rem] text-muted-foreground">excl. GST</span></> : "Not set"}</td>
                       <td className="px-6 py-3"><span className={`rounded-full border px-2.5 py-1 text-[0.65rem] uppercase tracking-widest ${STATUS_STYLES[b.status] ?? ""}`}>{b.status}</span></td>
                       <td className="px-6 py-3 text-xs text-muted-foreground">{fmtDate(b.created_at)}</td>
                     </tr>
