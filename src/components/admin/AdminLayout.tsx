@@ -95,13 +95,13 @@ export function AdminLayout() {
           <div
             className={`flex items-center gap-3 rounded-full border border-primary/30 py-2 admin-brand-pill ${collapsed ? "justify-center px-1" : "px-3"}`}
                       >
-            <span className="grid size-10 shrink-0 place-items-center">
-              <img src="/favicon.svg" alt="" className="admin-brand-mark size-8" />
+            <span className="grid size-14 shrink-0 place-items-center">
+              <img src="/favicon.svg" alt="" className="admin-brand-mark size-12" />
             </span>
             {!collapsed && (
               <span className="flex min-w-0 flex-col leading-none">
-                <span className="font-display text-[0.95rem] font-semibold tracking-[0.14em] text-primary-foreground">YARRA</span>
-                <span className="mt-1 whitespace-nowrap font-display text-[0.5rem] font-medium uppercase tracking-[0.2em] text-primary-foreground/80">
+                <span className="font-display text-[1.05rem] font-semibold tracking-[0.14em] text-primary-foreground">YARRA</span>
+                <span className="mt-1 whitespace-nowrap font-display text-[0.7rem] font-medium uppercase tracking-[0.16em] text-primary-foreground/80">
                   Executive Cars
                 </span>
               </span>
@@ -111,7 +111,7 @@ export function AdminLayout() {
         <nav className="admin-scroll flex-1 overflow-y-auto px-3 pb-4">
           {GROUPS.map((g) => (
             <div key={g.group} className="mb-4">
-              {!collapsed && <p className="mb-1.5 px-3 font-display text-[0.58rem] uppercase tracking-[0.22em] text-muted-foreground">{g.group}</p>}
+              {!collapsed && <p className="mb-1.5 px-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{g.group}</p>}
               <div className="space-y-1">
                 {g.items.map((item) => {
                   const active = "exact" in item ? path === item.to || path === item.to + "/" : path.startsWith(item.to);
@@ -122,10 +122,10 @@ export function AdminLayout() {
                         key={item.to}
                         title={`${item.label} (coming soon)`}
                         aria-disabled="true"
-                        className="flex cursor-not-allowed select-none items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted-foreground"
+                        className="flex cursor-not-allowed select-none items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground"
                       >
                         <item.icon className="size-[1.05rem] shrink-0" />
-                        {!collapsed && <span className="font-display tracking-wide">{item.label}</span>}
+                        {!collapsed && <span className="font-display font-medium">{item.label}</span>}
                       </span>
                     );
                   }
@@ -135,18 +135,18 @@ export function AdminLayout() {
                       to={item.to}
                       title={item.label}
                       onClick={() => setMobile(false)}
-                      className={`group flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all duration-500 ${
+                      className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] transition-all duration-500 ${
                         active ? "admin-accent text-primary-foreground admin-accent-shadow" : "text-muted-foreground hover:bg-primary/[0.07] hover:text-foreground"
                       }`}
                     >
                       <item.icon className="size-[1.05rem] shrink-0" />
-                      {!collapsed && <span className="font-display tracking-wide">{item.label}</span>}
+                      {!collapsed && <span className="font-display font-medium">{item.label}</span>}
                                           </Link>
                     {item.to === "/admin/marketing" && active && !collapsed && (
                       <div className="ml-6 mt-1 space-y-0.5 border-l border-primary/20 pl-3">
                         {MKT_SUB.map((sub) => {
                           const on = sub.to === "/admin/marketing" ? path.replace(/\/$/, "") === sub.to : path.startsWith(sub.to);
-                          return <Link key={sub.to} to={sub.to} onClick={() => setMobile(false)} className={`block rounded-lg px-3 py-1.5 text-xs transition-colors duration-500 ${on ? "bg-primary/15 font-semibold text-primary" : "text-muted-foreground hover:text-foreground"}`}>{sub.label}</Link>;
+                          return <Link key={sub.to} to={sub.to} onClick={() => setMobile(false)} className={`block rounded-lg px-3 py-1.5 text-sm transition-colors duration-500 ${on ? "bg-primary/15 font-semibold text-primary" : "text-muted-foreground hover:text-foreground"}`}>{sub.label}</Link>;
                         })}
                       </div>
                     )}
@@ -158,13 +158,13 @@ export function AdminLayout() {
           ))}
         </nav>
         <div className="space-y-1 border-t border-primary/10 px-3 py-4">
-          <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-primary">
+          <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground hover:text-primary">
             <ExternalLink className="size-4 shrink-0" /> {!collapsed && "View website"}
           </a>
-          <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-primary">
+          <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground hover:text-primary">
             <LogOut className="size-4 shrink-0" /> {!collapsed && "Sign out"}
           </button>
-          <button onClick={() => setCollapsed((c) => !c)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-primary" aria-label="Toggle menu">
+          <button onClick={() => setCollapsed((c) => !c)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground hover:text-primary" aria-label="Toggle menu">
             {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />} {!collapsed && "Collapse"}
           </button>
         </div>

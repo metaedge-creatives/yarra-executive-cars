@@ -49,7 +49,7 @@ function Chats() {
     <PageTitle eyebrow="Sales & operations" title="Live chat" />
     <div className="grid gap-5 lg:grid-cols-[340px_1fr]">
       <Panel className="max-h-[70vh] overflow-y-auto p-2">
-        {!sessions.data?.length ? <Empty>No chats yet. Website visitors will appear here.</Empty> : sessions.data.map((s) =>
+        {!sessions.data?.length ? <Empty text="No chats yet. Website visitors will appear here." /> : sessions.data.map((s) =>
           <button key={s.id} onClick={() => navigate({ to: "/admin/chats", search: { id: s.id } })} className={`mb-1 w-full rounded-2xl px-4 py-3 text-left transition-colors ${s.id === id ? "bg-primary/10" : "hover:bg-primary/5"}`}>
             <div className="flex items-center justify-between gap-2"><span className="font-semibold">{s.name}</span>{s.admin_unread && <span className="size-2.5 rounded-full bg-primary" aria-label="Unread" />}</div>
             <p className="truncate text-sm text-muted-foreground">{s.email}</p>
