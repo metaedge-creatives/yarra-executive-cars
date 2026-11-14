@@ -162,7 +162,7 @@ function StylePanel({ s, set }: { s: EmailStyle; set: (p: Partial<EmailStyle>) =
       <p className="text-xs text-muted-foreground/50">Click any part of the email to edit it. These settings change the whole email.</p>
       <Color label="Page background" value={s.pageBg} onChange={(v) => set({ pageBg: v })} />
       <Color label="Content background" value={s.contentBg} onChange={(v) => set({ contentBg: v })} />
-      <Color label="Brand colour (gold)" value={s.brand} onChange={(v) => set({ brand: v })} />
+      <Color label="Brand colour" value={s.brand} onChange={(v) => set({ brand: v })} />
       <Color label="Brand dark" value={s.brandDark} onChange={(v) => set({ brandDark: v })} />
       <Color label="Heading text" value={s.heading} onChange={(v) => set({ heading: v })} />
       <Color label="Body text" value={s.text} onChange={(v) => set({ text: v })} />
