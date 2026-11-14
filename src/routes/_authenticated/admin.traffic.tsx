@@ -1,0 +1,3 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { adminMeta } from "@/lib/admin-meta";
+export const Route=createFileRoute("/_authenticated/admin/traffic")({head:()=>adminMeta("Website traffic"),component:()=> <div><h1 className="mb-5 text-3xl">Website traffic</h1><p className="text-muted-foreground">Google Analytics reporting requires your existing property and securely connected service account. No visitor numbers are fabricated.</p></div>});
