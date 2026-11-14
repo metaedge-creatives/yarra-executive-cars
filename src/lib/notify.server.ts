@@ -79,7 +79,7 @@ export async function paymentEmails(paymentId: string) {
   const d = { name: inv?.customer_name ?? bk?.name ?? "Customer", amount: aud(p.amount), number: inv?.number ?? (bk ? "YE-" + bk.id.replace(/-/g, "").slice(0, 8).toUpperCase() : "-"), method: p.method, receipt: p.receipt_number ?? "-" };
   const to = inv?.customer_email ?? bk?.email;
   const attachments = inv ? [await (await import("./document-email.server")).receiptAttachment(p,inv)] : undefined;
-  const result = to ? await sendEvent("payment_receipt", to, d, p.id, { attachments }) : {sent:0,failed:0,lastError:"No customer email saved."};
+  const result = to ? await sendEvent("payment_receipt", to, d, p.id, attachments ? { attachments } : {}) : {sent:0,failed:0,lastError:"No customer email saved."};
   await sendEvent("payment_admin", "admin", d, p.id);
   return result;
 }
