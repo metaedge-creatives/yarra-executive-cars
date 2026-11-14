@@ -158,9 +158,26 @@ export function AdminLayout() {
             </div>
           ))}
         </nav>
-        <div className="admin-side-foot">
-          <a href="/" target="_blank" rel="noreferrer" className="admin-snav-item" title="View website"><ExternalLink className="admin-snav-ico" /><span className="admin-fade">View website</span></a>
-          <button onClick={signOut} className="admin-snav-item w-full" title="Sign out"><LogOut className="admin-snav-ico" /><span className="admin-fade">Sign out</span></button>
+        <div className="admin-side-foot relative" ref={menuRef}>
+          {menuOpen && (
+            <div className="admin-glass admin-profile-pop absolute bottom-full left-0 right-0 z-50 mb-2 overflow-hidden rounded-2xl border border-primary/20 py-1.5 shadow-xl">
+              <Link to="/admin/profile" onClick={() => { setMenuOpen(false); setMobile(false); }} className="admin-pop-item"><UserRound className="size-[18px]" /> Profile</Link>
+              <Link to="/admin/settings" onClick={() => { setMenuOpen(false); setMobile(false); }} className="admin-pop-item"><Settings className="size-[18px]" /> Settings</Link>
+              <button onClick={signOut} className="admin-pop-item is-danger w-full"><LogOut className="size-[18px]" /> Log out</button>
+            </div>
+          )}
+          <button onClick={() => setMenuOpen((o) => !o)} aria-expanded={menuOpen} aria-label="Account menu" title={displayName} className="admin-side-me">
+            {profile?.avatar_url ? (
+              <img src={profile.avatar_url} alt="" className="size-10 shrink-0 rounded-full object-cover ring-1 ring-primary/40" />
+            ) : (
+              <span className="grid size-10 shrink-0 place-items-center rounded-full admin-accent font-display text-base font-semibold text-primary-foreground">{displayName.charAt(0).toUpperCase()}</span>
+            )}
+            <span className="admin-fade min-w-0 flex-1 text-left">
+              <span className="block truncate text-[15px] font-semibold text-foreground">{displayName}</span>
+              <span className="block truncate text-[13px] text-muted-foreground">{isAdmin ? "Administrator" : "Team member"}</span>
+            </span>
+            <ChevronDown className={`admin-fade size-4 shrink-0 text-muted-foreground transition-transform duration-300 ${menuOpen ? "" : "rotate-180"}`} />
+          </button>
         </div>
       </aside>
       {mobile && <button aria-label="Close menu" onClick={() => setMobile(false)} className="fixed inset-0 z-30 bg-foreground/30 lg:hidden"><X className="absolute right-4 top-4 size-6 text-primary-foreground" /></button>}
@@ -177,32 +194,6 @@ export function AdminLayout() {
           <span className="admin-topbar-date hidden md:inline-flex"><CalendarCheck className="size-4 text-primary" />{today}</span>
           <Link to="/admin/bookings" className="admin-topbar-cta hidden sm:inline-flex"><CalendarCheck className="size-4" />Bookings</Link>
           <Notifications />
-          <div className="relative" ref={menuRef}>
-            <button onClick={() => setMenuOpen((o) => !o)} className="flex items-center gap-3 rounded-full py-1 pl-1 pr-2 transition-colors duration-300 hover:bg-primary/10">
-              {profile?.avatar_url ? (
-                <img src={profile.avatar_url} alt="" className="size-9 rounded-full object-cover ring-1 ring-primary/40" />
-              ) : (
-                <span className="grid size-9 place-items-center rounded-full admin-accent font-display text-sm font-semibold text-primary-foreground">
-                  {displayName.charAt(0).toUpperCase()}
-                </span>
-              )}
-              <span className="hidden text-left sm:block">
-                <span className="block text-sm font-semibold text-foreground">{displayName}</span>
-                <span className="block text-xs text-muted-foreground">{isAdmin ? "Administrator" : "Team member"}</span>
-              </span>
-              <ChevronDown className={`size-4 text-muted-foreground transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`} />
-            </button>
-            {menuOpen && (
-              <div className="admin-glass absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-2xl border border-primary/20 py-1.5 shadow-xl">
-                <Link to="/admin/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary">
-                  <UserRound className="size-4" /> Profile settings
-                </Link>
-                <button onClick={signOut} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary">
-                  <LogOut className="size-4" /> Log out
-                </button>
-              </div>
-            )}
-          </div>
           </div>
         </header>
         <main key={path} className="admin-page-enter px-6 py-8 sm:px-10 sm:py-10">
