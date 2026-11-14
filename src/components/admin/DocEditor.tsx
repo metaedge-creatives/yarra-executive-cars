@@ -54,8 +54,8 @@ function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim()) return toast.error("Customer name is required.");
-    if (!items.some((i) => i.description.trim())) return toast.error("Add at least one line item.");
+    if (!name.trim()) { toast.error("Customer name is required."); return; }
+    if (!items.some((i) => i.description.trim())) { toast.error("Add at least one line item."); return; }
     setBusy(true);
     const payload = { booking_id: bookingId || null, customer_name: name.trim(), customer_email: email.trim() || null, items, gst_percent: gst, admin_fee_percent: fee, discount: +discount.toFixed(2), subtotal: +subtotal.toFixed(2), total: +total.toFixed(2), issued_at: issued, due_at: due || null, notes: notes || null };
     try {
