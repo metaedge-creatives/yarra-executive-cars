@@ -74,10 +74,12 @@ export const bookingData = (b: Booking): Record<string, string> => ({
 export async function paymentEmails(paymentId: string) {
   const { data: p } = await supabaseAdmin.from("payments").select("*").eq("id", paymentId).maybeSingle();
   if (!p) return;
-  const { data: inv } = p.invoice_id ? await supabaseAdmin.from("invoices").select("number,customer_name,customer_email").eq("id", p.invoice_id).maybeSingle() : { data: null };
+  const { data: inv } = p.invoice_id ? await supabaseAdmin.from("invoices").select("*").eq("id", p.invoice_id).maybeSingle() : { data: null };
   const { data: bk } = !inv && p.booking_id ? await supabaseAdmin.from("bookings").select("id,name,email").eq("id", p.booking_id).maybeSingle() : { data: null };
   const d = { name: inv?.customer_name ?? bk?.name ?? "Customer", amount: aud(p.amount), number: inv?.number ?? (bk ? "YE-" + bk.id.replace(/-/g, "").slice(0, 8).toUpperCase() : "-"), method: p.method, receipt: p.receipt_number ?? "-" };
   const to = inv?.customer_email ?? bk?.email;
-  if (to) await sendEvent("payment_receipt", to, d, p.id);
+  const attachments = inv ? [await (await import("./document-email.server")).receiptAttachment(p,inv)] : undefined;
+  const result = to ? await sendEvent("payment_receipt", to, d, p.id, { attachments }) : {sent:0,failed:0,lastError:"No customer email saved."};
   await sendEvent("payment_admin", "admin", d, p.id);
+  return result;
 }
