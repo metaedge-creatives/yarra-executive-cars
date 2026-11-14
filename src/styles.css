@@ -752,3 +752,9 @@ html { scroll-behavior: smooth; }
 .admin-timeline-item { position: relative; display: flex; gap: 12px; padding: 8px; border-radius: 16px; transition: background .25s; }
 .admin-timeline-item:hover { background: color-mix(in oklch, var(--primary) 6%, transparent); }
 .admin-timeline-dot { display: grid; place-items: center; width: 20px; height: 20px; margin: 2px 0 0 0; flex: 0 0 auto; border-radius: 999px; color: var(--primary-foreground); background: var(--primary); box-shadow: 0 0 0 4px var(--card); }
+
+/* Topbar: mask the gap above the sticky bar so scrolled content never shows through */
+.admin-topbar::before { content: ""; position: absolute; left: -24px; right: -24px; bottom: calc(100% + 1px); height: calc(var(--edge) + 40px); background: var(--background); pointer-events: none; }
+.admin-portal { overscroll-behavior-y: none; }
+.admin-portal .admin-bell, .admin-portal .admin-bell:hover, .admin-portal .admin-bell[data-state="open"] { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.admin-portal .admin-bell:hover { color: var(--primary); }
