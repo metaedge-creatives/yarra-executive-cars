@@ -3,7 +3,7 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 export async function getProvider() {
   const { data } = await supabaseAdmin.from("email_provider_settings").select("*").eq("id", 1).maybeSingle();
   const envKey = process.env["RESEND_API_KEY"] ?? "";
-  return { ...(data ?? {}), resend_api_key: data?.resend_api_key?.trim() || envKey, from_email: data?.from_email?.trim() || (envKey ? "onboarding@resend.dev" : ""), from_name: data?.from_name || "Yarra Executive Cars" } as NonNullable<typeof data>;
+  return { ...(data ?? {}), resend_api_key: envKey, from_email: data?.from_email?.trim() || (envKey ? "onboarding@resend.dev" : ""), from_name: data?.from_name || "Yarra Executive Cars", reply_to: data?.reply_to ?? "", recovery_email: data?.recovery_email ?? "" };
 }
 
 export async function sendViaResend(opts: { to: string; subject: string; html: string; attachments?: { filename: string; content: string }[] }) {

@@ -45,7 +45,7 @@ function MarketingLayout() {
           {MKT_TABS.map((t) => {
             const active = "exact" in t ? path === t.to : path.startsWith(t.to);
             return (
-              <Link key={t.to} to={t.to} className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-display tracking-wide transition-all duration-500 ${active ? "bg-primary text-primary-foreground text-foreground shadow-primary" : "text-muted-foreground/70 hover:bg-primary/10 hover:text-card"}`}>
+              <Link key={t.to} to={t.to} className={`flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-display tracking-wide transition-all duration-500 ${active ? "bg-primary text-primary-foreground text-foreground shadow-primary" : "text-muted-foreground/70 hover:bg-primary/10 hover:text-foreground"}`}>
                 <t.icon className="size-4" />{t.label}
               </Link>
             );

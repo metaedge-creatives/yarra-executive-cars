@@ -54,7 +54,7 @@ function Editor() {
     <div>
       <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
-          <h1 className="font-display text-3xl text-card">{name || "Template"}</h1>
+          <h1 className="font-display text-3xl text-foreground">{name || "Template"}</h1>
           <p className="mt-1 text-sm text-muted-foreground/60">Drag elements into the email, click any part to edit it, and check the preview.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">

@@ -63,7 +63,7 @@ function Recipients() {
         <p className="text-sm text-muted-foreground/70">{ev.desc}</p>
         <p className="admin-label mt-6">Who receives this email</p>
         {!r?.admin && (
-          <div className="mt-3 flex items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5 text-sm text-card"><UserRound className="size-4 text-primary" /> The customer (always)</div>
+          <div className="mt-3 flex items-center gap-3 rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5 text-sm text-foreground"><UserRound className="size-4 text-primary" /> The customer (always)</div>
         )}
         <ul className="mt-2 space-y-2">
           {list.map((e) => (
@@ -87,7 +87,7 @@ function Recipients() {
         {log.length === 0 ? <Empty text="Not sent yet." /> : log.map((l) => (
           <div key={l.id} className="flex items-center gap-3 border-t border-primary/10 px-6 py-3 text-sm first-of-type:mt-3">
             <span className="w-40 shrink-0 text-xs text-muted-foreground/55">{new Date(l.created_at).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" })}</span>
-            <span className="min-w-0 flex-1 truncate text-card">{l.to_email}</span>
+            <span className="min-w-0 flex-1 truncate text-foreground">{l.to_email}</span>
             {l.status === "sent" ? <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs text-primary">Sent</span> : <span title={l.error ?? ""} className="rounded-full bg-destructive/15 px-2.5 py-0.5 text-xs text-destructive">Failed</span>}
           </div>))}
       </Panel>

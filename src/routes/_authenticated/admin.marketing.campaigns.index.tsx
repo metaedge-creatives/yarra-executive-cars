@@ -63,7 +63,7 @@ function Campaigns() {
                   return (
                     <tr key={c.id} className="border-t border-primary/10 hover:bg-primary/5">
                       <td className="px-4 py-3"><input type="checkbox" checked={sel.has(c.id)} onChange={(e) => { const n = new Set(sel); if (e.target.checked) n.add(c.id); else n.delete(c.id); setSel(n); }} className="accent-[#306F91]" /></td>
-                      <td className="px-3 py-3"><Link to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="text-card hover:text-primary">{c.name}</Link><p className="max-w-xs truncate text-xs text-muted-foreground/50">{c.subject || "No subject yet"}</p></td>
+                      <td className="px-3 py-3"><Link to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="text-foreground hover:text-primary">{c.name}</Link><p className="max-w-xs truncate text-xs text-muted-foreground/50">{c.subject || "No subject yet"}</p></td>
                       <td className="px-3 py-3"><span className={`rounded-full border px-2.5 py-0.5 text-[0.65rem] capitalize ${STATUS_BADGE[c.status] ?? ""}`}>{c.status}</span></td>
                       <td className="px-3 py-3 text-right text-muted-foreground/80">{s.sent || c.total_recipients || "-"}</td>
                       <td className="px-3 py-3 text-right text-muted-foreground/80">{s.sent ? `${pct(s.opened, s.sent)}%` : "-"}</td>

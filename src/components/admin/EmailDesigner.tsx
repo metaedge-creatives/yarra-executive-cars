@@ -119,8 +119,8 @@ export function EmailDesigner({ design, setDesign, sample, subject }: { design: 
         {selected ? (
           <div>
             <div className="mb-4 flex items-center justify-between">
-              <p className="font-display text-base text-card">{BLOCK_LABELS[selected.type]}</p>
-              <button onClick={() => setSel(null)} className="text-muted-foreground/50 hover:text-card" aria-label="Close"><X className="size-4" /></button>
+              <p className="font-display text-base text-foreground">{BLOCK_LABELS[selected.type]}</p>
+              <button onClick={() => setSel(null)} className="text-muted-foreground/50 hover:text-foreground" aria-label="Close"><X className="size-4" /></button>
             </div>
             <BlockSettings b={selected} update={(p) => update(selected.id, p)} />
           </div>
@@ -158,7 +158,7 @@ function Color({ label, value, onChange }: { label: string; value: string; onCha
 function StylePanel({ s, set }: { s: EmailStyle; set: (p: Partial<EmailStyle>) => void }) {
   return (
     <div className="space-y-4">
-      <p className="font-display text-base text-card">Email style</p>
+      <p className="font-display text-base text-foreground">Email style</p>
       <p className="text-xs text-muted-foreground/50">Click any part of the email to edit it. These settings change the whole email.</p>
       <Color label="Page background" value={s.pageBg} onChange={(v) => set({ pageBg: v })} />
       <Color label="Content background" value={s.contentBg} onChange={(v) => set({ contentBg: v })} />

@@ -147,7 +147,7 @@ function Audience() {
           </div>
           {sel.size > 0 && (
             <div className="flex flex-wrap items-center gap-2 border-b border-primary/10 bg-primary/5 px-4 py-3 text-sm">
-              <span className="mr-2 text-card">{sel.size} selected</span>
+              <span className="mr-2 text-foreground">{sel.size} selected</span>
               <select defaultValue="" onChange={(e) => { if (e.target.value) bulk("group", e.target.value); e.target.value = ""; }} className="admin-input w-auto py-1.5 text-xs"><option value="">Add to group…</option>{groups.filter((g) => g.kind === "static").map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select>
               {groupF !== "all" && groups.find((g) => g.id === groupF)?.kind === "static" && <button onClick={() => bulk("ungroup", groupF)} className="btn-outline-light py-1.5 text-xs">Remove from this group</button>}
               <button onClick={async () => { const t = (await appPrompt("Tag to add")); if (t) bulk("tag", t); }} className="btn-outline-light py-1.5 text-xs"><Tag className="size-3.5" /> Add tag</button>
@@ -167,7 +167,7 @@ function Audience() {
                 <tbody>{rows.map((c) => (
                   <tr key={c.id} className="border-t border-primary/10 hover:bg-primary/5">
                     <td className="px-4 py-3"><input type="checkbox" checked={sel.has(c.id)} onChange={(e) => { const n = new Set(sel); if (e.target.checked) n.add(c.id); else n.delete(c.id); setSel(n); }} className="accent-[#306F91]" /></td>
-                    <td className="px-3 py-3"><button onClick={() => setView(c)} className="text-left"><p className="text-card hover:text-primary">{[c.first_name, c.last_name].filter(Boolean).join(" ") || "-"}</p><p className="text-xs text-muted-foreground/55">{c.email}</p></button></td>
+                    <td className="px-3 py-3"><button onClick={() => setView(c)} className="text-left"><p className="text-foreground hover:text-primary">{[c.first_name, c.last_name].filter(Boolean).join(" ") || "-"}</p><p className="text-xs text-muted-foreground/55">{c.email}</p></button></td>
                     <td className="px-3 py-3 text-muted-foreground/70">{c.phone || "-"}</td>
                     <td className="px-3 py-3"><span className={`rounded-full border px-2 py-0.5 text-[0.65rem] ${c.status === "subscribed" ? "border-success-200 bg-success-50 text-success-700" : "border-destructive/30 bg-destructive/10 text-destructive"}`}>{c.status}</span></td>
                     <td className="px-3 py-3"><div className="flex max-w-[220px] flex-wrap gap-1">{c.tags.map((t) => <span key={t} className="rounded-full bg-primary/10 px-2 py-0.5 text-[0.65rem] text-primary">{t}</span>)}</div></td>
@@ -194,12 +194,12 @@ function Audience() {
             return (
               <Panel key={g.id} className="p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl" style={{ background: g.color + "22", color: g.color }}>{g.kind === "smart" ? <Sparkles className="size-5" /> : <Users className="size-5" />}</span><div><p className="font-display text-lg text-card">{g.name}</p><p className="text-xs text-muted-foreground/55">{g.kind === "smart" ? "Smart group (updates automatically)" : "Group"}</p></div></div>
+                  <div className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl" style={{ background: g.color + "22", color: g.color }}>{g.kind === "smart" ? <Sparkles className="size-5" /> : <Users className="size-5" />}</span><div><p className="font-display text-lg text-foreground">{g.name}</p><p className="text-xs text-muted-foreground/55">{g.kind === "smart" ? "Smart group (updates automatically)" : "Group"}</p></div></div>
                   <div className="flex gap-2"><button onClick={() => setGEdit(g)} className="text-muted-foreground/50 hover:text-primary"><Pencil className="size-4" /></button><button onClick={async () => { if ((await appConfirm(`Delete group "${g.name}"? Contacts are kept.`))) { await supabase.from("mkt_groups").delete().eq("id", g.id); refresh(); } }} className="text-destructive/60 hover:text-destructive"><Trash2 className="size-4" /></button></div>
                 </div>
                 {g.description && <p className="mt-3 text-sm text-muted-foreground/65">{g.description}</p>}
                 {g.kind === "smart" && <p className="mt-2 text-xs text-muted-foreground/55">{((g.rules as Rule[]) ?? []).map((r) => `${RULE_FIELDS.find((f) => f.k === r.field)?.l} ${r.value}`).join(" · ") || "No rules yet"}</p>}
-                <div className="mt-4 flex items-center justify-between"><p className="font-display text-2xl text-card">{n} <span className="text-sm text-muted-foreground/50">contacts</span></p><button onClick={() => { setTab("contacts"); setGroupF(g.id); setPage(0); }} className="text-sm text-primary hover:underline">View contacts</button></div>
+                <div className="mt-4 flex items-center justify-between"><p className="font-display text-2xl text-foreground">{n} <span className="text-sm text-muted-foreground/50">contacts</span></p><button onClick={() => { setTab("contacts"); setGroupF(g.id); setPage(0); }} className="text-sm text-primary hover:underline">View contacts</button></div>
               </Panel>
             );
           })}
@@ -234,7 +234,7 @@ function Audience() {
             <label className="block"><span className="admin-label">Description</span><input className="admin-input" value={gEdit.description ?? ""} onChange={(e) => setGEdit({ ...gEdit, description: e.target.value })} /></label>
             <div className="grid gap-2 sm:grid-cols-2">
               {[{ k: "static", t: "Regular group", d: "You choose who's in it (select contacts → Add to group)." }, { k: "smart", t: "Smart group", d: "Contacts are added automatically by rules." }].map((o) => (
-                <button key={o.k} onClick={() => setGEdit({ ...gEdit, kind: o.k })} className={`rounded-2xl border p-4 text-left ${gEdit.kind === o.k ? "border-primary bg-primary/10" : "border-primary/20"}`}><p className="text-sm text-card">{o.t}</p><p className="text-xs text-muted-foreground/55">{o.d}</p></button>
+                <button key={o.k} onClick={() => setGEdit({ ...gEdit, kind: o.k })} className={`rounded-2xl border p-4 text-left ${gEdit.kind === o.k ? "border-primary bg-primary/10" : "border-primary/20"}`}><p className="text-sm text-foreground">{o.t}</p><p className="text-xs text-muted-foreground/55">{o.d}</p></button>
               ))}
             </div>
             {gEdit.kind === "smart" && (
@@ -263,7 +263,7 @@ function Audience() {
       {importRows && (
         <Modal title="Import contacts" onClose={() => setImportRows(null)}>
           <p className="text-sm text-muted-foreground/70">Found <strong>{importRows.length}</strong> valid contacts. {importRows.filter((r) => contacts.some((c) => c.email === r.email)).length} already exist and will be skipped.</p>
-          <div className="mt-3 max-h-60 overflow-y-auto rounded-xl border border-primary/15 admin-scroll"><table className="w-full text-xs"><tbody>{importRows.slice(0, 50).map((r) => <tr key={r.email} className="border-t border-primary/10 first:border-0"><td className="px-3 py-1.5 text-card">{r.email}</td><td className="px-3 py-1.5 text-muted-foreground/70">{r.first_name} {r.last_name}</td><td className="px-3 py-1.5 text-muted-foreground/50">{r.tags.join(", ")}</td></tr>)}</tbody></table></div>
+          <div className="mt-3 max-h-60 overflow-y-auto rounded-xl border border-primary/15 admin-scroll"><table className="w-full text-xs"><tbody>{importRows.slice(0, 50).map((r) => <tr key={r.email} className="border-t border-primary/10 first:border-0"><td className="px-3 py-1.5 text-foreground">{r.email}</td><td className="px-3 py-1.5 text-muted-foreground/70">{r.first_name} {r.last_name}</td><td className="px-3 py-1.5 text-muted-foreground/50">{r.tags.join(", ")}</td></tr>)}</tbody></table></div>
           <label className="mt-4 block"><span className="admin-label">Also add them to a group (optional)</span><select className="admin-input" value={importGroup} onChange={(e) => setImportGroup(e.target.value)}><option value="">No group</option>{groups.filter((g) => g.kind === "static").map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select></label>
           <p className="mt-3 text-xs text-muted-foreground/50">Only import people who have agreed to receive emails from you.</p>
           <div className="mt-5 flex justify-end gap-2"><button onClick={() => setImportRows(null)} className="btn-outline-light">Cancel</button><button onClick={runImport} className="btn-gold"><Upload className="size-4" /> Import</button></div>
@@ -277,7 +277,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
   return (
     <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/40 p-4" onClick={onClose}>
       <div className="admin-glass max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-7 admin-scroll" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-5 flex items-center justify-between"><p className="font-display text-2xl text-card">{title}</p><button onClick={onClose} aria-label="Close"><X className="size-5 text-muted-foreground/60" /></button></div>
+        <div className="mb-5 flex items-center justify-between"><p className="font-display text-2xl text-foreground">{title}</p><button onClick={onClose} aria-label="Close"><X className="size-5 text-muted-foreground/60" /></button></div>
         {children}
       </div>
     </div>
@@ -289,19 +289,19 @@ function ContactView({ c, groups, onClose, onEdit }: { c: Contact; groups: Group
   return (
     <Modal title={[c.first_name, c.last_name].filter(Boolean).join(" ") || c.email} onClose={onClose}>
       <div className="grid gap-3 text-sm sm:grid-cols-2">
-        <p><span className="text-muted-foreground/50">Email:</span> <span className="text-card">{c.email}</span></p>
-        <p><span className="text-muted-foreground/50">Phone:</span> <span className="text-card">{c.phone || "-"}</span></p>
-        <p><span className="text-muted-foreground/50">Company:</span> <span className="text-card">{c.company || "-"}</span></p>
-        <p><span className="text-muted-foreground/50">Status:</span> <span className="text-card">{c.status}</span></p>
-        <p><span className="text-muted-foreground/50">Source:</span> <span className="capitalize text-card">{c.source}</span></p>
-        <p><span className="text-muted-foreground/50">Added:</span> <span className="text-card">{format(new Date(c.created_at), "d MMM yyyy")}</span></p>
+        <p><span className="text-muted-foreground/50">Email:</span> <span className="text-foreground">{c.email}</span></p>
+        <p><span className="text-muted-foreground/50">Phone:</span> <span className="text-foreground">{c.phone || "-"}</span></p>
+        <p><span className="text-muted-foreground/50">Company:</span> <span className="text-foreground">{c.company || "-"}</span></p>
+        <p><span className="text-muted-foreground/50">Status:</span> <span className="text-foreground">{c.status}</span></p>
+        <p><span className="text-muted-foreground/50">Source:</span> <span className="capitalize text-foreground">{c.source}</span></p>
+        <p><span className="text-muted-foreground/50">Added:</span> <span className="text-foreground">{format(new Date(c.created_at), "d MMM yyyy")}</span></p>
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5">{groups.map((g) => <span key={g.id} className="rounded-full px-2.5 py-0.5 text-xs" style={{ background: g.color + "22", color: g.color }}>{g.name}</span>)}{c.tags.map((t) => <span key={t} className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary">#{t}</span>)}</div>
       {c.notes && <p className="mt-3 rounded-xl bg-primary/5 p-3 text-sm text-muted-foreground/75">{c.notes}</p>}
       <p className="admin-label mt-6">Email history</p>
       {hist.length === 0 ? <p className="mt-2 text-sm text-muted-foreground/50">No campaigns sent to this contact yet.</p> : (
         <ul className="mt-2 divide-y divide-primary/10">{hist.map((h) => (
-          <li key={h.id} className="flex items-center justify-between gap-3 py-2 text-sm"><div className="min-w-0"><p className="truncate text-card">{h.mkt_campaigns?.name}</p><p className="text-xs text-muted-foreground/50">{h.sent_at ? format(new Date(h.sent_at), "d MMM yyyy") : h.status}</p></div><span className="text-xs text-muted-foreground/70">{h.clicked_at ? `Clicked (${h.click_count})` : h.opened_at ? `Opened (${h.open_count})` : h.status}</span></li>
+          <li key={h.id} className="flex items-center justify-between gap-3 py-2 text-sm"><div className="min-w-0"><p className="truncate text-foreground">{h.mkt_campaigns?.name}</p><p className="text-xs text-muted-foreground/50">{h.sent_at ? format(new Date(h.sent_at), "d MMM yyyy") : h.status}</p></div><span className="text-xs text-muted-foreground/70">{h.clicked_at ? `Clicked (${h.click_count})` : h.opened_at ? `Opened (${h.open_count})` : h.status}</span></li>
         ))}</ul>
       )}
       <div className="mt-5 flex justify-end"><button onClick={onEdit} className="btn-gold"><Pencil className="size-4" /> Edit contact</button></div>

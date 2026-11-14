@@ -85,7 +85,7 @@ function EmailCenter() {
     <div>
       <div className="mb-8">
         <p className="font-display text-[0.65rem] uppercase tracking-[0.28em] text-primary">Communication</p>
-        <h1 className="mt-2 font-display text-3xl text-card sm:text-4xl">Email center</h1>
+        <h1 className="mt-2 font-display text-3xl text-foreground sm:text-4xl">Email center</h1>
         <p className="mt-2 text-sm text-muted-foreground/60">Every email the portal sends, which actions send them, and how they look.</p>
       </div>
 
@@ -93,7 +93,7 @@ function EmailCenter() {
         {stats.map((s) => (
           <Panel key={s.label} className="flex items-center gap-4 p-6">
             <span className="grid size-12 place-items-center rounded-2xl bg-primary/15 text-primary"><s.icon className="size-5" /></span>
-            <div><p className="font-display text-3xl text-card">{s.value}</p><p className="text-sm text-muted-foreground/60">{s.label}</p></div>
+            <div><p className="font-display text-3xl text-foreground">{s.value}</p><p className="text-sm text-muted-foreground/60">{s.label}</p></div>
           </Panel>
         ))}
       </div>
@@ -101,7 +101,7 @@ function EmailCenter() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="inline-flex rounded-2xl border border-primary/15 bg-primary/[0.06] p-1">
           {([["sent", "Sent emails", Inbox], ["notifications", "Notifications", BellRing], ["templates", "Templates", LayoutTemplate]] as const).map(([k, l, I]) => (
-            <button key={k} onClick={() => setTab(k)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm transition-all duration-500 ${tab === k ? "bg-card text-foreground shadow-sm" : "text-muted-foreground/65 hover:text-card"}`}>
+            <button key={k} onClick={() => setTab(k)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm transition-all duration-500 ${tab === k ? "bg-card text-foreground shadow-sm" : "text-muted-foreground/65 hover:text-foreground"}`}>
               <I className="size-4" />{l}
             </button>
           ))}
@@ -122,7 +122,7 @@ function EmailCenter() {
                 <tr key={l.id} className="border-t border-primary/10">
                   <td className="whitespace-nowrap px-5 py-3 text-muted-foreground/60">{new Date(l.created_at).toLocaleString("en-AU", { dateStyle: "medium", timeStyle: "short" })}</td>
                   <td className="px-5 py-3 text-muted-foreground/75">{NOTIFICATION_EVENTS.find((e) => e.key === l.event)?.title ?? ({ document: "Invoice / quote / receipt", test: "Test email", password_reset: "Password reset code" } as Record<string, string>)[l.event] ?? l.event}</td>
-                  <td className="px-5 py-3 text-card">{l.to_email}</td>
+                  <td className="px-5 py-3 text-foreground">{l.to_email}</td>
                   <td className="max-w-xs truncate px-5 py-3 text-muted-foreground/75">{l.subject}</td>
                   <td className="px-5 py-3">{l.status === "sent" ? <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs text-primary">Sent</span> : <span title={l.error ?? ""} className="rounded-full bg-destructive/15 px-2.5 py-0.5 text-xs text-destructive">Failed</span>}{l.status !== "sent" && l.error && <p className="mt-1 max-w-xs text-xs text-destructive/80">{l.error}</p>}</td>
                 </tr>))}</tbody>
@@ -146,7 +146,7 @@ function EmailCenter() {
                   return (
                     <div key={e.key} className="flex flex-col gap-4 p-5 lg:flex-row lg:items-center">
                       <div className="flex-1">
-                        <p className="flex flex-wrap items-center gap-2 font-display text-lg text-card">{e.title}
+                        <p className="flex flex-wrap items-center gap-2 font-display text-lg text-foreground">{e.title}
                           <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-[0.65rem] font-sans text-primary">{e.to}</span></p>
                         <p className="mt-1 text-sm text-muted-foreground/60">{e.desc}</p>
                       </div>
@@ -179,7 +179,7 @@ function EmailCenter() {
                   </div>
                   <div className="p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="font-display text-lg text-card">{t.name}</p>
+                      <p className="font-display text-lg text-foreground">{t.name}</p>
                       {BUILTINS[t.name] && <span className="shrink-0 rounded-full bg-primary/15 px-2.5 py-0.5 text-[0.65rem] text-primary">Built-in</span>}
                     </div>
                     <p className="mt-1 truncate text-sm text-muted-foreground/60">{t.subject || "No subject"}</p>
@@ -218,7 +218,7 @@ function RecipientList({ k, title, desc, onSaved }: { k: "notify_form_emails" | 
   }
   return (
     <Panel className="min-w-0 p-6">
-      <p className="flex items-center gap-2 font-display text-base text-card">{title}{msg && <span className="text-xs text-primary">{msg}</span>}</p>
+      <p className="flex items-center gap-2 font-display text-base text-foreground">{title}{msg && <span className="text-xs text-primary">{msg}</span>}</p>
       <p className="mt-1 text-xs text-muted-foreground/55">{desc}</p>
       <ul className="mt-4 space-y-2">
         {list.map((e, i) => (

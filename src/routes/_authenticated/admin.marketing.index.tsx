@@ -14,7 +14,7 @@ function Stat({ icon: I, label, value, sub }: { icon: typeof Users; label: strin
   return (
     <Panel className="p-5">
       <div className="flex items-center justify-between"><p className="text-xs uppercase tracking-[0.18em] text-muted-foreground/55">{label}</p><I className="size-4 text-primary" /></div>
-      <p className="mt-3 font-display text-3xl text-card">{value}</p>
+      <p className="mt-3 font-display text-3xl text-foreground">{value}</p>
       {sub && <p className="mt-1 text-xs text-muted-foreground/50">{sub}</p>}
     </Panel>
   );
@@ -84,7 +84,7 @@ function Overview() {
             const s = campaignStats(sends.filter((x) => x.campaign_id === c.id));
             return (
               <Link key={c.id} to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="flex items-center gap-4 border-t border-primary/10 px-6 py-3 transition-colors hover:bg-primary/5">
-                <div className="min-w-0 flex-1"><p className="truncate text-sm text-card">{c.name}</p><p className="text-xs text-muted-foreground/50">{c.sent_at ? format(new Date(c.sent_at), "d MMM yyyy") : c.scheduled_at ? `Scheduled ${format(new Date(c.scheduled_at), "d MMM, h:mm a")}` : "Not sent"}</p></div>
+                <div className="min-w-0 flex-1"><p className="truncate text-sm text-foreground">{c.name}</p><p className="text-xs text-muted-foreground/50">{c.sent_at ? format(new Date(c.sent_at), "d MMM yyyy") : c.scheduled_at ? `Scheduled ${format(new Date(c.scheduled_at), "d MMM, h:mm a")}` : "Not sent"}</p></div>
                 <span className={`rounded-full border px-2.5 py-0.5 text-[0.65rem] capitalize ${STATUS_BADGE[c.status] ?? ""}`}>{c.status}</span>
                 <span className="w-20 text-right text-xs text-muted-foreground/60">{s.sent ? `${pct(s.opened, s.sent)}% open` : "-"}</span>
               </Link>
@@ -95,7 +95,7 @@ function Overview() {
           <p className="admin-label px-6 pt-6">Best performing</p>
           {best.length === 0 ? <Empty text="Send a campaign to see results here." /> : best.map(({ c, s }) => (
             <Link key={c.id} to="/admin/marketing/campaigns/$id" params={{ id: c.id }} className="block border-t border-primary/10 px-6 py-3 hover:bg-primary/5">
-              <div className="flex justify-between text-sm"><span className="truncate text-card">{c.name}</span><span className="text-primary">{pct(s.opened, s.sent)}% opens · {pct(s.clicked, s.sent)}% clicks</span></div>
+              <div className="flex justify-between text-sm"><span className="truncate text-foreground">{c.name}</span><span className="text-primary">{pct(s.opened, s.sent)}% opens · {pct(s.clicked, s.sent)}% clicks</span></div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-primary/10"><div className="h-full bg-primary text-primary-foreground" style={{ width: `${pct(s.opened, s.sent)}%` }} /></div>
             </Link>
           ))}

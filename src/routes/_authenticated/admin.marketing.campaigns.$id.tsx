@@ -116,7 +116,7 @@ function Builder({ id, onReport }: { id: string; onReport: () => void }) {
       <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <Link to="/admin/marketing/campaigns" className="inline-flex items-center gap-1 text-sm text-muted-foreground/60 hover:text-primary"><ArrowLeft className="size-4" /> Campaigns</Link>
-          <input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className="mt-2 block w-full bg-transparent font-display text-3xl text-card outline-none" />
+          <input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} className="mt-2 block w-full bg-transparent font-display text-3xl text-foreground outline-none" />
           <span className={`mt-2 inline-block rounded-full border px-2.5 py-0.5 text-[0.65rem] capitalize ${STATUS_BADGE[c.status] ?? ""}`}>{c.status}{c.status === "scheduled" && c.scheduled_at ? ` · ${format(new Date(c.scheduled_at), "d MMM, h:mm a")}` : ""}</span>
           {c.status === "failed" && c.error && <p className="mt-2 text-sm text-destructive">{c.error}</p>}
         </div>
@@ -126,7 +126,7 @@ function Builder({ id, onReport }: { id: string; onReport: () => void }) {
         </div>
       </div>
 
-      {progress && <Panel className="mb-6 p-5"><p className="text-sm text-card">Sending… {progress.done} of {progress.total}</p><div className="mt-2 h-2 overflow-hidden rounded-full bg-primary/10"><div className="h-full bg-primary text-primary-foreground transition-all" style={{ width: `${pct(progress.done, progress.total)}%` }} /></div><p className="mt-2 text-xs text-muted-foreground/50">Keep this page open until it finishes.</p></Panel>}
+      {progress && <Panel className="mb-6 p-5"><p className="text-sm text-foreground">Sending… {progress.done} of {progress.total}</p><div className="mt-2 h-2 overflow-hidden rounded-full bg-primary/10"><div className="h-full bg-primary text-primary-foreground transition-all" style={{ width: `${pct(progress.done, progress.total)}%` }} /></div><p className="mt-2 text-xs text-muted-foreground/50">Keep this page open until it finishes.</p></Panel>}
 
       <div className={`grid gap-6 ${open === "content" ? "" : "xl:grid-cols-[1fr_340px]"}`}>
         <div className="space-y-4">
@@ -139,7 +139,7 @@ function Builder({ id, onReport }: { id: string; onReport: () => void }) {
                 {(ctx?.groups ?? []).map((g) => (
                   <label key={g.id} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm ${(aud.groups ?? []).includes(g.id) ? "border-primary bg-primary/10" : "border-primary/20"}`}>
                     <input type="checkbox" checked={(aud.groups ?? []).includes(g.id)} onChange={() => toggle("groups", g.id)} className="accent-[#306F91]" />
-                    <span className="size-2.5 rounded-full" style={{ background: g.color }} /><span className="flex-1 text-card">{g.name}</span><span className="text-xs text-muted-foreground/50">{ctx ? groupContacts(g, ctx).length : 0}{g.kind === "smart" ? " · smart" : ""}</span>
+                    <span className="size-2.5 rounded-full" style={{ background: g.color }} /><span className="flex-1 text-foreground">{g.name}</span><span className="text-xs text-muted-foreground/50">{ctx ? groupContacts(g, ctx).length : 0}{g.kind === "smart" ? " · smart" : ""}</span>
                   </label>
                 ))}
               </div>
@@ -196,7 +196,7 @@ function Builder({ id, onReport }: { id: string; onReport: () => void }) {
       {picker && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/40 p-4" onClick={() => setPicker(false)}>
           <div className="admin-glass max-h-[85vh] w-full max-w-5xl overflow-y-auto rounded-3xl p-6 admin-scroll" onClick={(e) => e.stopPropagation()}>
-            <div className="mb-4 flex items-center justify-between"><p className="font-display text-2xl text-card">Choose a template</p><button onClick={() => setPicker(false)}><X className="size-5 text-muted-foreground/60" /></button></div>
+            <div className="mb-4 flex items-center justify-between"><p className="font-display text-2xl text-foreground">Choose a template</p><button onClick={() => setPicker(false)}><X className="size-5 text-muted-foreground/60" /></button></div>
             <p className="mb-3 text-xs text-muted-foreground/50">This replaces the current design.</p>
             {myTemplates.length > 0 && <><p className="admin-label mb-2">My templates</p><div className="mb-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-4">{myTemplates.map((t) => <Thumb key={t.id} name={t.name} design={t.design as EmailDesign} onPick={() => { setDesign(t.design as EmailDesign); if (!f.subject && t.subject) setF({ ...f, subject: t.subject }); setPicker(false); }} />)}</div></>}
             <p className="admin-label mb-2">Yarra templates</p>
@@ -214,7 +214,7 @@ function StepBox({ k, icon: I, title, summary, children, open, setOpen, ok }: { 
     <Panel className="overflow-hidden">
       <button onClick={() => setOpen(open === k ? null : k)} className="flex w-full items-center gap-4 p-5 text-left">
         <span className={`grid size-10 place-items-center rounded-full ${ok ? "bg-primary text-primary-foreground text-foreground" : "bg-primary/10 text-primary"}`}>{ok ? <CheckCircle2 className="size-5" /> : <I className="size-5" />}</span>
-        <div className="min-w-0 flex-1"><p className="font-display text-lg text-card">{title}</p><p className="truncate text-sm text-muted-foreground/60">{summary}</p></div>
+        <div className="min-w-0 flex-1"><p className="font-display text-lg text-foreground">{title}</p><p className="truncate text-sm text-muted-foreground/60">{summary}</p></div>
         <span className="text-sm text-primary">{open === k ? "Close" : "Edit"}</span>
       </button>
       {open === k && <div className="border-t border-primary/10 p-5">{children}</div>}
@@ -242,7 +242,7 @@ function Report({ id, onEdit, refetch }: { id: string; onEdit?: (() => void) | u
   }
 
   const Card = ({ icon: I, label, value, sub }: { icon: typeof Send; label: string; value: string | number; sub: string }) => (
-    <Panel className="p-5"><div className="flex items-center justify-between"><p className="text-xs uppercase tracking-[0.16em] text-muted-foreground/55">{label}</p><I className="size-4 text-primary" /></div><p className="mt-2 font-display text-3xl text-card">{value}</p><p className="text-xs text-muted-foreground/50">{sub}</p></Panel>
+    <Panel className="p-5"><div className="flex items-center justify-between"><p className="text-xs uppercase tracking-[0.16em] text-muted-foreground/55">{label}</p><I className="size-4 text-primary" /></div><p className="mt-2 font-display text-3xl text-foreground">{value}</p><p className="text-xs text-muted-foreground/50">{sub}</p></Panel>
   );
 
   return (
@@ -250,7 +250,7 @@ function Report({ id, onEdit, refetch }: { id: string; onEdit?: (() => void) | u
       <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <Link to="/admin/marketing/campaigns" className="inline-flex items-center gap-1 text-sm text-muted-foreground/60 hover:text-primary"><ArrowLeft className="size-4" /> Campaigns</Link>
-          <h1 className="mt-2 font-display text-3xl text-card">{c.name}</h1>
+          <h1 className="mt-2 font-display text-3xl text-foreground">{c.name}</h1>
           <p className="mt-1 text-sm text-muted-foreground/60">“{c.subject}” · {c.sent_at ? `Sent ${format(new Date(c.sent_at), "d MMM yyyy, h:mm a")}` : "Sending now…"} · <span className={`rounded-full border px-2 py-0.5 text-[0.65rem] capitalize ${STATUS_BADGE[c.status] ?? ""}`}>{c.status}</span></p>
         </div>
         <div className="flex gap-2">
@@ -271,7 +271,7 @@ function Report({ id, onEdit, refetch }: { id: string; onEdit?: (() => void) | u
           <div className="flex flex-wrap gap-1 border-b border-primary/10 p-4">{(["all", "opened", "clicked", "not_opened", "failed", "unsubscribed"] as const).map((k) => <button key={k} onClick={() => setFilter(k)} className={`rounded-full px-3 py-1.5 text-xs capitalize ${filter === k ? "bg-primary text-primary-foreground text-foreground" : "text-muted-foreground/60 hover:bg-primary/10"}`}>{k.replace("_", " ")}</button>)}</div>
           {rows.length === 0 ? <Empty text="No recipients match." /> : (
             <div className="max-h-[520px] overflow-y-auto admin-scroll"><table className="w-full text-sm"><thead className="sticky top-0 bg-card/90"><tr className="text-left text-[0.65rem] uppercase tracking-[0.14em] text-muted-foreground/50"><th className="px-4 py-2">Recipient</th><th className="px-3 py-2">Status</th><th className="px-3 py-2 text-right">Opens</th><th className="px-3 py-2 text-right">Clicks</th></tr></thead>
-              <tbody>{rows.slice(0, 1000).map((r) => <tr key={r.id} className="border-t border-primary/10"><td className="px-4 py-2 text-card">{r.email}{r.error && <p className="text-xs text-destructive">{r.error.slice(0, 120)}</p>}</td><td className="px-3 py-2 text-xs capitalize text-muted-foreground/70">{r.unsubscribed_at ? "unsubscribed" : r.clicked_at ? "clicked" : r.opened_at ? "opened" : r.status}</td><td className="px-3 py-2 text-right text-muted-foreground/70">{r.open_count}</td><td className="px-3 py-2 text-right text-muted-foreground/70">{r.click_count}</td></tr>)}</tbody></table></div>
+              <tbody>{rows.slice(0, 1000).map((r) => <tr key={r.id} className="border-t border-primary/10"><td className="px-4 py-2 text-foreground">{r.email}{r.error && <p className="text-xs text-destructive">{r.error.slice(0, 120)}</p>}</td><td className="px-3 py-2 text-xs capitalize text-muted-foreground/70">{r.unsubscribed_at ? "unsubscribed" : r.clicked_at ? "clicked" : r.opened_at ? "opened" : r.status}</td><td className="px-3 py-2 text-right text-muted-foreground/70">{r.open_count}</td><td className="px-3 py-2 text-right text-muted-foreground/70">{r.click_count}</td></tr>)}</tbody></table></div>
           )}
         </Panel>
         <Panel className="p-6">
