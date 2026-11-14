@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
+- Performance advice uses admin-role-checked AI Gateway server calls without customer data or auto-fixes, protecting portal access.
+
 - Private portal layout and dashboard mirror the source CRM structure, recoloured through admin-scoped Yarra tokens with native motion and the shared polling notification centre; public presentation stays untouched.
 
 - Private CRM pages live under the authenticated admin subtree with role/module RLS and isolated admin styles; public components stay unchanged during CRM imports.

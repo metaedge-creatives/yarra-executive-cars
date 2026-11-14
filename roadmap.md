@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Add an admin-only AI slow-page assistant with validated reports, likely bottlenecks and suggested fixes; verify authenticated analysis
 - [x] Improve readability and control sizes throughout private CRM; check key pages and phone layouts
 - [x] Enlarge admin menu width and text, smooth collapse/expand motion and verify desktop/mobile navigation
 - [x] Refine dashboard into Ardena-inspired floating navigation, glossy light cards/buttons, animated live charts and desktop/mobile verification
