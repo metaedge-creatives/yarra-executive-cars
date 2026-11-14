@@ -14,11 +14,11 @@ export function BookingPayment({ booking, onDone }: { booking: Booking; onDone: 
   const paid = booking.payment_status === "paid";
   async function go() {
     const n = Number(amount);
-    if (!(n > 0)) return toast.error("Enter the amount to charge.");
+    if (!(n > 0)) { toast.error("Enter the amount to charge."); return; }
     setBusy(true);
     try {
       const r = await pay({ data: { bookingId: booking.id, method, amount: n, origin: window.location.origin } });
-      if (!r.ok) return toast.error(r.error);
+      if (!r.ok) { toast.error(r.error); return; }
       if (r.url) { setUrl(r.url); toast.success("Card payment page ready"); onDone({ payment_method: "card", payment_status: "awaiting card" }); }
       else { toast.success("Cash payment recorded"); onDone({ payment_method: "cash", payment_status: "paid" }); }
     } catch (e) { toast.error((e as Error).message); } finally { setBusy(false); }
