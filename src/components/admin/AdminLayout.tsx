@@ -83,6 +83,11 @@ export function AdminLayout() {
     },
   });
   const displayName = profile?.full_name?.trim() || profile?.email || "Team member";
+  const allItems = GROUPS.flatMap((g) => g.items as readonly { to: string; label: string }[]);
+  const currentLabel = [...allItems].sort((x, y) => y.to.length - x.to.length).find((i) => path === i.to || path.startsWith(i.to + "/"))?.label ?? "Dashboard";
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const today = new Date().toLocaleDateString("en-AU", { weekday: "long", day: "numeric", month: "long" });
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -160,10 +165,17 @@ export function AdminLayout() {
       </aside>
       {mobile && <button aria-label="Close menu" onClick={() => setMobile(false)} className="fixed inset-0 z-30 bg-foreground/30 lg:hidden"><X className="absolute right-4 top-4 size-6 text-primary-foreground" /></button>}
       <div className={`admin-main min-w-0 flex-1 ${collapsed ? "is-rail" : ""}`}>
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-primary/10 admin-side px-6 py-4 backdrop-blur-xl sm:px-10 print:hidden">
-          <button onClick={() => setMobile(true)} className="mr-3 text-muted-foreground lg:hidden" aria-label="Open menu"><Menu className="size-5" /></button>
-          <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Yarra Executive Cars</p>
-          <div className="flex items-center gap-2">
+        <header className="admin-topbar print:hidden">
+          <div className="flex min-w-0 items-center gap-3">
+            <button onClick={() => setMobile(true)} className="admin-side-collapse lg:!hidden" style={{ display: "grid" }} aria-label="Open menu"><Menu className="size-5" /></button>
+            <div className="min-w-0">
+              <p className="admin-topbar-crumb truncate">{greeting}, {displayName.split(" ")[0]} <span className="mx-1 opacity-50">/</span> {currentLabel}</p>
+              <p className="admin-topbar-title truncate">{currentLabel}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2.5">
+          <span className="admin-topbar-date hidden md:inline-flex"><CalendarCheck className="size-4 text-primary" />{today}</span>
+          <Link to="/admin/bookings" className="admin-topbar-cta hidden sm:inline-flex"><CalendarCheck className="size-4" />Bookings</Link>
           <Notifications />
           <div className="relative" ref={menuRef}>
             <button onClick={() => setMenuOpen((o) => !o)} className="flex items-center gap-3 rounded-full py-1 pl-1 pr-2 transition-colors duration-300 hover:bg-primary/10">
