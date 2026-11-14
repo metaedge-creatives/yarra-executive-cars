@@ -39,15 +39,33 @@ import { Route as ServicesSilverExecutiveCarsMelbourneRouteImport } from './rout
 import { Route as ServicesTownCarHireMelbourneRouteImport } from './routes/services_.town-car-hire-melbourne'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin.bookings'
+import { Route as AuthenticatedAdminChatsRouteImport } from './routes/_authenticated/admin.chats'
 import { Route as AuthenticatedAdminCustomersRouteImport } from './routes/_authenticated/admin.customers'
+import { Route as AuthenticatedAdminEmailCenterRouteImport } from './routes/_authenticated/admin.email-center'
+import { Route as AuthenticatedAdminFaresRouteImport } from './routes/_authenticated/admin.fares'
 import { Route as AuthenticatedAdminFleetRouteImport } from './routes/_authenticated/admin.fleet'
+import { Route as AuthenticatedAdminMarketingRouteImport } from './routes/_authenticated/admin.marketing'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
+import { Route as AuthenticatedAdminNotificationsRouteImport } from './routes/_authenticated/admin.notifications'
+import { Route as AuthenticatedAdminPaymentsRouteImport } from './routes/_authenticated/admin.payments'
 import { Route as AuthenticatedAdminPipelineRouteImport } from './routes/_authenticated/admin.pipeline'
 import { Route as AuthenticatedAdminProfileRouteImport } from './routes/_authenticated/admin.profile'
+import { Route as AuthenticatedAdminReceiptsRouteImport } from './routes/_authenticated/admin.receipts'
+import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
+import { Route as AuthenticatedAdminTeamRouteImport } from './routes/_authenticated/admin.team'
+import { Route as AuthenticatedAdminWebsiteRouteImport } from './routes/_authenticated/admin.website'
+import { Route as AuthenticatedAdminEmailCenterSettingsRouteImport } from './routes/_authenticated/admin.email-center_.settings'
+import { Route as AuthenticatedAdminEmailCenterTemplatesRouteImport } from './routes/_authenticated/admin.email-center_.templates'
 import { Route as AuthenticatedAdminInvoicesIndexRouteImport } from './routes/_authenticated/admin.invoices.index'
 import { Route as AuthenticatedAdminInvoicesIdRouteImport } from './routes/_authenticated/admin.invoices.$id'
 import { Route as AuthenticatedAdminLeadsIndexRouteImport } from './routes/_authenticated/admin.leads.index'
 import { Route as AuthenticatedAdminLeadsIdRouteImport } from './routes/_authenticated/admin.leads.$id'
+import { Route as AuthenticatedAdminMarketingAudienceRouteImport } from './routes/_authenticated/admin.marketing_.audience'
+import { Route as AuthenticatedAdminMarketingCampaignsRouteImport } from './routes/_authenticated/admin.marketing_.campaigns'
+import { Route as AuthenticatedAdminMarketingIntegrationsRouteImport } from './routes/_authenticated/admin.marketing_.integrations'
+import { Route as AuthenticatedAdminMarketingTemplatesRouteImport } from './routes/_authenticated/admin.marketing_.templates'
+import { Route as AuthenticatedAdminWebsiteBlogsRouteImport } from './routes/_authenticated/admin.website_.blogs'
+import { Route as AuthenticatedAdminWebsiteMediaRouteImport } from './routes/_authenticated/admin.website_.media'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -209,21 +227,55 @@ const AuthenticatedAdminBookingsRoute =
     path: '/bookings',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminChatsRoute = AuthenticatedAdminChatsRouteImport.update({
+  id: '/chats',
+  path: '/chats',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminCustomersRoute =
   AuthenticatedAdminCustomersRouteImport.update({
     id: '/customers',
     path: '/customers',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminEmailCenterRoute =
+  AuthenticatedAdminEmailCenterRouteImport.update({
+    id: '/email-center',
+    path: '/email-center',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminFaresRoute = AuthenticatedAdminFaresRouteImport.update({
+  id: '/fares',
+  path: '/fares',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminFleetRoute = AuthenticatedAdminFleetRouteImport.update({
   id: '/fleet',
   path: '/fleet',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminMarketingRoute =
+  AuthenticatedAdminMarketingRouteImport.update({
+    id: '/marketing',
+    path: '/marketing',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminMessagesRoute =
   AuthenticatedAdminMessagesRouteImport.update({
     id: '/messages',
     path: '/messages',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminNotificationsRoute =
+  AuthenticatedAdminNotificationsRouteImport.update({
+    id: '/notifications',
+    path: '/notifications',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminPaymentsRoute =
+  AuthenticatedAdminPaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminPipelineRoute =
@@ -236,6 +288,41 @@ const AuthenticatedAdminProfileRoute =
   AuthenticatedAdminProfileRouteImport.update({
     id: '/profile',
     path: '/profile',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminReceiptsRoute =
+  AuthenticatedAdminReceiptsRouteImport.update({
+    id: '/receipts',
+    path: '/receipts',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminSettingsRoute =
+  AuthenticatedAdminSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminTeamRoute = AuthenticatedAdminTeamRouteImport.update({
+  id: '/team',
+  path: '/team',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminWebsiteRoute =
+  AuthenticatedAdminWebsiteRouteImport.update({
+    id: '/website',
+    path: '/website',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEmailCenterSettingsRoute =
+  AuthenticatedAdminEmailCenterSettingsRouteImport.update({
+    id: '/email-center_/settings',
+    path: '/email-center/settings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEmailCenterTemplatesRoute =
+  AuthenticatedAdminEmailCenterTemplatesRouteImport.update({
+    id: '/email-center_/templates',
+    path: '/email-center/templates',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminInvoicesIndexRoute =
@@ -260,6 +347,42 @@ const AuthenticatedAdminLeadsIdRoute =
   AuthenticatedAdminLeadsIdRouteImport.update({
     id: '/leads/$id',
     path: '/leads/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMarketingAudienceRoute =
+  AuthenticatedAdminMarketingAudienceRouteImport.update({
+    id: '/marketing_/audience',
+    path: '/marketing/audience',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMarketingCampaignsRoute =
+  AuthenticatedAdminMarketingCampaignsRouteImport.update({
+    id: '/marketing_/campaigns',
+    path: '/marketing/campaigns',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMarketingIntegrationsRoute =
+  AuthenticatedAdminMarketingIntegrationsRouteImport.update({
+    id: '/marketing_/integrations',
+    path: '/marketing/integrations',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMarketingTemplatesRoute =
+  AuthenticatedAdminMarketingTemplatesRouteImport.update({
+    id: '/marketing_/templates',
+    path: '/marketing/templates',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminWebsiteBlogsRoute =
+  AuthenticatedAdminWebsiteBlogsRouteImport.update({
+    id: '/website_/blogs',
+    path: '/website/blogs',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminWebsiteMediaRoute =
+  AuthenticatedAdminWebsiteMediaRouteImport.update({
+    id: '/website_/media',
+    path: '/website/media',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 
@@ -292,14 +415,32 @@ export interface FileRoutesByFullPath {
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
+  '/admin/email-center': typeof AuthenticatedAdminEmailCenterRoute
+  '/admin/fares': typeof AuthenticatedAdminFaresRoute
   '/admin/fleet': typeof AuthenticatedAdminFleetRoute
+  '/admin/marketing': typeof AuthenticatedAdminMarketingRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
   '/admin/profile': typeof AuthenticatedAdminProfileRoute
+  '/admin/receipts': typeof AuthenticatedAdminReceiptsRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/team': typeof AuthenticatedAdminTeamRoute
+  '/admin/website': typeof AuthenticatedAdminWebsiteRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/admin/email-center/settings': typeof AuthenticatedAdminEmailCenterSettingsRoute
+  '/admin/email-center/templates': typeof AuthenticatedAdminEmailCenterTemplatesRoute
   '/admin/invoices/$id': typeof AuthenticatedAdminInvoicesIdRoute
   '/admin/leads/$id': typeof AuthenticatedAdminLeadsIdRoute
+  '/admin/marketing/audience': typeof AuthenticatedAdminMarketingAudienceRoute
+  '/admin/marketing/campaigns': typeof AuthenticatedAdminMarketingCampaignsRoute
+  '/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
+  '/admin/marketing/templates': typeof AuthenticatedAdminMarketingTemplatesRoute
+  '/admin/website/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
+  '/admin/website/media': typeof AuthenticatedAdminWebsiteMediaRoute
   '/admin/invoices/': typeof AuthenticatedAdminInvoicesIndexRoute
   '/admin/leads/': typeof AuthenticatedAdminLeadsIndexRoute
 }
@@ -331,14 +472,32 @@ export interface FileRoutesByTo {
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
+  '/admin/email-center': typeof AuthenticatedAdminEmailCenterRoute
+  '/admin/fares': typeof AuthenticatedAdminFaresRoute
   '/admin/fleet': typeof AuthenticatedAdminFleetRoute
+  '/admin/marketing': typeof AuthenticatedAdminMarketingRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
   '/admin/profile': typeof AuthenticatedAdminProfileRoute
+  '/admin/receipts': typeof AuthenticatedAdminReceiptsRoute
+  '/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/admin/team': typeof AuthenticatedAdminTeamRoute
+  '/admin/website': typeof AuthenticatedAdminWebsiteRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/admin/email-center/settings': typeof AuthenticatedAdminEmailCenterSettingsRoute
+  '/admin/email-center/templates': typeof AuthenticatedAdminEmailCenterTemplatesRoute
   '/admin/invoices/$id': typeof AuthenticatedAdminInvoicesIdRoute
   '/admin/leads/$id': typeof AuthenticatedAdminLeadsIdRoute
+  '/admin/marketing/audience': typeof AuthenticatedAdminMarketingAudienceRoute
+  '/admin/marketing/campaigns': typeof AuthenticatedAdminMarketingCampaignsRoute
+  '/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
+  '/admin/marketing/templates': typeof AuthenticatedAdminMarketingTemplatesRoute
+  '/admin/website/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
+  '/admin/website/media': typeof AuthenticatedAdminWebsiteMediaRoute
   '/admin/invoices': typeof AuthenticatedAdminInvoicesIndexRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsIndexRoute
 }
@@ -373,14 +532,32 @@ export interface FileRoutesById {
   '/services_/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services_/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
   '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/_authenticated/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/_authenticated/admin/customers': typeof AuthenticatedAdminCustomersRoute
+  '/_authenticated/admin/email-center': typeof AuthenticatedAdminEmailCenterRoute
+  '/_authenticated/admin/fares': typeof AuthenticatedAdminFaresRoute
   '/_authenticated/admin/fleet': typeof AuthenticatedAdminFleetRoute
+  '/_authenticated/admin/marketing': typeof AuthenticatedAdminMarketingRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
+  '/_authenticated/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/_authenticated/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/_authenticated/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
   '/_authenticated/admin/profile': typeof AuthenticatedAdminProfileRoute
+  '/_authenticated/admin/receipts': typeof AuthenticatedAdminReceiptsRoute
+  '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
+  '/_authenticated/admin/team': typeof AuthenticatedAdminTeamRoute
+  '/_authenticated/admin/website': typeof AuthenticatedAdminWebsiteRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/admin/email-center_/settings': typeof AuthenticatedAdminEmailCenterSettingsRoute
+  '/_authenticated/admin/email-center_/templates': typeof AuthenticatedAdminEmailCenterTemplatesRoute
   '/_authenticated/admin/invoices/$id': typeof AuthenticatedAdminInvoicesIdRoute
   '/_authenticated/admin/leads/$id': typeof AuthenticatedAdminLeadsIdRoute
+  '/_authenticated/admin/marketing_/audience': typeof AuthenticatedAdminMarketingAudienceRoute
+  '/_authenticated/admin/marketing_/campaigns': typeof AuthenticatedAdminMarketingCampaignsRoute
+  '/_authenticated/admin/marketing_/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
+  '/_authenticated/admin/marketing_/templates': typeof AuthenticatedAdminMarketingTemplatesRoute
+  '/_authenticated/admin/website_/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
+  '/_authenticated/admin/website_/media': typeof AuthenticatedAdminWebsiteMediaRoute
   '/_authenticated/admin/invoices/': typeof AuthenticatedAdminInvoicesIndexRoute
   '/_authenticated/admin/leads/': typeof AuthenticatedAdminLeadsIndexRoute
 }
@@ -415,14 +592,32 @@ export interface FileRouteTypes {
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
     | '/admin/bookings'
+    | '/admin/chats'
     | '/admin/customers'
+    | '/admin/email-center'
+    | '/admin/fares'
     | '/admin/fleet'
+    | '/admin/marketing'
     | '/admin/messages'
+    | '/admin/notifications'
+    | '/admin/payments'
     | '/admin/pipeline'
     | '/admin/profile'
+    | '/admin/receipts'
+    | '/admin/settings'
+    | '/admin/team'
+    | '/admin/website'
     | '/admin/'
+    | '/admin/email-center/settings'
+    | '/admin/email-center/templates'
     | '/admin/invoices/$id'
     | '/admin/leads/$id'
+    | '/admin/marketing/audience'
+    | '/admin/marketing/campaigns'
+    | '/admin/marketing/integrations'
+    | '/admin/marketing/templates'
+    | '/admin/website/blogs'
+    | '/admin/website/media'
     | '/admin/invoices/'
     | '/admin/leads/'
   fileRoutesByTo: FileRoutesByTo
@@ -454,14 +649,32 @@ export interface FileRouteTypes {
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
     | '/admin/bookings'
+    | '/admin/chats'
     | '/admin/customers'
+    | '/admin/email-center'
+    | '/admin/fares'
     | '/admin/fleet'
+    | '/admin/marketing'
     | '/admin/messages'
+    | '/admin/notifications'
+    | '/admin/payments'
     | '/admin/pipeline'
     | '/admin/profile'
+    | '/admin/receipts'
+    | '/admin/settings'
+    | '/admin/team'
+    | '/admin/website'
     | '/admin'
+    | '/admin/email-center/settings'
+    | '/admin/email-center/templates'
     | '/admin/invoices/$id'
     | '/admin/leads/$id'
+    | '/admin/marketing/audience'
+    | '/admin/marketing/campaigns'
+    | '/admin/marketing/integrations'
+    | '/admin/marketing/templates'
+    | '/admin/website/blogs'
+    | '/admin/website/media'
     | '/admin/invoices'
     | '/admin/leads'
   id:
@@ -495,14 +708,32 @@ export interface FileRouteTypes {
     | '/services_/silver-executive-cars-melbourne'
     | '/services_/town-car-hire-melbourne'
     | '/_authenticated/admin/bookings'
+    | '/_authenticated/admin/chats'
     | '/_authenticated/admin/customers'
+    | '/_authenticated/admin/email-center'
+    | '/_authenticated/admin/fares'
     | '/_authenticated/admin/fleet'
+    | '/_authenticated/admin/marketing'
     | '/_authenticated/admin/messages'
+    | '/_authenticated/admin/notifications'
+    | '/_authenticated/admin/payments'
     | '/_authenticated/admin/pipeline'
     | '/_authenticated/admin/profile'
+    | '/_authenticated/admin/receipts'
+    | '/_authenticated/admin/settings'
+    | '/_authenticated/admin/team'
+    | '/_authenticated/admin/website'
     | '/_authenticated/admin/'
+    | '/_authenticated/admin/email-center_/settings'
+    | '/_authenticated/admin/email-center_/templates'
     | '/_authenticated/admin/invoices/$id'
     | '/_authenticated/admin/leads/$id'
+    | '/_authenticated/admin/marketing_/audience'
+    | '/_authenticated/admin/marketing_/campaigns'
+    | '/_authenticated/admin/marketing_/integrations'
+    | '/_authenticated/admin/marketing_/templates'
+    | '/_authenticated/admin/website_/blogs'
+    | '/_authenticated/admin/website_/media'
     | '/_authenticated/admin/invoices/'
     | '/_authenticated/admin/leads/'
   fileRoutesById: FileRoutesById
@@ -749,11 +980,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminBookingsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/chats': {
+      id: '/_authenticated/admin/chats'
+      path: '/chats'
+      fullPath: '/admin/chats'
+      preLoaderRoute: typeof AuthenticatedAdminChatsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/customers': {
       id: '/_authenticated/admin/customers'
       path: '/customers'
       fullPath: '/admin/customers'
       preLoaderRoute: typeof AuthenticatedAdminCustomersRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/email-center': {
+      id: '/_authenticated/admin/email-center'
+      path: '/email-center'
+      fullPath: '/admin/email-center'
+      preLoaderRoute: typeof AuthenticatedAdminEmailCenterRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/fares': {
+      id: '/_authenticated/admin/fares'
+      path: '/fares'
+      fullPath: '/admin/fares'
+      preLoaderRoute: typeof AuthenticatedAdminFaresRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/fleet': {
@@ -763,11 +1015,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminFleetRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/marketing': {
+      id: '/_authenticated/admin/marketing'
+      path: '/marketing'
+      fullPath: '/admin/marketing'
+      preLoaderRoute: typeof AuthenticatedAdminMarketingRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/messages': {
       id: '/_authenticated/admin/messages'
       path: '/messages'
       fullPath: '/admin/messages'
       preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/notifications': {
+      id: '/_authenticated/admin/notifications'
+      path: '/notifications'
+      fullPath: '/admin/notifications'
+      preLoaderRoute: typeof AuthenticatedAdminNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/payments': {
+      id: '/_authenticated/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AuthenticatedAdminPaymentsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/pipeline': {
@@ -782,6 +1055,48 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/admin/profile'
       preLoaderRoute: typeof AuthenticatedAdminProfileRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/receipts': {
+      id: '/_authenticated/admin/receipts'
+      path: '/receipts'
+      fullPath: '/admin/receipts'
+      preLoaderRoute: typeof AuthenticatedAdminReceiptsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/settings': {
+      id: '/_authenticated/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AuthenticatedAdminSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/team': {
+      id: '/_authenticated/admin/team'
+      path: '/team'
+      fullPath: '/admin/team'
+      preLoaderRoute: typeof AuthenticatedAdminTeamRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/website': {
+      id: '/_authenticated/admin/website'
+      path: '/website'
+      fullPath: '/admin/website'
+      preLoaderRoute: typeof AuthenticatedAdminWebsiteRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/email-center_/settings': {
+      id: '/_authenticated/admin/email-center_/settings'
+      path: '/email-center/settings'
+      fullPath: '/admin/email-center/settings'
+      preLoaderRoute: typeof AuthenticatedAdminEmailCenterSettingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/email-center_/templates': {
+      id: '/_authenticated/admin/email-center_/templates'
+      path: '/email-center/templates'
+      fullPath: '/admin/email-center/templates'
+      preLoaderRoute: typeof AuthenticatedAdminEmailCenterTemplatesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/invoices/': {
@@ -812,33 +1127,117 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminLeadsIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/marketing_/audience': {
+      id: '/_authenticated/admin/marketing_/audience'
+      path: '/marketing/audience'
+      fullPath: '/admin/marketing/audience'
+      preLoaderRoute: typeof AuthenticatedAdminMarketingAudienceRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/marketing_/campaigns': {
+      id: '/_authenticated/admin/marketing_/campaigns'
+      path: '/marketing/campaigns'
+      fullPath: '/admin/marketing/campaigns'
+      preLoaderRoute: typeof AuthenticatedAdminMarketingCampaignsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/marketing_/integrations': {
+      id: '/_authenticated/admin/marketing_/integrations'
+      path: '/marketing/integrations'
+      fullPath: '/admin/marketing/integrations'
+      preLoaderRoute: typeof AuthenticatedAdminMarketingIntegrationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/marketing_/templates': {
+      id: '/_authenticated/admin/marketing_/templates'
+      path: '/marketing/templates'
+      fullPath: '/admin/marketing/templates'
+      preLoaderRoute: typeof AuthenticatedAdminMarketingTemplatesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/website_/blogs': {
+      id: '/_authenticated/admin/website_/blogs'
+      path: '/website/blogs'
+      fullPath: '/admin/website/blogs'
+      preLoaderRoute: typeof AuthenticatedAdminWebsiteBlogsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/website_/media': {
+      id: '/_authenticated/admin/website_/media'
+      path: '/website/media'
+      fullPath: '/admin/website/media'
+      preLoaderRoute: typeof AuthenticatedAdminWebsiteMediaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminBookingsRoute: typeof AuthenticatedAdminBookingsRoute
+  AuthenticatedAdminChatsRoute: typeof AuthenticatedAdminChatsRoute
   AuthenticatedAdminCustomersRoute: typeof AuthenticatedAdminCustomersRoute
+  AuthenticatedAdminEmailCenterRoute: typeof AuthenticatedAdminEmailCenterRoute
+  AuthenticatedAdminFaresRoute: typeof AuthenticatedAdminFaresRoute
   AuthenticatedAdminFleetRoute: typeof AuthenticatedAdminFleetRoute
+  AuthenticatedAdminMarketingRoute: typeof AuthenticatedAdminMarketingRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
+  AuthenticatedAdminNotificationsRoute: typeof AuthenticatedAdminNotificationsRoute
+  AuthenticatedAdminPaymentsRoute: typeof AuthenticatedAdminPaymentsRoute
   AuthenticatedAdminPipelineRoute: typeof AuthenticatedAdminPipelineRoute
   AuthenticatedAdminProfileRoute: typeof AuthenticatedAdminProfileRoute
+  AuthenticatedAdminReceiptsRoute: typeof AuthenticatedAdminReceiptsRoute
+  AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
+  AuthenticatedAdminTeamRoute: typeof AuthenticatedAdminTeamRoute
+  AuthenticatedAdminWebsiteRoute: typeof AuthenticatedAdminWebsiteRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+  AuthenticatedAdminEmailCenterSettingsRoute: typeof AuthenticatedAdminEmailCenterSettingsRoute
+  AuthenticatedAdminEmailCenterTemplatesRoute: typeof AuthenticatedAdminEmailCenterTemplatesRoute
   AuthenticatedAdminInvoicesIdRoute: typeof AuthenticatedAdminInvoicesIdRoute
   AuthenticatedAdminLeadsIdRoute: typeof AuthenticatedAdminLeadsIdRoute
+  AuthenticatedAdminMarketingAudienceRoute: typeof AuthenticatedAdminMarketingAudienceRoute
+  AuthenticatedAdminMarketingCampaignsRoute: typeof AuthenticatedAdminMarketingCampaignsRoute
+  AuthenticatedAdminMarketingIntegrationsRoute: typeof AuthenticatedAdminMarketingIntegrationsRoute
+  AuthenticatedAdminMarketingTemplatesRoute: typeof AuthenticatedAdminMarketingTemplatesRoute
+  AuthenticatedAdminWebsiteBlogsRoute: typeof AuthenticatedAdminWebsiteBlogsRoute
+  AuthenticatedAdminWebsiteMediaRoute: typeof AuthenticatedAdminWebsiteMediaRoute
   AuthenticatedAdminInvoicesIndexRoute: typeof AuthenticatedAdminInvoicesIndexRoute
   AuthenticatedAdminLeadsIndexRoute: typeof AuthenticatedAdminLeadsIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminBookingsRoute: AuthenticatedAdminBookingsRoute,
+  AuthenticatedAdminChatsRoute: AuthenticatedAdminChatsRoute,
   AuthenticatedAdminCustomersRoute: AuthenticatedAdminCustomersRoute,
+  AuthenticatedAdminEmailCenterRoute: AuthenticatedAdminEmailCenterRoute,
+  AuthenticatedAdminFaresRoute: AuthenticatedAdminFaresRoute,
   AuthenticatedAdminFleetRoute: AuthenticatedAdminFleetRoute,
+  AuthenticatedAdminMarketingRoute: AuthenticatedAdminMarketingRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
+  AuthenticatedAdminNotificationsRoute: AuthenticatedAdminNotificationsRoute,
+  AuthenticatedAdminPaymentsRoute: AuthenticatedAdminPaymentsRoute,
   AuthenticatedAdminPipelineRoute: AuthenticatedAdminPipelineRoute,
   AuthenticatedAdminProfileRoute: AuthenticatedAdminProfileRoute,
+  AuthenticatedAdminReceiptsRoute: AuthenticatedAdminReceiptsRoute,
+  AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
+  AuthenticatedAdminTeamRoute: AuthenticatedAdminTeamRoute,
+  AuthenticatedAdminWebsiteRoute: AuthenticatedAdminWebsiteRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+  AuthenticatedAdminEmailCenterSettingsRoute:
+    AuthenticatedAdminEmailCenterSettingsRoute,
+  AuthenticatedAdminEmailCenterTemplatesRoute:
+    AuthenticatedAdminEmailCenterTemplatesRoute,
   AuthenticatedAdminInvoicesIdRoute: AuthenticatedAdminInvoicesIdRoute,
   AuthenticatedAdminLeadsIdRoute: AuthenticatedAdminLeadsIdRoute,
+  AuthenticatedAdminMarketingAudienceRoute:
+    AuthenticatedAdminMarketingAudienceRoute,
+  AuthenticatedAdminMarketingCampaignsRoute:
+    AuthenticatedAdminMarketingCampaignsRoute,
+  AuthenticatedAdminMarketingIntegrationsRoute:
+    AuthenticatedAdminMarketingIntegrationsRoute,
+  AuthenticatedAdminMarketingTemplatesRoute:
+    AuthenticatedAdminMarketingTemplatesRoute,
+  AuthenticatedAdminWebsiteBlogsRoute: AuthenticatedAdminWebsiteBlogsRoute,
+  AuthenticatedAdminWebsiteMediaRoute: AuthenticatedAdminWebsiteMediaRoute,
   AuthenticatedAdminInvoicesIndexRoute: AuthenticatedAdminInvoicesIndexRoute,
   AuthenticatedAdminLeadsIndexRoute: AuthenticatedAdminLeadsIndexRoute,
 }
