@@ -66,6 +66,7 @@ import { Route as AuthenticatedAdminMarketingAudienceRouteImport } from './route
 import { Route as AuthenticatedAdminMarketingIntegrationsRouteImport } from './routes/_authenticated/admin.marketing.integrations'
 import { Route as AuthenticatedAdminWebsiteBlogsRouteImport } from './routes/_authenticated/admin.website_.blogs'
 import { Route as AuthenticatedAdminWebsiteMediaRouteImport } from './routes/_authenticated/admin.website_.media'
+import { Route as ApiPublicPayStripeRouteImport } from './routes/api/public/pay.stripe'
 import { Route as AuthenticatedAdminEmailCenterNotificationsKeyRouteImport } from './routes/_authenticated/admin.email-center.notifications.$key'
 import { Route as AuthenticatedAdminMarketingCampaignsIndexRouteImport } from './routes/_authenticated/admin.marketing.campaigns.index'
 import { Route as AuthenticatedAdminMarketingCampaignsIdRouteImport } from './routes/_authenticated/admin.marketing.campaigns.$id'
@@ -390,6 +391,11 @@ const AuthenticatedAdminWebsiteMediaRoute =
     path: '/website/media',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const ApiPublicPayStripeRoute = ApiPublicPayStripeRouteImport.update({
+  id: '/api/public/pay/stripe',
+  path: '/api/public/pay/stripe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminEmailCenterNotificationsKeyRoute =
   AuthenticatedAdminEmailCenterNotificationsKeyRouteImport.update({
     id: '/email-center/notifications/$key',
@@ -474,6 +480,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
   '/admin/website/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
   '/admin/website/media': typeof AuthenticatedAdminWebsiteMediaRoute
+  '/api/public/pay/stripe': typeof ApiPublicPayStripeRoute
   '/admin/email-center/': typeof AuthenticatedAdminEmailCenterIndexRoute
   '/admin/invoices/': typeof AuthenticatedAdminInvoicesIndexRoute
   '/admin/leads/': typeof AuthenticatedAdminLeadsIndexRoute
@@ -535,6 +542,7 @@ export interface FileRoutesByTo {
   '/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
   '/admin/website/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
   '/admin/website/media': typeof AuthenticatedAdminWebsiteMediaRoute
+  '/api/public/pay/stripe': typeof ApiPublicPayStripeRoute
   '/admin/email-center': typeof AuthenticatedAdminEmailCenterIndexRoute
   '/admin/invoices': typeof AuthenticatedAdminInvoicesIndexRoute
   '/admin/leads': typeof AuthenticatedAdminLeadsIndexRoute
@@ -600,6 +608,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
   '/_authenticated/admin/website_/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
   '/_authenticated/admin/website_/media': typeof AuthenticatedAdminWebsiteMediaRoute
+  '/api/public/pay/stripe': typeof ApiPublicPayStripeRoute
   '/_authenticated/admin/email-center/': typeof AuthenticatedAdminEmailCenterIndexRoute
   '/_authenticated/admin/invoices/': typeof AuthenticatedAdminInvoicesIndexRoute
   '/_authenticated/admin/leads/': typeof AuthenticatedAdminLeadsIndexRoute
@@ -665,6 +674,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/integrations'
     | '/admin/website/blogs'
     | '/admin/website/media'
+    | '/api/public/pay/stripe'
     | '/admin/email-center/'
     | '/admin/invoices/'
     | '/admin/leads/'
@@ -726,6 +736,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/integrations'
     | '/admin/website/blogs'
     | '/admin/website/media'
+    | '/api/public/pay/stripe'
     | '/admin/email-center'
     | '/admin/invoices'
     | '/admin/leads'
@@ -790,6 +801,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/marketing/integrations'
     | '/_authenticated/admin/website_/blogs'
     | '/_authenticated/admin/website_/media'
+    | '/api/public/pay/stripe'
     | '/_authenticated/admin/email-center/'
     | '/_authenticated/admin/invoices/'
     | '/_authenticated/admin/leads/'
@@ -829,6 +841,7 @@ export interface RootRouteChildren {
   ServicesPrivateChauffeurHireMelbourneRoute: typeof ServicesPrivateChauffeurHireMelbourneRoute
   ServicesSilverExecutiveCarsMelbourneRoute: typeof ServicesSilverExecutiveCarsMelbourneRoute
   ServicesTownCarHireMelbourneRoute: typeof ServicesTownCarHireMelbourneRoute
+  ApiPublicPayStripeRoute: typeof ApiPublicPayStripeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1232,6 +1245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminWebsiteMediaRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/api/public/pay/stripe': {
+      id: '/api/public/pay/stripe'
+      path: '/api/public/pay/stripe'
+      fullPath: '/api/public/pay/stripe'
+      preLoaderRoute: typeof ApiPublicPayStripeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/email-center/notifications/$key': {
       id: '/_authenticated/admin/email-center/notifications/$key'
       path: '/email-center/notifications/$key'
@@ -1413,6 +1433,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesSilverExecutiveCarsMelbourneRoute:
     ServicesSilverExecutiveCarsMelbourneRoute,
   ServicesTownCarHireMelbourneRoute: ServicesTownCarHireMelbourneRoute,
+  ApiPublicPayStripeRoute: ApiPublicPayStripeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
