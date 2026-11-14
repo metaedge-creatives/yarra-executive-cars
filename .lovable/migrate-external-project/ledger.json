@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "Public website",
+    "source": "Existing Yarra site",
+    "outcome": "preserve unchanged",
+    "status": "verified",
+    "next_action": "No public frontend edits permitted for this task"
+  },
+  {
+    "capability": "CRM/admin source",
+    "source": "ZIP contains compiled browser JS, no editable TS/TSX or package manifest",
+    "outcome": "recreate admin with Yarra theme",
+    "status": "blocked",
+    "next_action": "Upload complete editable source export including server source and schema"
+  },
+  {
+    "capability": "Database schema",
+    "source": "Compiled browser table references only; no SQL or schema source",
+    "outcome": "migrate to current Lovable Cloud",
+    "status": "pending",
+    "next_action": "Obtain complete schema definitions"
+  },
+  {
+    "capability": "Existing application records",
+    "source": "No CSV/JSON exports detected",
+    "outcome": "pending user decision; do not fabricate",
+    "status": "pending",
+    "next_action": "Obtain record exports if existing records should be carried over"
+  },
+  {
+    "capability": "Auth identities and authorization",
+    "source": "Login/team/editor bundles, profiles/team_members/editor_access references",
+    "outcome": "implement secure current Cloud admin access",
+    "status": "pending",
+    "next_action": "Inspect full source role policies and identity lifecycle"
+  },
+  {
+    "capability": "Bookings, fleet, customers, leads and pipeline",
+    "source": "Admin page bundles",
+    "outcome": "recreate capability parity",
+    "status": "pending",
+    "next_action": "Inspect full source and implement working CRUD"
+  },
+  {
+    "capability": "Invoices, receipts, payments",
+    "source": "Page bundles and finance server-call stubs",
+    "outcome": "preserve compatible provider behavior",
+    "status": "pending",
+    "next_action": "Obtain server implementations and webhook definitions"
+  },
+  {
+    "capability": "Chats, enquiries and notifications",
+    "source": "Admin page bundles",
+    "outcome": "recreate capability parity",
+    "status": "pending",
+    "next_action": "Inspect real-time and notification source"
+  },
+  {
+    "capability": "Email center and marketing",
+    "source": "Template, audience, campaign and integration bundles",
+    "outcome": "preserve compatible providers",
+    "status": "pending",
+    "next_action": "Obtain sender, campaign scheduling and delivery code"
+  },
+  {
+    "capability": "Reports and traffic",
+    "source": "Admin page bundles",
+    "outcome": "recreate capability parity",
+    "status": "pending",
+    "next_action": "Inspect server analytics code"
+  },
+  {
+    "capability": "Website editor and media storage",
+    "source": "Editor page bundles and table references",
+    "outcome": "admin-only; leave public website unchanged",
+    "status": "pending",
+    "next_action": "Inspect editor source and storage policies"
+  },
+  {
+    "capability": "Secrets and external integrations",
+    "source": "Compiled stubs mention provider settings; private values not copied",
+    "outcome": "secure setup only",
+    "status": "pending",
+    "next_action": "Determine verified provider requirements from full source"
+  },
+  {
+    "capability": "Callbacks, webhooks, schedules and external callers",
+    "source": "Absent from supplied browser-only export",
+    "outcome": "preserve when identified",
+    "status": "blocked",
+    "next_action": "Obtain server routes and schedule definitions"
+  },
+  {
+    "capability": "Cutover and verification",
+    "source": "No implementation performed",
+    "outcome": "pending",
+    "status": "pending",
+    "next_action": "Implement and test after complete source is supplied"
+  }
+]
