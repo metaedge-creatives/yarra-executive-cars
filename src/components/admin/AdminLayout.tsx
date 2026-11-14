@@ -1,5 +1,5 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, CalendarCheck, Mail, Calculator, CreditCard, Globe, LogOut, PanelLeftClose, PanelLeftOpen, ExternalLink,
@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { canOpen } from "@/lib/access";
+import { clearPortalAccess } from "@/lib/admin-access";
 import { Notifications } from "./Notifications";
 import { AppDialogHost } from "@/components/ui/app-dialog";
 import { Route as AdminRoute } from "@/routes/_authenticated/admin";
@@ -59,6 +60,19 @@ export function AdminLayout() {
   const qc = useQueryClient();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ top: number; height: number } | null>(null);
+  useEffect(() => { try { setCollapsed(localStorage.getItem("yarra-admin-rail") === "1"); } catch { /* ignore */ } }, []);
+  useEffect(() => { try { localStorage.setItem("yarra-admin-rail", collapsed ? "1" : "0"); } catch { /* ignore */ } }, [collapsed]);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = navRef.current?.querySelector<HTMLElement>("[data-active='true']");
+      setPill(el ? { top: el.offsetTop, height: el.offsetHeight } : null);
+    };
+    measure();
+    const t = window.setTimeout(measure, 460);
+    return () => window.clearTimeout(t);
+  }, [path, collapsed]);
   const { data: profile } = useQuery({
     queryKey: ["admin", "my-profile"],
     queryFn: async () => {
@@ -80,97 +94,72 @@ export function AdminLayout() {
   async function signOut() {
     await qc.cancelQueries();
     qc.clear();
+    clearPortalAccess();
     await supabase.auth.signOut();
     navigate({ to: "/auth", replace: true });
   }
 
   return (
-    <div className="admin-portal admin-bg flex min-h-screen text-foreground">
+    <div className="admin-portal admin-bg min-h-screen text-foreground">
       <Toaster position="top-right" />
       <AppDialogHost />
       <aside
-        className={`print:hidden fixed inset-y-0 left-0 z-40 flex h-screen shrink-0 flex-col transition-transform lg:sticky lg:top-0 lg:translate-x-0 ${mobile ? "translate-x-0" : "-translate-x-full"} border-r border-primary/15 admin-side backdrop-blur-xl transition-[width] duration-500 ${collapsed ? "w-[76px]" : "w-64"}`}
+        data-rail={collapsed ? "true" : "false"}
+        className={`admin-side-float print:hidden ${mobile ? "is-open" : ""} ${collapsed ? "is-rail" : ""}`}
       >
-        <div className="px-3 py-5">
-          <div
-            className={`flex items-center gap-3 rounded-full border border-primary/30 py-2 admin-brand-pill ${collapsed ? "justify-center px-1" : "px-3"}`}
-                      >
-            <span className="grid size-14 shrink-0 place-items-center">
-              <img src="/favicon.svg" alt="" className="admin-brand-mark size-12" />
+        <div className="admin-side-head">
+          <Link to="/admin" className="admin-side-brand" title="Yarra Executive Cars">
+            <span className="admin-side-mark"><img src="/favicon.svg" alt="" className="admin-brand-mark size-11" /></span>
+            <span className="admin-fade flex min-w-0 flex-col leading-tight">
+              <span className="font-display text-[1.05rem] font-semibold tracking-[0.12em] text-foreground">YARRA</span>
+              <span className="font-display text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Executive Cars</span>
             </span>
-            {!collapsed && (
-              <span className="flex min-w-0 flex-col leading-none">
-                <span className="font-display text-[1.05rem] font-semibold tracking-[0.14em] text-primary-foreground">YARRA</span>
-                <span className="mt-1 whitespace-nowrap font-display text-[0.7rem] font-medium uppercase tracking-[0.16em] text-primary-foreground/80">
-                  Executive Cars
-                </span>
-              </span>
-            )}
-          </div>
+          </Link>
+          <button onClick={() => setCollapsed((c) => !c)} className="admin-side-collapse" aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} title={collapsed ? "Expand" : "Collapse"}>
+            {collapsed ? <PanelLeftOpen className="size-[18px]" /> : <PanelLeftClose className="size-[18px]" />}
+          </button>
         </div>
-        <nav className="admin-scroll flex-1 overflow-y-auto px-3 pb-4">
+        <nav ref={navRef} className="admin-scroll relative flex-1 overflow-y-auto overflow-x-hidden">
+          <span aria-hidden className="admin-snav-pill" style={pill ? { transform: `translateY(${pill.top}px)`, height: pill.height, opacity: 1 } : { opacity: 0 }} />
           {GROUPS.map((g) => (
-            <div key={g.group} className="mb-4">
-              {!collapsed && <p className="mb-1.5 px-3 font-display text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{g.group}</p>}
-              <div className="space-y-1">
-                {g.items.map((item) => {
-                  const active = "exact" in item ? path === item.to || path === item.to + "/" : path.startsWith(item.to);
-                  if (!canOpen(item.to, isAdmin, modules)) {
-                    if (!isAdmin && moduleHidden(item.to)) return null;
-                    return (
-                      <span
-                        key={item.to}
-                        title={`${item.label} (coming soon)`}
-                        aria-disabled="true"
-                        className="flex cursor-not-allowed select-none items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground"
-                      >
-                        <item.icon className="size-[1.05rem] shrink-0" />
-                        {!collapsed && <span className="font-display font-medium">{item.label}</span>}
-                      </span>
-                    );
-                  }
+            <div key={g.group} className="admin-snav-group">
+              <p className="admin-side-group">{g.group}</p>
+              {g.items.map((item) => {
+                const active = "exact" in item ? path === item.to || path === item.to + "/" : path.startsWith(item.to);
+                if (!canOpen(item.to, isAdmin, modules)) {
+                  if (!isAdmin && moduleHidden(item.to)) return null;
                   return (
-                    <div key={item.to}>
-                    <Link
-                      to={item.to}
-                      title={item.label}
-                      onClick={() => setMobile(false)}
-                      className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] transition-all duration-500 ${
-                        active ? "admin-accent text-primary-foreground admin-accent-shadow" : "text-muted-foreground hover:bg-primary/[0.07] hover:text-foreground"
-                      }`}
-                    >
-                      <item.icon className="size-[1.05rem] shrink-0" />
-                      {!collapsed && <span className="font-display font-medium">{item.label}</span>}
-                                          </Link>
+                    <span key={item.to} title={`${item.label} (no access)`} aria-disabled="true" className="admin-snav-item cursor-not-allowed opacity-50">
+                      <item.icon className="admin-snav-ico" /><span className="admin-fade">{item.label}</span>
+                    </span>
+                  );
+                }
+                return (
+                  <div key={item.to}>
+                    <Link to={item.to} title={item.label} data-active={active ? "true" : undefined} aria-current={active ? "page" : undefined} onClick={() => setMobile(false)} className="admin-snav-item">
+                      <item.icon className="admin-snav-ico" /><span className="admin-fade">{item.label}</span>
+                    </Link>
                     {item.to === "/admin/marketing" && active && !collapsed && (
                       <div className="ml-6 mt-1 space-y-0.5 border-l border-primary/20 pl-3">
                         {MKT_SUB.map((sub) => {
                           const on = sub.to === "/admin/marketing" ? path.replace(/\/$/, "") === sub.to : path.startsWith(sub.to);
-                          return <Link key={sub.to} to={sub.to} onClick={() => setMobile(false)} className={`block rounded-lg px-3 py-1.5 text-sm transition-colors duration-500 ${on ? "bg-primary/15 font-semibold text-primary" : "text-muted-foreground hover:text-foreground"}`}>{sub.label}</Link>;
+                          return <Link key={sub.to} to={sub.to} onClick={() => setMobile(false)} className={`block rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-300 ${on ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}>{sub.label}</Link>;
                         })}
                       </div>
                     )}
-                    </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })}
             </div>
           ))}
         </nav>
-        <div className="space-y-1 border-t border-primary/10 px-3 py-4">
-          <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground hover:text-primary">
-            <ExternalLink className="size-4 shrink-0" /> {!collapsed && "View website"}
-          </a>
-          <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground hover:text-primary">
-            <LogOut className="size-4 shrink-0" /> {!collapsed && "Sign out"}
-          </button>
-          <button onClick={() => setCollapsed((c) => !c)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] text-muted-foreground hover:text-primary" aria-label="Toggle menu">
-            {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />} {!collapsed && "Collapse"}
-          </button>
+        <div className="admin-side-foot">
+          <a href="/" target="_blank" rel="noreferrer" className="admin-snav-item" title="View website"><ExternalLink className="admin-snav-ico" /><span className="admin-fade">View website</span></a>
+          <button onClick={signOut} className="admin-snav-item w-full" title="Sign out"><LogOut className="admin-snav-ico" /><span className="admin-fade">Sign out</span></button>
         </div>
       </aside>
       {mobile && <button aria-label="Close menu" onClick={() => setMobile(false)} className="fixed inset-0 z-30 bg-foreground/30 lg:hidden"><X className="absolute right-4 top-4 size-6 text-primary-foreground" /></button>}
-      <div className="min-w-0 flex-1">
+      <div className={`admin-main min-w-0 flex-1 ${collapsed ? "is-rail" : ""}`}>
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-primary/10 admin-side px-6 py-4 backdrop-blur-xl sm:px-10 print:hidden">
           <button onClick={() => setMobile(true)} className="mr-3 text-muted-foreground lg:hidden" aria-label="Open menu"><Menu className="size-5" /></button>
           <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Yarra Executive Cars</p>
