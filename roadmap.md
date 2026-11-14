@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Migrate supplied editable CRM/admin source into an isolated Yarra admin portal without changing the public website
+- [ ] Provision the requested temporary administrator securely and verify sign-in, profiles, permissions and CRM writes
+- [ ] Verify retained email, payment, analytics, marketing and editor capabilities; external credentials and existing record exports may be required
 - [x] Slim the strip below the hero, reposition the fare swap icon, stop logo movement and add a compact animated homepage booking wizard
 - [x] Refine shared button hover/focus/press feedback and audit every public page at phone/tablet widths, fixing layout issues
 - [x] Enhance homepage Fleet gallery, add illustrative testimonial portraits with sample disclosure and refine the header brand lockup without changing the logo

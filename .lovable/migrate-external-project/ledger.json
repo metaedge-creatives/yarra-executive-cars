@@ -8,17 +8,17 @@
   },
   {
     "capability": "CRM/admin source",
-    "source": "ZIP contains compiled browser JS, no editable TS/TSX or package manifest",
+    "source": "idea-flourish-spot.zip contains editable TanStack source, 25 historical migrations and admin/editor server modules",
     "outcome": "recreate admin with Yarra theme",
-    "status": "blocked",
-    "next_action": "Upload complete editable source export including server source and schema"
+    "status": "in_progress",
+    "next_action": "Adapt source authentication, permissions, theme and server boundaries while keeping public frontend unchanged"
   },
   {
     "capability": "Database schema",
-    "source": "Compiled browser table references only; no SQL or schema source",
+    "source": "Editable migrations contain 38 CRM tables; no application records or auth exports supplied",
     "outcome": "migrate to current Lovable Cloud",
     "status": "pending",
-    "next_action": "Obtain complete schema definitions"
+    "next_action": "Apply compatible schema and secure RLS in current Cloud; bridge existing Yarra requests"
   },
   {
     "capability": "Existing application records",
