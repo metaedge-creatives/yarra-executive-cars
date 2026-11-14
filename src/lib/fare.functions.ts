@@ -1,0 +1,34 @@
+import { createServerFn } from "@tanstack/react-start";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { z } from "zod";
+import { calculateFare, fareSettingsSchema } from "./fare-calculation";
+
+export const estimateFare = createServerFn({method:"POST"})
+  .inputValidator(d => z.object({pickup:z.string().trim().min(3).max(250),destination:z.string().trim().max(250),vehicle:z.enum(["Executive Sedan","Premium Sedan","Luxury SUV","Luxury MPV","People Mover"]),isReturn:z.boolean(),hours:z.number().int().min(1).max(24).optional()}).parse(d))
+  .handler(async({data})=>{
+    const {supabaseAdmin:db} = await import("@/integrations/supabase/client.server");
+    const [{data:settings,error},{data:maps}] = await Promise.all([db.from("site_settings").select("*").eq("id",1).maybeSingle(),db.from("site_content").select("value").eq("key","google_maps_browser_key").maybeSingle()]);
+    if(error) throw new Error("Fare settings could not be loaded.");
+    const parsed=fareSettingsSchema.safeParse(settings);
+    if(!parsed.success) throw new Error("Fare estimates need approved rates. Please contact the team for a quote.");
+    let distanceKm=0,minutes=0;
+    if(data.hours===undefined){
+      if(!data.destination || data.destination.toLowerCase()===data.pickup.toLowerCase()) throw new Error("Enter different pickup and destination addresses.");
+      if(!maps?.value) throw new Error("Google Maps is not connected. Please contact the team for a quote.");
+      const response=await fetch("https://routes.googleapis.com/directions/v2:computeRoutes",{method:"POST",headers:{"Content-Type":"application/json","X-Goog-Api-Key":maps.value,"X-Goog-FieldMask":"routes.distanceMeters,routes.duration"},body:JSON.stringify({origin:{address:data.pickup},destination:{address:data.destination},travelMode:"DRIVE",routingPreference:"TRAFFIC_UNAWARE"})});
+      const result=await response.json() as {routes?:{distanceMeters?:number;duration?:string}[]};
+      const route=result.routes?.[0];
+      if(!response.ok || !route?.distanceMeters) throw new Error("Google could not calculate this route. Check the addresses and enable Routes API for the saved key.");
+      distanceKm=route.distanceMeters/1000;minutes=Math.ceil(Number(route.duration?.replace("s","") ?? 0)/60);
+    }
+    return {fare:calculateFare(parsed.data,distanceKm,data.vehicle,data.isReturn,data.hours),distanceKm,minutes};
+  });
+
+export const saveFareSettings = createServerFn({method:"POST"}).middleware([requireSupabaseAuth])
+  .inputValidator(d=>fareSettingsSchema.parse(d)).handler(async({context,data})=>{
+    const {data:allowed} = await context.supabase.rpc("has_role",{_user_id:context.userId,_role:"admin"});
+    if(!allowed) throw new Error("Only the owner can change rates.");
+    const {error}=await context.supabase.from("site_settings").upsert({id:1,...data,updated_at:new Date().toISOString()});
+    if(error) throw error;
+    return {ok:true};
+  });
