@@ -10,7 +10,7 @@ import { pct, STATUS_BADGE } from "@/lib/marketing";
 import { createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/admin/marketing/campaigns/")({ component: Campaigns });
+export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/")({ component: Campaigns });
 
 const TABS = ["all", "draft", "scheduled", "sending", "sent", "failed"] as const;
 

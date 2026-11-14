@@ -11,7 +11,7 @@ import { SAMPLE_CONTACT, MERGE_TAGS } from "@/lib/marketing";
 import { createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/admin/marketing/templates/$id")({ component: TemplateEditor });
+export const Route = createFileRoute("/_authenticated/admin/marketing/templates/$id")({ component: TemplateEditor });
 
 function TemplateEditor() {
   const { id } = Route.useParams();

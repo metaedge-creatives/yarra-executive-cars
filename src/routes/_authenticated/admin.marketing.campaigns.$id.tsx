@@ -17,7 +17,7 @@ import { Thumb } from "@/components/admin/MarketingBits";
 import { sendCampaignTest, startCampaign, sendCampaignBatch } from "@/lib/marketing.functions";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/admin/marketing/campaigns/$id")({ component: CampaignPage });
+export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/$id")({ component: CampaignPage });
 
 function CampaignPage() {
   const { id } = Route.useParams();

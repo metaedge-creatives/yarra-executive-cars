@@ -10,7 +10,7 @@ import { newBlock, DEFAULT_STYLE, type EmailDesign } from "@/lib/email-design";
 import { Thumb, createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/admin/marketing/templates/")({ component: Templates });
+export const Route = createFileRoute("/_authenticated/admin/marketing/templates/")({ component: Templates });
 
 function Templates() {
   const qc = useQueryClient();

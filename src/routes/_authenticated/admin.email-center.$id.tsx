@@ -9,7 +9,7 @@ import { parseDesign, newBlock, SAMPLE_DATA, DEFAULT_STYLE, type EmailDesign } f
 import { BUILTINS } from "@/lib/email-builtins";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/admin/email-center/$id")({ component: Editor });
+export const Route = createFileRoute("/_authenticated/admin/email-center/$id")({ component: Editor });
 
 function Editor() {
   const { id } = Route.useParams();

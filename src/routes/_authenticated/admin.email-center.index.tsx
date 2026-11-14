@@ -8,7 +8,7 @@ import { NOTIFICATION_EVENTS, newBlock, DEFAULT_STYLE, parseDesign, renderBlocks
 import { BUILTINS } from "@/lib/email-builtins";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/admin/email-center/")({ component: EmailCenter });
+export const Route = createFileRoute("/_authenticated/admin/email-center/")({ component: EmailCenter });
 
 const SETTINGS_KEY = "email_notifications";
 

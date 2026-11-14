@@ -7,7 +7,7 @@ import { LayoutDashboard, Send, LayoutTemplate, Users, Plug } from "lucide-react
 import { supabase } from "@/integrations/supabase/client";
 import { startCampaign, sendCampaignBatch } from "@/lib/marketing.functions";
 
-export const Route = createFileRoute("/admin/marketing")({ component: MarketingLayout });
+export const Route = createFileRoute("/_authenticated/admin/marketing")({ component: MarketingLayout });
 
 export const MKT_TABS = [
   { to: "/admin/marketing", label: "Overview", icon: LayoutDashboard, exact: true },

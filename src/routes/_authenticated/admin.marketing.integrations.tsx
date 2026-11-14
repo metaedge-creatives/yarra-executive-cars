@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageTitle, Panel } from "@/components/admin/ui";
 import { ResendSettings } from "@/components/admin/ResendSettings";
 
-export const Route = createFileRoute("/admin/marketing/integrations")({ component: Integrations });
+export const Route = createFileRoute("/_authenticated/admin/marketing/integrations")({ component: Integrations });
 
 function Toggle({ on, onChange, label, desc }: { on: boolean; onChange: (v: boolean) => void; label: string; desc: string }) {
   return (

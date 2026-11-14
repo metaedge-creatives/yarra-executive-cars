@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageTitle, Panel, Empty } from "@/components/admin/ui";
 import { NOTIFICATION_EVENTS, RECIPIENT_DEFAULTS, splitEmails, resolveRecipients, type NotifSettings } from "@/lib/email-design";
 
-export const Route = createFileRoute("/admin/email-center/notifications/$key")({
+export const Route = createFileRoute("/_authenticated/admin/email-center/notifications/$key")({
   head: () => ({ meta: [{ title: "Notification recipients | Goldwing Admin" }] }),
   component: Recipients,
 });
