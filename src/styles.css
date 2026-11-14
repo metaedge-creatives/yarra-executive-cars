@@ -636,3 +636,11 @@ html { scroll-behavior: smooth; }
 .rear-hover { cursor:default; }
 .rear-hover:focus img:first-of-type { opacity:0 !important; }
 .rear-hover:focus img:nth-of-type(2) { opacity:1 !important; }
+
+/* Admin notification centre */
+.admin-notif-pop { background: linear-gradient(180deg, var(--card), color-mix(in oklch, var(--primary) 5%, var(--card))); box-shadow: 0 30px 70px -30px color-mix(in oklch, var(--primary) 55%, transparent), 0 2px 8px -4px color-mix(in oklch, var(--foreground) 15%, transparent); }
+.admin-notif-head { background: linear-gradient(135deg, color-mix(in oklch, var(--primary) 85%, var(--foreground)), var(--primary)); color: var(--primary-foreground); }
+.admin-notice-unread { background: var(--card); border: 1px solid color-mix(in oklch, var(--primary) 22%, transparent); box-shadow: 0 10px 24px -20px color-mix(in oklch, var(--primary) 70%, transparent); }
+.admin-notice-read { background: color-mix(in oklch, var(--secondary) 55%, transparent); border: 1px solid transparent; }
+.admin-notice { transition: transform .3s ease, box-shadow .3s ease; }
+@media (hover: hover) { .admin-notice:hover { transform: translateY(-1px); } }
