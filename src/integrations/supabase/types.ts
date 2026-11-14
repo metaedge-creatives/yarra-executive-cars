@@ -188,6 +188,8 @@ export type Database = {
           name: string
           notes: string | null
           passengers: string | null
+          payment_method: string | null
+          payment_status: string
           phone: string | null
           pickup: string | null
           pickup_date: string | null
@@ -215,6 +217,8 @@ export type Database = {
           name: string
           notes?: string | null
           passengers?: string | null
+          payment_method?: string | null
+          payment_status?: string
           phone?: string | null
           pickup?: string | null
           pickup_date?: string | null
@@ -242,6 +246,8 @@ export type Database = {
           name?: string
           notes?: string | null
           passengers?: string | null
+          payment_method?: string | null
+          payment_status?: string
           phone?: string | null
           pickup?: string | null
           pickup_date?: string | null
@@ -743,6 +749,27 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      gateway_secrets: {
+        Row: {
+          provider: string
+          secret_key: string | null
+          updated_at: string
+          webhook_secret: string | null
+        }
+        Insert: {
+          provider: string
+          secret_key?: string | null
+          updated_at?: string
+          webhook_secret?: string | null
+        }
+        Update: {
+          provider?: string
+          secret_key?: string | null
+          updated_at?: string
+          webhook_secret?: string | null
+        }
+        Relationships: []
       }
       invoices: {
         Row: {
@@ -1287,7 +1314,7 @@ export type Database = {
           created_at: string
           external_id: string
           id: string
-          invoice_id: string
+          invoice_id: string | null
           paid: boolean
           paid_at: string | null
           provider: string
@@ -1303,7 +1330,7 @@ export type Database = {
           created_at?: string
           external_id: string
           id?: string
-          invoice_id: string
+          invoice_id?: string | null
           paid?: boolean
           paid_at?: string | null
           provider: string
@@ -1319,7 +1346,7 @@ export type Database = {
           created_at?: string
           external_id?: string
           id?: string
-          invoice_id?: string
+          invoice_id?: string | null
           paid?: boolean
           paid_at?: string | null
           provider?: string
@@ -1334,6 +1361,7 @@ export type Database = {
       payments: {
         Row: {
           amount: number
+          booking_id: string | null
           created_at: string
           id: string
           invoice_id: string | null
@@ -1345,6 +1373,7 @@ export type Database = {
         }
         Insert: {
           amount?: number
+          booking_id?: string | null
           created_at?: string
           id?: string
           invoice_id?: string | null
@@ -1356,6 +1385,7 @@ export type Database = {
         }
         Update: {
           amount?: number
+          booking_id?: string | null
           created_at?: string
           id?: string
           invoice_id?: string | null

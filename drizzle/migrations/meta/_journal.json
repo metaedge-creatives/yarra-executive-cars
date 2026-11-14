@@ -43,6 +43,13 @@
       "when": 1794674351440,
       "tag": "0005_fix_chat_notice_ref",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794677070315,
+      "tag": "0006_payments_cash_card_and_gateway_secrets",
+      "breakpoints": true
     }
   ]
 }
