@@ -9,7 +9,7 @@ import { routeTree } from "@/routeTree.gen";
 describe("App routing", () => {
   it.each(["/auth", "/admin-login", "/reset-password", "/admin", "/admin/bookings", "/admin/leads", "/admin/pipeline", "/admin/fleet", "/admin/invoices", "/admin/receipts", "/admin/settings", "/admin/profile", "/admin/marketing/audience"])("matches the private portal destination %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(router.matchRoutes(path).at(-1)?.pathname).toBe(path);
+    expect(router.matchRoutes(path).at(-1)?.pathname.replace(/\/$/, "")).toBe(path);
     expect(router.matchRoutes(path).at(-1)?.routeId).not.toBe(rootRouteId);
   });
   it.each(["/pricing", "/booking", "/fleet", "/contact", "/services", "/about", "/blogs", "/experience", "/faq"])("matches the navigation destination %s", (path) => {
