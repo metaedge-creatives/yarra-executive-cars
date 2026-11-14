@@ -10,8 +10,9 @@ import { downloadCsv } from "@/lib/admin-data";
 import { useAudienceCtx } from "@/lib/marketing-data";
 import { groupContacts, RULE_FIELDS, type Contact, type Group, type Rule } from "@/lib/marketing";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
+import { adminMeta } from "@/lib/admin-meta";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/audience")({ component: Audience });
+export const Route = createFileRoute("/_authenticated/admin/marketing/audience")({ head:()=>adminMeta("Audience"), component: Audience });
 
 const PAGE = 50;
 

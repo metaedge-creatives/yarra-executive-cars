@@ -1,0 +1,5 @@
+# Shared business workflows
+- Lead-to-Audience synchronization preserves consent through a database trigger, because creating a lead is not permission to send marketing.
+- Booking cash invoices stay unpaid until an explicit collection; atomic accounting functions and Stripe settlement prevent duplicate payments.
+- Fare calculations use validated owner rates and Google Routes, never fallback prices or fake distances; browser planners and the admin estimator share them.
+- Automatic email attachments use an embedded logo and a server-safe PDF renderer; interactive downloads keep the existing browser renderer for mobile.

@@ -10,6 +10,7 @@ import { calculateFare, fareSettingsSchema, type FareSettings as Rates } from "@
 import { estimateFare, saveFareSettings } from "@/lib/fare.functions";
 
 const fields: [keyof Rates,string][] = [["min_fare","Minimum fare (AUD)"],["min_km","Included kilometres"],["per_km","Per kilometre (AUD)"],["tier_km","Second tier starts at (km)"],["tier_per_km","Second tier per kilometre (AUD)"],["extra_km","Long-distance tier starts at (km)"],["extra_per_km","Long-distance rate (AUD)"],["return_multiplier","Return multiplier"],["premium_percent","Premium Sedan increase (%)"],["suv_surcharge","SUV surcharge (AUD)"],["mpv_percent","MPV increase (%)"],["people_mover_multiplier","People Mover multiplier"],["hourly_rate","Hourly rate (AUD)"]];
+const errorMessage=(e:unknown)=>e instanceof Error&&"issues" in e ? "Set an approved minimum fare and kilometre rate, and check the tier values." : e instanceof Error?e.message:"Fare could not be calculated.";
 export function FareSettings() {
   const qc=useQueryClient(); const save=useServerFn(saveFareSettings); const estimate=useServerFn(estimateFare);
   const query=useQuery({queryKey:["admin","site_settings"],queryFn:async()=>{const {data,error}=await supabase.from("site_settings").select("*").eq("id",1).single();if(error)throw error;return data;}});
@@ -18,11 +19,11 @@ export function FareSettings() {
   const [vehicle,setVehicle]=useState("Executive Sedan");const [journey,setJourney]=useState("One way");const [hours,setHours]=useState(2);
   const [result,setResult]=useState<{fare:number;distanceKm:number;minutes:number}|null>(null);
   useEffect(()=>{if(query.data)setForm(Object.fromEntries(fields.map(([key])=>[key,Number(query.data[key])])));},[query.data]);
-  async function saveRates(e:React.FormEvent){e.preventDefault();setError("");setBusy(true);try{await save({data:fareSettingsSchema.parse(form)});await qc.invalidateQueries({queryKey:["admin","site_settings"]});toast.success("Fare rates saved");}catch(e){setError(e instanceof Error?e.message:"Rates could not be saved.");}finally{setBusy(false);}}
+  async function saveRates(e:React.FormEvent){e.preventDefault();setError("");setBusy(true);try{await save({data:fareSettingsSchema.parse(form)});await qc.invalidateQueries({queryKey:["admin","site_settings"]});toast.success("Fare rates saved");}catch(e){setError(errorMessage(e));}finally{setBusy(false);}}
   async function calculate(e:React.FormEvent){e.preventDefault();setResult(null);setError("");setBusy(true);try{
     if(distance!=="" && journey!=="Hourly"){const s=fareSettingsSchema.parse(query.data);const km=Number(distance);setResult({fare:calculateFare(s,km,vehicle,journey==="Return"),distanceKm:km,minutes:0});}
     else setResult(await estimate({data:{pickup,destination,vehicle:vehicle as "Executive Sedan",isReturn:journey==="Return",...(journey==="Hourly"?{hours}:{})}}));
-  }catch(e){setError(e instanceof Error?e.message:"Fare could not be calculated.");}finally{setBusy(false);}}
+  }catch(e){setError(errorMessage(e));}finally{setBusy(false);}}
   const configured=fareSettingsSchema.safeParse(query.data).success;
   return <div><PageTitle eyebrow="Pricing" title="Fares & estimator"/><div className="mb-6 flex flex-wrap items-center gap-3 border-y border-border py-4"><Calculator className="size-5 text-primary"/><span className="font-medium">{configured?"Saved rates ready":"Approved rates required"}</span></div>
     {error&&<p role="alert" className="mb-5 whitespace-pre-wrap text-destructive">{error}</p>}
