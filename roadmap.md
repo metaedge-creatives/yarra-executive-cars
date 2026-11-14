@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Make Fleet car images non-clickable with rear-view hover, relocate homepage booking to a right-side editorial section and link a hero button to it
 - [ ] Migrate supplied editable CRM/admin source into an isolated Yarra admin portal without changing the public website
 - [ ] Provision the requested temporary administrator securely and verify sign-in, profiles, permissions and CRM writes
 - [ ] Verify retained email, payment, analytics, marketing and editor capabilities; external credentials and existing record exports may be required

@@ -40,7 +40,7 @@ export function Hero() {
           </h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-foreground">Career chauffeurs and immaculate late-model cars for the boardroom, the runway and every quiet moment in between.</p>
           <div className="mt-7 flex flex-wrap gap-4">
-            <Button asChild className="h-12 gap-4 px-5 text-base"><Link to="/pricing">Get a quote<ArrowUpRight /></Link></Button>
+            <Button asChild className="h-12 gap-4 px-5 text-base"><a href="#home-booking">Arrange your journey<ArrowUpRight /></a></Button>
             <Button asChild variant="outline" className="h-12 gap-4 border-primary/40 bg-background/90 px-5 text-base"><Link to="/fleet">Explore the fleet<ArrowUpRight /></Link></Button>
           </div>
         </div>

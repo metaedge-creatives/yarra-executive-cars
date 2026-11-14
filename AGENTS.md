@@ -49,7 +49,7 @@ use the editor.
 - Journal content lives in `journal.ts` with a filtered editorial index and un-nested dynamic article routes, so every story has a readable page and unique metadata.
 - Contact enquiries use a single-step form and shared Zod validation on client and public server function; privileged insert-only code saves to an RLS-locked table with no visitor access, protecting personal details without requiring sign-in.
 - Booking wizard validates trip relationships and vehicle capacity through one shared schema, then inserts private requests server-side; review and receipt explicitly distinguish requests from confirmed reservations.
-- Homepage booking uses the compact mode of the same BookingExperience wizard, without its cover, vehicle photos or sidebar, retaining shared validation and submission to avoid diverging booking flows.
+- Homepage booking uses HomeBooking editorial composition around the compact shared BookingExperience wizard, retaining shared validation and submission so booking flows do not diverge.
 
 - Dedicated service pages use explicit un-nested routes and a shared ServiceDetailExperience with individual service-pages.ts content and metadata, keeping each service independently crawlable without repeating page code.
 - Service-specific extended editorial sections live in service-enrichment.ts; footer Experience and FAQ destinations are dedicated public pages with searchable, categorized FAQ content, avoiding homepage-only anchors.
