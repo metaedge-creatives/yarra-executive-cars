@@ -1,40 +1,215 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
-import { LayoutDashboard, CalendarCheck, Contact, Kanban, Users, CarFront, FileText, Receipt, Mail, Megaphone, Globe, Settings, ShieldCheck, UserRound, MessageSquare, Calculator, CreditCard, BarChart3, Bell, LogOut, Menu, X, ExternalLink, Search, Plus, ChevronRight, PanelLeftClose, PanelLeftOpen, CircleCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AppDialogHost } from "@/components/ui/app-dialog";
-import { Toaster } from "@/components/ui/sonner";
+import { useEffect, useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  LayoutDashboard, CalendarCheck, Mail, Calculator, CreditCard, Globe, LogOut, PanelLeftClose, PanelLeftOpen, ExternalLink,
+  Activity, Contact2, KanbanSquare, Users, CarFront, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { canOpen } from "@/lib/access";
 import { Notifications } from "./Notifications";
+import { AppDialogHost } from "@/components/ui/app-dialog";
 import { Route as AdminRoute } from "@/routes/_authenticated/admin";
+import { Toaster } from "@/components/ui/sonner";
 
-const links = [
-  ["/admin","Dashboard",LayoutDashboard],["/admin/leads","Leads",Contact],["/admin/pipeline","Pipeline",Kanban],["/admin/bookings","Bookings",CalendarCheck],["/admin/customers","Customers",Users],["/admin/fleet","Chauffeurs & Fleet",CarFront],["/admin/messages","Form submissions",Mail],["/admin/chats","Live chat",MessageSquare],["/admin/invoices","Quotes & Invoices",FileText],["/admin/receipts","Payments & Receipts",Receipt],["/admin/payments","Online payments",CreditCard],["/admin/fares","Fare settings",Calculator],["/admin/email-center","Email center",Mail],["/admin/marketing","Email marketing",Megaphone],["/admin/reports","Reports",BarChart3],["/admin/traffic","Website traffic",BarChart3],["/admin/website","Website editor",Globe],["/admin/settings","Settings",Settings],["/admin/team","Team & access",ShieldCheck],["/admin/notifications","Notifications",Bell],["/admin/profile","Profile",UserRound],
+const GROUPS = [
+  { group: "Overview", items: [
+    { to: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+    { to: "/admin/reports", label: "Reports", icon: BarChart3 },
+    { to: "/admin/traffic", label: "Website traffic", icon: Activity },
+  ] },
+  { group: "Sales & operations", items: [
+    { to: "/admin/leads", label: "Leads", icon: Contact2 },
+    { to: "/admin/pipeline", label: "Pipeline", icon: KanbanSquare },
+    { to: "/admin/bookings", label: "Bookings", icon: CalendarCheck },
+    { to: "/admin/customers", label: "Customers", icon: Users },
+    { to: "/admin/fleet", label: "Chauffeurs & Fleet", icon: CarFront },
+    { to: "/admin/messages", label: "Form submissions", icon: Inbox },
+    { to: "/admin/chats", label: "Live chat", icon: MessagesSquare },
+  ] },
+  { group: "Finance & growth", items: [
+    { to: "/admin/invoices", label: "Quotes & Invoices", icon: FileText },
+    { to: "/admin/receipts", label: "Payments & Receipts", icon: Receipt },
+    { to: "/admin/payments", label: "Online payments", icon: CreditCard },
+    { to: "/admin/fares", label: "Fare settings", icon: Calculator },
+    { to: "/admin/email-center", label: "Email center", icon: Mail },
+    { to: "/admin/marketing", label: "Email marketing", icon: Megaphone },
+  ] },
+  { group: "Content & settings", items: [
+    { to: "/admin/website", label: "Website editor", icon: Globe },
+    { to: "/admin/settings", label: "Settings", icon: Settings },
+    { to: "/admin/team", label: "Team & access", icon: ShieldCheck },
+    { to: "/admin/profile", label: "Profile", icon: UserRound },
+  ] },
 ] as const;
+
+const moduleHidden = (to: string) => !["/admin/blog"].includes(to);
+const MKT_SUB = [
+  { to: "/admin/marketing", label: "Overview" }, { to: "/admin/marketing/campaigns", label: "Campaigns" },
+  { to: "/admin/marketing/templates", label: "Templates" }, { to: "/admin/marketing/audience", label: "Audience" },
+  { to: "/admin/marketing/integrations", label: "Integrations" },
+] as const;
+
 export function AdminLayout() {
-  const [collapsed,setCollapsed]=useState(false); const [search,setSearch]=useState(""); const [searchOpen,setSearchOpen]=useState(false);
-  const [open,setOpen]=useState(false); const path=useRouterState({select:s=>s.location.pathname}); const navigate=useNavigate(); const qc=useQueryClient();
   const { isAdmin, modules } = AdminRoute.useRouteContext();
-  const visibleLinks = links.filter(([to]) => canOpen(to,isAdmin,modules));
-  const currentLabel = links.find(([to]) => to === path)?.[1] ?? "Workspace";
-  useEffect(() => { const handler = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key === "k") { event.preventDefault(); setSearchOpen(value => !value); } if (event.key === "Escape") setSearchOpen(false); }; window.addEventListener("keydown", handler); return () => window.removeEventListener("keydown", handler); }, []);
-  async function logout(){await qc.cancelQueries();qc.clear();await supabase.auth.signOut();await navigate({to:"/auth",replace:true});}
-  return <div className={`admin-portal min-h-screen bg-background text-foreground ${collapsed ? "admin-collapsed" : ""}`}>
-    <Toaster /><AppDialogHost />
-    {open && <Button variant="ghost" onClick={()=>setOpen(false)} aria-label="Close navigation" className="fixed inset-0 z-30 h-full w-full bg-foreground/30 lg:hidden" />}
-    <aside className={`admin-sidebar fixed inset-y-0 left-0 z-40 flex flex-col border-r border-border bg-card lg:translate-x-0 ${open ? "translate-x-0" : "-translate-x-full"}`}>
-      <div className="admin-sidebar-brand flex h-20 shrink-0 items-center justify-between gap-2 px-4"><Link to="/admin/profile" className="flex min-w-0 items-center gap-2.5 text-primary"><span className="admin-brand-icon flex size-10 shrink-0 items-center justify-center rounded-lg"><img src="/favicon.svg" alt="Yarra Executive Cars" className="size-7"/></span><span className="admin-nav-label font-semibold">YARRA<span className="mt-0.5 block text-xs font-normal text-muted-foreground">Executive workspace</span></span></Link><Button variant="outline" size="icon" aria-label="Collapse navigation" title="Collapse navigation" className="admin-nav-label hidden lg:inline-flex" onClick={()=>setCollapsed(true)}><PanelLeftClose className="size-4"/></Button></div>
-      {collapsed && <Button variant="ghost" size="icon" className="mx-auto mt-3 hidden lg:inline-flex" aria-label="Expand navigation" title="Expand navigation" onClick={()=>setCollapsed(false)}><PanelLeftOpen className="size-4"/></Button>}
-      <nav aria-label="Admin navigation" className="flex-1 overflow-y-auto px-3 py-4">{[ ["Workspace",visibleLinks.slice(0).filter(([to])=>["/admin","/admin/leads","/admin/pipeline","/admin/bookings","/admin/customers","/admin/fleet"].includes(to))], ["Communication",visibleLinks.filter(([to])=>["/admin/messages","/admin/chats","/admin/email-center","/admin/marketing","/admin/notifications"].includes(to))], ["Business",visibleLinks.filter(([to])=>["/admin/invoices","/admin/receipts","/admin/payments","/admin/fares","/admin/reports","/admin/traffic","/admin/website"].includes(to))], ["Account",visibleLinks.filter(([to])=>["/admin/settings","/admin/team","/admin/profile"].includes(to))] ].map(([group, entries]) => <div key={String(group)} className="mb-5"><p className="admin-nav-label mb-2 px-3 text-xs font-medium text-muted-foreground">{String(group)}</p>{(entries as typeof visibleLinks).map(([to,label,Icon])=><Link key={to} to={to} title={label} onClick={()=>setOpen(false)} className={`admin-nav-item flex items-center gap-3 rounded-md px-3 py-2.5 text-sm ${path===to || (to!=="/admin" && path.startsWith(to+"/")) ? "admin-nav-active bg-secondary text-primary" : "text-muted-foreground"}`}><Icon className="size-4 shrink-0"/><span className="admin-nav-label">{label}</span></Link>)}</div>)}</nav>
-      <div className="admin-sidebar-footer shrink-0 border-t border-border p-3"><div className="admin-nav-label mb-3 flex items-center gap-2 px-2 text-xs text-muted-foreground"><CircleCheck className="size-3.5 text-primary"/>Private workspace</div><Button asChild variant="outline" className="mb-2 w-full justify-start"><Link to="/"><ExternalLink className="size-4"/><span className="admin-nav-label">View website</span></Link></Button><Button variant="ghost" onClick={logout} title="Sign out" className="w-full justify-start"><LogOut className="size-4"/><span className="admin-nav-label">Sign out</span></Button></div>
-    </aside>
-    <div className="admin-workspace min-w-0"><header className="sticky top-0 z-20 flex min-h-20 items-center justify-between gap-4 border-b border-border bg-background/95 px-5 backdrop-blur-md lg:px-8"><div className="flex min-w-0 items-center gap-3"><Button variant="ghost" size="icon" aria-label="Open navigation" className="lg:hidden" onClick={()=>setOpen(!open)}>{open ? <X/> : <Menu/>}</Button><span className="hidden text-sm text-muted-foreground sm:inline">Yarra</span><ChevronRight className="hidden size-3 text-muted-foreground sm:block"/><span className="truncate text-sm font-medium">{currentLabel}</span></div><div className="flex shrink-0 items-center gap-2"><Button variant="outline" className="hidden min-w-48 justify-start gap-3 text-muted-foreground md:inline-flex" onClick={()=>setSearchOpen(true)}><Search className="size-4"/>Search workspace <kbd className="ml-auto text-xs">⌘ K</kbd></Button><Button variant="ghost" size="icon" aria-label="Search workspace" className="md:hidden" onClick={()=>setSearchOpen(true)}><Search className="size-4"/></Button><Notifications/>{canOpen("/admin/bookings",isAdmin,modules) && <Button asChild size="sm" className="hidden sm:inline-flex"><Link to="/admin/bookings"><Plus className="size-4"/>Booking</Link></Button>}<Button asChild variant="secondary" size="icon"><Link to="/admin/profile" aria-label="Your profile"><UserRound className="size-4"/></Link></Button></div></header><main key={path} className="admin-page-enter min-w-0 p-5 lg:p-8">
-      {path.startsWith("/admin/marketing") && <nav aria-label="Marketing views" className="mb-6 flex flex-wrap gap-2">{[["/admin/marketing","Campaigns"],["/admin/marketing/audience","Audience"],["/admin/marketing/templates","Templates"],["/admin/marketing/integrations","Integrations"]].map(([to,label])=><Button key={to} asChild variant="outline"><Link to={to as "/admin/marketing"}>{label}</Link></Button>)}</nav>}
-      {path.startsWith("/admin/email-center") && <nav aria-label="Email center views" className="mb-6 flex flex-wrap gap-2"><Button asChild variant="outline"><Link to="/admin/email-center">Delivery log</Link></Button><Button asChild variant="outline"><Link to="/admin/email-center/templates">Templates</Link></Button><Button asChild variant="outline"><Link to="/admin/email-center/settings">Sender settings</Link></Button></nav>}
-      {path.startsWith("/admin/website") && <nav aria-label="Website editor views" className="mb-6 flex flex-wrap gap-2"><Button asChild variant="outline"><Link to="/admin/website">Pages</Link></Button><Button asChild variant="outline"><Link to="/admin/website/blogs">Blogs</Link></Button><Button asChild variant="outline"><Link to="/admin/website/media">Media</Link></Button></nav>}
-      <Outlet /></main></div>
-    {searchOpen && <div className="fixed inset-0 z-50 flex items-start justify-center bg-foreground/20 px-4 pt-24 backdrop-blur-sm" onClick={()=>setSearchOpen(false)}><section role="dialog" aria-modal="true" aria-label="Search workspace" className="admin-glass admin-page-enter w-full max-w-xl overflow-hidden shadow-lg" onClick={e=>e.stopPropagation()}><div className="flex items-center gap-3 border-b border-border p-4"><Search className="size-5 text-primary"/><input autoFocus aria-label="Find a page" placeholder="Find a page…" value={search} onChange={e=>setSearch(e.target.value)} className="admin-input-bare"/><Button variant="ghost" size="icon" aria-label="Close search" onClick={()=>setSearchOpen(false)}><X className="size-4"/></Button></div><div className="max-h-96 overflow-y-auto p-2">{visibleLinks.filter(([,label])=>label.toLowerCase().includes(search.toLowerCase())).map(([to,label,Icon])=><Link key={to} to={to} onClick={()=>{setSearchOpen(false);setSearch("");}} className="admin-nav-item flex items-center gap-3 rounded-md p-3"><Icon className="size-4 text-primary"/>{label}<ChevronRight className="ml-auto size-4 text-muted-foreground"/></Link>)}{!visibleLinks.some(([,label])=>label.toLowerCase().includes(search.toLowerCase())) && <p className="p-6 text-center text-muted-foreground">No pages found.</p>}</div></section></div>}
-  </div>;
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
+  const qc = useQueryClient();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const { data: profile } = useQuery({
+    queryKey: ["admin", "my-profile"],
+    queryFn: async () => {
+      const { data: u } = await supabase.auth.getUser();
+      if (!u.user) return null;
+      const p = (await supabase.from("profiles").select("full_name,avatar_url").eq("id", u.user.id).maybeSingle()).data;
+      return { full_name: p?.full_name ?? null, avatar_url: p?.avatar_url ?? null, email: u.user.email ?? "" };
+    },
+  });
+  const displayName = profile?.full_name?.trim() || profile?.email || "Team member";
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e: MouseEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false); };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [menuOpen]);
+
+  async function signOut() {
+    await qc.cancelQueries();
+    qc.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  }
+
+  return (
+    <div className="admin-portal admin-bg flex min-h-screen text-foreground">
+      <Toaster position="top-right" />
+      <AppDialogHost />
+      <aside
+        className={`print:hidden fixed inset-y-0 left-0 z-40 flex h-screen shrink-0 flex-col transition-transform lg:sticky lg:top-0 lg:translate-x-0 ${mobile ? "translate-x-0" : "-translate-x-full"} border-r border-primary/15 admin-side backdrop-blur-xl transition-[width] duration-500 ${collapsed ? "w-[76px]" : "w-64"}`}
+      >
+        <div className="px-3 py-5">
+          <div
+            className={`flex items-center gap-3 rounded-full border border-primary/30 py-2 admin-brand-pill ${collapsed ? "justify-center px-1" : "px-3"}`}
+                      >
+            <span className="grid size-10 shrink-0 place-items-center">
+              <img src="/favicon.svg" alt="" className="admin-brand-mark size-8" />
+            </span>
+            {!collapsed && (
+              <span className="flex min-w-0 flex-col leading-none">
+                <span className="font-display text-[0.95rem] font-semibold tracking-[0.14em] text-primary-foreground">YARRA</span>
+                <span className="mt-1 whitespace-nowrap font-display text-[0.5rem] font-medium uppercase tracking-[0.2em] text-primary-foreground/80">
+                  Executive Cars
+                </span>
+              </span>
+            )}
+          </div>
+        </div>
+        <nav className="admin-scroll flex-1 overflow-y-auto px-3 pb-4">
+          {GROUPS.map((g) => (
+            <div key={g.group} className="mb-4">
+              {!collapsed && <p className="mb-1.5 px-3 font-display text-[0.58rem] uppercase tracking-[0.22em] text-muted-foreground">{g.group}</p>}
+              <div className="space-y-1">
+                {g.items.map((item) => {
+                  const active = "exact" in item ? path === item.to || path === item.to + "/" : path.startsWith(item.to);
+                  if (!canOpen(item.to, isAdmin, modules)) {
+                    if (!isAdmin && moduleHidden(item.to)) return null;
+                    return (
+                      <span
+                        key={item.to}
+                        title={`${item.label} (coming soon)`}
+                        aria-disabled="true"
+                        className="flex cursor-not-allowed select-none items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted-foreground"
+                      >
+                        <item.icon className="size-[1.05rem] shrink-0" />
+                        {!collapsed && <span className="font-display tracking-wide">{item.label}</span>}
+                      </span>
+                    );
+                  }
+                  return (
+                    <div key={item.to}>
+                    <Link
+                      to={item.to}
+                      title={item.label}
+                      onClick={() => setMobile(false)}
+                      className={`group flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all duration-500 ${
+                        active ? "admin-accent text-primary-foreground admin-accent-shadow" : "text-muted-foreground hover:bg-primary/[0.07] hover:text-foreground"
+                      }`}
+                    >
+                      <item.icon className="size-[1.05rem] shrink-0" />
+                      {!collapsed && <span className="font-display tracking-wide">{item.label}</span>}
+                                          </Link>
+                    {item.to === "/admin/marketing" && active && !collapsed && (
+                      <div className="ml-6 mt-1 space-y-0.5 border-l border-primary/20 pl-3">
+                        {MKT_SUB.map((sub) => {
+                          const on = sub.to === "/admin/marketing" ? path.replace(/\/$/, "") === sub.to : path.startsWith(sub.to);
+                          return <Link key={sub.to} to={sub.to} onClick={() => setMobile(false)} className={`block rounded-lg px-3 py-1.5 text-xs transition-colors duration-500 ${on ? "bg-primary/15 font-semibold text-primary" : "text-muted-foreground hover:text-foreground"}`}>{sub.label}</Link>;
+                        })}
+                      </div>
+                    )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+        <div className="space-y-1 border-t border-primary/10 px-3 py-4">
+          <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-primary">
+            <ExternalLink className="size-4 shrink-0" /> {!collapsed && "View website"}
+          </a>
+          <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-primary">
+            <LogOut className="size-4 shrink-0" /> {!collapsed && "Sign out"}
+          </button>
+          <button onClick={() => setCollapsed((c) => !c)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground hover:text-primary" aria-label="Toggle menu">
+            {collapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />} {!collapsed && "Collapse"}
+          </button>
+        </div>
+      </aside>
+      {mobile && <button aria-label="Close menu" onClick={() => setMobile(false)} className="fixed inset-0 z-30 bg-foreground/30 lg:hidden"><X className="absolute right-4 top-4 size-6 text-primary-foreground" /></button>}
+      <div className="min-w-0 flex-1">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-primary/10 admin-side px-6 py-4 backdrop-blur-xl sm:px-10 print:hidden">
+          <button onClick={() => setMobile(true)} className="mr-3 text-muted-foreground lg:hidden" aria-label="Open menu"><Menu className="size-5" /></button>
+          <p className="font-display text-xs uppercase tracking-[0.22em] text-muted-foreground">Yarra Executive Cars</p>
+          <div className="flex items-center gap-2">
+          <Notifications />
+          <div className="relative" ref={menuRef}>
+            <button onClick={() => setMenuOpen((o) => !o)} className="flex items-center gap-3 rounded-full py-1 pl-1 pr-2 transition-colors duration-300 hover:bg-primary/10">
+              {profile?.avatar_url ? (
+                <img src={profile.avatar_url} alt="" className="size-9 rounded-full object-cover ring-1 ring-primary/40" />
+              ) : (
+                <span className="grid size-9 place-items-center rounded-full admin-accent font-display text-sm font-semibold text-primary-foreground">
+                  {displayName.charAt(0).toUpperCase()}
+                </span>
+              )}
+              <span className="hidden text-left sm:block">
+                <span className="block text-xs font-medium text-foreground">{displayName}</span>
+                <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">{isAdmin ? "Administrator" : "Team member"}</span>
+              </span>
+              <ChevronDown className={`size-4 text-muted-foreground transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`} />
+            </button>
+            {menuOpen && (
+              <div className="admin-glass absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-2xl border border-primary/20 py-1.5 shadow-xl">
+                <Link to="/admin/profile" onClick={() => setMenuOpen(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary">
+                  <UserRound className="size-4" /> Profile settings
+                </Link>
+                <button onClick={signOut} className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary">
+                  <LogOut className="size-4" /> Log out
+                </button>
+              </div>
+            )}
+          </div>
+          </div>
+        </header>
+        <main key={path} className="admin-page-enter px-6 py-8 sm:px-10 sm:py-10">
+          {path.startsWith("/admin/email-center") && <nav aria-label="Email center views" className="mb-6 flex flex-wrap gap-2">{([["/admin/email-center","Delivery log"],["/admin/email-center/templates","Templates"],["/admin/email-center/settings","Sender settings"]] as const).map(([to,label])=><Link key={to} to={to} className={`admin-tab ${path===to ? "admin-tab-on" : ""}`}>{label}</Link>)}</nav>}
+          {path.startsWith("/admin/website") && <nav aria-label="Website editor views" className="mb-6 flex flex-wrap gap-2">{([["/admin/website","Pages"],["/admin/website/blogs","Blogs"],["/admin/website/media","Media"]] as const).map(([to,label])=><Link key={to} to={to} className={`admin-tab ${path===to ? "admin-tab-on" : ""}`}>{label}</Link>)}</nav>}
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
 }

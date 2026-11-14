@@ -90,7 +90,7 @@ function Leads() {
         </div>
       } />
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        {[["Total leads", String(data.length)], ["Active opportunities", String(active.length)], ["Pipeline value", money(active.reduce((s, l) => s + Number(l.estimated_value), 0))], ["Won value", money(won.reduce((s, l) => s + Number(l.estimated_value), 0))], ["Win rate", closed ? `${Math.round((won.length / closed) * 100)}%` : ","]].map(([l, v]) => (
+        {[["Total leads", String(data.length)], ["Active opportunities", String(active.length)], ["Pipeline value", money(active.reduce((s, l) => s + Number(l.estimated_value), 0))], ["Won value", money(won.reduce((s, l) => s + Number(l.estimated_value), 0))], ["Win rate", closed ? `${Math.round((won.length / closed) * 100)}%` : "0%"]].map(([l, v]) => (
           <Panel key={l} className="p-5"><p className="admin-label">{l}</p><p className="mt-2 font-display text-3xl text-foreground">{v}</p></Panel>
         ))}
       </div>
