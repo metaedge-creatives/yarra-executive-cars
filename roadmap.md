@@ -58,3 +58,5 @@
 - [x] Redesign all sections (not a goldwing copy), many more animations
 - [x] Apply animation + hover ideas from uploaded Mossline prompt (effects only, keep gold palette)
 - [ ] Replace invented details (phone, email, address, stats, reviews, socials) — waiting on owner
+
+- [x] Rebuild admin menu, header and dashboard on the supplied Goldwing CRM design with Yarra colours and fonts
