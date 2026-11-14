@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageTitle, Panel, Empty, fmtDate } from "@/components/admin/ui";
 import { LEAD_STAGES, money, cap } from "@/lib/admin-data";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/admin/leads/$id")({ head: () => ({ meta: [{ title: "Leads Detail | Yarra Admin" },{ name: "description", content: "Private Yarra Executive Cars leads detail management." },{ property: "og:title", content: "Leads Detail | Yarra Admin" },{ property: "og:description", content: "Private Yarra Executive Cars leads detail management." },{ property: "og:type", content: "website" },{ name: "twitter:card", content: "summary" },{ name: "robots", content: "noindex, nofollow" }] }), component: LeadDetail });
 
@@ -14,9 +15,9 @@ function LeadDetail() {
   const { id } = Route.useParams();
   const qc = useQueryClient();
   const navigate = useNavigate();
-  const lead = useQuery({ queryKey: ["admin", "lead", id], queryFn: async () => (await supabase.from("leads").select("*").eq("id", id).maybeSingle()).data });
-  const acts = useQuery({ queryKey: ["admin", "lead_acts", id], queryFn: async () => (await supabase.from("lead_activities").select("*").eq("lead_id", id).order("created_at", { ascending: false })).data ?? [] });
-  const bookings = useQuery({ queryKey: ["admin", "lead_bookings", id], queryFn: async () => (await supabase.from("bookings").select("*").eq("lead_id", id)).data ?? [] });
+  const lead = useQuery({ queryKey: ["admin", "lead", id], queryFn: async () => {const {data,error}=await supabase.from("leads").select("*").eq("id",id).maybeSingle();if(error)throw error;return data;} });
+  const acts = useQuery({ queryKey: ["admin", "lead_acts", id], queryFn: async () => {const {data,error}=await supabase.from("lead_activities").select("*").eq("lead_id",id).order("created_at",{ascending:false});if(error)throw error;return data??[];} });
+  const bookings = useQuery({ queryKey: ["admin", "lead_bookings", id], queryFn: async () => {const {data,error}=await supabase.from("bookings").select("*").eq("lead_id",id);if(error)throw error;return data??[];} });
   const [note, setNote] = useState("");
   const [value, setValue] = useState("0");
   useEffect(() => { if (lead.data) setValue(String(lead.data.estimated_value)); }, [lead.data]);
@@ -24,40 +25,42 @@ function LeadDetail() {
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin"] });
   const l = lead.data;
   if (lead.isLoading) return <Empty text="Loading…" />;
+  if(lead.isError || acts.isError || bookings.isError) return <p role="alert">Lead details could not be loaded. Please refresh.</p>;
   if (!l) return <Empty text="Lead not found." />;
 
   async function log(kind: string, body: string) {
-    await supabase.from("lead_activities").insert({ lead_id: id, kind, body });
+    const {error}=await supabase.from("lead_activities").insert({ lead_id: id, kind, body });
+    if(error) throw error;
   }
   async function setStage(s: string) {
-    await supabase.from("leads").update({ status: s, updated_at: new Date().toISOString() }).eq("id", id);
-    await log("stage", `Stage changed to ${cap(s)}`);
-    refresh();
+    try{const {error}=await supabase.from("leads").update({ status: s, updated_at: new Date().toISOString() }).eq("id", id);if(error)throw error;
+    await log("stage", `Stage changed to ${cap(s)}`);refresh();}catch(e){toast.error(e instanceof Error?e.message:"Stage could not be saved.");}
   }
   async function saveValue() {
-    await supabase.from("leads").update({ estimated_value: Number(value) || 0 }).eq("id", id);
-    refresh();
+    const {error}=await supabase.from("leads").update({ estimated_value: Number(value) || 0 }).eq("id", id);
+    if(error) return void toast.error(error.message);refresh();
   }
   async function addNote(e: React.FormEvent) {
     e.preventDefault();
     if (!note.trim()) return;
-    await log("note", note.trim());
-    setNote("");
-    refresh();
+    try{await log("note", note.trim());setNote("");refresh();}catch(e){toast.error(e instanceof Error?e.message:"Note could not be saved.");}
   }
   async function convert() {
     if (!l?.email) return void appAlert("Add the customer email before converting this lead.");
-    const { data } = await supabase.from("bookings").insert({ name: l.name, email: l.email, phone: l.phone, service: l.service, notes: l.notes, fare: Number(l.estimated_value) || null, status: "new" }).select("id").single();
+    const { data, error } = await supabase.from("bookings").insert({ name: l.name, email: l.email, phone: l.phone, service: l.service, notes: l.notes, fare: Number(l.estimated_value) || null, status: "new",lead_id:id }).select("id").single();
+    if(error) return void toast.error(error.message);
     if (data) {
-      await supabase.from("bookings").update({ lead_id: id }).eq("id", data.id);
-      await supabase.from("leads").update({ status: "won" }).eq("id", id);
-      await log("booking", "Converted to a booking");
+      const won=await supabase.from("leads").update({ status: "won" }).eq("id", id);
+      if(won.error) toast.warning("Booking created, but lead status could not be saved.");
+      try{await log("booking", "Converted to a booking");}catch{toast.warning("Booking created, but activity could not be saved.");}
+      void navigate({to:"/admin/bookings/$id",params:{id:data.id}});
     }
     refresh();
   }
   async function remove() {
     if (!(await appConfirm("Delete this lead?"))) return;
-    await supabase.from("leads").delete().eq("id", id);
+    const {error}=await supabase.from("leads").delete().eq("id", id);
+    if(error) return void toast.error(error.message);
     refresh();
     navigate({ to: "/admin/leads" });
   }
