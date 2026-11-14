@@ -17,14 +17,14 @@ export function Marquee() {
     <div className="flex w-max gap-10 pr-10 animate-marquee motion-reduce:animate-none">
       {[...row, ...row].map((t, i) => (
         <span key={i} className="flex items-center gap-10 whitespace-nowrap">
-          <span className="text-[40px] font-medium leading-none text-foreground md:text-[64px] lg:text-[80px]">{t}</span>
-          <span className="font-serif-italic text-[36px] leading-none text-accent md:text-[56px] lg:text-[64px]">✦</span>
+          <span className="text-xl font-medium leading-none text-foreground md:text-2xl">{t}</span>
+          <span className="font-serif-italic text-xl leading-none text-accent md:text-2xl">✦</span>
         </span>
       ))}
     </div>
   );
   return (
-    <section aria-label="Our services" className="relative overflow-hidden border-y border-border py-10">
+    <section aria-label="Our services" className="relative overflow-hidden border-y border-border py-5">
       <Line />
     </section>
   );
