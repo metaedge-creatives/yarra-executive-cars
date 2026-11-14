@@ -1,0 +1,2 @@
+export const paymentDocument = (method: string, confirmed: boolean) => confirmed ? "receipt" : method === "cash" ? "invoice" : null;
+export const paymentStatus = (method: "cash" | "card", confirmed: boolean) => confirmed ? "paid" : `awaiting ${method}`;

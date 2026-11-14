@@ -1,4 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { configs, Records } from "@/components/admin/Records";
+import { FareSettings } from "@/components/admin/FareSettings";
 import { adminMeta } from "@/lib/admin-meta";
-export const Route=createFileRoute("/_authenticated/admin/fares")({head:()=>adminMeta("Fares"),component:()=>{const config=configs["fares"];return config ? <Records config={config}/> : null;}});
+export const Route=createFileRoute("/_authenticated/admin/fares")({head:()=>adminMeta("Fares and estimator"),component:FareSettings});

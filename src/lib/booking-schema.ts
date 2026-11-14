@@ -20,7 +20,7 @@ export const bookingFields = z.object({
   email: z.string().trim().email("Enter a valid email address.").max(255),
   phone: z.string().trim().min(6, "Enter a contact number.").max(30).regex(/^[+\d\s().-]+$/, "Enter a valid contact number."),
   otherPassenger: z.boolean(), passengerName: z.string().trim().max(100), passengerPhone: z.string().trim().max(30),
-  payment: z.enum(["Card", "Bank transfer", "Business invoice", "Discuss with team"]),
+  payment: z.enum(["Cash", "Card", "Bank transfer", "Business invoice", "Discuss with team"]),
   notes: z.string().trim().max(2000),
 });
 export const bookingSchema = bookingFields.superRefine((v, ctx) => {

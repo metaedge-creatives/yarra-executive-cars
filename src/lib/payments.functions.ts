@@ -14,8 +14,8 @@ export const getIntegrations = createServerFn({ method: "POST" }).middleware([re
   const m = await import("./payments.server");
   const db = await m.admin();
   const g = await m.loadStripe();
-  const { data: maps } = await db.from("site_content").select("value").eq("key", "google_maps_browser_key").maybeSingle();
-  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: mask(maps?.value) };
+  const { data: maps } = await db.from("gateway_secrets").select("secret_key").eq("provider", "google_maps").maybeSingle();
+  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: mask(maps?.secret_key) };
 });
 
 export const saveStripe = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
@@ -52,12 +52,12 @@ export const saveMapsKey = createServerFn({ method: "POST" }).middleware([requir
     await ownerOnly(context as unknown as Ctx);
     if (data.key && !data.key.startsWith("AIza")) return { ok: false as const, message: "Google Maps keys start with AIza." };
     const m = await import("./payments.server"); const db = await m.admin();
-    if (!data.key) await db.from("site_content").delete().eq("key", "google_maps_browser_key");
-    else await db.from("site_content").upsert({ key: "google_maps_browser_key", value: data.key, updated_at: new Date().toISOString() });
+    const saved = !data.key ? await db.from("gateway_secrets").delete().eq("provider","google_maps") : await db.from("gateway_secrets").upsert({provider:"google_maps",secret_key:data.key,updated_at:new Date().toISOString()});
+    if(saved.error) throw saved.error;
     return { ok: true as const, message: data.key ? "Google Maps key saved." : "Google Maps key removed." };
   });
 
-/** Take payment for a booking: cash records it now, card opens a Stripe checkout page. */
+/** Prepare an unpaid cash invoice or a secure card checkout. */
 export const bookingPayment = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((d) => z.object({ bookingId: z.string().uuid(), method: z.enum(["cash", "card"]), amount: z.number().positive().max(100000), origin: z.string().url() }).parse(d))
   .handler(async ({ data, context }) => {
@@ -67,19 +67,32 @@ export const bookingPayment = createServerFn({ method: "POST" }).middleware([req
     const { data: b } = await db.from("bookings").select("id,name,email").eq("id", data.bookingId).maybeSingle();
     if (!b) return { ok: false as const, error: "Booking not found." };
     const ref = "YE-" + b.id.replace(/-/g, "").slice(0, 8).toUpperCase();
-    if (data.method === "cash") {
-      const { data: pay, error } = await db.from("payments").insert({ booking_id: b.id, amount: data.amount, method: "cash", paid_at: new Date().toISOString().slice(0, 10), notes: `Cash for booking ${ref}` }).select("id").single();
-      if (error) return { ok: false as const, error: error.message };
-      await db.from("bookings").update({ payment_method: "cash", payment_status: "paid" }).eq("id", b.id);
-      if (pay) { try { const { paymentEmails } = await import("./notify.server"); await paymentEmails(pay.id); } catch (e) { console.error(e); } }
-      return { ok: true as const, url: null };
-    }
     const g = await m.loadStripe();
-    if (!g?.secret_key || !g.enabled) return { ok: false as const, error: "Card payments are off. Add your Stripe keys in Online payments first." };
+    if (data.method === "card" && (!g?.secret_key || !g.enabled)) return { ok: false as const, error: "Card payments are off. Add your Stripe keys in Online payments first." };
     try {
+      const { data: invoiceId, error } = await db.rpc("prepare_booking_invoice", { bid: b.id, charge: data.amount, payment_method_value: data.method });
+      if (error || !invoiceId) throw error ?? new Error("Invoice could not be prepared.");
+      if (data.method === "cash") {
+        const { invoiceEmail } = await import("./document-email.server");
+        const email = await invoiceEmail(invoiceId);
+        return { ok: true as const, url: null, invoiceId, emailWarning: email.lastError || null };
+      }
+      if (!g?.secret_key) throw new Error("Stripe is not configured.");
       const s = await m.createCheckout(g.secret_key, { bookingId: b.id, label: `Booking ${ref}`, amount: data.amount, origin: data.origin, email: b.email });
-      await db.from("payment_links").insert({ provider: "stripe", external_id: s.id, booking_id: b.id, amount: data.amount, url: s.url });
-      await db.from("bookings").update({ payment_method: "card", payment_status: "awaiting card" }).eq("id", b.id);
-      return { ok: true as const, url: s.url };
+      const saved = await db.from("payment_links").insert({ provider: "stripe", external_id: s.id, booking_id: b.id, invoice_id: invoiceId, amount: data.amount, url: s.url });
+      if (saved.error) throw saved.error;
+      return { ok: true as const, url: s.url, invoiceId, emailWarning: null };
     } catch (e) { return { ok: false as const, error: (e as Error).message }; }
+  });
+
+export const collectCash = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator(d => z.object({ bookingId: z.string().uuid(), amount: z.number().positive().max(100000) }).parse(d))
+  .handler(async ({ data, context }) => {
+    const { data: allowed } = await context.supabase.rpc("has_module", { _user_id: context.userId, _module: "bookings" });
+    if (!allowed) throw new Error("No booking access.");
+    const { data: id, error } = await context.supabase.rpc("collect_booking_cash", { bid: data.bookingId, charge: data.amount });
+    if (error || !id) throw error ?? new Error("Cash could not be recorded.");
+    const { paymentEmails } = await import("./notify.server");
+    const email = await paymentEmails(id);
+    return { ok: true, emailWarning: email?.lastError || null };
   });

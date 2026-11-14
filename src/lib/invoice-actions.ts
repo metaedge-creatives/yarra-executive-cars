@@ -58,12 +58,16 @@ export async function emailReceipt(send: Sender, p: Payment, inv: Invoice | unde
 export async function recordPayment(opts: { invoice?: Invoice | undefined; amount: number; method: string; reference?: string; date?: string; notes?: string; payments: Payment[] }) {
   const rn = nextNumber("RC-", opts.payments.map((p) => ({ number: p.receipt_number })));
   const date = opts.date || new Date().toISOString().slice(0, 10);
-  const { data, error } = await supabase.from("payments").insert({ invoice_id: opts.invoice?.id ?? null, amount: opts.amount, method: opts.method, reference: opts.reference || null, paid_at: date, receipt_number: rn, notes: opts.notes || null }).select("*").single();
+  const { data, error } = await supabase.from("payments").insert({ invoice_id: opts.invoice?.id ?? null, booking_id: opts.invoice?.booking_id ?? null, amount: opts.amount, method: opts.method, reference: opts.reference || null, paid_at: date, receipt_number: rn, notes: opts.notes || null }).select("*").single();
   if (error) throw error;
   void import("@/lib/notify.functions").then((m) => m.notifyPayment({ data: { id: data.id } })).catch(() => {});
   if (opts.invoice) {
     const paid = paidFor(opts.invoice.id, opts.payments) + opts.amount;
-    if (paid >= Number(opts.invoice.total) - 0.01) await supabase.from("invoices").update({ status: "paid", paid_at: date }).eq("id", opts.invoice.id);
+    if (paid >= Number(opts.invoice.total) - 0.01) {
+      const saved=await supabase.from("invoices").update({ status: "paid", paid_at: date }).eq("id", opts.invoice.id);
+      if(saved.error) throw saved.error;
+      if(opts.invoice.booking_id){const b=await supabase.from("bookings").update({payment_status:"paid",payment_method:opts.method}).eq("id",opts.invoice.booking_id);if(b.error)throw b.error;}
+    }
   }
   return data;
 }

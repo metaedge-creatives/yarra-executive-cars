@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Automatically sync leads into Audience without overriding subscription choices; verified lead creation and unsubscribed Audience readback
+- [x] Generate unpaid cash invoices and receipt PDFs, wire emails and explicit cash collection; verified unpaid state, unavailable-email warning and paid invoice readback; live Stripe/Resend checks remain blocked by setup below
+- [x] Repair shared fare calculations; verified saved-rate distance, premium return and server hourly results with temporary rates then restored original unset rates; real route measurement awaits Maps and approved rates
+- [x] Recheck 27 authenticated portal sections, cash invoice collection and fare workflows; no runtime errors; this is not verification of every imported control
 - [x] Create branded invoice and quote PDFs after saves, match receipt styling and add customer document downloads; verify saved invoice, reload, downloads and five-page output
 - [x] Improve the admin Bookings page and verify booking details and status controls
 - [x] Check form submissions, including received enquiries and read/unread controls

@@ -34,7 +34,7 @@ export const BUILTINS: Record<string, { subject: string; design: () => EmailDesi
   ]) },
   "Invoice": { subject: "Invoice {{number}} from Yarra Executive Cars", design: () => d("Invoice {{number}} - {{total}}", [
     H("Invoice {{number}}"), T("<p>Hi {{name}}, thank you for travelling with us. Please find your invoice summary below.</p>"),
-    D([["Amount due", "{{total}}"], ["Due date", "{{due_date}}"]]), N("Payment by bank transfer or card. Please use the invoice number as your reference."),
+    D([["Amount due", "{{total}}"], ["Due date", "{{due_date}}"], ["Payment method", "{{method}}"]]), N("This invoice remains unpaid until payment is received. Please use the invoice number as your reference."),
   ]) },
   "Payment link": { subject: "Secure payment link for invoice {{number}} - {{amount}}", design: () => d("Pay {{amount}} securely online", [
     H("Your secure payment link", "center"), T("<p style=\"text-align:center\">Hi {{name}}, thank you for choosing Yarra Executive Cars. Your booking has been verified - you can now pay securely online by card.</p>"),
@@ -44,7 +44,7 @@ export const BUILTINS: Record<string, { subject: string; design: () => EmailDesi
   ]) },
   "Payment receipt": { subject: "Payment received - thank you", design: () => d("We've received your payment", [
     H("Payment received", "center"), T("<p style=\"text-align:center\">Hi {{name}}, we have received your payment of <strong>{{amount}}</strong> for invoice {{number}}. Thank you!</p>"),
-    B("Book your next ride", "/booking"),
+    D([["Invoice", "{{number}}"], ["Receipt", "{{receipt}}"], ["Payment method", "{{method}}"], ["Amount received", "{{amount}}"]]),
   ]) },
   "New booking alert (admin)": { subject: "New booking from {{name}} - {{date}}", design: () => d("A new booking just came in", [
     H("New booking received"), T("<p>A customer has just booked on the website. Here are the details:</p>"),

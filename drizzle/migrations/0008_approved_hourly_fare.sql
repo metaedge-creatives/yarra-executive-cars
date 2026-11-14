@@ -1,0 +1,1 @@
+ALTER TABLE public.site_settings ADD COLUMN IF NOT EXISTS hourly_rate numeric NOT NULL DEFAULT 0 CHECK(hourly_rate>=0);
