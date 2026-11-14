@@ -59,3 +59,4 @@ use the editor.
 - GlassPricing allows details only for validated journey information with a calculated fare, passing it through sessionStorage to the noindex details page which applies the same guard; private addresses stay out of URLs and live calculation awaits Maps and owner rates.
 - Homepage testimonials use separate illustrative portrait assets and explicitly label the existing reviews as samples; never present generated identities or ratings as verified clients.
 - Shared Button exposes data-slot, variant and size attributes for consistent pointer-only hover, keyboard focus and mobile wrapping; retain icon dimensions and avoid moving navigation tabs or the expanding reservation control.
+- Public live chat starts with validated name/email/phone through token-checked server functions; visitors never read chat tables directly, and database triggers sync chats, bookings and enquiries into Customers and admin notifications.
