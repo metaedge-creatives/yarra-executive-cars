@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ElementType, type ReactNode, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
+import { Link } from "@tanstack/react-router";
 
 function useInView<T extends HTMLElement>(threshold = 0.15) {
   const ref = useRef<T | null>(null);
@@ -115,7 +116,7 @@ export function Eyebrow({ children, center = false }: { children: ReactNode; n?:
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <a href="#top" className="group flex items-center gap-3" aria-label="Yarra Executive Cars home">
+    <Link to="/" className="group flex items-center gap-3" aria-label="Yarra Executive Cars home">
       <svg viewBox="0 0 40 40" className="h-10 w-10 text-primary" fill="none" stroke="currentColor">
         <circle cx="20" cy="20" r="18.5" strokeWidth="1" />
         <circle cx="20" cy="20" r="15" strokeWidth="0.5" strokeDasharray="1 2.2" />
@@ -126,7 +127,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <span className={cn("block text-[19px] font-semibold tracking-[0.12em]", light ? "text-espresso-foreground" : "text-primary")}>YARRA</span>
         <span className="mono mt-1.5 block text-[16px] tracking-[0.1em] text-primary">Executive Cars</span>
       </span>
-    </a>
+    </Link>
   );
 }
 

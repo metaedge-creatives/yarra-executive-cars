@@ -330,10 +330,10 @@ export function Airport() {
             ))}
           </div>
           <Reveal delay={600}>
-            <a href="#book" className="group mt-10 inline-flex items-center gap-4 rounded-full bg-espresso py-2 pl-7 pr-2 text-espresso-foreground transition-colors hover:bg-accent">
+            <Button asChild className="group mt-10 h-auto gap-4 rounded-full bg-espresso py-2 pl-7 pr-2 text-espresso-foreground hover:bg-accent"><Link to="/booking">
               <span className="mono text-[16px] tracking-[0.04em]">Book an airport transfer</span>
               <ArrowSquare className="h-10 w-10 rounded-full" />
-            </a>
+            </Link></Button>
           </Reveal>
         </div>
       </div>
@@ -485,7 +485,7 @@ export function Cta() {
           <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-espresso-foreground/90">From the first pick-up to the final destination, leave every detail to Yarra.</p>
           <Reveal delay={300} className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button asChild size="lg" className="gold-finish group h-14 w-full justify-between rounded-md px-6 text-base text-primary-foreground shadow-soft transition-transform hover:-translate-y-1 hover:text-primary-foreground sm:w-60">
-              <a href="#book">Get a fixed quote<ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></a>
+              <Link to="/pricing">Get a fixed quote<ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-14 w-full gap-3 rounded-md border-espresso-foreground/50 bg-espresso/25 px-6 text-espresso-foreground backdrop-blur-md hover:bg-espresso-foreground hover:text-espresso sm:w-auto">
               <a href={`tel:${contact.phone}`}><Phone />{contact.phone}</a>

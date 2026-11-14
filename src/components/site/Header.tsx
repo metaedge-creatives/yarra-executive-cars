@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowRight, ChevronDown, Menu, X, Phone, Mail, Facebook, Instagram, Linkedin } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,6 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuIte
 const links = navigation.map(link => ({ ...link, image: link.to === "/fleet" ? img.rolls : img.corporate }));
 
 export function Header() {
-  const navigate = useNavigate();
   const isHome = useRouterState({ select: state => state.location.pathname === '/' });
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -51,7 +50,7 @@ export function Header() {
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <div className="relative flex h-12 w-12 justify-end lg:h-14 lg:w-14" onMouseEnter={() => setReservationOpen(true)} onMouseLeave={() => setReservationOpen(false)}>
-              <Button title="Reserve your journey" aria-label="Reserve your journey" aria-expanded={reservationOpen} data-expanded={reservationOpen} className="header-reservation absolute right-0 rounded-full p-0 text-base" onFocus={() => setReservationOpen(true)} onBlur={() => setReservationOpen(false)} onClick={() => { void navigate({ to: "/booking" }); }}><span className="reservation-label">Reserve your journey</span><ArrowUpRight className="reservation-arrow h-6 w-6 shrink-0" /></Button>
+              <Button asChild title="Reserve your journey" aria-label="Reserve your journey" data-expanded={reservationOpen} className="header-reservation absolute right-0 rounded-full p-0 text-base" onFocus={() => setReservationOpen(true)} onBlur={() => setReservationOpen(false)}><Link to="/booking"><span className="reservation-label">Reserve your journey</span><ArrowUpRight className="reservation-arrow h-6 w-6 shrink-0" /></Link></Button>
             </div>
             <Dialog.Trigger asChild><Button variant="ghost" size="icon" className="h-11 w-11 rounded-full lg:hidden" aria-label="Open menu"><Menu className="h-6 w-6" /></Button></Dialog.Trigger>
           </div>
