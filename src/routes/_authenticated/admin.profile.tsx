@@ -14,8 +14,8 @@ function Pw({ label, value, onChange }: { label: string; value: string; onChange
   return (
     <label className="block"><span className="admin-label">{label}</span>
       <div className="relative">
-        <input type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} className="admin-input pr-10" />
-        <Button variant="ghost" type="button" onClick={() => setShow((s) => !s)} aria-label="Show password" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-primary">{show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}</Button>
+        <input type={show ? "text" : "password"} value={value} onChange={(e) => onChange(e.target.value)} className="admin-input" style={{ paddingRight: 48 }} />
+        <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? "Hide password" : "Show password"} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)" }} className="grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary">{show ? <EyeOff className="size-[18px]" /> : <Eye className="size-[18px]" />}</button>
       </div>
     </label>
   );
