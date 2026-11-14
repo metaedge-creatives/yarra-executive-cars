@@ -1,0 +1,121 @@
+import { useEffect, useRef, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { MessageCircle, Send, X } from "lucide-react";
+import { chatStartSchema, getChat, sendChat, startChat } from "@/lib/chat.functions";
+
+type Msg = { id: string; role: string; content: string; created_at: string };
+const KEY = "yarra-chat";
+const field = "w-full rounded-xl border border-border bg-background px-4 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:border-primary";
+
+export function ChatWidget() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const [open, setOpen] = useState(false);
+  const [auth, setAuth] = useState<{ id: string; token: string } | null>(null);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [status, setStatus] = useState("waiting");
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const end = useRef<HTMLDivElement>(null);
+  const start = useServerFn(startChat), get = useServerFn(getChat), send = useServerFn(sendChat);
+
+  useEffect(() => { try { const v = localStorage.getItem(KEY); if (v) setAuth(JSON.parse(v)); } catch { /* ignore */ } }, []);
+  async function refresh(a = auth) {
+    if (!a) return;
+    try { const r = await get({ data: a }); setMsgs(r.messages); setStatus(r.status); }
+    catch { localStorage.removeItem(KEY); setAuth(null); setMsgs([]); }
+  }
+  useEffect(() => {
+    if (!open || !auth) return;
+    void refresh();
+    const t = setInterval(() => void refresh(), 4000);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, auth]);
+  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs.length]);
+
+  if (path.startsWith("/admin") || path === "/auth" || path === "/admin-login" || path === "/reset-password") return null;
+
+  async function begin(e: React.FormEvent) {
+    e.preventDefault(); setErr("");
+    const parsed = chatStartSchema.safeParse(form);
+    if (!parsed.success) { setErr(parsed.error.issues[0]?.message ?? "Please check your details."); return; }
+    setBusy(true);
+    try { const a = await start({ data: parsed.data }); localStorage.setItem(KEY, JSON.stringify(a)); setAuth(a); await refresh(a); }
+    catch { setErr("Chat could not start. Please try again."); }
+    setBusy(false);
+  }
+  async function submit(e: React.FormEvent) {
+    e.preventDefault(); if (!auth || !text.trim() || busy) return;
+    const content = text.trim(); setText("");
+    setMsgs((m) => [...m, { id: "tmp" + Date.now(), role: "visitor", content, created_at: "" }]);
+    setBusy(true);
+    try { await send({ data: { ...auth, content } }); } catch { setErr("Message failed. Please try again."); }
+    await refresh(); setBusy(false);
+  }
+  function newChat() { localStorage.removeItem(KEY); setAuth(null); setMsgs([]); setStatus("waiting"); }
+  const label = status === "human" ? "Chatting with our team" : status === "closed" ? "Chat ended" : "A team member will reply shortly";
+
+  return (
+    <>
+      <button onClick={() => setOpen((o) => !o)} aria-label={open ? "Close chat" : "Open live chat"}
+        className="fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
+        {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
+      </button>
+      {open && (
+        <div role="dialog" aria-label="Live chat" className="fixed bottom-24 right-5 z-50 flex h-[min(560px,calc(100vh-8rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-border bg-card text-foreground shadow-2xl">
+          <div className="flex items-center gap-3 bg-primary px-5 py-4 text-primary-foreground">
+            <img src="/favicon.svg" alt="" className="size-9 rounded-full bg-background p-1" />
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold">Yarra Live Chat</p>
+              <p className="truncate text-sm opacity-85">{auth ? label : "Tell us a little about you to begin"}</p>
+            </div>
+            {auth && <button onClick={newChat} className="text-sm underline-offset-4 hover:underline">New chat</button>}
+          </div>
+          {!auth ? (
+            <form onSubmit={begin} noValidate className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+              <p className="text-base text-muted-foreground">Before we start, please share your details so our team can follow up.</p>
+              {(["name", "email", "phone"] as const).map((k) => (
+                <label key={k} className="block">
+                  <span className="sr-only">{k}</span>
+                  <input required type={k === "email" ? "email" : k === "phone" ? "tel" : "text"} autoComplete={k === "name" ? "name" : k === "email" ? "email" : "tel"}
+                    placeholder={k === "name" ? "Full name" : k === "email" ? "Email address" : "Phone number"}
+                    value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} className={field} />
+                </label>
+              ))}
+              {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+              <button disabled={busy} className="mt-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground disabled:opacity-60">{busy ? "Starting..." : "Start chat"}</button>
+            </form>
+          ) : (
+            <>
+              <div className="flex-1 space-y-3 overflow-y-auto bg-secondary/40 p-4">
+                {msgs.map((m) => m.role === "system" ? (
+                  <p key={m.id} className="rounded-2xl bg-background px-4 py-3 text-center text-sm text-muted-foreground">{m.content}</p>
+                ) : (
+                  <div key={m.id} className={`flex ${m.role === "visitor" ? "justify-end" : "justify-start"}`}>
+                    <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${m.role === "visitor" ? "bg-primary text-primary-foreground" : "border border-border bg-background"}`}>
+                      {m.role === "admin" && <span className="mb-0.5 block text-xs font-semibold uppercase tracking-wider text-primary">Yarra team</span>}
+                      {m.content}
+                    </div>
+                  </div>
+                ))}
+                <div ref={end} />
+              </div>
+              {err && <p role="alert" className="px-4 pt-2 text-sm text-destructive">{err}</p>}
+              {status === "closed" ? (
+                <button onClick={newChat} className="m-4 rounded-full bg-primary py-3 font-semibold text-primary-foreground">Start a new chat</button>
+              ) : (
+                <form onSubmit={submit} className="flex gap-2 border-t border-border p-3">
+                  <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your message..." maxLength={2000} aria-label="Message" className="min-w-0 flex-1 rounded-full border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary" />
+                  <button disabled={busy || !text.trim()} aria-label="Send" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-50"><Send className="size-4" /></button>
+                </form>
+              )}
+            </>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
