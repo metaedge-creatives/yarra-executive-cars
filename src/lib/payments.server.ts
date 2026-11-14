@@ -57,17 +57,7 @@ export async function verifyStripe(secret: string, header: string, body: string)
 /** Record a card payment once and mark the booking (and invoice, if any) paid. */
 export async function settleLink(externalId: string, amount: number, reference: string) {
   const db = await admin();
-  const { data: link } = await db.from("payment_links").select("*").eq("provider", "stripe").eq("external_id", externalId).maybeSingle();
-  if (!link || link.paid) return;
-  await db.from("payment_links").update({ paid: true, paid_at: new Date().toISOString() }).eq("id", link.id);
-  const today = new Date().toISOString().slice(0, 10);
-  const { data: pay } = await db.from("payments").insert({ invoice_id: link.invoice_id, booking_id: link.booking_id, amount, method: "card", reference, paid_at: today, notes: "Paid online by card (Stripe)" }).select("id").single();
-  if (link.booking_id) await db.from("bookings").update({ payment_status: "paid", payment_method: "card" }).eq("id", link.booking_id);
-  if (link.invoice_id) {
-    const { data: inv } = await db.from("invoices").select("total").eq("id", link.invoice_id).maybeSingle();
-    const { data: all } = await db.from("payments").select("amount").eq("invoice_id", link.invoice_id);
-    const paid = (all ?? []).reduce((a, p) => a + Number(p.amount), 0);
-    if (inv && paid >= Number(inv.total) - 0.01) await db.from("invoices").update({ status: "paid", paid_at: today }).eq("id", link.invoice_id);
-  }
-  if (pay) { try { const { paymentEmails } = await import("./notify.server"); await paymentEmails(pay.id); } catch (e) { console.error("payment emails", e); } }
+  const { data: id, error } = await db.rpc("settle_stripe_link", { external: externalId, charge: amount, ref: reference });
+  if (error) throw error;
+  if (id) { const { paymentEmails } = await import("./notify.server"); await paymentEmails(id); }
 }

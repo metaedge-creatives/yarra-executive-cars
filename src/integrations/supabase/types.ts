@@ -1556,6 +1556,7 @@ export type Database = {
           deposit_percent: number
           extra_km: number
           extra_per_km: number
+          hourly_rate: number
           id: number
           min_fare: number
           min_km: number
@@ -1575,6 +1576,7 @@ export type Database = {
           deposit_percent?: number
           extra_km?: number
           extra_per_km?: number
+          hourly_rate?: number
           id?: number
           min_fare?: number
           min_km?: number
@@ -1594,6 +1596,7 @@ export type Database = {
           deposit_percent?: number
           extra_km?: number
           extra_per_km?: number
+          hourly_rate?: number
           id?: number
           min_fare?: number
           min_km?: number
