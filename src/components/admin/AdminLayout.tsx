@@ -1,4 +1,4 @@
-import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, Outlet, useNavigate, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -58,6 +58,15 @@ export function AdminLayout() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const router = useRouter();
+  useEffect(() => {
+    const targets = GROUPS.flatMap((g) => g.items.map((i: { to: string }) => i.to));
+    let cancelled = false; let n = 0;
+    const idle = (cb: () => void) => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 200));
+    const next = () => { if (cancelled || n >= targets.length) return; const to = targets[n++]; router.preloadRoute({ to } as any).catch(() => {}).finally(() => idle(next)); };
+    const t = setTimeout(() => idle(next), 1200);
+    return () => { cancelled = true; clearTimeout(t); };
+  }, [router]);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
