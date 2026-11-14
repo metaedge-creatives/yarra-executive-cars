@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
+- Private dashboard motion uses admin-scoped native CSS, live record charts and a shared polling notification centre; this keeps public presentation untouched and respects reduced motion.
+
 - Private CRM pages live under the authenticated admin subtree with role/module RLS and isolated admin styles; public components stay unchanged during CRM imports.
 - Admin account credentials are provisioned through Cloud Auth only, never hardcoded; profiles and protected roles remain separate to prevent privilege escalation.
 - Source provider secrets are not imported; payment, email and analytics credentials must remain server-only and unconfigured delivery paths must report unavailable status.
