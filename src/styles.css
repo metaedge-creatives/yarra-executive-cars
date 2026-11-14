@@ -72,6 +72,7 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -83,6 +84,7 @@
 }
 
 :root {
+  --success: oklch(0.48 0.1 160);
   --radius: 1rem;
   --background: oklch(0.989001 0.003364 145.55);
   --foreground: oklch(0.317397 0.018326 231.94);
@@ -127,6 +129,23 @@
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
+
+/* Private admin styles do not alter public presentation. */
+.admin-portal { --radius: .5rem; font-size: 16px; }
+.admin-portal .admin-glass { background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.admin-portal .admin-label { display:block; font-size:14px; color:var(--muted-foreground); margin-bottom:6px; letter-spacing:0; }
+.admin-portal .admin-input { display:block; width:100%; min-width:0; min-height:44px; padding:10px 12px; border:1px solid var(--input); border-radius:6px; background:var(--card); color:var(--foreground); font-size:16px; }
+.admin-portal .admin-input-wrap { display:flex; align-items:center; gap:10px; border:1px solid var(--input); background:var(--card); padding:10px 12px; border-radius:6px; }
+.admin-portal .admin-input-bare { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--foreground); font-size:16px; }
+.admin-portal input:focus-visible,.admin-portal select:focus-visible,.admin-portal textarea:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+.admin-portal .btn-gold,.admin-portal .btn-outline-light { display:inline-flex; gap:8px; align-items:center; justify-content:center; min-height:40px; padding:8px 16px; border-radius:6px; font-size:14px; letter-spacing:0; }
+.admin-portal .btn-gold { background:var(--primary); color:var(--primary-foreground); }
+.admin-portal .btn-outline-light { border:1px solid var(--border); color:var(--foreground); background:var(--card); }
+.admin-portal table th,.admin-portal table td { padding:14px 16px; text-align:left; border-bottom:1px solid var(--border); }
+.admin-portal table th { font-size:13px; color:var(--muted-foreground); font-weight:500; }
+.admin-portal [class*="tracking-"] { letter-spacing:0; }
+.admin-portal [class*="shadow-gold"] { box-shadow:var(--shadow-soft); }
+@media(max-width:640px){.admin-portal .admin-glass { max-width:100%; }.admin-portal form[class*="fixed"]{padding:16px;}.admin-portal [class*="grid-cols-[1fr_64px"]{grid-template-columns:minmax(100px,1fr) 45px 70px 65px 24px;overflow-x:auto;}.admin-portal #print-doc{padding:20px;}.admin-portal .admin-input-wrap{max-width:100%;}}
 
 .dark {
   --riverbank: var(--primary);

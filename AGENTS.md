@@ -31,6 +31,10 @@ use the editor.
 
 ## Project rules
 
+- Private CRM pages live under the authenticated admin subtree with role/module RLS and isolated admin styles; public components stay unchanged during CRM imports.
+- Admin account credentials are provisioned through Cloud Auth only, never hardcoded; profiles and protected roles remain separate to prevent privilege escalation.
+- Source provider secrets are not imported; payment, email and analytics credentials must remain server-only and unconfigured delivery paths must report unavailable status.
+
 - Homepage sections live in `src/components/site/` (Header, Hero, Sections, Footer) with shared copy/images in `data.ts`; `src/routes/index.tsx` only composes them — keeps content edits in one place.
 - Scroll-in animations use the `Reveal` component and CSS utilities in `src/styles.css`, no animation library — keeps the bundle light.
 - Scroll-driven effects (pinned stories, parallax, tilt) go through `useScrollFrame`/`tilt` in `src/components/site/motion.ts` writing styles via refs — avoids React re-renders every frame.
