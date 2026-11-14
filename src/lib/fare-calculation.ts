@@ -10,7 +10,7 @@ export const fareSettingsSchema = z.object({
   people_mover_multiplier: z.number().finite().positive(), hourly_rate: z.number().finite().nonnegative().default(0),
 }).superRefine((s, c) => {
   if (s.tier_km > 0 && (s.tier_km < s.min_km || s.tier_per_km <= 0)) c.addIssue({ code: "custom", path: ["tier_km"], message: "Second tier must follow included kilometres and have a positive rate." });
-  if (s.extra_km > 0 && (s.extra_km <= Math.max(s.tier_km, s.min_km) || s.extra_per_km <= 0)) c.addIssue({ code: "custom", path: ["extra_km"], message: "Long-distance tier must follow the second tier and have a positive rate." });
+  if (s.extra_km > 0 && (s.tier_km <= 0 || s.extra_km <= Math.max(s.tier_km, s.min_km) || s.extra_per_km <= 0)) c.addIssue({ code: "custom", path: ["extra_km"], message: "Long-distance tier must follow the second tier and have a positive rate." });
 });
 export type FareSettings = z.infer<typeof fareSettingsSchema>;
 export function distanceFare(settings: FareSettings, distanceKm: number) {

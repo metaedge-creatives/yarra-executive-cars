@@ -8,4 +8,5 @@ describe("Saved fare calculation", () => {
   it("applies the saved vehicle and return adjustments", () => expect(calculateFare(s,50,"Premium Sedan",true)).toBe(660));
   it("uses the approved hourly rate", () => expect(calculateFare(s,0,"Executive Sedan",false,3)).toBe(240));
   it("does not invent a fare when settings are empty", () => expect(fareSettingsSchema.safeParse({...s,min_fare:0,per_km:0}).success).toBe(false));
+  it("charges the first rate throughout when additional tiers are disabled",()=>expect(distanceFare({...s,tier_km:0,extra_km:0},50)).toBe(260));
 });
