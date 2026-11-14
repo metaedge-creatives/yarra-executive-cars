@@ -75,7 +75,9 @@ export async function paymentEmails(paymentId: string) {
   const { data: p } = await supabaseAdmin.from("payments").select("*").eq("id", paymentId).maybeSingle();
   if (!p) return;
   const { data: inv } = p.invoice_id ? await supabaseAdmin.from("invoices").select("number,customer_name,customer_email").eq("id", p.invoice_id).maybeSingle() : { data: null };
-  const d = { name: inv?.customer_name ?? "Customer", amount: aud(p.amount), number: inv?.number ?? "-", method: p.method, receipt: p.receipt_number ?? "-" };
-  if (inv?.customer_email) await sendEvent("payment_receipt", inv.customer_email, d, p.id);
+  const { data: bk } = !inv && p.booking_id ? await supabaseAdmin.from("bookings").select("id,name,email").eq("id", p.booking_id).maybeSingle() : { data: null };
+  const d = { name: inv?.customer_name ?? bk?.name ?? "Customer", amount: aud(p.amount), number: inv?.number ?? (bk ? "YE-" + bk.id.replace(/-/g, "").slice(0, 8).toUpperCase() : "-"), method: p.method, receipt: p.receipt_number ?? "-" };
+  const to = inv?.customer_email ?? bk?.email;
+  if (to) await sendEvent("payment_receipt", to, d, p.id);
   await sendEvent("payment_admin", "admin", d, p.id);
 }
