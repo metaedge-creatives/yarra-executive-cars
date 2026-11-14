@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Slim the strip below the hero, reposition the fare swap icon, stop logo movement and add a compact animated homepage booking wizard
+- [x] Slim the strip below the hero, reposition the fare swap icon, stop logo movement and add a compact animated homepage booking wizard
 - [x] Refine shared button hover/focus/press feedback and audit every public page at phone/tablet widths, fixing layout issues
 - [x] Enhance homepage Fleet gallery, add illustrative testimonial portraits with sample disclosure and refine the header brand lockup without changing the logo
 - [x] Fill the hero through the header with slideshow photos and a subtle overlay; add a shared phone/email/social bar using existing placeholder contacts
