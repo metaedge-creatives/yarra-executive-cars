@@ -1,7 +1,9 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Plus, Copy, Trash2, Pencil, Send } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PageTitle, Panel, Empty } from "@/components/admin/ui";
 import { NEWSLETTERS, NEWSLETTER_CATEGORIES } from "@/lib/email-newsletters";
@@ -10,7 +12,7 @@ import { newBlock, DEFAULT_STYLE, type EmailDesign } from "@/lib/email-design";
 import { Thumb, createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/templates/")({ component: Templates });
+export const Route = createFileRoute("/_authenticated/admin/marketing/templates/")({ head: () => adminMeta("Marketing templates"), component: Templates });
 
 function Templates() {
   const qc = useQueryClient();
@@ -21,7 +23,8 @@ function Templates() {
   const refresh = () => qc.invalidateQueries({ queryKey: ["admin"] });
 
   async function customise(name: string, subject: string, design: EmailDesign, category = "My templates") {
-    const { data } = await supabase.from("mkt_templates").insert({ name, subject, design: design as never, category }).select("id").single();
+    const { data, error } = await supabase.from("mkt_templates").insert({ name, subject, design: design as never, category }).select("id").single();
+    if (error) { toast.error("The template could not be saved."); return; }
     refresh(); if (data) navigate({ to: "/admin/marketing/templates/$id", params: { id: data.id } });
   }
   async function use(name: string, subject: string, design: EmailDesign) {
@@ -61,8 +64,8 @@ function Templates() {
               <div className="mt-2 flex gap-2">
                 <Link to="/admin/marketing/templates/$id" params={{ id: t.id }} className="btn-outline-light flex-1 justify-center py-2 text-xs"><Pencil className="size-3.5" /> Edit</Link>
                 <button title="Use in campaign" onClick={() => use(t.name, t.subject, t.design as EmailDesign)} className="btn-outline-light py-2 text-xs"><Send className="size-3.5" /></button>
-                <button title="Duplicate" onClick={async () => { await supabase.from("mkt_templates").insert({ name: `${t.name} (copy)`, subject: t.subject, design: t.design as never, category: t.category }); refresh(); }} className="btn-outline-light py-2 text-xs"><Copy className="size-3.5" /></button>
-                <button title="Delete" onClick={async () => { if ((await appConfirm("Delete this template?"))) { await supabase.from("mkt_templates").delete().eq("id", t.id); refresh(); } }} className="btn-outline-light py-2 text-xs text-destructive"><Trash2 className="size-3.5" /></button>
+                <button title="Duplicate" onClick={async () => { const { error } = await supabase.from("mkt_templates").insert({ name: `${t.name} (copy)`, subject: t.subject, design: t.design as never, category: t.category }); if (error) { toast.error("The template could not be duplicated."); return; } refresh(); }} className="btn-outline-light py-2 text-xs"><Copy className="size-3.5" /></button>
+                <button title="Delete" onClick={async () => { if ((await appConfirm("Delete this template?"))) { const { error } = await supabase.from("mkt_templates").delete().eq("id", t.id); if (error) { toast.error("The template could not be deleted."); return; } refresh(); } }} className="btn-outline-light py-2 text-xs text-destructive"><Trash2 className="size-3.5" /></button>
               </div>
             </div>
           ))}

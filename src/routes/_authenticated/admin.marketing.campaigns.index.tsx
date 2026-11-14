@@ -1,8 +1,10 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { format } from "date-fns";
 import { Plus, Search, Copy, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PageTitle, Panel, Empty } from "@/components/admin/ui";
 import { useMktCampaigns, useMktSends, campaignStats } from "@/lib/marketing-data";
@@ -10,7 +12,7 @@ import { pct, STATUS_BADGE } from "@/lib/marketing";
 import { createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/")({ component: Campaigns });
+export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/")({ head: () => adminMeta("Marketing campaigns"), component: Campaigns });
 
 const TABS = ["all", "draft", "scheduled", "sending", "sent", "failed"] as const;
 
@@ -29,12 +31,13 @@ function Campaigns() {
   async function create() { const id = await createCampaign(); refresh(); navigate({ to: "/admin/marketing/campaigns/$id", params: { id } }); }
   async function duplicate(id: string) {
     const c = camps.find((x) => x.id === id); if (!c) return;
-    await supabase.from("mkt_campaigns").insert({ name: `${c.name} (copy)`, subject: c.subject, preheader: c.preheader, from_name: c.from_name, reply_to: c.reply_to, design: c.design, legacy_body: c.legacy_body, audience: c.audience });
+    const { error } = await supabase.from("mkt_campaigns").insert({ name: `${c.name} (copy)`, subject: c.subject, preheader: c.preheader, from_name: c.from_name, reply_to: c.reply_to, design: c.design, legacy_body: c.legacy_body, audience: c.audience });
+    if (error) { toast.error("The campaign could not be duplicated."); return; }
     refresh();
   }
   async function del(ids: string[]) {
     if (!ids.length || !(await appConfirm(`Delete ${ids.length} campaign(s)? Their reports will be removed too.`))) return;
-    await supabase.from("mkt_campaigns").delete().in("id", ids); setSel(new Set()); refresh();
+    const { error } = await supabase.from("mkt_campaigns").delete().in("id", ids); if (error) { toast.error("Campaigns could not be deleted."); return; } setSel(new Set()); refresh();
   }
 
   return (

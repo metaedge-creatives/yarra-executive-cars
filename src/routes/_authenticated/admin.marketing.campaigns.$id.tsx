@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { apiOrigin } from "@/lib/api-base";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -17,7 +18,7 @@ import { Thumb } from "@/components/admin/MarketingBits";
 import { sendCampaignTest, startCampaign, sendCampaignBatch } from "@/lib/marketing.functions";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/$id")({ component: CampaignPage });
+export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/$id")({ head: () => adminMeta("Campaign editor"), component: CampaignPage });
 
 function CampaignPage() {
   const { id } = Route.useParams();
@@ -71,17 +72,21 @@ function Builder({ id, onReport }: { id: string; onReport: () => void }) {
   const ready = checks.every((x) => x.ok);
 
   async function save(extra: Record<string, unknown> = {}) {
-    const { error } = await supabase.from("mkt_campaigns").update({ ...f!, audience: f!.audience as never, design: design as never, updated_at: new Date().toISOString(), ...extra }).eq("id", id);
+    if (!f || !design) return false;
+    const { error } = await supabase.from("mkt_campaigns").update({ ...f, audience: f.audience as never, design: design as never, updated_at: new Date().toISOString(), ...extra }).eq("id", id);
     if (error) { toast.error(error.message); return false; }
     qc.invalidateQueries({ queryKey: ["admin"] });
     return true;
   }
   async function sendTest() {
     if (!testTo.trim()) return void toast.error("Enter an email address for the test.");
-    setBusy("test"); await save();
-    const r = await test({ data: { id, to: testTo.trim(), base: apiOrigin() } });
-    setBusy(null);
-    if (r.ok) toast.success(`Test sent to ${testTo}`); else toast.error(r.error);
+    setBusy("test");
+    try {
+      if (!(await save())) return;
+      const r = await test({ data: { id, to: testTo.trim(), base: apiOrigin() } });
+      if (r.ok) toast.success(`Test sent to ${testTo}`); else toast.error(r.error);
+    } catch { toast.error("The test email could not be sent. Your draft has been kept."); }
+    finally { setBusy(null); }
   }
   async function sendNow() {
     if (!ready) return void toast.error("Finish the checklist before sending.");
