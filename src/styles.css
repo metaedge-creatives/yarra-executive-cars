@@ -676,5 +676,8 @@ html { scroll-behavior: smooth; }
   .admin-side-float.is-open { transform: translateX(0); }
   .admin-side-float .admin-fade { opacity: 1; max-width: 200px; }
   .admin-side-collapse { display: none; }
+  .is-rail .admin-side-group { height: auto; max-height: 28px; padding: 6px 12px 4px; margin: 0; font-size: 12px; background: none; }
+  .is-rail .admin-snav-item { padding: 0 12px; gap: 12px; }
+  .is-rail .admin-side-head { flex-direction: row; }
   .admin-main, .admin-main.is-rail { margin-left: 0; }
 }
