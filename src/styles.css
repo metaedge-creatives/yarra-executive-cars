@@ -703,3 +703,52 @@ html { scroll-behavior: smooth; }
 .admin-pop-item:hover { background: color-mix(in oklch, var(--primary) 8%, transparent); color: var(--primary); }
 .is-rail .admin-profile-pop { right: auto; width: 200px; }
 .admin-pop-item.is-danger { color: var(--destructive); }
+
+/* Dashboard command deck */
+.admin-deck { color: var(--primary-foreground); background: radial-gradient(120% 140% at 0% 0%, color-mix(in oklch, var(--primary) 70%, var(--primary-foreground)) 0%, var(--primary) 45%, color-mix(in oklch, var(--primary) 75%, var(--foreground)) 100%); box-shadow: 0 40px 70px -40px color-mix(in oklch, var(--primary) 85%, transparent); }
+.admin-deck-waves { position: absolute; left: 0; bottom: 0; width: 200%; height: 55%; animation: admin-wave 18s linear infinite; }
+.admin-deck-waves path { fill: var(--primary-foreground); }
+.admin-deck-waves path:nth-child(1) { opacity: .06; } .admin-deck-waves path:nth-child(2) { opacity: .08; } .admin-deck-waves path:nth-child(3) { opacity: .1; }
+@keyframes admin-wave { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.admin-deck-kicker { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: .04em; background: color-mix(in oklch, var(--primary-foreground) 14%, transparent); border: 1px solid color-mix(in oklch, var(--primary-foreground) 22%, transparent); }
+.admin-live-dot { position: relative; width: 8px; height: 8px; border-radius: 999px; background: var(--success); }
+.admin-live-dot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--success); animation: admin-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes admin-ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+.admin-deck-tile { position: relative; display: block; padding: 16px; border-radius: 20px; background: color-mix(in oklch, var(--primary-foreground) 12%, transparent); border: 1px solid color-mix(in oklch, var(--primary-foreground) 20%, transparent); backdrop-filter: blur(8px); transition: transform .35s cubic-bezier(.22,1,.36,1), background .3s; }
+.admin-deck-arrow { position: absolute; top: 14px; right: 14px; opacity: 0; transform: translate(-4px, 4px); transition: opacity .3s, transform .3s; }
+@media (hover: hover) {
+  .admin-deck-tile:hover { transform: translateY(-4px); background: color-mix(in oklch, var(--primary-foreground) 20%, transparent); }
+  .admin-deck-tile:hover .admin-deck-arrow, .admin-crm-card:hover .admin-deck-arrow { opacity: 1; transform: none; }
+}
+.admin-action { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; min-height: 104px; padding: 16px; border-radius: 20px; background: var(--card); border: 1px solid color-mix(in oklch, var(--primary) 12%, transparent); animation: admin-reveal .4s cubic-bezier(.22,1,.36,1) both; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, border-color .3s; }
+.admin-action-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px; color: var(--primary); background: color-mix(in oklch, var(--primary) 10%, transparent); transition: transform .45s cubic-bezier(.34,1.56,.64,1), background .3s, color .3s; }
+@media (hover: hover) {
+  .admin-action:hover { transform: translateY(-4px); border-color: color-mix(in oklch, var(--primary) 40%, transparent); box-shadow: 0 20px 36px -24px color-mix(in oklch, var(--primary) 70%, transparent); }
+  .admin-action:hover .admin-action-ico { transform: rotate(-8deg) scale(1.08); background: var(--primary); color: var(--primary-foreground); }
+}
+.admin-kpi { position: relative; overflow: hidden; padding: 24px; border-radius: 26px; background: linear-gradient(160deg, var(--card), color-mix(in oklch, var(--secondary) 55%, var(--card))); border: 1px solid color-mix(in oklch, var(--primary) 16%, transparent); box-shadow: 0 24px 50px -34px color-mix(in oklch, var(--primary) 45%, transparent); animation: admin-reveal .45s cubic-bezier(.22,1,.36,1) both; transition: transform .4s cubic-bezier(.22,1,.36,1), border-color .3s; }
+.admin-kpi::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--primary) 14%, transparent), transparent 70%); }
+.admin-kpi > * { position: relative; }
+.admin-kpi-ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 16px; color: var(--primary-foreground); background: linear-gradient(180deg, color-mix(in oklch, var(--primary-foreground) 18%, transparent), transparent 60%), var(--primary); box-shadow: 0 12px 22px -12px var(--primary); transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+@media (hover: hover) {
+  .admin-kpi:hover { transform: translateY(-5px); border-color: color-mix(in oklch, var(--primary) 40%, transparent); }
+  .admin-kpi:hover::before { opacity: 1; }
+  .admin-kpi:hover .admin-kpi-ico { transform: rotate(-10deg) scale(1.06); }
+}
+.admin-crm-card { position: relative; display: block; padding: 20px 22px; border-radius: 24px; background: var(--card); border: 1px solid color-mix(in oklch, var(--primary) 12%, transparent); overflow: hidden; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+.admin-crm-card::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--primary); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) { .admin-crm-card:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -26px color-mix(in oklch, var(--primary) 70%, transparent); } .admin-crm-card:hover::after { transform: scaleX(1); } }
+.admin-seg-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: 96px; border-radius: 999px; background: var(--primary); box-shadow: 0 8px 18px -10px var(--primary); transition: transform .4s cubic-bezier(.32,.72,0,1); }
+.admin-ring { animation: admin-ring-in 1.2s cubic-bezier(.22,1,.36,1) both; transition: stroke-dashoffset .8s cubic-bezier(.22,1,.36,1); }
+@keyframes admin-ring-in { from { stroke-dashoffset: 999; } }
+.admin-status-chip { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; font-size: 14px; background: color-mix(in oklch, var(--secondary) 60%, transparent); transition: background .25s; }
+.admin-status-chip:hover { background: color-mix(in oklch, var(--primary) 10%, transparent); }
+.admin-row { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 18px; transition: background .25s, transform .3s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) { .admin-row:hover { background: color-mix(in oklch, var(--primary) 6%, transparent); transform: translateX(4px); } }
+.admin-link-arrow { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: var(--primary); }
+.admin-link-arrow svg { transition: transform .3s; } .admin-link-arrow:hover svg { transform: translate(2px, -2px); }
+.admin-timeline { position: relative; display: flex; flex-direction: column; gap: 4px; }
+.admin-timeline::before { content: ""; position: absolute; left: 17px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--primary), transparent); opacity: .25; }
+.admin-timeline-item { position: relative; display: flex; gap: 12px; padding: 8px; border-radius: 16px; transition: background .25s; }
+.admin-timeline-item:hover { background: color-mix(in oklch, var(--primary) 6%, transparent); }
+.admin-timeline-dot { display: grid; place-items: center; width: 20px; height: 20px; margin: 2px 0 0 0; flex: 0 0 auto; border-radius: 999px; color: var(--primary-foreground); background: var(--primary); box-shadow: 0 0 0 4px var(--card); }
