@@ -187,8 +187,8 @@ export function AdminLayout() {
                 </span>
               )}
               <span className="hidden text-left sm:block">
-                <span className="block text-xs font-medium text-foreground">{displayName}</span>
-                <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">{isAdmin ? "Administrator" : "Team member"}</span>
+                <span className="block text-sm font-semibold text-foreground">{displayName}</span>
+                <span className="block text-xs text-muted-foreground">{isAdmin ? "Administrator" : "Team member"}</span>
               </span>
               <ChevronDown className={`size-4 text-muted-foreground transition-transform duration-300 ${menuOpen ? "rotate-180" : ""}`} />
             </button>
