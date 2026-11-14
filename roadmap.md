@@ -1,6 +1,6 @@
 # Roadmap
 - [x] Add individual booking pages showing all saved customer form selections and operational details
-- [ ] Add an admin-only AI slow-page assistant with validated reports, likely bottlenecks and suggested fixes; verify authenticated analysis
+- [ ] Remove the performance assistant and correct collapsed sidebar icon spacing
 - [x] Improve readability and control sizes throughout private CRM; check key pages and phone layouts
 - [x] Enlarge admin menu width and text, smooth collapse/expand motion and verify desktop/mobile navigation
 - [x] Refine dashboard into Ardena-inspired floating navigation, glossy light cards/buttons, animated live charts and desktop/mobile verification
