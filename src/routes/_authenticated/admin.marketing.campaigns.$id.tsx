@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { apiOrigin } from "@/lib/api-base";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -17,7 +18,7 @@ import { Thumb } from "@/components/admin/MarketingBits";
 import { sendCampaignTest, startCampaign, sendCampaignBatch } from "@/lib/marketing.functions";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/$id")({ component: CampaignPage });
+export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/$id")({ head: () => adminMeta("Campaign editor"), component: CampaignPage });
 
 function CampaignPage() {
   const { id } = Route.useParams();

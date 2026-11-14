@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -11,7 +12,7 @@ import { SAMPLE_CONTACT, MERGE_TAGS } from "@/lib/marketing";
 import { createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/templates/$id")({ component: TemplateEditor });
+export const Route = createFileRoute("/_authenticated/admin/marketing/templates/$id")({ head: () => adminMeta("Marketing template editor"), component: TemplateEditor });
 
 function TemplateEditor() {
   const { id } = Route.useParams();

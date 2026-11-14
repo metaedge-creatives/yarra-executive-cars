@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -11,7 +12,7 @@ import { newBlock, DEFAULT_STYLE, type EmailDesign } from "@/lib/email-design";
 import { Thumb, createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/templates/")({ component: Templates });
+export const Route = createFileRoute("/_authenticated/admin/marketing/templates/")({ head: () => adminMeta("Marketing templates"), component: Templates });
 
 function Templates() {
   const qc = useQueryClient();

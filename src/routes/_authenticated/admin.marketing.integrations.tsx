@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -7,7 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { PageTitle, Panel } from "@/components/admin/ui";
 import { ResendSettings } from "@/components/admin/ResendSettings";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/integrations")({ component: Integrations });
+export const Route = createFileRoute("/_authenticated/admin/marketing/integrations")({ head: () => adminMeta("Marketing integrations"), component: Integrations });
 
 function Toggle({ on, onChange, label, desc, disabled }: { disabled?: boolean; on: boolean; onChange: (v: boolean) => void; label: string; desc: string }) {
   return (

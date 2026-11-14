@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -11,7 +12,7 @@ import { pct, STATUS_BADGE } from "@/lib/marketing";
 import { createCampaign } from "@/components/admin/MarketingBits";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/")({ component: Campaigns });
+export const Route = createFileRoute("/_authenticated/admin/marketing/campaigns/")({ head: () => adminMeta("Marketing campaigns"), component: Campaigns });
 
 const TABS = ["all", "draft", "scheduled", "sending", "sent", "failed"] as const;
 
