@@ -55,15 +55,15 @@ export function Integrations() {
       <div className="space-y-6">
         <Panel className="space-y-5 p-6">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3"><span className="admin-notice-icon is-chat"><MapPin className="size-5" /></span><div><h2 className="text-lg font-semibold">Google Maps</h2><p className="text-sm text-muted-foreground">Address suggestions and distances for journeys.</p></div></div>
+            <div className="flex items-center gap-3"><span className="admin-notice-icon is-chat"><MapPin className="size-5" /></span><div><h2 className="text-lg font-semibold">Google Maps</h2><p className="text-sm text-muted-foreground">Real driving distance and duration for fare estimates.</p></div></div>
             <span className={`shrink-0 rounded-full px-3 py-1 text-sm ${data?.maps_hint ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{data?.maps_hint ? "Key saved" : "Not connected"}</span>
           </div>
-          <label className="block"><span className="admin-label">Browser API key {data?.maps_hint && <span className="text-muted-foreground">(saved {data.maps_hint})</span>}</span><input value={maps} onChange={e => setMaps(e.target.value)} placeholder="AIza..." className="admin-input" /></label>
+          <label className="block"><span className="admin-label">Routes API key {data?.maps_hint && <span className="text-muted-foreground">(saved {data.maps_hint})</span>}</span><input type="password" autoComplete="off" value={maps} onChange={e => setMaps(e.target.value)} placeholder="AIza..." className="admin-input" /></label>
           <div className="flex gap-2"><Button onClick={() => onMaps(maps)} disabled={!maps}><Save className="size-4" />Save key</Button>{data?.maps_hint && <Button variant="outline" onClick={() => onMaps("")}><Trash2 className="size-4" />Remove</Button>}</div>
-          <p className="text-sm text-muted-foreground">In Google Cloud, turn on Maps JavaScript API, Places API and Distance Matrix API, create an API key and limit it to your website address.</p>
+          <p className="text-sm text-muted-foreground">Enable billing and Routes API in Google Cloud. Restrict this key to Routes API, not website referrers, because route calculations run privately. Save approved rates under Fare settings.</p>
         </Panel>
         <Panel className="space-y-2 p-6">
-          <div className="flex items-center gap-3"><span className="admin-notice-icon is-pay"><Banknote className="size-5" /></span><div><h2 className="text-lg font-semibold">Cash payments</h2><p className="text-sm text-muted-foreground">Always available. Open a booking and choose Cash to record it with a receipt.</p></div></div>
+          <div className="flex items-center gap-3"><span className="admin-notice-icon is-pay"><Banknote className="size-5" /></span><div><h2 className="text-lg font-semibold">Cash payments</h2><p className="text-sm text-muted-foreground">Create an unpaid cash invoice from a booking. Mark it paid only after cash is collected.</p></div></div>
           <p className="flex items-center gap-2 pt-2 text-sm text-primary"><CheckCircle2 className="size-4" />Ready</p>
         </Panel>
       </div>

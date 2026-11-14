@@ -40,10 +40,6 @@ export async function sendEvent(key: string, to: string | "admin", data: Record<
     if (!ev) return { sent, failed, lastError: "Unknown email" };
     const st = (await settings())[key];
     if (st && st.on === false) return { sent, failed, lastError: "This email is switched off in Email center" };
-    if (ref && !opts.force) {
-      const { data: done } = await supabaseAdmin.from("email_log").select("id").eq("event", key).eq("ref", ref).eq("status", "sent").limit(1);
-      if (done?.length) return { sent, failed, lastError };
-    }
     let subject = BUILTINS[ev.template]?.subject ?? ev.title;
     let design = BUILTINS[ev.template]?.design();
     const q = supabaseAdmin.from("email_templates").select("subject,body");
@@ -55,6 +51,7 @@ export async function sendEvent(key: string, to: string | "admin", data: Record<
     const r = resolveRecipients(key, await staffLists(), st?.recipients);
     const list = [...new Set([...(to === "admin" ? [] : [to.toLowerCase()]), ...r.list, ...(opts.cc ?? [])])].filter((x) => x.includes("@"));
     for (const addr of list) {
+      if(ref&&!opts.force){const {data:done,error}=await supabaseAdmin.from("email_log").select("id").eq("event",key).eq("ref",ref).eq("to_email",addr).eq("status","sent").limit(1);if(error)throw error;if(done?.length)continue;}
       try { await sendViaResend({ to: addr, subject: subj, html, ...(opts.attachments ? { attachments: opts.attachments } : {}) }); await logEmail(key, addr, subj, undefined, ref); sent++; }
       catch (e) { lastError = (e as Error).message; await logEmail(key, addr, subj, lastError, ref); failed++; }
     }
@@ -78,7 +75,8 @@ export async function paymentEmails(paymentId: string) {
   const { data: bk } = !inv && p.booking_id ? await supabaseAdmin.from("bookings").select("id,name,email").eq("id", p.booking_id).maybeSingle() : { data: null };
   const d = { name: inv?.customer_name ?? bk?.name ?? "Customer", amount: aud(p.amount), number: inv?.number ?? (bk ? "YE-" + bk.id.replace(/-/g, "").slice(0, 8).toUpperCase() : "-"), method: p.method, receipt: p.receipt_number ?? "-" };
   const to = inv?.customer_email ?? bk?.email;
-  const attachments = inv ? [await (await import("./document-email.server")).receiptAttachment(p,inv)] : undefined;
+  const documentInvoice = inv ?? (bk ? {id:"",created_at:"",kind:"invoice",number:d.number,booking_id:bk.id,customer_name:bk.name,customer_email:bk.email,items:[{description:"Chauffeur booking payment",qty:1,price:p.amount}],gst_percent:0,subtotal:p.amount,total:p.amount,status:"paid",issued_at:p.paid_at,due_at:null,notes:null,discount:0,sent_at:null,paid_at:p.paid_at,admin_fee_percent:0} : null);
+  const attachments = documentInvoice ? [await (await import("./document-email.server")).receiptAttachment(p,documentInvoice)] : undefined;
   const result = to ? await sendEvent("payment_receipt", to, d, p.id, attachments ? { attachments } : {}) : {sent:0,failed:0,lastError:"No customer email saved."};
   await sendEvent("payment_admin", "admin", d, p.id);
   return result;

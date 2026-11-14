@@ -14,8 +14,8 @@ export const getIntegrations = createServerFn({ method: "POST" }).middleware([re
   const m = await import("./payments.server");
   const db = await m.admin();
   const g = await m.loadStripe();
-  const { data: maps } = await db.from("site_content").select("value").eq("key", "google_maps_browser_key").maybeSingle();
-  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: mask(maps?.value) };
+  const { data: maps } = await db.from("gateway_secrets").select("secret_key").eq("provider", "google_maps").maybeSingle();
+  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: mask(maps?.secret_key) };
 });
 
 export const saveStripe = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
@@ -52,8 +52,8 @@ export const saveMapsKey = createServerFn({ method: "POST" }).middleware([requir
     await ownerOnly(context as unknown as Ctx);
     if (data.key && !data.key.startsWith("AIza")) return { ok: false as const, message: "Google Maps keys start with AIza." };
     const m = await import("./payments.server"); const db = await m.admin();
-    if (!data.key) await db.from("site_content").delete().eq("key", "google_maps_browser_key");
-    else await db.from("site_content").upsert({ key: "google_maps_browser_key", value: data.key, updated_at: new Date().toISOString() });
+    const saved = !data.key ? await db.from("gateway_secrets").delete().eq("provider","google_maps") : await db.from("gateway_secrets").upsert({provider:"google_maps",secret_key:data.key,updated_at:new Date().toISOString()});
+    if(saved.error) throw saved.error;
     return { ok: true as const, message: data.key ? "Google Maps key saved." : "Google Maps key removed." };
   });
 
