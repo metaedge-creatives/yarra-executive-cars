@@ -5,29 +5,31 @@ import { useState } from "react";
 import { X, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { useBookings, useCompany, useCustomerRows, useInvoices, money, type Invoice } from "@/lib/admin-data";
-import { invoiceTotals, nextNumber, type Item } from "@/lib/invoice-actions";
+import { useBookings, useCompany, useCustomerRows, useInvoices, usePayments, money, type Invoice } from "@/lib/admin-data";
+import { invoiceTotals, nextNumber, paidFor, type Item } from "@/lib/invoice-actions";
+import { prepareInvoicePdf } from "@/lib/pdf";
 
-type DocEditorProps = { kind: "invoice" | "quote"; existing?: Invoice; onClose: () => void };
+type DocEditorProps = { kind: "invoice" | "quote"; existing?: Invoice; customer?: { name: string; email: string }; onClose: () => void };
 export function DocEditor(props: DocEditorProps) {
   const query = useCompany();
   if (query.isPending || query.isError) return <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-6"><div className="space-y-4 rounded-lg bg-card p-6"><p role={query.isError ? "alert" : "status"}>{query.isError ? "Company settings could not be loaded." : "Loading document settings..."}</p>{query.isError && <Button onClick={() => void query.refetch()}>Try again</Button>}<Button variant="outline" onClick={props.onClose}>Close</Button></div></div>;
   return <DocEditorForm {...props} />;
 }
-function DocEditorForm({ kind, existing, onClose }: DocEditorProps) {
+function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const bookings = useBookings().data ?? [];
   const customers = useCustomerRows().data ?? [];
   const all = useInvoices().data ?? [];
   const company = useCompany().data;
+  const payments = usePayments().data ?? [];
   const gstDefault = Number(company?.gst_percent ?? 10);
   const [gst, setGst] = useState(existing ? Number(existing.gst_percent) : gstDefault);
   const feeDefault = Number((company as { admin_fee_percent?: number } | undefined)?.admin_fee_percent ?? 0);
   const [fee, setFee] = useState(existing ? Number((existing as { admin_fee_percent?: number }).admin_fee_percent ?? 0) : feeDefault);
   const [bookingId, setBookingId] = useState(existing?.booking_id ?? "");
-  const [name, setName] = useState(existing?.customer_name ?? "");
-  const [email, setEmail] = useState(existing?.customer_email ?? "");
+  const [name, setName] = useState(existing?.customer_name ?? customer?.name ?? "");
+  const [email, setEmail] = useState(existing?.customer_email ?? customer?.email ?? "");
   const [issued, setIssued] = useState(existing?.issued_at ?? new Date().toISOString().slice(0, 10));
   const [due, setDue] = useState(existing?.due_at ?? new Date(Date.now() + (company?.default_due_days ?? 7) * 864e5).toISOString().slice(0, 10));
   const [items, setItems] = useState<Item[]>(existing ? ((existing.items as Item[]) ?? []) : [{ description: "Chauffeured transfer", qty: 1, price: 0 }]);
@@ -52,26 +54,28 @@ function DocEditorForm({ kind, existing, onClose }: DocEditorProps) {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim()) return toast.error("Customer name is required.");
-    if (!items.some((i) => i.description.trim())) return toast.error("Add at least one line item.");
+    if (!name.trim()) { toast.error("Customer name is required."); return; }
+    if (!items.some((i) => i.description.trim())) { toast.error("Add at least one line item."); return; }
     setBusy(true);
     const payload = { booking_id: bookingId || null, customer_name: name.trim(), customer_email: email.trim() || null, items, gst_percent: gst, admin_fee_percent: fee, discount: +discount.toFixed(2), subtotal: +subtotal.toFixed(2), total: +total.toFixed(2), issued_at: issued, due_at: due || null, notes: notes || null };
-    if (existing) {
-      const { error } = await supabase.from("invoices").update(payload).eq("id", existing.id);
-      setBusy(false);
-      if (error) return toast.error(error.message);
-      toast.success("Saved");
-      qc.invalidateQueries({ queryKey: ["admin"] });
-      return onClose();
-    }
-    const prefix = kind === "quote" ? company?.quote_prefix || "Q-" : company?.invoice_prefix || "YEC-";
-    const number = nextNumber(prefix, all);
-    const { data, error } = await supabase.from("invoices").insert({ ...payload, kind, number }).select("id").single();
-    setBusy(false);
-    if (error) return toast.error(error.message);
-    qc.invalidateQueries({ queryKey: ["admin"] });
-    onClose();
-    if (data) navigate({ to: "/admin/invoices/$id", params: { id: data.id } });
+    try {
+      const prefix = kind === "quote" ? company?.quote_prefix || "Q-" : company?.invoice_prefix || "YEC-";
+      const result = existing
+        ? await supabase.from("invoices").update(payload).eq("id", existing.id).select("*").single()
+        : await supabase.from("invoices").insert({ ...payload, kind, number: nextNumber(prefix, all) }).select("*").single();
+      if (result.error) throw result.error;
+      if (!result.data) throw new Error("Document was not saved.");
+      const saved = result.data;
+      qc.setQueryData(["admin", "invoice", saved.id], saved);
+      await qc.invalidateQueries({ queryKey: ["admin"] });
+      try {
+        await prepareInvoicePdf(saved, company, paidFor(saved.id, payments));
+        toast.success(`${saved.number} saved. PDF ready.`);
+      } catch { toast.warning("Document saved, but PDF could not be prepared. Use Retry PDF on its page."); }
+      onClose();
+      navigate({ to: "/admin/invoices/$id", params: { id: saved.id } });
+    } catch (error) { toast.error(error instanceof Error ? error.message : "Document could not be saved."); }
+    finally { setBusy(false); }
   }
   const setItem = (i: number, patch: Partial<Item>) => setItems(items.map((it, j) => (j === i ? { ...it, ...patch } : it)));
 

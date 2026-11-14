@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Create branded invoice and quote PDFs after saves, match receipt styling and add customer document downloads; verify saved invoice, reload, downloads and five-page output
 - [x] Improve the admin Bookings page and verify booking details and status controls
 - [x] Check form submissions, including received enquiries and read/unread controls
 - [x] Audit 27 portal pages and verify enquiry, booking status and lead saves; fix identified silent save failures

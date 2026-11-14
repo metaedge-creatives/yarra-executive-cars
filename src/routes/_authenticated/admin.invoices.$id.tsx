@@ -8,6 +8,8 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Empty, Panel } from "@/components/admin/ui";
 import { DocEditor } from "@/components/admin/DocEditor";
+import { InvoicePdfButton } from "@/components/admin/InvoicePdfButton";
+import { prepareInvoicePdf } from "@/lib/pdf";
 import { useCompany, usePayments, useInvoices, money, cap, type Invoice } from "@/lib/admin-data";
 import { displayStatus, downloadInvoice, emailInvoice, markPaid, nextNumber, recordPayment, type Item } from "@/lib/invoice-actions";
 import { sendDocumentEmail } from "@/lib/finance.functions";
@@ -25,9 +27,11 @@ function InvoiceView() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const send = useServerFn(sendDocumentEmail);
-  const company = useCompany().data;
+  const companyQuery = useCompany();
+  const company = companyQuery.data;
   const all = useInvoices().data ?? [];
-  const allPayments = usePayments().data ?? [];
+  const paymentsQuery = usePayments();
+  const allPayments = paymentsQuery.data ?? [];
   const payments = allPayments.filter((p) => p.invoice_id === id);
   const { data: inv, isLoading } = useQuery({ queryKey: ["admin", "invoice", id], queryFn: async () => (await supabase.from("invoices").select("*").eq("id", id).maybeSingle()).data as Invoice | null });
   const [editing, setEditing] = useState(false);
@@ -43,10 +47,16 @@ function InvoiceView() {
 
   async function toInvoice() {
     if (!inv) return;
-    const { data } = await supabase.from("invoices").insert({ kind: "invoice", number: nextNumber(company?.invoice_prefix || "YEC-", all), booking_id: inv.booking_id, customer_name: inv.customer_name, customer_email: inv.customer_email, items: inv.items, gst_percent: inv.gst_percent, admin_fee_percent: Number((inv as { admin_fee_percent?: number }).admin_fee_percent ?? 0), discount: inv.discount, subtotal: inv.subtotal, total: inv.total, due_at: new Date(Date.now() + (company?.default_due_days ?? 7) * 864e5).toISOString().slice(0, 10), notes: inv.notes, status: "draft" }).select("id").single();
-    await supabase.from("invoices").update({ status: "accepted" }).eq("id", inv.id);
-    refresh(); toast.success("Invoice created from quote");
-    if (data) navigate({ to: "/admin/invoices/$id", params: { id: data.id } });
+    try {
+      const { data, error } = await supabase.from("invoices").insert({ kind: "invoice", number: nextNumber(company?.invoice_prefix || "YEC-", all), booking_id: inv.booking_id, customer_name: inv.customer_name, customer_email: inv.customer_email, items: inv.items, gst_percent: inv.gst_percent, admin_fee_percent: inv.admin_fee_percent, discount: inv.discount, subtotal: inv.subtotal, total: inv.total, due_at: new Date(Date.now() + (company?.default_due_days ?? 7) * 864e5).toISOString().slice(0, 10), notes: inv.notes, status: "draft" }).select("*").single();
+      if (error) throw error;
+      if (!data) throw new Error("Invoice was not created.");
+      const accepted = await supabase.from("invoices").update({ status: "accepted" }).eq("id", inv.id);
+      if (accepted.error) toast.warning("Invoice created, but quote status could not be updated.");
+      try { await prepareInvoicePdf(data, company); } catch { toast.warning("Invoice saved. Retry PDF on its page."); }
+      refresh(); toast.success("Invoice created from quote");
+      navigate({ to: "/admin/invoices/$id", params: { id: data.id } });
+    } catch (error) { toast.error(error instanceof Error ? error.message : "Invoice could not be created."); }
   }
   async function del() {
     if (!inv || !(await appConfirm(`Delete ${inv.number}?`))) return;
@@ -62,7 +72,7 @@ function InvoiceView() {
         <span className={`rounded-full border px-3 py-1 text-[0.65rem] uppercase tracking-widest ${STATUS_STYLE[st] ?? ""}`}>{st}</span>
         <Button variant="ghost" onClick={() => setEditing(true)} className="btn-outline-light"><Pencil className="size-4" /> Edit</Button>
         <Button variant="ghost" onClick={() => setEmailing(true)} className="btn-outline-light"><Send className="size-4" /> Email</Button>
-        <Button variant="ghost" onClick={() => downloadInvoice(inv, company, paid)} className="btn-outline-light"><Download className="size-4" /> PDF</Button>
+        <InvoicePdfButton invoice={inv} company={company} paid={paid} disabled={companyQuery.isPending || companyQuery.isError || paymentsQuery.isPending || paymentsQuery.isError} />
         <Button variant="ghost" onClick={() => window.print()} className="btn-outline-light"><Printer className="size-4" /></Button>
         {inv.kind === "quote" && <Button variant="ghost" onClick={toInvoice} className="btn-gold"><Repeat className="size-4" /> Convert to invoice</Button>}
         {inv.kind === "invoice" && inv.status !== "paid" && inv.status !== "void" && <>
@@ -73,20 +83,20 @@ function InvoiceView() {
         <Button variant="ghost" title="Delete" onClick={del} className="btn-outline-light !text-destructive"><Trash2 className="size-4" /></Button>
       </div>
       <div className="grid gap-6 xl:grid-cols-[1fr_300px]">
-        <div id="print-doc" className="relative w-full max-w-3xl overflow-hidden rounded-lg border border-primary/20 bg-card p-10 text-foreground shadow-lg print:border-0 print:shadow-none">
+        <div id="print-doc" className="relative w-full min-w-0 max-w-3xl overflow-hidden rounded-lg border border-primary/20 bg-card p-5 text-foreground shadow-lg sm:p-10 print:border-0 print:shadow-none">
           {inv.status === "paid" && <span className="absolute left-[-44px] top-6 -rotate-45 bg-success px-14 py-1 text-xs font-bold tracking-widest text-primary-foreground">PAID</span>}
           <div className="flex items-start justify-between gap-6 border-b border-border/30 pb-6">
             <div className="flex items-center gap-3"><img src={wingIcon} alt="" className="h-12 w-auto" /><div><p className="font-display text-xl font-semibold tracking-[0.14em] text-foreground">YARRA</p><p className="text-[0.6rem] uppercase tracking-[0.22em] text-foreground">Executive Cars</p></div></div>
             <div className="text-right text-xs leading-relaxed text-foreground"><p className="font-semibold text-foreground">{company?.company_name}</p>{company?.abn && <p>ABN {company.abn}</p>}<p>{company?.address}</p><p>{company?.phone}</p><p>{company?.email}</p></div>
           </div>
-          <div className="mt-6 flex justify-between gap-6">
+          <div className="mt-6 flex flex-col justify-between gap-6 sm:flex-row">
             <div><p className="text-[0.6rem] uppercase tracking-[0.2em] text-foreground">{inv.kind === "quote" ? "Prepared for" : "Billed to"}</p><p className="mt-1 font-semibold">{inv.customer_name}</p><p className="text-sm text-foreground">{inv.customer_email}</p></div>
-            <div className="text-right"><p className="font-display text-3xl uppercase tracking-widest text-foreground">{inv.kind === "quote" ? "Quote" : "Tax invoice"}</p><p className="text-sm">{inv.number}</p><p className="text-xs text-foreground">Issued {inv.issued_at}{inv.due_at && ` · ${inv.kind === "quote" ? "Valid until" : "Due"} ${inv.due_at}`}</p></div>
+            <div className="text-left sm:text-right"><p className="font-display text-3xl uppercase text-primary">{inv.kind === "quote" ? "Quote" : "Tax invoice"}</p><p className="text-sm">{inv.number}</p><p className="text-xs text-foreground">Issued {inv.issued_at}{inv.due_at && ` · ${inv.kind === "quote" ? "Valid until" : "Due"} ${inv.due_at}`}</p></div>
           </div>
-          <table className="mt-8 w-full text-sm">
+          <div className="mt-8 overflow-x-auto"><table className="w-full min-w-[460px] text-sm">
             <thead><tr className="border-b border-border/30 text-left text-[0.62rem] uppercase tracking-[0.18em] text-foreground"><th className="py-2">Description</th><th className="py-2 text-right">Qty</th><th className="py-2 text-right">Price</th><th className="py-2 text-right">Amount</th></tr></thead>
             <tbody>{items.map((it, i) => <tr key={i} className="border-b border-border"><td className="py-3 pr-4">{it.description}</td><td className="py-3 text-right">{it.qty}</td><td className="py-3 text-right">{money(it.price)}</td><td className="py-3 text-right">{money(it.qty * it.price)}</td></tr>)}</tbody>
-          </table>
+          </table></div>
           <div className="ml-auto mt-6 w-64 space-y-1 text-sm">
             <div className="flex justify-between"><span>Subtotal</span><span>{money(Number(inv.subtotal) + Number(inv.discount ?? 0))}</span></div>
             {Number(inv.discount) > 0 && <div className="flex justify-between"><span>Discount</span><span>−{money(inv.discount)}</span></div>}
