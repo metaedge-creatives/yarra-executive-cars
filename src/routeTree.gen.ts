@@ -25,6 +25,7 @@ import { Route as JourneyDetailsRouteImport } from './routes/journey-details'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BlogsSlugRouteImport } from './routes/blogs_.$slug'
 import { Route as ServicesBusinessChauffeurHireMelbourneRouteImport } from './routes/services_.business-chauffeur-hire-melbourne'
 import { Route as ServicesCorporateCabsMelbourneRouteImport } from './routes/services_.corporate-cabs-melbourne'
@@ -36,6 +37,8 @@ import { Route as ServicesLuxuryMelbourneAirportTransfersRouteImport } from './r
 import { Route as ServicesPrivateChauffeurHireMelbourneRouteImport } from './routes/services_.private-chauffeur-hire-melbourne'
 import { Route as ServicesSilverExecutiveCarsMelbourneRouteImport } from './routes/services_.silver-executive-cars-melbourne'
 import { Route as ServicesTownCarHireMelbourneRouteImport } from './routes/services_.town-car-hire-melbourne'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin.bookings'
 import { Route as AuthenticatedAdminCustomersRouteImport } from './routes/_authenticated/admin.customers'
 import { Route as AuthenticatedAdminFleetRouteImport } from './routes/_authenticated/admin.fleet'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
@@ -125,6 +128,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const BlogsSlugRoute = BlogsSlugRouteImport.update({
   id: '/blogs_/$slug',
   path: '/blogs/$slug',
@@ -190,58 +198,69 @@ const ServicesTownCarHireMelbourneRoute =
     path: '/services/town-car-hire-melbourne',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminBookingsRoute =
+  AuthenticatedAdminBookingsRouteImport.update({
+    id: '/bookings',
+    path: '/bookings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminCustomersRoute =
   AuthenticatedAdminCustomersRouteImport.update({
-    id: '/admin/customers',
-    path: '/admin/customers',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/customers',
+    path: '/customers',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminFleetRoute = AuthenticatedAdminFleetRouteImport.update({
-  id: '/admin/fleet',
-  path: '/admin/fleet',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  id: '/fleet',
+  path: '/fleet',
+  getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
 const AuthenticatedAdminMessagesRoute =
   AuthenticatedAdminMessagesRouteImport.update({
-    id: '/admin/messages',
-    path: '/admin/messages',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/messages',
+    path: '/messages',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminPipelineRoute =
   AuthenticatedAdminPipelineRouteImport.update({
-    id: '/admin/pipeline',
-    path: '/admin/pipeline',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/pipeline',
+    path: '/pipeline',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminProfileRoute =
   AuthenticatedAdminProfileRouteImport.update({
-    id: '/admin/profile',
-    path: '/admin/profile',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminInvoicesIndexRoute =
   AuthenticatedAdminInvoicesIndexRouteImport.update({
-    id: '/admin/invoices/',
-    path: '/admin/invoices/',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/invoices/',
+    path: '/invoices/',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminInvoicesIdRoute =
   AuthenticatedAdminInvoicesIdRouteImport.update({
-    id: '/admin/invoices/$id',
-    path: '/admin/invoices/$id',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/invoices/$id',
+    path: '/invoices/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminLeadsIndexRoute =
   AuthenticatedAdminLeadsIndexRouteImport.update({
-    id: '/admin/leads/',
-    path: '/admin/leads/',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/leads/',
+    path: '/leads/',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminLeadsIdRoute =
   AuthenticatedAdminLeadsIdRouteImport.update({
-    id: '/admin/leads/$id',
-    path: '/admin/leads/$id',
-    getParentRoute: () => AuthenticatedRouteRoute,
+    id: '/leads/$id',
+    path: '/leads/$id',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -260,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blogs/$slug': typeof BlogsSlugRoute
   '/services/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
@@ -271,11 +291,13 @@ export interface FileRoutesByFullPath {
   '/services/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
+  '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/fleet': typeof AuthenticatedAdminFleetRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
   '/admin/profile': typeof AuthenticatedAdminProfileRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/invoices/$id': typeof AuthenticatedAdminInvoicesIdRoute
   '/admin/leads/$id': typeof AuthenticatedAdminLeadsIdRoute
   '/admin/invoices/': typeof AuthenticatedAdminInvoicesIndexRoute
@@ -308,11 +330,13 @@ export interface FileRoutesByTo {
   '/services/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
+  '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/fleet': typeof AuthenticatedAdminFleetRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
   '/admin/profile': typeof AuthenticatedAdminProfileRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/invoices/$id': typeof AuthenticatedAdminInvoicesIdRoute
   '/admin/leads/$id': typeof AuthenticatedAdminLeadsIdRoute
   '/admin/invoices': typeof AuthenticatedAdminInvoicesIndexRoute
@@ -336,6 +360,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blogs_/$slug': typeof BlogsSlugRoute
   '/services_/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services_/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
@@ -347,11 +372,13 @@ export interface FileRoutesById {
   '/services_/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services_/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services_/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
+  '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/_authenticated/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/_authenticated/admin/fleet': typeof AuthenticatedAdminFleetRoute
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
   '/_authenticated/admin/profile': typeof AuthenticatedAdminProfileRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/invoices/$id': typeof AuthenticatedAdminInvoicesIdRoute
   '/_authenticated/admin/leads/$id': typeof AuthenticatedAdminLeadsIdRoute
   '/_authenticated/admin/invoices/': typeof AuthenticatedAdminInvoicesIndexRoute
@@ -375,6 +402,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/services'
+    | '/admin'
     | '/blogs/$slug'
     | '/services/business-chauffeur-hire-melbourne'
     | '/services/corporate-cabs-melbourne'
@@ -386,11 +414,13 @@ export interface FileRouteTypes {
     | '/services/private-chauffeur-hire-melbourne'
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
+    | '/admin/bookings'
     | '/admin/customers'
     | '/admin/fleet'
     | '/admin/messages'
     | '/admin/pipeline'
     | '/admin/profile'
+    | '/admin/'
     | '/admin/invoices/$id'
     | '/admin/leads/$id'
     | '/admin/invoices/'
@@ -423,11 +453,13 @@ export interface FileRouteTypes {
     | '/services/private-chauffeur-hire-melbourne'
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
+    | '/admin/bookings'
     | '/admin/customers'
     | '/admin/fleet'
     | '/admin/messages'
     | '/admin/pipeline'
     | '/admin/profile'
+    | '/admin'
     | '/admin/invoices/$id'
     | '/admin/leads/$id'
     | '/admin/invoices'
@@ -450,6 +482,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/reset-password'
     | '/services'
+    | '/_authenticated/admin'
     | '/blogs_/$slug'
     | '/services_/business-chauffeur-hire-melbourne'
     | '/services_/corporate-cabs-melbourne'
@@ -461,11 +494,13 @@ export interface FileRouteTypes {
     | '/services_/private-chauffeur-hire-melbourne'
     | '/services_/silver-executive-cars-melbourne'
     | '/services_/town-car-hire-melbourne'
+    | '/_authenticated/admin/bookings'
     | '/_authenticated/admin/customers'
     | '/_authenticated/admin/fleet'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/pipeline'
     | '/_authenticated/admin/profile'
+    | '/_authenticated/admin/'
     | '/_authenticated/admin/invoices/$id'
     | '/_authenticated/admin/leads/$id'
     | '/_authenticated/admin/invoices/'
@@ -616,6 +651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/blogs_/$slug': {
       id: '/blogs_/$slug'
       path: '/blogs/$slug'
@@ -693,94 +735,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesTownCarHireMelbourneRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/bookings': {
+      id: '/_authenticated/admin/bookings'
+      path: '/bookings'
+      fullPath: '/admin/bookings'
+      preLoaderRoute: typeof AuthenticatedAdminBookingsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/customers': {
       id: '/_authenticated/admin/customers'
-      path: '/admin/customers'
+      path: '/customers'
       fullPath: '/admin/customers'
       preLoaderRoute: typeof AuthenticatedAdminCustomersRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/fleet': {
       id: '/_authenticated/admin/fleet'
-      path: '/admin/fleet'
+      path: '/fleet'
       fullPath: '/admin/fleet'
       preLoaderRoute: typeof AuthenticatedAdminFleetRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/messages': {
       id: '/_authenticated/admin/messages'
-      path: '/admin/messages'
+      path: '/messages'
       fullPath: '/admin/messages'
       preLoaderRoute: typeof AuthenticatedAdminMessagesRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/pipeline': {
       id: '/_authenticated/admin/pipeline'
-      path: '/admin/pipeline'
+      path: '/pipeline'
       fullPath: '/admin/pipeline'
       preLoaderRoute: typeof AuthenticatedAdminPipelineRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/profile': {
       id: '/_authenticated/admin/profile'
-      path: '/admin/profile'
+      path: '/profile'
       fullPath: '/admin/profile'
       preLoaderRoute: typeof AuthenticatedAdminProfileRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/invoices/': {
       id: '/_authenticated/admin/invoices/'
-      path: '/admin/invoices'
+      path: '/invoices'
       fullPath: '/admin/invoices/'
       preLoaderRoute: typeof AuthenticatedAdminInvoicesIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/invoices/$id': {
       id: '/_authenticated/admin/invoices/$id'
-      path: '/admin/invoices/$id'
+      path: '/invoices/$id'
       fullPath: '/admin/invoices/$id'
       preLoaderRoute: typeof AuthenticatedAdminInvoicesIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/leads/': {
       id: '/_authenticated/admin/leads/'
-      path: '/admin/leads'
+      path: '/leads'
       fullPath: '/admin/leads/'
       preLoaderRoute: typeof AuthenticatedAdminLeadsIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/leads/$id': {
       id: '/_authenticated/admin/leads/$id'
-      path: '/admin/leads/$id'
+      path: '/leads/$id'
       fullPath: '/admin/leads/$id'
       preLoaderRoute: typeof AuthenticatedAdminLeadsIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      parentRoute: typeof AuthenticatedAdminRoute
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminBookingsRoute: typeof AuthenticatedAdminBookingsRoute
   AuthenticatedAdminCustomersRoute: typeof AuthenticatedAdminCustomersRoute
   AuthenticatedAdminFleetRoute: typeof AuthenticatedAdminFleetRoute
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminPipelineRoute: typeof AuthenticatedAdminPipelineRoute
   AuthenticatedAdminProfileRoute: typeof AuthenticatedAdminProfileRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminInvoicesIdRoute: typeof AuthenticatedAdminInvoicesIdRoute
   AuthenticatedAdminLeadsIdRoute: typeof AuthenticatedAdminLeadsIdRoute
   AuthenticatedAdminInvoicesIndexRoute: typeof AuthenticatedAdminInvoicesIndexRoute
   AuthenticatedAdminLeadsIndexRoute: typeof AuthenticatedAdminLeadsIndexRoute
 }
 
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminBookingsRoute: AuthenticatedAdminBookingsRoute,
   AuthenticatedAdminCustomersRoute: AuthenticatedAdminCustomersRoute,
   AuthenticatedAdminFleetRoute: AuthenticatedAdminFleetRoute,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminPipelineRoute: AuthenticatedAdminPipelineRoute,
   AuthenticatedAdminProfileRoute: AuthenticatedAdminProfileRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminInvoicesIdRoute: AuthenticatedAdminInvoicesIdRoute,
   AuthenticatedAdminLeadsIdRoute: AuthenticatedAdminLeadsIdRoute,
   AuthenticatedAdminInvoicesIndexRoute: AuthenticatedAdminInvoicesIndexRoute,
   AuthenticatedAdminLeadsIndexRoute: AuthenticatedAdminLeadsIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
