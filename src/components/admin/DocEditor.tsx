@@ -17,7 +17,7 @@ export function DocEditor({ kind, existing, onClose }: { kind: "invoice" | "quot
   const company = useCompany().data;
   const gstDefault = Number(company?.gst_percent ?? 10);
   const [gst, setGst] = useState(existing ? Number(existing.gst_percent) : gstDefault);
-  const feeDefault = Number((company as { admin_fee_percent?: number } | undefined)?.admin_fee_percent ?? 3);
+  const feeDefault = Number((company as { admin_fee_percent?: number } | undefined)?.admin_fee_percent ?? 0);
   const [fee, setFee] = useState(existing ? Number((existing as { admin_fee_percent?: number }).admin_fee_percent ?? 0) : feeDefault);
   const [bookingId, setBookingId] = useState(existing?.booking_id ?? "");
   const [name, setName] = useState(existing?.customer_name ?? "");

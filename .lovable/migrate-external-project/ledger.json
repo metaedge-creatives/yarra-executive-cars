@@ -9,92 +9,92 @@
   {
     "capability": "CRM/admin source",
     "source": "idea-flourish-spot.zip contains editable TanStack source, 25 historical migrations and admin/editor server modules",
-    "outcome": "recreate admin with Yarra theme",
+    "outcome": "Core admin shell and source-based operational pages implemented; exact advanced source parity remains incomplete",
     "status": "in_progress",
-    "next_action": "Adapt source authentication, permissions, theme and server boundaries while keeping public frontend unchanged"
+    "next_action": "Finish visual email designer, full reports, team invitations and visual website editor"
   },
   {
     "capability": "Database schema",
     "source": "Editable migrations contain 38 CRM tables; no application records or auth exports supplied",
-    "outcome": "migrate to current Lovable Cloud",
-    "status": "pending",
-    "next_action": "Apply compatible schema and secure RLS in current Cloud; bridge existing Yarra requests"
+    "outcome": "40 private CRM tables created with explicit grants and module policies; original public form tables retained",
+    "status": "verified",
+    "next_action": "Verify each remaining advanced workflow against its schema"
   },
   {
     "capability": "Existing application records",
     "source": "No CSV/JSON exports detected",
-    "outcome": "pending user decision; do not fabricate",
+    "outcome": "No existing records bundled; preview contains no source business data",
     "status": "pending",
-    "next_action": "Obtain record exports if existing records should be carried over"
+    "next_action": "Attach filtered CSV/JSON application and user exports, or explicitly skip existing data"
   },
   {
     "capability": "Auth identities and authorization",
     "source": "Login/team/editor bundles, profiles/team_members/editor_access references",
-    "outcome": "implement secure current Cloud admin access",
-    "status": "pending",
-    "next_action": "Inspect full source role policies and identity lifecycle"
+    "outcome": "Requested admin identity/profile and private role provisioned; password rejected by weak-password protection; role tests and managed-session checks passed",
+    "status": "blocked",
+    "next_action": "Supply a stronger password through secure form; then verify actual password sign-in and recovery"
   },
   {
     "capability": "Bookings, fleet, customers, leads and pipeline",
     "source": "Admin page bundles",
-    "outcome": "recreate capability parity",
-    "status": "pending",
-    "next_action": "Inspect full source and implement working CRUD"
+    "outcome": "Source-based lead/pipeline/customer/fleet pages imported; booking inbox linked to Yarra requests; lead create/read/note/delete and public enquiry readback verified",
+    "status": "partially_verified",
+    "next_action": "Verify remaining dispatch, compliance and import flows"
   },
   {
     "capability": "Invoices, receipts, payments",
     "source": "Page bundles and finance server-call stubs",
-    "outcome": "preserve compatible provider behavior",
-    "status": "pending",
-    "next_action": "Obtain server implementations and webhook definitions"
+    "outcome": "Quote/invoice editing and PDF generation implemented; invoice create/read/delete tested; manual receipt records available; online settlement not implemented",
+    "status": "partially_verified",
+    "next_action": "Connect retained Stripe/Square securely; implement signed callbacks and atomic idempotent settlement"
   },
   {
     "capability": "Chats, enquiries and notifications",
     "source": "Admin page bundles",
-    "outcome": "recreate capability parity",
-    "status": "pending",
-    "next_action": "Inspect real-time and notification source"
+    "outcome": "Yarra enquiries reach CRM and create leads/notifications; chat sessions are read-only inbox records",
+    "status": "partially_verified",
+    "next_action": "Implement native chat reply and live refresh; public chat widget intentionally not added"
   },
   {
     "capability": "Email center and marketing",
     "source": "Template, audience, campaign and integration bundles",
-    "outcome": "preserve compatible providers",
-    "status": "pending",
-    "next_action": "Obtain sender, campaign scheduling and delivery code"
+    "outcome": "Delivery log, sender settings, plain templates, audience and campaign drafts save; source visual designer and scheduling are not yet implemented",
+    "status": "in_progress",
+    "next_action": "Complete source visual designer, campaign delivery/tracking and scheduler; verified Resend sender/credential required"
   },
   {
     "capability": "Reports and traffic",
     "source": "Admin page bundles",
-    "outcome": "recreate capability parity",
-    "status": "pending",
-    "next_action": "Inspect server analytics code"
+    "outcome": "Operational dashboard live; reports currently reuse dashboard; GA traffic clearly unavailable",
+    "status": "in_progress",
+    "next_action": "Implement source date-range reporting and securely connect GA4 property/service account"
   },
   {
     "capability": "Website editor and media storage",
     "source": "Editor page bundles and table references",
-    "outcome": "admin-only; leave public website unchanged",
-    "status": "pending",
-    "next_action": "Inspect editor source and storage policies"
+    "outcome": "Private page/blog/media record editing available; records not connected to public site; source visual builder/upload/preview not yet migrated",
+    "status": "in_progress",
+    "next_action": "Complete visual editor and media upload without modifying public Yarra components"
   },
   {
     "capability": "Secrets and external integrations",
     "source": "Compiled stubs mention provider settings; private values not copied",
-    "outcome": "secure setup only",
+    "outcome": "No old credentials copied; weak password protection retained; provider secrets server-only",
     "status": "pending",
-    "next_action": "Determine verified provider requirements from full source"
+    "next_action": "Preserve Resend, Stripe/Square and GA services through secure connection setup before live verification"
   },
   {
     "capability": "Callbacks, webhooks, schedules and external callers",
     "source": "Absent from supplied browser-only export",
-    "outcome": "preserve when identified",
-    "status": "blocked",
-    "next_action": "Obtain server routes and schedule definitions"
+    "outcome": "Source endpoints inspected; old-project notification hook deliberately not imported; new external callbacks not yet implemented",
+    "status": "in_progress",
+    "next_action": "Implement signed payment endpoints, marketing tracking/unsubscribe/scheduler and media delivery before cutover"
   },
   {
     "capability": "Cutover and verification",
     "source": "No implementation performed",
-    "outcome": "pending",
+    "outcome": "27 permission/routing tests passed; managed-session lead/invoice/enquiry flows, sign-out gate and mobile dashboard verified; public homepage intact; build OK",
     "status": "pending",
-    "next_action": "Implement and test after complete source is supplied"
+    "next_action": "Exact feature parity, password login, recovery, provider delivery and cutover remain unverified"
   }
 ]

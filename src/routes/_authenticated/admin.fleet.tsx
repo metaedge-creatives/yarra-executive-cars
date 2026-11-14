@@ -100,7 +100,7 @@ function Fleet() {
 
       <div className="mb-6 flex flex-wrap gap-2">
         {TABS.map((t) => (
-          <Button variant="ghost" key={t} onClick={() => setTab(t)} className={`rounded-full border px-4 py-2 text-sm transition-all duration-500 ${tab === t ? "border-primary bg-primary text-primary-foreground text-foreground" : "border-primary/25 text-muted-foreground/75 hover:border-primary/60"}`}>
+          <Button variant="ghost" key={t} onClick={() => setTab(t)} className={`rounded-full border px-4 py-2 text-sm transition-all duration-500 ${tab === t ? "border-primary bg-primary text-primary-foreground" : "border-primary/25 text-muted-foreground/75 hover:border-primary/60"}`}>
             {t}{t === "Compliance" && alerts.length > 0 && <span className="ml-2 rounded-full bg-destructive px-1.5 text-[0.6rem] text-foreground">{alerts.length}</span>}
           </Button>))}
       </div>
@@ -128,7 +128,7 @@ function Overview({ drivers, vehicles, bookings, maint, alerts, go }: { drivers:
   const utilisation = vehicles.length ? Math.round((vehicles.filter((v) => v.status === "in use").length / vehicles.length) * 100) : 0;
   const jobs = drivers.map((d) => ({ label: d.name.split(" ")[0], jobs: bookings.filter((b) => b.chauffeur_id === d.id).length, revenue: bookings.filter((b) => b.chauffeur_id === d.id).reduce((s, b) => s + Number(b.fare ?? 0), 0) }));
   const statusData = VEHICLE_STATUS.map((s) => ({ name: cap(s), value: vehicles.filter((v) => v.status === s).length })).filter((x) => x.value);
-  const COLORS = ["#b8862b", "#d9b46a", "#8a6a2f", "#c0392b"];
+  const COLORS = ["var(--primary)", "var(--primary)", "var(--primary)", "var(--destructive)"];
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -148,7 +148,7 @@ function Overview({ drivers, vehicles, bookings, maint, alerts, go }: { drivers:
           {drivers.length === 0 ? <Empty text="No chauffeurs yet." /> : <div className="mt-3">{[...drivers].sort((a, b) => a.status.localeCompare(b.status)).map((d) => {
             const car = driverCar(d, vehicles, bookings); const nj = nextJob("chauffeur_id", d.id, bookings);
             return (<div key={d.id} className="flex items-center gap-3 border-t border-primary/10 px-6 py-3">
-              {d.photo_url ? <img src={d.photo_url} alt="" className="size-9 rounded-full object-cover" /> : <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground font-display text-foreground">{d.name.charAt(0)}</span>}
+              {d.photo_url ? <img src={d.photo_url} alt="" className="size-9 rounded-full object-cover" /> : <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground font-display">{d.name.charAt(0)}</span>}
               <div className="min-w-0 flex-1"><p className="text-sm text-foreground">{d.name}</p><p className="truncate text-xs text-muted-foreground/55">{car ? `Has ${car.model}${car.rego ? ` (${car.rego})` : ""}` : "No car"}{nj ? ` · next: ${nj.pickup_date} ${nj.pickup_time ?? ""}` : ""}</p></div>
               <span className="flex items-center gap-1.5 rounded-full border border-primary/20 px-2.5 py-1 text-[0.65rem] text-muted-foreground/80"><span className={`size-2 rounded-full ${STATUS_DOT[d.status] ?? "bg-primary"}`} />{cap(d.status)}</span>
             </div>);
@@ -167,7 +167,7 @@ function Overview({ drivers, vehicles, bookings, maint, alerts, go }: { drivers:
       </div>
       <div className="grid gap-6 xl:grid-cols-3">
         <Panel className="p-6 xl:col-span-2"><p className="admin-label">Jobs & revenue per chauffeur</p>
-          {jobs.length ? <div className="mt-4 h-64"><ResponsiveContainer><BarChart data={jobs}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="#e7dcc3" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis yAxisId="a" allowDecimals={false} axisLine={false} tickLine={false} /><YAxis yAxisId="b" orientation="right" axisLine={false} tickLine={false} /><Tooltip formatter={(v: number, n: string) => (n === "revenue" ? money(v) : v)} /><Bar yAxisId="a" dataKey="jobs" fill="#b8862b" radius={[6, 6, 0, 0]} /><Bar yAxisId="b" dataKey="revenue" fill="#e2c98f" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div> : <Empty text="Add chauffeurs to see performance." />}
+          {jobs.length ? <div className="mt-4 h-64"><ResponsiveContainer><BarChart data={jobs}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="var(--primary)" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis yAxisId="a" allowDecimals={false} axisLine={false} tickLine={false} /><YAxis yAxisId="b" orientation="right" axisLine={false} tickLine={false} /><Tooltip formatter={(v: number, n: string) => (n === "revenue" ? money(v) : v)} /><Bar yAxisId="a" dataKey="jobs" fill="var(--primary)" radius={[6, 6, 0, 0]} /><Bar yAxisId="b" dataKey="revenue" fill="var(--primary)" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div> : <Empty text="Add chauffeurs to see performance." />}
         </Panel>
         <Panel className="p-6"><p className="admin-label">Fleet status</p>
           {statusData.length ? <div className="mt-4 h-64"><ResponsiveContainer><PieChart><Pie data={statusData} dataKey="value" nameKey="name" innerRadius={50} outerRadius={85} paddingAngle={3}>{statusData.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}</Pie><Tooltip /></PieChart></ResponsiveContainer></div> : <Empty text="No vehicles yet." />}
@@ -362,7 +362,7 @@ function Maintenance({ vehicles, maint, onEdit, onDel }: { vehicles: Vehicle[]; 
         <Stat icon={Wrench} label="Total spend" value={money(list.reduce((s, m) => s + Number(m.cost), 0))} />
         <Stat icon={Wrench} label="Avg per job" value={money(list.length ? list.reduce((s, m) => s + Number(m.cost), 0) / list.length : 0)} />
       </div>
-      {byKind.length > 0 && <Panel className="p-6"><p className="admin-label">Spend by type</p><div className="mt-4 h-52"><ResponsiveContainer><BarChart data={byKind}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="#e7dcc3" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis axisLine={false} tickLine={false} /><Tooltip formatter={(v: number) => money(v)} /><Bar dataKey="cost" fill="#b8862b" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div></Panel>}
+      {byKind.length > 0 && <Panel className="p-6"><p className="admin-label">Spend by type</p><div className="mt-4 h-52"><ResponsiveContainer><BarChart data={byKind}><CartesianGrid vertical={false} strokeDasharray="3 5" stroke="var(--primary)" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis axisLine={false} tickLine={false} /><Tooltip formatter={(v: number) => money(v)} /><Bar dataKey="cost" fill="var(--primary)" radius={[6, 6, 0, 0]} /></BarChart></ResponsiveContainer></div></Panel>}
       <Panel className="overflow-hidden">
         <div className="flex flex-wrap items-center gap-3 p-6 pb-3"><p className="admin-label mr-auto">Maintenance log</p>
           <select value={vf} onChange={(e) => setVf(e.target.value)} className="admin-input !mt-0 w-56"><option value="">All vehicles</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{name(v.id)}</option>)}</select>

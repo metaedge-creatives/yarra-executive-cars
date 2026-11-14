@@ -46,7 +46,7 @@ function Messages() {
       <PageTitle eyebrow="Website" title="Form submissions" />
       <div className="mb-5 flex gap-2">
         {([["all", "All"], ["contact", "Contact page"], ["footer", "Footer form"]] as const).map(([k, l]) => (
-          <Button variant="ghost" key={k} onClick={() => setTab(k)} className={`rounded-full border px-4 py-2 text-xs uppercase tracking-widest transition-all duration-500 ${tab === k ? "border-primary bg-primary text-primary-foreground text-foreground" : "border-primary/25 text-muted-foreground/70 hover:border-primary/60"}`}>{l}</Button>
+          <Button variant="ghost" key={k} onClick={() => setTab(k)} className={`rounded-full border px-4 py-2 text-xs uppercase tracking-widest transition-all duration-500 ${tab === k ? "border-primary bg-primary text-primary-foreground" : "border-primary/25 text-muted-foreground/70 hover:border-primary/60"}`}>{l}</Button>
         ))}
       </div>
       <div className="grid gap-6 lg:grid-cols-[380px_1fr]">

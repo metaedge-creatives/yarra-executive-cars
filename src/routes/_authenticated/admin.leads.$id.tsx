@@ -86,7 +86,7 @@ function LeadDetail() {
           <Panel className="p-6">
             <p className="admin-label">Change stage</p>
             <div className="mt-3 flex flex-wrap gap-2">
-              {LEAD_STAGES.map((s) => <Button variant="ghost" key={s} onClick={() => setStage(s)} className={`rounded-full border px-4 py-2 text-xs uppercase tracking-widest transition-all duration-500 ${l.status === s ? "border-primary bg-primary text-primary-foreground text-foreground" : "border-primary/25 text-muted-foreground/70 hover:border-primary/60"}`}>{s}</Button>)}
+              {LEAD_STAGES.map((s) => <Button variant="ghost" key={s} onClick={() => setStage(s)} className={`rounded-full border px-4 py-2 text-xs uppercase tracking-widest transition-all duration-500 ${l.status === s ? "border-primary bg-primary text-primary-foreground" : "border-primary/25 text-muted-foreground/70 hover:border-primary/60"}`}>{s}</Button>)}
             </div>
             <label className="mt-5 block"><span className="admin-label">Estimated value (AUD)</span>
               <div className="flex gap-2"><input type="number" value={value} onChange={(e) => setValue(e.target.value)} onBlur={saveValue} className="admin-input" /></div>
