@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Enhance private dashboard with reference-inspired light Yarra navigation, data charts, notification centre and reduced-motion-safe animations; verify desktop and mobile
+- [x] Enhance private dashboard with reference-inspired light Yarra navigation, data charts, notification centre and reduced-motion-safe animations; verify desktop and mobile
 - [x] Make Fleet car images non-clickable with rear-view hover, relocate homepage booking to a right-side editorial section and link a hero button to it
 - [ ] Migrate supplied editable CRM/admin source into an isolated Yarra admin portal without changing the public website
 - [ ] Provision the requested temporary administrator securely and verify sign-in, profiles, permissions and CRM writes

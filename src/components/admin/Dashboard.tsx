@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { CalendarCheck, Contact, Receipt, Mail, ArrowUpRight, RefreshCw, ArrowRight, CarFront, Clock3, CheckCircle2 } from "lucide-react";
@@ -10,6 +10,8 @@ import { Empty, fmtDate } from "./ui";
 
 export function Dashboard() {
   const [months, setMonths] = useState(6);
+  const [animateChart, setAnimateChart] = useState(false);
+  useEffect(() => { const preference = window.matchMedia("(prefers-reduced-motion: reduce)"); const sync = () => setAnimateChart(!preference.matches); sync(); preference.addEventListener("change", sync); return () => preference.removeEventListener("change", sync); }, []);
   const qc = useQueryClient();
   const bookingQuery = useBookings(); const invoiceQuery = useInvoices(); const leadQuery = useLeads();
   const paymentsQuery = usePayments(); const vehicleQuery = useVehicles();
