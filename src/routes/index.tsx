@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { DriveIntro } from "@/components/site/RiverMotion";
 import introCar from "@/assets/mclaren-intro.webp";
 import introAudio from "@/assets/intro-engine-new.mp3.asset.json";
-import { BookingExperience } from "@/components/site/BookingExperience";
+import { HomeBooking } from "@/components/site/HomeBooking";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,11 +30,11 @@ function Index() {
       <Header />
       <Hero />
       <Marquee />
-      <BookingExperience compact />
       <Journey />
       <Services />
       <Fleet />
       <Airport />
+      <HomeBooking />
       <Process />
       <Testimonials />
       <Faq />
