@@ -803,3 +803,62 @@ html { scroll-behavior: smooth; }
 .blog-prose table { width:100%; border-collapse:collapse; } .blog-prose td, .blog-prose th { border:1px solid var(--border); padding:.5rem; }
 @media (max-width:640px){ .blog-prose h1 { font-size:2rem; } .blog-prose h2 { font-size:1.7rem; } }
 .admin-blog-editor .ProseMirror { font-family:var(--font-sans, inherit); font-size:1.125rem; line-height:1.75; } .admin-blog-editor .ProseMirror > * + * { margin-top:1rem; } .admin-blog-editor .ProseMirror :is(h1,h2,h3,h4,h5,h6) { margin-top:1.5rem; }
+
+/* Private sign-in: unframed editorial composition, independent of public pages. */
+.yarra-login { --background:var(--card); --login-photo-wash:linear-gradient(90deg,var(--card) 0%,var(--card) 30%,color-mix(in oklch,var(--card) 96%,transparent) 39%,color-mix(in oklch,var(--card) 65%,transparent) 53%,transparent 75%); position:relative; isolation:isolate; min-height:100svh; overflow:hidden; background:var(--background); color:var(--foreground); display:flex; flex-direction:column; }
+.yarra-login-scene { position:absolute; inset:0; z-index:-1; overflow:hidden; }
+.yarra-login-scene > img { width:100%; height:100%; object-fit:cover; object-position:65% 70%; animation:login-scene-arrive 1.4s ease-out both; }
+.yarra-login-wash { position:absolute; inset:0; background:var(--login-photo-wash),linear-gradient(180deg,color-mix(in oklch,var(--card) 82%,transparent),color-mix(in oklch,var(--card) 70%,transparent) 35%,transparent 62%); }
+.yarra-login-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:30px 5%; }
+.yarra-login-brand { display:flex; align-items:center; gap:12px; color:var(--primary); flex-shrink:0; }
+.yarra-login-brand > img { width:56px; height:56px; }
+.yarra-login-brand > span { display:flex; flex-direction:column; gap:2px; }
+.yarra-login-brand strong { font-size:27px; font-weight:600; line-height:1.15; }
+.yarra-login-brand > span > span { font-size:12px; }
+.yarra-login .yarra-login-back { background:color-mix(in oklch,var(--card) 85%,transparent); border:1px solid var(--border); padding:10px 16px; font-size:14px; }
+.yarra-login-editorial { position:absolute; top:21%; left:56%; right:5%; animation:login-content-arrive .8s .15s both; }
+.yarra-login-editorial > p { font-size:13px; margin-bottom:18px; color:var(--primary); }
+.yarra-login-editorial > div { font-size:42px; line-height:1.2; font-weight:500; }
+.yarra-login em { font-family:var(--font-serif); font-weight:400; color:var(--primary); }
+.yarra-login-workspace { width:400px; max-width:calc(100% - 48px); margin: auto 0 auto 7%; padding:40px 0; animation:login-content-arrive .7s .05s both; }
+.yarra-login-intro { margin-bottom:30px; }
+.yarra-login-key { display:grid; place-items:center; width:52px; height:52px; border:1px solid var(--border); border-radius:8px; color:var(--primary); background:var(--secondary); margin-bottom:24px; }
+.yarra-login-intro > p { font-size:16px; line-height:1.6; }
+.yarra-login-intro h1 { font-size:42px; line-height:1.2; font-weight:500; margin:10px 0 12px; }
+.yarra-login-form { display:flex; flex-direction:column; gap:20px; }
+.yarra-login .admin-label { color:var(--foreground); font-size:15px; font-weight:500; }
+.yarra-login-field { display:flex; align-items:center; gap:12px; height:56px; border:1px solid var(--input); border-radius:8px; background:color-mix(in oklch,var(--card) 92%,transparent); padding:0 14px; color:var(--muted-foreground); transition:border-color .2s,box-shadow .2s; }
+.yarra-login-field:focus-within { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in oklch,var(--primary) 12%,transparent); color:var(--primary); }
+.yarra-login-field > svg { width:19px; height:19px; flex-shrink:0; }
+.yarra-login .yarra-login-field input { width:100%; min-width:0; height:100%; background:transparent; border:0; outline:none; color:var(--foreground); padding:0; font-size:16px; }
+.yarra-login-field input::placeholder { color:var(--muted-foreground); opacity:.8; }
+.yarra-login .yarra-login-field .site-button { margin-right:-8px; color:var(--muted-foreground); }
+.yarra-login .yarra-login-submit { width:100%; min-height:56px; justify-content:space-between; padding:14px 20px; border-radius:8px; font-size:16px; box-shadow:var(--shadow-soft); }
+.yarra-login .yarra-login-recovery { align-self:center; font-size:15px; }
+.yarra-login-feedback { font-size:15px; line-height:1.5; }
+.yarra-login-security { display:flex; align-items:center; gap:8px; margin-top:28px; padding-top:22px; border-top:1px solid var(--border); color:var(--muted-foreground); font-size:13px; }
+.yarra-login-footer { display:flex; justify-content:space-between; gap:16px; padding:24px 5%; font-size:13px; color:var(--muted-foreground); }
+.yarra-login-footer > span:last-child { background:color-mix(in oklch,var(--card) 85%,transparent); padding:5px 10px; }
+@keyframes login-content-arrive { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes login-scene-arrive { from { opacity:0; transform:scale(1.025); } to { opacity:1; transform:scale(1); } }
+@media(min-width:1600px) { .yarra-login-workspace { margin-left:12%; } .yarra-login-editorial { left:58%; } }
+@media(max-width:1023px) and (min-width:768px) { .yarra-login-workspace { width:360px; margin-left:5%; } .yarra-login-editorial { left:58%; } .yarra-login-editorial > div { font-size:30px; } .yarra-login { --login-photo-wash:linear-gradient(90deg,var(--card) 0%,var(--card) 40%,color-mix(in oklch,var(--card) 75%,transparent) 60%,transparent); } }
+@media(max-width:767px) {
+  .yarra-login { --login-photo-wash:linear-gradient(180deg,color-mix(in oklch,var(--card) 85%,transparent),transparent 50%,var(--card) 100%); }
+  .yarra-login-scene { height:280px; bottom:auto; }
+  .yarra-login-scene > img { object-position:center 62%; }
+  .yarra-login-header { padding:20px 24px; align-items:flex-start; }
+  .yarra-login-brand > img { width:42px; height:42px; }
+  .yarra-login-brand strong { font-size:22px; }
+  .yarra-login-brand > span > span { font-size:10px; }
+  .yarra-login .yarra-login-back { width:44px; height:44px; padding:12px; overflow:hidden; font-size:0; gap:0; }
+  .yarra-login .yarra-login-back svg { width:18px; height:18px; }
+  .yarra-login-editorial { display:none; }
+  .yarra-login-workspace { width:420px; margin:160px auto 0; padding:0 0 24px; }
+  .yarra-login-key { display:none; }
+  .yarra-login-intro { margin-bottom:26px; }
+  .yarra-login-intro h1 { font-size:36px; }
+  .yarra-login-security { margin-top:20px; }
+  .yarra-login-footer { margin-top:auto; padding:16px 24px 24px; flex-wrap:wrap; }
+  .yarra-login-footer > span:last-child { padding:0; }
+}

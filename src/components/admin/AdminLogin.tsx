@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
-import { ArrowRight, Eye, EyeOff, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Eye, EyeOff, ShieldCheck, LockKeyhole, Mail, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { portalAccess } from "@/lib/admin-access";
+import arrival from "@/assets/hero-glass-hotel-soft-branded.jpg";
 
 export function AdminLogin() {
   const navigate = useNavigate();
@@ -34,19 +35,43 @@ export function AdminLogin() {
       setError(err instanceof Error ? err.message : "Could not sign in.");
     } finally { setBusy(false); }
   }
-  return <main className="admin-portal grid min-h-screen place-items-center bg-background px-5 py-12">
-    <div className="w-full max-w-md">
-      <Link to="/" className="mb-12 flex items-center gap-3 text-primary"><img src="/favicon.svg" alt="" className="size-12" /><span className="font-semibold">YARRA<br /><span className="text-sm font-normal">EXECUTIVE CARS</span></span></Link>
-      <p className="mb-3 flex items-center gap-2 text-sm text-muted-foreground"><ShieldCheck className="size-4" /> Private portal</p>
-      <h1 className="mb-8 text-3xl font-semibold">{forgot ? "Reset your password" : "Welcome back"}</h1>
-      <form onSubmit={submit} className="space-y-5">
-        <label className="block"><span className="admin-label">Email</span><input type="email" required autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} className="admin-input" /></label>
-        {!forgot && <label className="block"><span className="admin-label">Password</span><div className="relative"><input type={show ? "text" : "password"} required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="admin-input pr-12" /><Button type="button" variant="ghost" size="icon" aria-label={show ? "Hide password" : "Show password"} onClick={() => setShow(!show)} className="absolute right-1 top-1">{show ? <EyeOff /> : <Eye />}</Button></div></label>}
-        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        {message && <p role="status" className="text-sm text-primary">{message}</p>}
-        <Button type="submit" disabled={busy} className="w-full">{busy ? "Please wait…" : forgot ? "Send reset link" : "Sign in"}<ArrowRight className="size-4" /></Button>
-        <Button variant="ghost" type="button" onClick={() => { setForgot(!forgot); setError(""); setMessage(""); }}>{forgot ? "Back to sign in" : "Forgot password?"}</Button>
-      </form>
+  return <main className="admin-portal yarra-login">
+    <div className="yarra-login-scene" aria-hidden="true">
+      <img src={arrival} alt="" fetchPriority="high" />
+      <div className="yarra-login-wash" />
     </div>
+    <header className="yarra-login-header">
+      <Link to="/" aria-label="Yarra Executive Cars home" className="yarra-login-brand">
+        <img src="/favicon.svg" alt="" />
+        <span><strong>YARRA</strong><span>EXECUTIVE CARS</span></span>
+      </Link>
+      <Button asChild variant="ghost" className="yarra-login-back"><Link to="/"><ArrowLeft />Back to website</Link></Button>
+    </header>
+    <div className="yarra-login-editorial" aria-hidden="true">
+      <p>THE YARRA STANDARD</p>
+      <div>Exceptional journeys.<br /><em>Begin with you.</em></div>
+    </div>
+    <section className="yarra-login-workspace" aria-labelledby="login-title">
+      <div className="yarra-login-intro">
+        <span className="yarra-login-key"><LockKeyhole className="size-6" /></span>
+        <p className="text-primary">Private portal</p>
+        <h1 id="login-title">{forgot ? <>A fresh <em>start.</em></> : <>Welcome <em>back.</em></>}</h1>
+        <p className="text-muted-foreground">{forgot ? "Enter your account email to receive a reset link." : "Sign in to your Yarra workspace."}</p>
+      </div>
+      <form onSubmit={submit} className="yarra-login-form" aria-busy={busy}>
+        <label htmlFor="login-email" className="block"><span className="admin-label">Email address</span>
+          <div className="yarra-login-field"><Mail aria-hidden="true" /><input id="login-email" type="email" required autoComplete="username" placeholder="you@company.com" value={email} onChange={e => setEmail(e.target.value)} aria-describedby={error ? "login-error" : undefined} /></div>
+        </label>
+        {!forgot && <label htmlFor="login-password" className="block"><span className="admin-label">Password</span>
+          <div className="yarra-login-field"><LockKeyhole aria-hidden="true" /><input id="login-password" type={show ? "text" : "password"} required autoComplete="current-password" placeholder="Enter your password" value={password} onChange={e => setPassword(e.target.value)} aria-describedby={error ? "login-error" : undefined} /><Button type="button" variant="ghost" size="icon" aria-label={show ? "Hide password" : "Show password"} title={show ? "Hide password" : "Show password"} onClick={() => setShow(!show)}>{show ? <EyeOff /> : <Eye />}</Button></div>
+        </label>}
+        {error && <p id="login-error" role="alert" className="yarra-login-feedback text-destructive">{error}</p>}
+        {message && <p role="status" className="yarra-login-feedback text-primary">{message}</p>}
+        <Button type="submit" disabled={busy} className="yarra-login-submit">{busy ? <><LoaderCircle className="animate-spin" />Please wait…</> : <>{forgot ? "Send reset link" : "Sign in"}<ArrowRight /></>}</Button>
+        <Button variant="link" type="button" disabled={busy} className="yarra-login-recovery" onClick={() => { setForgot(!forgot); setError(""); setMessage(""); }}>{forgot ? <><ArrowLeft />Back to sign in</> : "Forgot password?"}</Button>
+      </form>
+      <div className="yarra-login-security"><ShieldCheck className="size-4" /><span>Authorised team access only</span></div>
+    </section>
+    <footer className="yarra-login-footer"><span>Yarra Executive Cars</span><span>Care in every detail.</span></footer>
   </main>;
 }
