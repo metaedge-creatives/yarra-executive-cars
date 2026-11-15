@@ -101,7 +101,6 @@ export function Dashboard() {
   ];
 
   const quick = [
-    { label: "Website blogs", icon: PenSquare, to: "/admin/website/blogs" as const },
     { label: "Adjust fares", icon: Calculator, to: "/admin/fares" as const },
     { label: "Payment settings", icon: CreditCard, to: "/admin/payments" as const },
   ];
@@ -150,7 +149,7 @@ export function Dashboard() {
             {([
               ["New invoice", FileText, "/admin/invoices"], ["Record payment", Receipt, "/admin/receipts"],
               ["Add lead", UserPlus, "/admin/leads"], ["Live chat", MessagesSquare, "/admin/chats"],
-              ["Adjust fares", Calculator, "/admin/fares"], ["Website blogs", PenSquare, "/admin/website/blogs"],
+              ["Adjust fares", Calculator, "/admin/fares"],
             ] as const).map(([l, Icon, to], i) => (
               <Link key={l} to={to} className="admin-action" style={{ animationDelay: `${i * 50}ms` }}>
                 <span className="admin-action-ico"><Icon className="size-5" /></span>
