@@ -527,7 +527,7 @@ html { scroll-behavior: smooth; }
 .editorial-cool { filter: saturate(.85) contrast(1.03); }
 @keyframes river-flow { to { transform: translateX(-35%) translateY(-7px); } }
 @keyframes car-journey { 0% { transform: translateX(-110%); } 48%,60% { transform: translateX(calc(50vw - 50%)); } 100% { transform: translateX(110vw); } }
-@keyframes name-journey { 0%,55% { transform: translateX(0); opacity:1; } 70% { transform: translateX(15vw); opacity:1; } 100% { transform: translateX(110vw); opacity:0; } }
+@keyframes name-journey { 0%,60% { opacity:1; } 100% { opacity:0; } }
 @keyframes drive-reveal { to { opacity:0; visibility:hidden; } }
 @media (prefers-reduced-motion: reduce) { .drive-intro { display:none; } .river-wave { animation:none; } }
 
