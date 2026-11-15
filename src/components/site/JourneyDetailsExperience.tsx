@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { JOURNEY_DETAILS_KEY, pricedJourneyDetailsSchema, type JourneyDetails } from '@/lib/journey-details';
 import { Header } from './Header';
 import { Footer } from './Footer';
-import cabin from '@/assets/hero-glass-hotel-soft.jpg';
+import cabin from '@/assets/hero-glass-hotel-soft-branded.jpg';
 
 export function JourneyDetailsExperience() {
   const [details, setDetails] = useState<JourneyDetails | null>(null);

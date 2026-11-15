@@ -1,7 +1,7 @@
-import airport from "@/assets/services-airport-welcome.jpg";
-import corporate from "@/assets/corporate-southbank-grounded.jpg";
-import hotel from "@/assets/silver-southbank-grounded.jpg";
-import riverside from "@/assets/yarra-southbank-grounded.jpg";
+import airport from "@/assets/services-airport-welcome-branded.jpg";
+import corporate from "@/assets/corporate-southbank-grounded-branded.jpg";
+import hotel from "@/assets/silver-southbank-grounded-branded.jpg";
+import riverside from "@/assets/yarra-southbank-grounded-branded.jpg";
 import welcome from "@/assets/yarra-welcome-grounded.jpg";
 import { fleet, img } from "./data";
 

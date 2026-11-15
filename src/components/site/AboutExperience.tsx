@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, BriefcaseBusiness, HeartHandshake, MapPin, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import riverside from "@/assets/yarra-southbank-grounded.jpg";
+import riverside from "@/assets/yarra-southbank-grounded-branded.jpg";
 import arrival from "@/assets/yarra-welcome-grounded.jpg";
 import { img } from "./data";
 import { Header } from "./Header";

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { img } from './data';
 import { cn } from '@/lib/utils';
 import { GlassPricing } from './GlassPricing';
-import hotel from '@/assets/hero-glass-hotel-soft.jpg';
+import hotel from '@/assets/hero-glass-hotel-soft-branded.jpg';
 
 const words = ['composed.', 'on time.', 'in style.', 'unhurried.'];
 const slides = [

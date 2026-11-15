@@ -3,7 +3,7 @@ import { ArrowDownRight, Check } from 'lucide-react';
 import { BookingExperience } from './BookingExperience';
 import { Reveal } from './Reveal';
 import { useScrollFrame } from './motion';
-import welcome from '@/assets/silver-southbank-grounded.jpg';
+import welcome from '@/assets/silver-southbank-grounded-branded.jpg';
 
 export function HomeBooking() {
   const section = useRef<HTMLElement | null>(null);

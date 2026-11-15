@@ -6,7 +6,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { Reveal } from './Reveal';
 import { journal } from './journal';
-import hero from '@/assets/corporate-southbank-grounded.jpg';
+import hero from '@/assets/corporate-southbank-grounded-branded.jpg';
 export function BlogsExperience(){
  const [category,setCategory]=useState('All stories');const [search,setSearch]=useState('');
  const stories=journal.filter(s=>(category==='All stories'||s.category===category)&&`${s.title} ${s.excerpt} ${s.category}`.toLowerCase().includes(search.toLowerCase()));

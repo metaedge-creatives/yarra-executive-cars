@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, LoaderCircle, Phone } from "luc
 import { Button } from "@/components/ui/button";
 import { contactSchema, enquiryTypes, type ContactInput } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
-import riverside from "@/assets/yarra-southbank-grounded.jpg";
+import riverside from "@/assets/yarra-southbank-grounded-branded.jpg";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Reveal } from "./Reveal";
