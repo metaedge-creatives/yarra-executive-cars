@@ -15,7 +15,7 @@ export const getIntegrations = createServerFn({ method: "POST" }).middleware([re
   const db = await m.admin();
   const g = await m.loadStripe();
   const { data: maps } = await db.from("gateway_secrets").select("secret_key").eq("provider", "google_maps").maybeSingle();
-  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: mask(maps?.secret_key) };
+  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: maps?.secret_key ? mask(maps.secret_key) : (process.env["GOOGLE_API_KEY"] ? "connected" : mask(undefined)) };
 });
 
 export const saveStripe = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])

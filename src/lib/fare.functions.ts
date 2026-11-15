@@ -12,12 +12,14 @@ export const estimateFare = createServerFn({method:"POST"})
     const parsed=fareSettingsSchema.safeParse(settings);
     if(!parsed.success) throw new Error("Fare estimates need approved rates. Please contact the team for a quote.");
     let distanceKm=0,minutes=0;
+    const mapsKey=maps?.secret_key||process.env["GOOGLE_API_KEY"];
     if(data.hours===undefined){
       if(!data.destination || data.destination.toLowerCase()===data.pickup.toLowerCase()) throw new Error("Enter different pickup and destination addresses.");
-      if(!maps?.secret_key) throw new Error("Google Maps is not connected. Please contact the team for a quote.");
-      const response=await fetch("https://routes.googleapis.com/directions/v2:computeRoutes",{method:"POST",headers:{"Content-Type":"application/json","X-Goog-Api-Key":maps.secret_key,"X-Goog-FieldMask":"routes.distanceMeters,routes.duration"},body:JSON.stringify({origin:{address:data.pickup},destination:{address:data.destination},travelMode:"DRIVE",routingPreference:"TRAFFIC_UNAWARE"})});
+      if(!mapsKey) throw new Error("Google Maps is not connected. Please contact the team for a quote.");
+      const response=await fetch("https://routes.googleapis.com/directions/v2:computeRoutes",{method:"POST",headers:{"Content-Type":"application/json","X-Goog-Api-Key":mapsKey,"X-Goog-FieldMask":"routes.distanceMeters,routes.duration"},body:JSON.stringify({origin:{address:data.pickup},destination:{address:data.destination},travelMode:"DRIVE",routingPreference:"TRAFFIC_UNAWARE"})});
       const result=await response.json() as {routes?:{distanceMeters?:number;duration?:string}[]};
       const route=result.routes?.[0];
+      if(!response.ok) console.error("Routes API failed",response.status,JSON.stringify(result).slice(0,300));
       if(!response.ok || !route?.distanceMeters) throw new Error("Google could not calculate this route. Check the addresses and enable Routes API for the saved key.");
       distanceKm=route.distanceMeters/1000;minutes=Math.ceil(Number(route.duration?.replace("s","") ?? 0)/60);
     }
