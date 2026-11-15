@@ -513,6 +513,9 @@ html { scroll-behavior: smooth; }
 .drive-intro { animation: drive-reveal .15s ease 2.85s forwards; }
 .drive-intro[data-ready="false"], .drive-intro[data-ready="false"] .intro-convoy, .drive-intro[data-ready="false"] .intro-title { animation-play-state:paused; }
 .intro-convoy { transform:translateX(-110%); animation: convoy-journey 3s cubic-bezier(.45,0,.3,1) both; }
+.intro-wheel { aspect-ratio:1; animation: wheel-spin .32s linear infinite; }
+.drive-intro[data-ready="false"] .intro-wheel { animation-play-state:paused; }
+@keyframes wheel-spin { to { transform:rotate(360deg); } }
 .intro-title { animation: name-journey 3s cubic-bezier(.45,0,.3,1) both; }
 .exhaust i { position:absolute; width:28px; height:22px; border-radius:50%; background:color-mix(in oklch,var(--muted-foreground) 30%,transparent); filter:blur(4px); animation:exhaust-puff .85s ease-out infinite; }
 .exhaust i:nth-child(2) { animation-delay:.2s; }

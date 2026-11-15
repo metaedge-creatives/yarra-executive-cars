@@ -7,6 +7,7 @@ type Props = Omit<React.InputHTMLAttributes<HTMLInputElement>, "value" | "onChan
 
 export function PlaceInput({ value, onValueChange, className, ...rest }: Props) {
   const suggest = useServerFn(suggestPlaces);
+  const cache = useRef(new Map<string, string[]>());
   const [items, setItems] = useState<string[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -14,12 +15,13 @@ export function PlaceInput({ value, onValueChange, className, ...rest }: Props) 
   const token = useRef<string>("");
   const seq = useRef(0);
   useEffect(() => {
-    if (!typed.current || value.trim().length < 3) { setItems([]); return; }
+    if (!typed.current || value.trim().length < 2) { setItems([]); return; }
     if (!token.current) token.current = crypto.randomUUID();
-    const id = ++seq.current;
+    const id = ++seq.current; const q = value.trim().toLowerCase(); const hit = cache.current.get(q);
+    if (hit) { setItems(hit); setOpen(true); setActive(-1); return; }
     const t = setTimeout(async () => {
-      try { const r = await suggest({ data: { input: value, sessionToken: token.current } }); if (id === seq.current) { setItems(r.suggestions); setOpen(true); setActive(-1); } } catch { /* ignore */ }
-    }, 300);
+      try { const r = await suggest({ data: { input: value, sessionToken: token.current } }); cache.current.set(q, r.suggestions); if (id === seq.current) { setItems(r.suggestions); setOpen(true); setActive(-1); } } catch { /* ignore */ }
+    }, 120);
     return () => clearTimeout(t);
   }, [value, suggest]);
   const pick = (s: string) => { typed.current = false; token.current = ""; onValueChange(s); setItems([]); setOpen(false); };

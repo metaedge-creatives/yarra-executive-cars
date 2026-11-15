@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import supercar from "@/assets/mclaren-intro.webp";
+import wheelRear from "@/assets/intro-wheel-rear.webp";
+import wheelFront from "@/assets/intro-wheel-front.webp";
 import { prepareIntroEngine } from "./introSound";
 import { INTRO_DURATION_MS, INTRO_PRELOAD_LIMIT_MS, introAudioPosition } from "./intro-timing";
 
@@ -59,6 +61,8 @@ export function DriveIntro() {
       <div className="relative">
         <div className="exhaust absolute bottom-[24%] left-[3%]" aria-hidden><i /><i /><i /><i /></div>
         <img src={supercar} alt="" loading="eager" fetchPriority="high" className="relative w-full" />
+        <img src={wheelRear} alt="" className="intro-wheel absolute" style={{left:"8.69%",top:"44.86%",width:"14.44%"}} />
+        <img src={wheelFront} alt="" className="intro-wheel absolute" style={{left:"71.32%",top:"47.2%",width:"14.44%"}} />
       </div>
     </div>
   </div>;
