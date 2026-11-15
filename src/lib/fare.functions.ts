@@ -34,3 +34,15 @@ export const saveFareSettings = createServerFn({method:"POST"}).middleware([requ
     if(error) throw error;
     return {ok:true};
   });
+export const suggestPlaces = createServerFn({method:"POST"})
+  .inputValidator(d => z.object({input:z.string().trim().min(3).max(120),sessionToken:z.string().uuid()}).parse(d))
+  .handler(async({data})=>{
+    const {supabaseAdmin:db} = await import("@/integrations/supabase/client.server");
+    const {data:maps}=await db.from("gateway_secrets").select("secret_key").eq("provider","google_maps").maybeSingle();
+    const key=maps?.secret_key||process.env["GOOGLE_API_KEY"];
+    if(!key) return {suggestions:[] as string[]};
+    const r=await fetch("https://places.googleapis.com/v1/places:autocomplete",{method:"POST",headers:{"Content-Type":"application/json","X-Goog-Api-Key":key,"X-Goog-FieldMask":"suggestions.placePrediction.text.text"},body:JSON.stringify({input:data.input,sessionToken:data.sessionToken,includedRegionCodes:["au"]})});
+    if(!r.ok){console.error("Places autocomplete failed",r.status,(await r.text()).slice(0,300));return {suggestions:[] as string[]};}
+    const j=await r.json() as {suggestions?:{placePrediction?:{text?:{text?:string}}}[]};
+    return {suggestions:(j.suggestions??[]).map(s=>s.placePrediction?.text?.text).filter((s):s is string=>!!s).slice(0,5)};
+  });
