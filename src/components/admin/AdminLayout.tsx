@@ -37,7 +37,6 @@ const GROUPS = [
     { to: "/admin/marketing", label: "Email marketing", icon: Megaphone },
   ] },
   { group: "Content & settings", items: [
-    { to: "/admin/website", label: "Website editor", icon: Globe },
     { to: "/admin/settings", label: "Settings", icon: Settings },
     { to: "/admin/team", label: "Team & access", icon: ShieldCheck },
     { to: "/admin/profile", label: "Profile", icon: UserRound },
