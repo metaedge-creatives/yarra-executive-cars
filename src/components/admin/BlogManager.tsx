@@ -49,9 +49,9 @@ export function BlogManager() {
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
       <div className="min-w-0 space-y-4">
         <input className={`${input} h-14 text-2xl`} placeholder="Story title" value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value, slug: edit.id ? edit.slug : slugify(e.target.value) })} />
-        <RichEditor key={edit.id ?? "new"} initial={edit.content} onChange={(html) => setEdit((v) => v && { ...v, content: html })} />
+        <div className="admin-blog-editor"><RichEditor key={edit.id ?? "new"} initial={edit.content} onChange={(html) => setEdit((v) => v && { ...v, content: html })} /></div>
       </div>
-      <Panel className="h-fit space-y-4">
+      <Panel className="h-fit space-y-4 p-5">
         <label className="block text-sm">Web address<input className={`${input} mt-1`} value={edit.slug} onChange={(e) => setEdit({ ...edit, slug: e.target.value })} /><span className="mt-1 block text-xs text-muted-foreground">/blogs/{slugify(edit.slug || edit.title) || "..."}</span></label>
         <label className="block text-sm">Category<input className={`${input} mt-1`} value={edit.category} onChange={(e) => setEdit({ ...edit, category: e.target.value })} /></label>
         <label className="block text-sm">Short summary<textarea rows={3} className={`${input} mt-1 h-auto py-2`} value={edit.excerpt} onChange={(e) => setEdit({ ...edit, excerpt: e.target.value })} /></label>
