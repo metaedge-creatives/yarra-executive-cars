@@ -41,10 +41,10 @@ function Integrations() {
       <PageTitle eyebrow="Email marketing" title="Integrations" />
       <div className="grid gap-6 xl:grid-cols-2">
         <div className="space-y-6">
-          <Panel className="p-6">
-            <div className="mb-4 flex items-center gap-3"><span className="grid size-10 place-items-center rounded-xl bg-foreground font-display text-lg font-bold text-foreground" style={{ background: "#111" }}>R</span><div><p className="font-display text-lg text-foreground">Resend - email sending</p><p className="text-xs text-muted-foreground/55">Sends your campaigns. Your sender email must be on a domain verified in Resend.</p></div></div>
+          <section>
+            <h2 className="mb-4 text-lg font-semibold text-foreground">Resend email integration</h2>
             <ResendSettings />
-          </Panel>
+          </section>
           <Panel className="p-6">
             <p className="font-display text-lg text-foreground">Campaign defaults</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">

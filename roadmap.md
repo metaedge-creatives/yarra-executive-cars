@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Verify the saved Resend connection and a real test email; add logos to email headers
+- [ ] Apply the owner-approved Goldwing source fare rates and verify the estimator
+- [ ] Keep Stripe under Online payments and Resend under separate email integrations
 - [x] Automatically sync leads into Audience without overriding subscription choices; verified lead creation and unsubscribed Audience readback
 - [x] Generate unpaid cash invoices and receipt PDFs, wire emails and explicit cash collection; verified unpaid state, unavailable-email warning and paid invoice readback; live Stripe/Resend checks remain blocked by setup below
 - [x] Repair shared fare calculations; verified saved-rate distance, premium return and server hourly results with temporary rates then restored original unset rates; real route measurement awaits Maps and approved rates

@@ -34,9 +34,7 @@ export type EmailDesign = { v: 2; preheader: string; style: EmailStyle; blocks: 
 
 const SANS = "'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
 const DISPLAY = "'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-const LOGO_PATH = "/__l5e/assets-v1/382c7648-32ef-4792-8032-66f8cf9bba33/yarra-email-icon.png";
-// Image only: served by the main server (static hosting cannot serve it).
-export const LOGO_URL = "https://yarra-executive-cars.metaedgecreatives.com" + LOGO_PATH;
+export const LOGO_URL = "https://yarraexecutivecars.com/email-logo.png";
 export const DEFAULT_STYLE: EmailStyle = {
   pageBg: "#EEF4F7", contentBg: "#FFFFFF", brand: "#306F91", brandDark: "#1E4A63",
   heading: "#1A1A1A", text: "#4A4A4A", font: SANS, headingFont: DISPLAY, radius: 18,
@@ -108,7 +106,7 @@ export function renderBlocks(d: EmailDesign, data: Record<string, string> = {}, 
   const img = (src: string, r = s.radius - 4) => src ? `<img src="${esc(f(src))}" alt="" style="display:block;width:100%;height:auto;border-radius:${Math.max(0, r)}px" />` : `<div style="background:#E3EDF2;height:140px;border-radius:${Math.max(0, r)}px"></div>`;
   const out = d.blocks.map((b) => {
     switch (b.type) {
-      case "header": return `<tr><td style="background-color:${s.brandDark};background-image:linear-gradient(135deg,${s.brandDark} 0%,#2A5F7D 60%,#306F91 100%);padding:30px 40px;border-radius:${s.radius}px ${s.radius}px 0 0;border-bottom:3px solid ${s.brand}"><table cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle"><div style="font-family:${s.headingFont};font-size:24px;letter-spacing:5px;color:#FFFFFF;font-weight:600;line-height:1">${esc(f(b.title))}</div><div style="font-family:${s.headingFont};font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:#D6E4EC;margin-top:7px">${esc(f(b.subtitle))}</div></td></tr></table></td></tr>`;
+      case "header": return `<tr><td style="background-color:${s.contentBg};padding:30px 40px;border-radius:${s.radius}px ${s.radius}px 0 0;border-bottom:3px solid ${s.brand}"><table cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:18px"><img src="${LOGO_URL}" width="64" height="64" alt="Yarra Executive Cars logo" style="display:block;width:64px;height:64px;border:0" /></td><td style="vertical-align:middle"><div style="font-family:${s.headingFont};font-size:24px;letter-spacing:0;color:${s.brand};font-weight:600;line-height:1.2">${esc(f(b.title))}</div><div style="font-family:${s.headingFont};font-size:14px;letter-spacing:0;color:${s.text};margin-top:7px">${esc(f(b.subtitle))}</div></td></tr></table></td></tr>`;
       case "heading": return cell(`<h1 style="margin:22px 0 0;font-family:${s.headingFont};font-weight:600;font-size:28px;line-height:1.25;letter-spacing:-0.3px;color:${s.heading};text-align:${b.align}">${esc(f(b.text))}</h1><div style="height:3px;width:48px;background:${s.brand};border-radius:3px;margin:14px ${b.align === "center" ? "auto" : "0"} 6px"></div>`);
       case "text": return cell(`<div style="font-size:15px;line-height:1.7;color:${s.text}">${f(b.html)}</div>`);
       case "button": return cell(`<div style="text-align:${b.align};padding:10px 0">${btn(b.label, b.url)}</div>`);
