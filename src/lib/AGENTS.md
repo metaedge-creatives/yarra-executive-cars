@@ -4,4 +4,4 @@
 - Fare calculations use validated owner rates and Google Routes, never fallback prices or fake distances; browser planners and the admin estimator share them.
 - Automatic email attachments use an embedded logo and a server-safe PDF renderer; interactive downloads keep the existing browser renderer for mobile.
 - Shared email headers use the public PNG brand asset, because email clients do not reliably display SVG or inline data images.
-- Maps Routes keys live in the server-only gateway secrets store and are restricted to Routes API, because browser-referrer restrictions cannot authorize private route requests.
+- Maps Routes keys live in the server-only gateway secrets store and are restricted to Routes API and Places API (New) autocomplete, because browser-referrer restrictions cannot authorize private route requests.
