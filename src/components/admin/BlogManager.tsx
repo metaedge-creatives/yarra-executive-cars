@@ -22,14 +22,14 @@ export function BlogManager() {
 
   const move = async (i: number, d: -1 | 1) => {
     if (!posts) return; const j = i + d; if (j < 0 || j >= posts.length) return;
-    const next = [...posts]; [next[i], next[j]] = [next[j], next[i]]; setPosts(next);
+    const next = [...posts]; const a = next[i]!, b = next[j]!; next[i] = b; next[j] = a; setPosts(next);
     const results = await Promise.all(next.map((p, k) => p.sort_order === k ? null : supabase.from("blog_posts").update({ sort_order: k }).eq("id", p.id)));
     const failed = results.find((r) => r?.error); if (failed?.error) appAlert(failed.error.message);
     load();
   };
   const toggle = async (p: Post, field: "published" | "featured") => {
     if (field === "featured" && !p.featured) await supabase.from("blog_posts").update({ featured: false }).neq("id", p.id);
-    const { error } = await supabase.from("blog_posts").update({ [field]: !p[field] }).eq("id", p.id); if (error) appAlert(error.message); load();
+    const { error } = await supabase.from("blog_posts").update(field === "published" ? { published: !p.published } : { featured: !p.featured }).eq("id", p.id); if (error) appAlert(error.message); load();
   };
   const remove = async (p: Post) => { if (!(await appConfirm(`Delete "${p.title}"? This cannot be undone.`))) return; const { error } = await supabase.from("blog_posts").delete().eq("id", p.id); if (error) appAlert(error.message); load(); };
   const save = async () => {
