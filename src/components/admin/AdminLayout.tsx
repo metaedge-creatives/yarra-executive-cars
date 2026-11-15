@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, CalendarCheck, Mail, Calculator, CreditCard, Globe, LogOut, PanelLeftClose, PanelLeftOpen, ExternalLink,
   Activity, Contact2, KanbanSquare, Users, CarFront, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox, Search, Plus,
-} from "lucide-react";
+, Newspaper } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { canOpen } from "@/lib/access";
 import { clearPortalAccess } from "@/lib/admin-access";
@@ -37,6 +37,7 @@ const GROUPS = [
     { to: "/admin/marketing", label: "Email marketing", icon: Megaphone },
   ] },
   { group: "Content & settings", items: [
+    { to: "/admin/website/blogs", label: "Blogs", icon: Newspaper },
     { to: "/admin/settings", label: "Settings", icon: Settings },
     { to: "/admin/team", label: "Team & access", icon: ShieldCheck },
     { to: "/admin/profile", label: "Profile", icon: UserRound },
@@ -207,7 +208,7 @@ export function AdminLayout() {
         </header>
         <main key={path} className="admin-page-enter px-6 py-8 sm:px-10 sm:py-10">
           
-          {path.startsWith("/admin/website") && <nav aria-label="Website editor views" className="mb-6 flex flex-wrap gap-2">{([["/admin/website","Pages"],["/admin/website/blogs","Blogs"],["/admin/website/media","Media"]] as const).map(([to,label])=><Link key={to} to={to} className={`admin-tab ${path===to ? "admin-tab-on" : ""}`}>{label}</Link>)}</nav>}
+          
           <Outlet />
         </main>
       </div>
