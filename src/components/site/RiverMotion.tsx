@@ -56,7 +56,7 @@ export function DriveIntro() {
   }, []);
   if (finished) return null;
   return <div data-ready={ready} className="drive-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-background">
-    <div aria-hidden className="intro-title absolute inset-x-5 top-[30%] text-center"><p className="text-6xl font-semibold text-primary md:text-8xl">YARRA</p><p className="mt-4 text-2xl font-medium text-primary md:text-3xl">Executive Cars</p></div>
+    <div aria-hidden className="intro-title absolute inset-x-5 top-[30%] text-center"><p className="text-[2.6rem] sm:text-6xl font-semibold text-primary md:text-8xl">YARRA</p><p className="mt-4 text-2xl font-medium text-primary md:text-3xl">Executive Cars</p></div>
     <div aria-hidden className="intro-convoy absolute left-0 top-[57%] w-[min(560px,84vw)]">
       <div className="relative">
         <div className="exhaust absolute bottom-[24%] left-[3%]" aria-hidden><i /><i /><i /><i /></div>

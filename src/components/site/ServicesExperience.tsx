@@ -19,7 +19,7 @@ export function ServicesExperience() {
       <img src={hero} alt="Chauffeur welcoming business travellers beside an executive car in Melbourne" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[58%_center]"/>
       <div className="absolute inset-0 bg-espresso/55"/>
       <div className="relative mx-auto flex min-h-[590px] max-w-[1300px] flex-col justify-end px-5 pb-12 pt-20 text-espresso-foreground md:min-h-[640px] md:px-9 md:pb-14">
-        <p className="text-base font-medium">Yarra Executive Cars</p><h1 className="mt-5 max-w-3xl text-5xl font-medium leading-tight md:text-7xl">Chauffeur services<br/><span className="font-serif-italic">in Melbourne.</span></h1>
+        <p className="text-base font-medium">Yarra Executive Cars</p><h1 className="mt-5 max-w-3xl text-[2.4rem] sm:text-5xl font-medium leading-tight md:text-7xl">Chauffeur services<br/><span className="font-serif-italic">in Melbourne.</span></h1>
         <div className="mt-7 flex flex-wrap items-end justify-between gap-7"><p className="max-w-xl text-lg leading-relaxed">Business days. Airport arrivals. Your time in the city. A personal journey, with the care it deserves.</p><Button asChild variant="outline" className="h-12 gap-4 border-espresso-foreground/60 bg-transparent text-base text-espresso-foreground hover:bg-espresso-foreground hover:text-espresso"><a href="#services">Explore our services<ArrowDown className="h-4 w-4"/></a></Button></div>
       </div>
     </section>

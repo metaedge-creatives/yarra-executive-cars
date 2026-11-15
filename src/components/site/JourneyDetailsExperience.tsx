@@ -26,7 +26,7 @@ export function JourneyDetailsExperience() {
       <div className="relative mx-auto max-w-[1300px]">
         <Button asChild variant="link" className="h-10 px-0 text-base"><Link to="/" hash="book"><ArrowLeft />Back to fare planner</Link></Button>
         <p className="mt-7 text-base font-medium text-primary">Yarra Executive Cars</p>
-        <h1 className="mt-4 text-5xl font-medium leading-tight md:text-7xl">Your journey,<br /><span className="font-serif-italic text-primary">in detail.</span></h1>
+        <h1 className="mt-4 text-[2.4rem] sm:text-5xl font-medium leading-tight md:text-7xl">Your journey,<br /><span className="font-serif-italic text-primary">in detail.</span></h1>
       </div>
     </section>
     <section className="mx-auto max-w-[1300px] px-5 py-10 md:px-9 md:py-14">
