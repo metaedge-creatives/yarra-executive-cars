@@ -607,8 +607,8 @@ html { scroll-behavior: smooth; }
  .glass-arrive { font-size:96px; }
  .glass-photo-controls { margin-top:24px; }
 }
-@media(max-width:767px){ .glass-hero-copy { padding:0; } .glass-main-hero .glass-hero-left { padding-inline:0; } .glass-main-hero .glass-hero-planner { padding-inline:0; } #top .glass-arrive { font-size:68px; } .header-contact-bar > div { flex-wrap:nowrap; } .header-contact-bar > div > div:first-child { font-size:12px; gap:3px; } .header-contact-bar svg { width:13px; height:13px; } .header-contact-bar button { width:24px; height:28px; } }
-@media(max-width:359px){ #top .glass-arrive { font-size:60px; } }
+@media(max-width:767px){ .glass-hero-copy { padding:0; } .glass-main-hero .glass-hero-left { padding-inline:0; } .glass-main-hero .glass-hero-planner { padding-inline:0; } #top .glass-arrive { font-size:48px; } .header-contact-bar > div { flex-wrap:nowrap; } .header-contact-bar > div > div:first-child { font-size:12px; gap:3px; } .header-contact-bar svg { width:13px; height:13px; } .header-contact-bar button { width:24px; height:28px; } }
+@media(max-width:359px){ #top .glass-arrive { font-size:42px; } }
 @media(prefers-reduced-motion:reduce){ .glass-changing-word { animation:none; } .glass-slideshow img { transition:none; } }
 .home-booking #booking-workspace { padding-block:48px; }
 .home-booking #booking-workspace > div:first-of-type { margin-bottom:24px; padding-bottom:24px; }
