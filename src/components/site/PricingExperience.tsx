@@ -31,7 +31,7 @@ export function PricingExperience() {
       <div className="absolute inset-0 bg-espresso/60" />
       <div className="relative mx-auto flex min-h-[410px] max-w-[1300px] flex-col justify-end px-5 pb-12 pt-14 text-espresso-foreground md:px-9">
         <p className="text-base font-medium">Yarra Executive Cars · Pricing</p>
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-7"><h1 className="text-5xl font-medium leading-tight md:text-7xl">Your journey.<br /><span className="font-serif-italic">Personally priced.</span></h1><p className="max-w-sm text-lg leading-relaxed">A private transfer. A day at your pace. Begin with the journey you have in mind.</p></div>
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-7"><h1 className="text-[2.4rem] sm:text-5xl font-medium leading-tight md:text-7xl">Your journey.<br /><span className="font-serif-italic">Personally priced.</span></h1><p className="max-w-sm text-lg leading-relaxed">A private transfer. A day at your pace. Begin with the journey you have in mind.</p></div>
       </div>
     </section>
     <section className="px-5 py-12 md:px-9 md:py-16"><div className="mx-auto max-w-[1300px]">

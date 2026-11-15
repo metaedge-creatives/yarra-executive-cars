@@ -478,7 +478,7 @@ export function Cta() {
         <div className="absolute inset-0 bg-espresso/75" />
         <div className="relative">
           <Eyebrow n="09" center light>Your chauffeur awaits</Eyebrow>
-          <h2 className="mx-auto mt-8 max-w-5xl text-5xl font-medium leading-[1.06] md:text-7xl lg:text-8xl">
+          <h2 className="mx-auto mt-8 max-w-5xl text-[2.4rem] sm:text-5xl font-medium leading-[1.06] md:text-7xl lg:text-8xl">
             <Reveal><span>Your next journey.</span><br /><span className="font-serif-italic text-espresso-foreground">Beautifully arranged.</span></Reveal>
           </h2>
           <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-espresso-foreground/90">From the first pick-up to the final destination, leave every detail to Yarra.</p>
