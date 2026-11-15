@@ -4,6 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Save, Send, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Panel } from "@/components/admin/ui";
+import { Button } from "@/components/ui/button";
 import { sendResendTest, checkResendConnection } from "@/lib/email-provider.functions";
 
 const input = "w-full rounded-xl border border-primary/25 bg-card px-4 py-2.5 text-sm text-foreground outline-none transition-colors duration-500 focus:border-primary";
@@ -21,7 +22,7 @@ export function ResendSettings() {
         if (!r || typeof r !== "object" || typeof r.ok !== "boolean") throw new Error("bad");
         return { ok: r.ok, error: String(r.error ?? ""), from: String(r.from ?? ""), domains: Array.isArray(r.domains) ? r.domains.map(String) : [] };
       } catch {
-        return { ok: false, error: "Couldn't check the Resend connection here. This check only works on the published site.", from: "", domains: [] };
+        return { ok: false, error: "Couldn't check the Resend connection. Try again or send a test email.", from: "", domains: [] };
       }
     },
   });
@@ -32,6 +33,7 @@ export function ResendSettings() {
   const [f, setF] = useState({ from_email: "", from_name: "", recovery_email: "", reply_to: "" });
     const [msg, setMsg] = useState("");
   const [testTo, setTestTo] = useState("");
+  const [sending, setSending] = useState(false);
   useEffect(() => { if (data) setF({ from_email: data.from_email, from_name: data.from_name, recovery_email: data.recovery_email, reply_to: data.reply_to ?? "" }); }, [data]);
 
   const connected = !!status?.ok;
@@ -46,14 +48,20 @@ export function ResendSettings() {
     qc.invalidateQueries({ queryKey: ["admin", "email_provider"] });
   }
   async function sendTest() {
+    if (sending) return;
     if (!isEmail(testTo)) return setMsg("Enter a valid email to send the test to.");
+    setSending(true);
     setMsg("Sending…");
-    const r = await test({ data: { to: testTo.trim() } });
-    setMsg(r.ok ? "Test email sent - check the inbox." : r.error); qc.invalidateQueries({ queryKey: ["admin", "email_log"] });
+    try {
+      const r = await test({ data: { to: testTo.trim() } });
+      setMsg(r.ok ? "Test email accepted by Resend. Check the recipient inbox." : r.error);
+      qc.invalidateQueries({ queryKey: ["admin", "email_log"] });
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Test email could not be sent."); }
+    finally { setSending(false); }
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-2">
+    <div className="grid min-w-0 gap-6 2xl:grid-cols-2">
       <Panel className="space-y-4 p-6">
         <div className="flex items-center justify-between">
           <p className="font-display text-lg text-foreground">Resend connection</p>
@@ -62,7 +70,7 @@ export function ResendSettings() {
         {status?.ok ? (
           <div className="rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm text-foreground">
             <p className="flex items-center gap-2 font-semibold"><CheckCircle2 className="size-4 text-primary" /> Resend connected successfully</p>
-            <p className="mt-1 text-xs text-muted-foreground/70">Sending from: {status.from}{status.domains.length ? ` · Domains: ${status.domains.join(", ")}` : ""}</p>
+            <p className="mt-1 break-all text-sm text-muted-foreground">Sending from: {status.from}{status.domains.length ? ` · Domains: ${status.domains.join(", ")}` : ""}</p>
             {status.from === "onboarding@resend.dev" && <p className="mt-1 text-xs text-muted-foreground/70">Add a sender email on your verified domain below so emails reach customers.</p>}
           </div>
         ) : status && !checking ? <p className="rounded-xl bg-destructive/10 p-3 text-xs text-destructive">{status.error}</p> : null}
@@ -72,13 +80,13 @@ export function ResendSettings() {
         <label className="block"><span className="admin-label">Reply-to email (optional)</span><input value={f.reply_to} onChange={(e) => setF({ ...f, reply_to: e.target.value })} placeholder="Where customer replies should go, e.g. info@..." className={input} /></label>
         <label className="block"><span className="admin-label">Password recovery email</span><input value={f.recovery_email} onChange={(e) => setF({ ...f, recovery_email: e.target.value })} placeholder="Where reset codes are sent" className={input} />
           <span className="mt-1 block text-xs text-muted-foreground/50">"Forgot password" 6-digit codes go here. Empty = admin login email.</span></label>
-        <button onClick={save} className="btn-gold"><Save className="size-4" /> Save settings</button>
+        <Button onClick={save}><Save className="size-4" /> Save settings</Button>
       </Panel>
       <Panel className="space-y-4 p-6">
         <p className="font-display text-lg text-foreground">Test the connection</p>
         <p className="text-sm text-muted-foreground/60">Save your settings first, then send a test email.</p>
-        <input value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="you@example.com" className={input} />
-        <button onClick={sendTest} className="btn-outline-light"><Send className="size-4" /> Send test email</button>
+        <input aria-label="Test recipient" value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="you@example.com" className={input} />
+        <Button variant="outline" onClick={sendTest} disabled={sending}><Send className="size-4" />{sending ? "Sending..." : "Send test email"}</Button>
         {msg && <p className="flex items-center gap-1.5 text-sm text-muted-foreground/75"><CheckCircle2 className="size-4 text-primary" />{msg}</p>}
         <div className="rounded-xl bg-primary/[0.06] p-4 text-xs leading-relaxed text-muted-foreground/65">
           <p className="mb-1 font-semibold text-foreground">How to connect Resend</p>

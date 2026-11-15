@@ -1,7 +1,7 @@
 # Roadmap
-- [ ] Verify the saved Resend connection and a real test email; add logos to email headers
-- [ ] Apply the owner-approved Goldwing source fare rates and verify the estimator
-- [ ] Keep Stripe under Online payments and Resend under separate email integrations
+- [x] Verify saved Resend connection and branded test accepted by Resend from info@yarraexecutivecars.com; shared header logo publicly reachable; recipient inbox delivery is not independently verified
+- [x] Apply owner-approved Goldwing source distance and vehicle rates; verify 45 km = AUD 162 excluding GST and nine exact-rate tests; hourly tariff not supplied
+- [x] Keep Stripe under Online payments and Resend under separate email integrations
 - [x] Automatically sync leads into Audience without overriding subscription choices; verified lead creation and unsubscribed Audience readback
 - [x] Generate unpaid cash invoices and receipt PDFs, wire emails and explicit cash collection; verified unpaid state, unavailable-email warning and paid invoice readback; live Stripe/Resend checks remain blocked by setup below
 - [x] Repair shared fare calculations; verified saved-rate distance, premium return and server hourly results with temporary rates then restored original unset rates; real route measurement awaits Maps and approved rates
@@ -10,7 +10,7 @@
 - [x] Improve the admin Bookings page and verify booking details and status controls
 - [x] Check form submissions, including received enquiries and read/unread controls
 - [x] Audit 27 portal pages and verify enquiry, booking status and lead saves; fix identified silent save failures
-- [ ] Verify live card charging, email delivery and map-based fares; waiting on Stripe, Resend, Maps setup and approved rates
+- [ ] Verify live card charging and map-based fares; waiting on Stripe and Maps setup; Resend test accepted, real event deliveries and inbox receipt remain unverified
 - [x] Add individual booking pages showing all saved customer form selections and operational details
 - [x] Remove the performance assistant and correct collapsed sidebar icon spacing
 - [x] Improve readability and control sizes throughout private CRM; check key pages and phone layouts
