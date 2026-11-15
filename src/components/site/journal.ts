@@ -1,12 +1,12 @@
-import airport from '@/assets/services-airport-welcome.jpg';
-import city from '@/assets/yarra-southbank-grounded.jpg';
-import business from '@/assets/corporate-southbank-grounded.jpg';
+import airport from '@/assets/services-airport-welcome-branded.jpg';
+import city from '@/assets/yarra-southbank-grounded-branded.jpg';
+import business from '@/assets/corporate-southbank-grounded-branded.jpg';
 import cabin from '@/assets/interior-cool.jpg';
-import sedan from '@/assets/eclass-fully-blank.jpg';
-import suv from '@/assets/range-rover-blank-plates.jpg';
-import peopleMover from '@/assets/vclass-blank-plates.jpg';
+import sedan from '@/assets/eclass-fully-blank-branded.jpg';
+import suv from '@/assets/range-rover-blank-plates-branded.jpg';
+import peopleMover from '@/assets/vclass-blank-plates-branded.jpg';
 import welcome from '@/assets/yarra-welcome-grounded.jpg';
-import hotel from '@/assets/silver-southbank-grounded.jpg';
+import hotel from '@/assets/silver-southbank-grounded-branded.jpg';
 export const journal = [
  {slug:'airport-transfer-checklist',category:'Airport travel',title:'Before you fly. A calmer arrival.',image:airport,excerpt:'The details worth preparing before your next airport transfer.',paragraphs:['Keep your flight number, arrival date and terminal information together when arranging a transfer. Include an international dialling code in your contact number so the travel team can reach you.','Share the number of travellers and your luggage requirements before choosing a vehicle. Larger bags, prams and mobility equipment can change the space your group needs.','Check the meeting point and booking confirmation before departure. If your plans change, contact the operator with the updated flight details rather than assuming your transfer has changed automatically.']},
  {slug:'planning-a-business-itinerary',category:'Business travel',title:'A business day, beautifully planned.',image:business,excerpt:'Make room for meetings, arrivals and the moments between.',paragraphs:['A useful itinerary includes every address, a contact at each destination and the time you need to arrive. Allow room for traffic, building access and changes to meeting schedules.','For several appointments, consider whether hourly hire or separate transfers better fits your day. Share the full itinerary with your travel team before they prepare a quote.','When arranging travel for colleagues, confirm the lead passenger and their contact number. Clear information makes last-minute coordination simpler.']},

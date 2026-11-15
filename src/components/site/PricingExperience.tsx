@@ -9,7 +9,7 @@ import { RiverMotion } from "./RiverMotion";
 import { cn } from "@/lib/utils";
 import { useServerFn } from "@tanstack/react-start";
 import { estimateFare } from "@/lib/fare.functions";
-import journeyImage from "@/assets/silver-southbank-grounded.jpg";
+import journeyImage from "@/assets/silver-southbank-grounded-branded.jpg";
 
 export function PricingExperience() {
   const [mode, setMode] = useState<"Transfer" | "Hourly">("Transfer");

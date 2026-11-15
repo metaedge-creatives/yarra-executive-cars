@@ -1,9 +1,9 @@
 import { serviceOverview } from './service-overview';
-import sclass from '@/assets/sclass-standard-blank.jpg';
-import eclass from '@/assets/eclass-fully-blank.jpg';
-import suv from '@/assets/range-rover-blank-plates.jpg';
-import vclass from '@/assets/vclass-blank-plates.jpg';
-import ghost from '@/assets/ghost-blank-plates.jpg';
+import sclass from '@/assets/sclass-standard-blank-branded.jpg';
+import eclass from '@/assets/eclass-fully-blank-branded.jpg';
+import suv from '@/assets/range-rover-blank-plates-branded.jpg';
+import vclass from '@/assets/vclass-blank-plates-branded.jpg';
+import ghost from '@/assets/ghost-blank-plates-branded.jpg';
 import cabin from '@/assets/interior-cool.jpg';
 import { collection } from './collection';
 import { serviceEnrichment } from './service-enrichment';

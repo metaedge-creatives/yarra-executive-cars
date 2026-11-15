@@ -1,19 +1,19 @@
-import ferrariDetail from '@/assets/collection-ferrari-rear.webp';
-import vclassDetail from '@/assets/collection-vclass-rear.webp';
-import rangeDetail from '@/assets/collection-range-rover-rear.webp';
-import bentleyDetail from '@/assets/collection-bentley-rear.webp';
-import ghostDetail from '@/assets/collection-ghost-rear.webp';
-import bmwDetail from '@/assets/collection-bmw-rear.webp';
-import eclassDetail from '@/assets/collection-eclass-rear.webp';
-import sclassDetail from '@/assets/collection-sclass-rear.webp';
-import sclass from '@/assets/collection-sclass.webp';
-import eclass from '@/assets/collection-eclass.webp';
-import bmw from '@/assets/collection-bmw.webp';
-import ghost from '@/assets/collection-ghost.webp';
-import bentley from '@/assets/collection-bentley.webp';
-import range from '@/assets/collection-range-rover.webp';
-import vclass from '@/assets/collection-vclass.webp';
-import ferrari from '@/assets/collection-ferrari.webp';
+import ferrariDetail from '@/assets/collection-ferrari-rear-branded.webp';
+import vclassDetail from '@/assets/collection-vclass-rear-branded.webp';
+import rangeDetail from '@/assets/collection-range-rover-rear-branded.webp';
+import bentleyDetail from '@/assets/collection-bentley-rear-branded.webp';
+import ghostDetail from '@/assets/collection-ghost-rear-branded.webp';
+import bmwDetail from '@/assets/collection-bmw-rear-branded.webp';
+import eclassDetail from '@/assets/collection-eclass-rear-branded.webp';
+import sclassDetail from '@/assets/collection-sclass-rear-branded.webp';
+import sclass from '@/assets/collection-sclass-branded.webp';
+import eclass from '@/assets/collection-eclass-branded.webp';
+import bmw from '@/assets/collection-bmw-branded.webp';
+import ghost from '@/assets/collection-ghost-branded.webp';
+import bentley from '@/assets/collection-bentley-branded.webp';
+import range from '@/assets/collection-range-rover-branded.webp';
+import vclass from '@/assets/collection-vclass-branded.webp';
+import ferrari from '@/assets/collection-ferrari-branded.webp';
 export const collection = [
  {brand:'Mercedes-Benz',model:'S-Class',type:'Sedan',image:sclass,alternate:sclassDetail,note:'Flagship executive comfort'},
  {brand:'Mercedes-Benz',model:'E-Class',type:'Sedan',image:eclass,alternate:eclassDetail,note:'Everyday business refinement'},
