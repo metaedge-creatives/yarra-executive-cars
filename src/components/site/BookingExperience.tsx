@@ -24,9 +24,9 @@ export function BookingExperience({ compact = false }: { compact?: boolean }) {
   const v = watch(); const car = fleet.find(c => c.name === v.vehicle);
   const send = useServerFn(submitBooking);
   const changeStep = (n: number) => { setStep(n); document.getElementById("booking-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
+  const fields: (keyof BookingInput)[][] = [["pickup", "destination", "date", "time", "returnDate", "returnTime", "hours", "stops"], ["vehicle", "passengers", "luggage", "childSeats"], ["name", "email", "phone", "passengerName", "passengerPhone"]];
   const goStep = async (n: number) => { if (n <= step) return changeStep(n); for (let i = step; i < n; i++) { if (!(await trigger(fields[i]))) return changeStep(i); } changeStep(n); };
   const next = async () => {
-    const fields: (keyof BookingInput)[][] = [["pickup", "destination", "date", "time", "returnDate", "returnTime", "hours", "stops"], ["vehicle", "passengers", "luggage", "childSeats"], ["name", "email", "phone", "passengerName", "passengerPhone"]];
     if (await trigger(fields[step])) changeStep(step + 1);
   };
   const field = (name: keyof BookingInput, label: string, children: ReactNode) => <label className="block min-w-0 text-base font-medium">{label}{children}{errors[name] && <span role="alert" className="mt-2 block text-base font-normal text-destructive">{errors[name]?.message as string}</span>}</label>;
