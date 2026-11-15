@@ -4,7 +4,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, CalendarCheck, Mail, Calculator, CreditCard, Globe, LogOut, PanelLeftClose, PanelLeftOpen, ExternalLink,
   Activity, Contact2, KanbanSquare, Users, CarFront, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox, Search, Plus,
-, Newspaper } from "lucide-react";
+  Newspaper,
+} from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { canOpen } from "@/lib/access";
 import { clearPortalAccess } from "@/lib/admin-access";
