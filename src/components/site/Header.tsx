@@ -20,9 +20,13 @@ export function Header() {
   const [reservationOpen, setReservationOpen] = useState(false);
   const [active, setActive] = useState(0);
   const bar = useRef<HTMLDivElement>(null);
+  const headerEl = useRef<HTMLElement>(null);
+  const contactBar = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const update = () => {
       setScrolled(window.scrollY > 30);
+      const h = contactBar.current?.offsetHeight ?? 0;
+      if (headerEl.current) headerEl.current.style.transform = `translateY(-${Math.min(window.scrollY, h)}px)`;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
     };
@@ -33,8 +37,8 @@ export function Header() {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <PageMotion />
-      <header data-reservation-open={reservationOpen} data-over-hero={isHome && !scrolled} className={cn("site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
-        <div className="header-contact-bar border-b border-border bg-primary text-primary-foreground">
+      <header ref={headerEl} data-reservation-open={reservationOpen} data-over-hero={isHome && !scrolled} className={cn("site-header fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-xl transition-shadow duration-500", scrolled && "shadow-soft")}>
+        <div ref={contactBar} className="header-contact-bar border-b border-border bg-primary text-primary-foreground">
           <div className="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-5 py-1 sm:flex sm:justify-between md:px-8">
             <div className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-1 text-base">
               <span title="Temporary phone number" className="inline-flex items-center gap-2"><Phone className="h-4 w-4" /><span>{contact.phone}</span></span>

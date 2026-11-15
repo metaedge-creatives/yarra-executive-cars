@@ -156,7 +156,7 @@ export function Journey() {
         </div>
 
         {/* Beat 2: hotspots */}
-        <div ref={spotHead} className="pointer-events-none absolute left-6 top-[14vh] max-w-md text-espresso-foreground opacity-0 md:left-10">
+        <div ref={spotHead} className="pointer-events-none absolute left-6 top-[max(14vh,150px)] max-w-md text-espresso-foreground opacity-0 md:left-10">
           <span className="chip">The cabin</span>
           <p className="mt-4 text-[clamp(22px,2.2vw,32px)] font-medium leading-[1.1] tracking-[-0.02em] [text-shadow:0_1px_20px_rgb(0_0_0/0.5)]">Every detail prepared before you open the door.</p>
         </div>
@@ -178,7 +178,7 @@ export function Journey() {
         ))}
 
         {/* Beat 3: station */}
-        <div ref={head} className="promise-head pointer-events-none absolute left-6 top-[13vh] max-w-sm text-espresso-foreground opacity-0 md:left-10">
+        <div ref={head} className="promise-head pointer-events-none absolute left-6 top-[max(13vh,150px)] max-w-sm text-espresso-foreground opacity-0 md:left-10">
           <span className="chip">✕ Our promise</span>
           <p className="mt-4 text-[clamp(24px,2.4vw,36px)] font-medium leading-[1.06] tracking-[-0.025em]">Reliability you can set your watch by.</p>
         </div>
@@ -197,7 +197,7 @@ export function Journey() {
           </svg>
           <p className="mono mt-2 text-[16px] opacity-70">Q1 · Q2 · Q3 · Q4</p>
         </div>
-        <div ref={list} className="absolute right-6 top-[30vh] hidden w-[min(430px,34vw)] rounded-lg border border-primary/30 bg-background/95 p-5 opacity-0 shadow-luxe backdrop-blur-xl md:block">
+        <div ref={list} className="absolute right-6 top-[max(30vh,200px)] hidden w-[min(430px,34vw)] rounded-lg border border-primary/30 bg-background/95 p-5 opacity-0 shadow-luxe backdrop-blur-xl md:block">
           <p className="mb-2 text-base font-semibold text-accent">The Yarra standard</p>
           {promises.map((p, i) => (
             <div
