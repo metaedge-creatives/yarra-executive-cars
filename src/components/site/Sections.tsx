@@ -8,7 +8,6 @@ import { ArrowSquare, CountUp, Eyebrow, Reveal, SplitWords } from "./Reveal";
 import { clamp, ease, seg, tilt, useScrollFrame } from "./motion";
 import { contact, faqs, img, testimonials } from "./data";
 import { servicePages } from "./service-pages";
-import { TestimonialPortrait } from './TestimonialPortrait';
 
 /* ───────────── Marquee ───────────── */
 export function Marquee() {
@@ -402,7 +401,7 @@ export function Testimonials() {
       <div className="relative mx-auto max-w-[1300px]">
         <Reveal><p className="text-base font-medium text-primary">Client words</p><h2 className="mt-4 text-4xl font-medium md:text-6xl">The people.<span className="font-serif-italic text-primary"> The journey.</span></h2></Reveal>
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
-        <div><TestimonialPortrait index={i} className="h-40 w-40 rounded-md object-cover md:h-60 md:w-60" /><p className="mt-5 text-lg font-semibold">{t.name}</p><p className="mt-1 text-base text-muted-foreground">{t.role}</p></div>
+        <div><span aria-hidden className="block font-serif-italic text-[120px] leading-[0.7] text-primary/30 md:text-[160px]">“</span><span aria-hidden className="mt-6 block h-px w-16 bg-primary" /><p className="mt-5 text-lg font-semibold">{t.name}</p><p className="mt-1 text-base text-muted-foreground">{t.role}</p></div>
         <blockquote key={i} className="fleet-switch min-h-[220px] text-3xl font-medium leading-snug md:text-4xl lg:text-5xl">
           “{t.text}”
         </blockquote>
@@ -410,13 +409,13 @@ export function Testimonials() {
         <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Select testimonial">
           {testimonials.map((x, k) => (
             <Button key={x.name} variant="ghost" aria-pressed={k===i} aria-label={`Read ${x.name}'s testimonial`} onClick={() => setI(k)} className={cn("relative h-auto min-w-0 flex-col gap-3 overflow-hidden rounded-md border px-3 py-4 text-center text-foreground hover:bg-card hover:text-foreground", k === i ? "border-primary bg-card" : "border-border hover:-translate-y-1")}>
-              <TestimonialPortrait index={k} className="h-14 w-14 shrink-0 rounded-full object-cover" />
               <span className="whitespace-normal text-base font-medium">{x.name}</span>
+              <span className="whitespace-normal text-sm text-muted-foreground">{x.role}</span>
               {k === i && <span key={i} className="absolute inset-x-0 bottom-0 block h-[2px] origin-left animate-fill bg-primary" style={{ animationDuration: `${QUOTE_MS}ms` }} />}
             </Button>
           ))}
         </div>
-        <p className="mt-6 text-base text-muted-foreground">Sample testimonials with illustrative portraits. Verified client reviews will replace these examples.</p>
+        <p className="mt-6 text-base text-muted-foreground">Sample testimonials. Verified client reviews will replace these examples.</p>
       </div>
     </section>
   );
