@@ -1,3 +1,4 @@
+import { PlaceInput } from "./PlaceInput";
 import { useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,8 +40,8 @@ export function BookingExperience({ compact = false }: { compact?: boolean }) {
           <div hidden={step!==0} className="mt-7 space-y-7">
             <div className="grid grid-cols-3 gap-2">{(["One way","Return","Hourly"] as const).map(type => <Button key={type} variant={v.journey===type ? "default":"outline"} type="button" className="h-12 rounded-md text-base" onClick={() => setValue("journey",type)}>{type}</Button>)}</div>
             <div className="flex gap-3">{(["Address","Airport"] as const).map(kind => <Button key={kind} variant="ghost" type="button" className={cn("rounded-none border-b-2 px-2 text-base",v.pickupKind===kind ? "border-primary text-primary":"border-transparent")} onClick={() => setValue("pickupKind",kind)}>From {kind.toLowerCase()}</Button>)}</div>
-            {field("pickup",v.pickupKind==="Airport" ? "Arrival airport *":"Pick-up address *",<input {...register("pickup")} maxLength={250} placeholder="Airport, hotel or full street address" className={control}/>)}
-            {v.journey!=="Hourly" && field("destination","Destination *",<input {...register("destination")} maxLength={250} placeholder="Where are you travelling to?" className={control}/>)}
+            {field("pickup",v.pickupKind==="Airport" ? "Arrival airport *":"Pick-up address *",<PlaceInput value={v.pickup??""} onValueChange={x=>setValue("pickup",x,{shouldValidate:!!errors.pickup})} maxLength={250} placeholder="Airport, hotel or full street address" className={control}/>)}
+            {v.journey!=="Hourly" && field("destination","Destination *",<PlaceInput value={v.destination??""} onValueChange={x=>setValue("destination",x,{shouldValidate:!!errors.destination})} maxLength={250} placeholder="Where are you travelling to?" className={control}/>)}
             {v.pickupKind==="Airport" && field("flight","Flight number (optional)",<input {...register("flight")} maxLength={20} placeholder="e.g. QF401" className={control}/>)}
             <div className="grid gap-5 sm:grid-cols-2">{field("date","Travel date *",<input {...register("date")} type="date" className={control}/>)}{field("time",v.pickupKind==="Airport" ? "Flight arrival time *":"Pick-up time *",<input {...register("time")} type="time" className={control}/>)}</div><p className="text-base text-muted-foreground">All journey times are Melbourne local time.</p>
             {v.journey==="Return" && <div className="border-l-2 border-primary pl-5"><p className="mb-5 text-base text-muted-foreground">Return from your destination to your original pick-up.</p><div className="grid gap-5 sm:grid-cols-2">{field("returnDate","Return date *",<input {...register("returnDate")} type="date" className={control}/>)}{field("returnTime","Return time *",<input {...register("returnTime")} type="time" className={control}/>)}</div></div>}
