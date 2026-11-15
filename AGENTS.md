@@ -50,7 +50,7 @@ use the editor.
 - Pricing planner uses controlled transfer/hourly inputs with a journey summary, without passenger or vehicle selection or fabricated fares, distances or maps; live calculation waits for provider setup and fare rules.
 - The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
-- Journal stories live in the blog_posts table (public reads published rows only, editing via the website module), managed by the admin BlogManager with ordering and rich HTML rendered in `.blog-prose`; un-nested dynamic article routes keep each story crawlable.
+- Journal stories live in blog_posts (public reads published rows), managed by the admin BlogManager with ordering; rich HTML renders in `.blog-prose` on un-nested article routes.
 - Contact enquiries use a single-step form and shared Zod validation on client and public server function; privileged insert-only code saves to an RLS-locked table with no visitor access, protecting personal details without requiring sign-in.
 - Booking wizard validates trip relationships and vehicle capacity through one shared schema, then inserts private requests server-side; review and receipt explicitly distinguish requests from confirmed reservations.
 - Homepage booking uses HomeBooking editorial composition around the compact shared BookingExperience wizard, retaining shared validation and submission so booking flows do not diverge.
