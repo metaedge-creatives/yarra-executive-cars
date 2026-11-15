@@ -71,6 +71,13 @@
       "when": 1794684794984,
       "tag": "0009_booking_invoice_document_consistency",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794768713590,
+      "tag": "0010_public_blog_posts",
+      "breakpoints": true
     }
   ]
 }

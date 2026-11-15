@@ -8,12 +8,12 @@ import { TableKit } from "@tiptap/extension-table";
 import { TextStyle, Color, FontSize } from "@tiptap/extension-text-style";
 import { useRef, useState } from "react";
 import {
-  Bold, Italic, Underline, Strikethrough, List, ListOrdered, Quote, Minus, Image as ImageIcon, Link2, AlignLeft, AlignCenter, AlignRight, Undo2, Redo2, Pilcrow, Heading1, Heading2, Heading3, RemoveFormatting, Highlighter, Table as TableIcon, LayoutTemplate, Code, AlignJustify,
+  Bold, Italic, Underline, Strikethrough, List, ListOrdered, Quote, Minus, Image as ImageIcon, Link2, AlignLeft, AlignCenter, AlignRight, Undo2, Redo2, Pilcrow, Heading1, Heading2, Heading3, Heading4, Heading5, Heading6, RemoveFormatting, Highlighter, Table as TableIcon, LayoutTemplate, Code, AlignJustify,
 } from "lucide-react";
 import { fileToCompressedDataUrl } from "@/lib/image-utils";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-const SIZES = ["12px", "14px", "16px", "18px", "20px", "24px", "30px", "36px", "48px"];
+const SIZES = ["12px", "14px", "16px", "18px", "20px", "22px", "24px", "28px", "32px", "36px", "42px", "48px", "56px", "64px", "72px"];
 const COLORS = ["#1a1a1a", "#c9a227", "#e6c65c", "#6b6b6b", "#8a1c1c", "#1d4e89", "#2f6b3a"];
 
 const BLOCKS = [
@@ -67,6 +67,9 @@ function Toolbar({ editor }: { editor: Editor }) {
       <Btn title="Heading 1" on={() => c().toggleHeading({ level: 1 }).run()} active={editor.isActive("heading", { level: 1 })}><Heading1 className="size-4" /></Btn>
       <Btn title="Heading 2" on={() => c().toggleHeading({ level: 2 }).run()} active={editor.isActive("heading", { level: 2 })}><Heading2 className="size-4" /></Btn>
       <Btn title="Heading 3" on={() => c().toggleHeading({ level: 3 }).run()} active={editor.isActive("heading", { level: 3 })}><Heading3 className="size-4" /></Btn>
+      <Btn title="Heading 4" on={() => c().toggleHeading({ level: 4 }).run()} active={editor.isActive("heading", { level: 4 })}><Heading4 className="size-4" /></Btn>
+      <Btn title="Heading 5" on={() => c().toggleHeading({ level: 5 }).run()} active={editor.isActive("heading", { level: 5 })}><Heading5 className="size-4" /></Btn>
+      <Btn title="Heading 6" on={() => c().toggleHeading({ level: 6 }).run()} active={editor.isActive("heading", { level: 6 })}><Heading6 className="size-4" /></Btn>
       {sep}
       <select title="Text size" onChange={(e) => { const v = e.target.value; if (v) c().setFontSize(v).run(); else c().unsetFontSize().run(); }}
         value={(editor.getAttributes("textStyle")["fontSize"] as string) ?? ""} className="h-9 rounded-lg border border-gold/20 bg-white px-2 text-xs text-onyx outline-none">
