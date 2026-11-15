@@ -808,7 +808,7 @@ html { scroll-behavior: smooth; }
 .yarra-login { --background:var(--card); --login-photo-wash:linear-gradient(90deg,var(--card) 0%,var(--card) 30%,color-mix(in oklch,var(--card) 96%,transparent) 39%,color-mix(in oklch,var(--card) 65%,transparent) 53%,transparent 75%); position:relative; isolation:isolate; min-height:100svh; overflow:hidden; background:var(--background); color:var(--foreground); display:flex; flex-direction:column; }
 .yarra-login-scene { position:absolute; inset:0; z-index:-1; overflow:hidden; }
 .yarra-login-scene > img { width:100%; height:100%; object-fit:cover; object-position:65% 70%; animation:login-scene-arrive 1.4s ease-out both; }
-.yarra-login-wash { position:absolute; inset:0; background:var(--login-photo-wash); }
+.yarra-login-wash { position:absolute; inset:0; background:var(--login-photo-wash),linear-gradient(180deg,color-mix(in oklch,var(--card) 82%,transparent),color-mix(in oklch,var(--card) 70%,transparent) 35%,transparent 62%); }
 .yarra-login-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:30px 5%; }
 .yarra-login-brand { display:flex; align-items:center; gap:12px; color:var(--primary); flex-shrink:0; }
 .yarra-login-brand > img { width:56px; height:56px; }
