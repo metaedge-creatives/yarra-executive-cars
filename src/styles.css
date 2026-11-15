@@ -533,7 +533,7 @@ html { scroll-behavior: smooth; }
 
 /* Small-screen layouts retain all content without cramped floating labels. */
 @media (max-width:767px) {
-  #top h1 { font-size:52px; }
+  #top h1 { font-size:40px; line-height:1.1; }
   #top > div > div:first-child > div:first-child { flex-wrap:wrap; }
   #book { width:100%; padding:20px; }
   #book > div:first-child { gap:12px; flex-wrap:wrap; }
