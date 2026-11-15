@@ -1,4 +1,5 @@
 import { BOOKING_FIELD_TAGS } from "./booking-tags";
+import emailLogo from "@/assets/yarra-email-logo.png.asset.json";
 export type EmailStyle = {
   pageBg: string; contentBg: string; brand: string; brandDark: string;
   heading: string; text: string; font: string; headingFont: string; radius: number;
@@ -34,7 +35,7 @@ export type EmailDesign = { v: 2; preheader: string; style: EmailStyle; blocks: 
 
 const SANS = "'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
 const DISPLAY = "'Plus Jakarta Sans', Helvetica, Arial, sans-serif";
-export const LOGO_URL = "https://yarraexecutivecars.com/email-logo.png";
+export const LOGO_URL = `https://yarraexecutivecars.com${emailLogo.url}`;
 export const DEFAULT_STYLE: EmailStyle = {
   pageBg: "#EEF4F7", contentBg: "#FFFFFF", brand: "#306F91", brandDark: "#1E4A63",
   heading: "#1A1A1A", text: "#4A4A4A", font: SANS, headingFont: DISPLAY, radius: 18,
