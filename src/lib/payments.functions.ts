@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 type Ctx = { supabase: { rpc: (f: string, a: Record<string, unknown>) => PromiseLike<{ data: unknown }> }; userId: string };
-const mask = (v: string | null | undefined) => (v ? `••••${v.slice(-4)}` : "");
+const mask = (v: string | null | undefined) => (v ? "Configured" : "");
 async function ownerOnly(c: Ctx) {
   const { data } = await c.supabase.rpc("has_role", { _user_id: c.userId, _role: "admin" });
   if (!data) throw new Error("Only the owner can manage integrations.");

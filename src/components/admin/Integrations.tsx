@@ -33,7 +33,7 @@ export function Integrations() {
   }
 
   return <div>
-    <PageTitle eyebrow="Finance" title="Online payments & integrations" />
+    <PageTitle eyebrow="Finance" title="Online payments" />
     <div className="grid gap-6 xl:grid-cols-2">
       <Panel className="space-y-5 p-6">
         <div className="flex items-start justify-between gap-3">
