@@ -3,7 +3,7 @@ import { MapPin, Route } from 'lucide-react';
 import { decodePolyline } from '@/lib/polyline';
 import { cn } from '@/lib/utils';
 
-type Props = { polyline?: string | null; mapImage?: string | null; pickup: string; destination: string; className?: string };
+type Props = { polyline?: string | null | undefined; mapImage?: string | null | undefined; pickup: string; destination: string; className?: string | undefined };
 
 /** Route view: Google's map image when available, otherwise an outline drawn from Google's measured route. */
 export function RouteMap({ polyline, mapImage, pickup, destination, className }: Props) {
