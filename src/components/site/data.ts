@@ -8,6 +8,7 @@ import execPhoto from "@/assets/fleet-eclass-grounded-yarra.webp";
 import suvPhoto from "@/assets/fleet-range-rover-grounded-yarra.webp";
 import mpvPhoto from "@/assets/fleet-vclass-grounded-yarra.webp";
 import ghostPhoto from "@/assets/fleet-ghost-grounded-yarra.webp";
+import sprinterPhoto from "@/assets/fleet-sprinter-grounded-yarra.webp";
 import photoCredits from "@/assets/fleet-photo-credits.json";
 
 const fleetSedan = sedanPhoto;
@@ -44,6 +45,7 @@ export const fleet = [
   { name: "Luxury SUV", model: "Mercedes-Benz GLS, BMW X7 or Range Rover", text: "Commanding presence and generous space for families and extra luggage.", pax: 4, bags: "4 large + 2 small", image: fleetSuv },
   { name: "Luxury MPV", model: "Mercedes-Benz V-Class or similar", text: "Facing seats and room for small groups, roadshows and airport transfers.", pax: 7, bags: "5 large + 4 small", image: fleetMpv },
   { name: "Prestige Saloon", model: "Rolls-Royce Ghost or Bentley Flying Spur", text: "Exceptional refinement for VIP travel, important arrivals and private occasions.", pax: 3, bags: "2 large", image: ghostPhoto },
+  { name: "People Mover", model: "Mercedes-Benz Sprinter", text: "Group chauffeur journeys with seating and luggage capacity confirmed before travel.", pax: 7, bags: "Confirm with team", image: sprinterPhoto },
 ];
 
 export const faqs = [

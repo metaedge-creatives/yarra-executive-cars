@@ -10,7 +10,7 @@ import { RiverMotion } from "./RiverMotion";
 import { cn } from "@/lib/utils";
 import { useServerFn } from "@tanstack/react-start";
 import { estimateFare } from "@/lib/fare.functions";
-import journeyImage from "@/assets/silver-southbank-grounded-branded.jpg";
+import journeyImage from "@/assets/chauffeur-private-venue-yarra.webp";
 
 export function PricingExperience() {
   const [vehicle,setVehicle]=useState<VehicleCategory>("Executive Sedan"); const [model,setModel]=useState("");
@@ -29,7 +29,7 @@ export function PricingExperience() {
   const inputClass = "mt-3 h-12 w-full min-w-0 bg-transparent text-lg text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-primary";
   return <main id="top" className="font-sans text-foreground"><Header />
     <section className="relative mt-24 min-h-[410px] overflow-hidden bg-espresso">
-      <img src={journeyImage} alt="Silver executive car and chauffeur beside the Yarra River" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <img src={journeyImage} alt="Chauffeur waiting beside a Mercedes at a private venue" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-espresso/60" />
       <div className="relative mx-auto flex min-h-[410px] max-w-[1300px] flex-col justify-end px-5 pb-12 pt-14 text-espresso-foreground md:px-9">
         <p className="text-base font-medium">Yarra Executive Cars · Pricing</p>
