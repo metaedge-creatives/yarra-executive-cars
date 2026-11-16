@@ -133,7 +133,7 @@ export function Journey() {
         <div ref={shade} className="absolute inset-0 bg-espresso" style={{ opacity: 0.62 }} />
 
         {/* Beat 0: intro */}
-        <div ref={intro} className="absolute inset-0 grid place-items-center px-6 text-center text-espresso-foreground">
+        <div ref={intro} className="cabin-intro absolute inset-0 grid place-items-center px-6 text-center text-espresso-foreground">
           <div>
             <Eyebrow n="02" light>The Yarra experience</Eyebrow>
             <h2 className="mt-6 text-[clamp(48px,8vw,128px)] font-medium leading-[0.92] tracking-[-0.05em] [text-shadow:0_2px_40px_rgb(0_0_0/0.35)]">
@@ -155,7 +155,7 @@ export function Journey() {
         </div>
 
         {/* Beat 2: hotspots */}
-        <div ref={spotHead} className="pointer-events-none absolute left-6 top-[max(14vh,150px)] max-w-md text-espresso-foreground opacity-0 md:left-10">
+        <div ref={spotHead} className="cabin-heading pointer-events-none absolute left-6 top-[max(14vh,150px)] max-w-md text-espresso-foreground opacity-0 md:left-10">
           <span className="chip">The cabin</span>
           <p className="mt-4 text-[clamp(22px,2.2vw,32px)] font-medium leading-[1.1] tracking-[-0.02em] [text-shadow:0_1px_20px_rgb(0_0_0/0.5)]">Every detail prepared before you open the door.</p>
         </div>
@@ -165,7 +165,7 @@ export function Journey() {
               onClick={() => setActive(active === i ? null : i)}
               onMouseEnter={() => setActive(i)}
               onMouseLeave={() => setActive(null)}
-              className={cn("group h-auto items-start gap-2 p-0 hover:bg-transparent", i === 3 && "-translate-x-[65%] md:translate-x-0")}
+              className="group h-auto items-start gap-2 p-0 hover:bg-transparent"
             >
               <span className="relative grid h-[22px] w-[22px] shrink-0 animate-ring place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-115"><Plus className="h-3 w-3" strokeWidth={2.4} /></span>
               <span className="rounded-md border border-primary/30 bg-background/95 px-3 py-2 text-left text-[16px] font-medium text-foreground shadow-soft backdrop-blur-md">
