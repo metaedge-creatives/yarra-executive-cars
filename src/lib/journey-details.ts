@@ -26,3 +26,4 @@ export const pricedJourneyDetailsSchema = journeyDetailsSchema.refine(
 );
 export type JourneyDetails = z.infer<typeof journeyDetailsSchema>;
 export const JOURNEY_DETAILS_KEY = 'yarra-journey-details';
+export function formatMinutes(minutes: number) { const total = Math.round(minutes); const h = Math.floor(total / 60); return h ? `${h} h ${total % 60} min` : `${total} min`; }

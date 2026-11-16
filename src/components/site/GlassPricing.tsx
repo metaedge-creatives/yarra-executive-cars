@@ -7,9 +7,8 @@ import { ArrowUpRight, ArrowLeftRight, Route } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useServerFn } from '@tanstack/react-start';
 import { estimateFare } from '@/lib/fare.functions';
-import { JOURNEY_DETAILS_KEY, journeyDetailsSchema, pricedJourneyDetailsSchema, pricingVehiclePreferences } from '@/lib/journey-details';
+import { formatMinutes, JOURNEY_DETAILS_KEY, journeyDetailsSchema, pricedJourneyDetailsSchema, pricingVehiclePreferences } from '@/lib/journey-details';
 export { pricingVehiclePreferences } from '@/lib/journey-details';
-export function formatMinutes(m:number){const t=Math.round(m);const h=Math.floor(t/60);return h?`${h} h ${t%60} min`:`${t} min`;}
 export function GlassPricing({initialMode='Point-to-point'}:{initialMode?:string}){
  const [mode,setMode]=useState(initialMode);const [journey,setJourney]=useState('One way journey');const [pickup,setPickup]=useState('');const [destination,setDestination]=useState('');const [vehicle,setVehicle]=useState<string>('Executive Sedan');const [hours,setHours]=useState('2');
  const [model,setModel]=useState('');

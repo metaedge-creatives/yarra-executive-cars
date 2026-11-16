@@ -10,6 +10,8 @@ import { RiverMotion } from "./RiverMotion";
 import { cn } from "@/lib/utils";
 import { useServerFn } from "@tanstack/react-start";
 import { estimateFare } from "@/lib/fare.functions";
+import { RouteMap } from "./RouteMap";
+import { formatMinutes } from "@/lib/journey-details";
 import journeyImage from "@/assets/chauffeur-private-venue-yarra.webp";
 
 export function PricingExperience() {
@@ -23,7 +25,7 @@ export function PricingExperience() {
   const [preview, setPreview] = useState(false);
   const estimate=useServerFn(estimateFare);
   const [busy,setBusy]=useState(false);const [error,setError]=useState("");
-  const [estimateResult,setEstimateResult]=useState<{fare:number;distanceKm:number;minutes:number}|null>(null);
+  const [estimateResult,setEstimateResult]=useState<Awaited<ReturnType<typeof estimateFare>>|null>(null);
   const clearPreview = () => {setPreview(false);setEstimateResult(null);setError("");};
   async function calculate(){setPreview(true);setEstimateResult(null);setError("");setBusy(true);try{setEstimateResult(await estimate({data:{pickup,destination,vehicle,vehicleModel:model,isReturn:false,...(mode==="Hourly"?{hours}:{})}}));}catch(e){setError(e instanceof Error?e.message:"Fare could not be calculated.");}finally{setBusy(false);}}
   const inputClass = "mt-3 h-12 w-full min-w-0 bg-transparent text-lg text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-primary";
@@ -58,13 +60,13 @@ export function PricingExperience() {
           <div className="relative"><div className="flex items-center justify-between gap-4"><p className="text-base font-medium text-primary">{preview ? "Your journey preview" : "The journey ahead"}</p>{preview ? <Check className="h-5 w-5 text-primary" /> : <Route className="h-5 w-5 text-primary" />}</div>
             <h3 className="mt-6 text-3xl font-medium">{mode === "Transfer" ? "From here. To there." : "A day at your pace."}</h3>
             <div className="mt-8 border-l-2 border-primary pl-5"><p className="text-base text-muted-foreground">Pick-up</p><p className="mt-2 break-words text-xl font-medium">{preview ? pickup : "Your starting point"}</p><ArrowRight className="my-5 h-5 w-5 text-primary" /><p className="text-base text-muted-foreground">{mode === "Transfer" ? "Destination" : "Chauffeur hire"}</p><p className="mt-2 break-words text-xl font-medium">{preview ? (mode === "Transfer" ? destination : `${hours} hours, as directed`) : (mode === "Transfer" ? "Your next destination" : "An itinerary of your own")}</p>{preview && (date || time) && <p className="mt-5 text-base text-muted-foreground">{[date, time].filter(Boolean).join(" · ")}</p>}</div>
-            <div className="mt-8 grid grid-cols-2 gap-5 border-y border-border py-5"><div><p className="text-base text-muted-foreground">{mode==="Hourly"?"Duration":"Distance"}</p><p className="mt-2 text-lg font-medium">{estimateResult?(mode==="Hourly"?`${hours} hours`:`${estimateResult.distanceKm.toFixed(1)} km`):"Not calculated"}</p></div><div><p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-2 text-lg font-medium text-primary">{estimateResult?`AUD $${estimateResult.fare.toFixed(2)}`:"Tailored quote"}</p>{estimateResult&&<p className="mt-2 text-sm text-muted-foreground">Excluding GST</p>}</div></div>
+            <div className="mt-8 grid grid-cols-2 gap-5 border-y border-border py-5"><div><p className="text-base text-muted-foreground">{mode==="Hourly"?"Duration":"Distance"}</p><p className="mt-2 text-lg font-medium">{estimateResult?(mode==="Hourly"?`${hours} hours`:`${estimateResult.distanceKm.toFixed(1)} km · ${formatMinutes(estimateResult.minutes)}`):"Not calculated"}</p></div><div><p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-2 text-lg font-medium text-primary">{estimateResult?`AUD $${estimateResult.fare.toFixed(2)}`:"Tailored quote"}</p>{estimateResult&&<p className="mt-2 text-sm text-muted-foreground">Excluding GST</p>}</div></div>
             <Button asChild variant={preview ? "default" : "outline"} className="mt-7 h-12 w-full justify-between px-4 text-base"><Link to="/contact">Request a personal quote<ArrowUpRight /></Link></Button>
           </div>
         </div>
       </div>
     </div></section>
-    <section className="border-y border-border bg-secondary/30 px-5 py-12 md:px-9"><div className="mx-auto grid max-w-[1300px] items-center gap-9 md:grid-cols-[1fr_1.4fr]"><div><p className="text-base font-medium text-primary">Route & travel time</p><h2 className="mt-4 text-3xl font-medium">Your route.<br /><span className="font-serif-italic text-primary">A clearer view.</span></h2><p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">Driving distance and duration are measured when you calculate a transfer fare.</p></div><div className="flex min-h-[220px] flex-col items-center justify-center border border-dashed border-border px-6 py-8 text-center"><MapPin className="h-9 w-9 text-primary" strokeWidth={1.3} /><h3 className="mt-4 text-xl font-medium">Map unavailable</h3><p className="mt-3 max-w-md text-base leading-relaxed text-muted-foreground">Google Maps will appear here once connected. Your measured distance and fare appear in the journey summary above.</p></div></div></section>
+    <section className="border-y border-border bg-secondary/30 px-5 py-12 md:px-9"><div className="mx-auto grid max-w-[1300px] items-center gap-9 md:grid-cols-[1fr_1.4fr]"><div><p className="text-base font-medium text-primary">Route & travel time</p><h2 className="mt-4 text-3xl font-medium">Your route.<br /><span className="font-serif-italic text-primary">A clearer view.</span></h2><p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">Driving distance and duration are measured when you calculate a transfer fare.</p></div><RouteMap polyline={estimateResult?.polyline} mapImage={estimateResult?.mapImage} pickup={pickup} destination={destination} /></div></div></section>
     <section className="px-5 py-14 md:px-9"><div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-6"><h2 className="text-3xl font-medium">Plans in place? <span className="font-serif-italic text-primary">Let us take it from here.</span></h2><Button asChild variant="outline" className="h-14 gap-5 px-6 text-base"><Link to="/booking">Reserve your journey<ArrowUpRight /></Link></Button></div></section>
     <Footer /></main>;
 }
