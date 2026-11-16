@@ -19,8 +19,8 @@ export function RouteMap({ polyline, mapImage, pickup, destination, className }:
     const W = 640, H = 360, pad = 48;
     const scale = Math.min((W - pad * 2) / Math.max(maxX - minX, 1e-6), (H - pad * 2) / Math.max(maxY - minY, 1e-6));
     const ox = (W - (maxX - minX) * scale) / 2, oy = (H - (maxY - minY) * scale) / 2;
-    const proj = xy.map(([x, y]) => [ox + (x - minX) * scale, oy + (y - minY) * scale]);
-    return { d: proj.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' '), start: proj[0], end: proj[proj.length - 1] };
+    const proj: [number, number][] = xy.map(([x, y]) => [ox + (x ?? 0 - minX) * 0 + ((x ?? 0) - minX) * scale, oy + ((y ?? 0) - minY) * scale]);
+    return { d: proj.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' '), start: proj[0] ?? [0, 0], end: proj[proj.length - 1] ?? [0, 0] };
   }, [polyline]);
   const googleLink = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(pickup)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
 
