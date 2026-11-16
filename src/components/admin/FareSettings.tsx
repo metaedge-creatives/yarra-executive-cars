@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { PageTitle } from "./ui";
 import { calculateFare, fareSettingsSchema, type FareSettings as Rates } from "@/lib/fare-calculation";
 import { estimateFare, saveFareSettings } from "@/lib/fare.functions";
+import { formatMinutes } from "@/lib/journey-details";
 
 const fields: [keyof Rates,string][] = [["min_fare","Minimum fare (AUD)"],["min_km","Included kilometres"],["per_km","Per kilometre (AUD)"],["tier_km","Second tier starts at (km)"],["tier_per_km","Second tier per kilometre (AUD)"],["extra_km","Long-distance tier starts at (km)"],["extra_per_km","Long-distance rate (AUD)"],["return_multiplier","Return multiplier"],["premium_percent","Premium Sedan increase (%)"],["suv_surcharge","SUV surcharge (AUD)"],["mpv_percent","MPV increase (%)"],["people_mover_multiplier","People Mover multiplier"],["hourly_rate","Hourly rate (AUD)"]];
 const errorMessage=(e:unknown)=>e instanceof Error&&"issues" in e ? "Set an approved minimum fare and kilometre rate, and check the tier values." : e instanceof Error?e.message:"Fare could not be calculated.";
@@ -35,7 +36,7 @@ export function FareSettings() {
         <label className="block"><span className="admin-label">Pickup</span><input className="admin-input" value={pickup} onChange={e=>{setPickup(e.target.value);setResult(null);}} placeholder="Full address"/></label>
         {journey==="Hourly"?<label className="block"><span className="admin-label">Hours</span><input type="number" min="1" max="24" className="admin-input" value={hours} onChange={e=>{setHours(Number(e.target.value));setResult(null);}}/></label>:<><label className="block"><span className="admin-label">Destination</span><input className="admin-input" value={destination} onChange={e=>{setDestination(e.target.value);setResult(null);}} placeholder="Full address"/></label><label className="block"><span className="admin-label">Known distance (km), optional</span><input type="number" min="0" step="0.1" className="admin-input" value={distance} onChange={e=>{setDistance(e.target.value);setResult(null);}}/></label></>}
         <Button type="submit" disabled={busy}><Calculator className="size-4"/>{busy?"Calculating...":"Calculate fare"}</Button>
-        {result&&<div aria-live="polite" className="border-y border-border py-6"><p className="text-muted-foreground">Estimated fare, excluding GST</p><p className="mt-2 text-3xl font-semibold text-primary">AUD ${result.fare.toFixed(2)}</p>{journey!=="Hourly"&&<p className="mt-3">{result.distanceKm.toFixed(1)} km {result.minutes>0?` · ${result.minutes} minutes`:" · entered distance"}</p>}</div>}
+        {result&&<div aria-live="polite" className="border-y border-border py-6"><p className="text-muted-foreground">Estimated fare, excluding GST</p><p className="mt-2 text-3xl font-semibold text-primary">AUD ${result.fare.toFixed(2)}</p>{journey!=="Hourly"&&<p className="mt-3">{result.distanceKm.toFixed(1)} km {result.minutes>0?` · ${formatMinutes(result.minutes)}`:" · entered distance"}</p>}</div>}
       </form></div>}
   </div>;
 }

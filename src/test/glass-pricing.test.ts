@@ -3,8 +3,8 @@ import { pricingVehiclePreferences } from '../components/site/GlassPricing';
 import { journeyDetailsSchema, pricedJourneyDetailsSchema } from '../lib/journey-details';
 const journey={mode:'Point-to-point',journey:'One way journey',pickup:'Southbank hotel',destination:'Melbourne Airport',vehicle:'Executive Sedan',hours:2};
 describe('hero pricing preferences',()=>{
- it('offers the exact five vehicle preferences requested in the reference',()=>{
-  expect([...pricingVehiclePreferences]).toEqual(['Premium Sedan','Executive Sedan','Luxury SUV','Luxury MPV','People Mover']);
+ it('offers the five reference preferences plus Rolls-Royce and Bentley prestige saloons',()=>{
+  expect([...pricingVehiclePreferences]).toEqual(['Premium Sedan','Executive Sedan','Luxury SUV','Luxury MPV','People Mover','Prestige Saloon']);
  });
  it('blocks details without journey information even when a fare exists',()=>{
   expect(pricedJourneyDetailsSchema.safeParse({...journey,pickup:' ',estimatedFare:120}).success).toBe(false);

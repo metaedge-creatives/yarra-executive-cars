@@ -5,3 +5,4 @@
 - Automatic email attachments use an embedded logo and a server-safe PDF renderer; interactive downloads keep the existing browser renderer for mobile.
 - Shared email headers use the public PNG brand asset, because email clients do not reliably display SVG or inline data images.
 - Routes and Places check the server GOOGLE_API_KEY first, then the locked gateway store, so a stale saved key cannot override the active key; API restrictions must permit Routes and Places (New).
+- Route maps come from the server as a Maps Static image (key never sent to browsers), with an outline drawn from the Routes polyline when Static is unavailable; fare responses include every vehicle class so details pages compare them.
