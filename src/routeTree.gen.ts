@@ -22,6 +22,7 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as ImageAttributionsRouteImport } from './routes/image-attributions'
 import { Route as JourneyDetailsRouteImport } from './routes/journey-details'
+import { Route as PrestigeChauffeurRouteImport } from './routes/prestige-chauffeur'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -33,6 +34,7 @@ import { Route as ServicesCorporateCarsMelbourneRouteImport } from './routes/ser
 import { Route as ServicesExecutiveCarsMelbourneRouteImport } from './routes/services_.executive-cars-melbourne'
 import { Route as ServicesExecutiveCorporateCarServiceRouteImport } from './routes/services_.executive-corporate-car-service'
 import { Route as ServicesHotelTransfersMelbourneRouteImport } from './routes/services_.hotel-transfers-melbourne'
+import { Route as ServicesHourlyHireRouteImport } from './routes/services_.hourly-hire'
 import { Route as ServicesLuxuryMelbourneAirportTransfersRouteImport } from './routes/services_.luxury-melbourne-airport-transfers'
 import { Route as ServicesPrivateChauffeurHireMelbourneRouteImport } from './routes/services_.private-chauffeur-hire-melbourne'
 import { Route as ServicesSilverExecutiveCarsMelbourneRouteImport } from './routes/services_.silver-executive-cars-melbourne'
@@ -139,6 +141,11 @@ const JourneyDetailsRoute = JourneyDetailsRouteImport.update({
   path: '/journey-details',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrestigeChauffeurRoute = PrestigeChauffeurRouteImport.update({
+  id: '/prestige-chauffeur',
+  path: '/prestige-chauffeur',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -200,6 +207,11 @@ const ServicesHotelTransfersMelbourneRoute =
     path: '/services/hotel-transfers-melbourne',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesHourlyHireRoute = ServicesHourlyHireRouteImport.update({
+  id: '/services_/hourly-hire',
+  path: '/services/hourly-hire',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesLuxuryMelbourneAirportTransfersRoute =
   ServicesLuxuryMelbourneAirportTransfersRouteImport.update({
     id: '/services_/luxury-melbourne-airport-transfers',
@@ -454,6 +466,7 @@ export interface FileRoutesByFullPath {
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
+  '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -465,6 +478,7 @@ export interface FileRoutesByFullPath {
   '/services/executive-cars-melbourne': typeof ServicesExecutiveCarsMelbourneRoute
   '/services/executive-corporate-car-service': typeof ServicesExecutiveCorporateCarServiceRoute
   '/services/hotel-transfers-melbourne': typeof ServicesHotelTransfersMelbourneRoute
+  '/services/hourly-hire': typeof ServicesHourlyHireRoute
   '/services/luxury-melbourne-airport-transfers': typeof ServicesLuxuryMelbourneAirportTransfersRoute
   '/services/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
@@ -520,6 +534,7 @@ export interface FileRoutesByTo {
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
+  '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -530,6 +545,7 @@ export interface FileRoutesByTo {
   '/services/executive-cars-melbourne': typeof ServicesExecutiveCarsMelbourneRoute
   '/services/executive-corporate-car-service': typeof ServicesExecutiveCorporateCarServiceRoute
   '/services/hotel-transfers-melbourne': typeof ServicesHotelTransfersMelbourneRoute
+  '/services/hourly-hire': typeof ServicesHourlyHireRoute
   '/services/luxury-melbourne-airport-transfers': typeof ServicesLuxuryMelbourneAirportTransfersRoute
   '/services/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
@@ -586,6 +602,7 @@ export interface FileRoutesById {
   '/fleet': typeof FleetRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
+  '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -597,6 +614,7 @@ export interface FileRoutesById {
   '/services_/executive-cars-melbourne': typeof ServicesExecutiveCarsMelbourneRoute
   '/services_/executive-corporate-car-service': typeof ServicesExecutiveCorporateCarServiceRoute
   '/services_/hotel-transfers-melbourne': typeof ServicesHotelTransfersMelbourneRoute
+  '/services_/hourly-hire': typeof ServicesHourlyHireRoute
   '/services_/luxury-melbourne-airport-transfers': typeof ServicesLuxuryMelbourneAirportTransfersRoute
   '/services_/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services_/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
@@ -654,6 +672,7 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/image-attributions'
     | '/journey-details'
+    | '/prestige-chauffeur'
     | '/pricing'
     | '/reset-password'
     | '/services'
@@ -665,6 +684,7 @@ export interface FileRouteTypes {
     | '/services/executive-cars-melbourne'
     | '/services/executive-corporate-car-service'
     | '/services/hotel-transfers-melbourne'
+    | '/services/hourly-hire'
     | '/services/luxury-melbourne-airport-transfers'
     | '/services/private-chauffeur-hire-melbourne'
     | '/services/silver-executive-cars-melbourne'
@@ -720,6 +740,7 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/image-attributions'
     | '/journey-details'
+    | '/prestige-chauffeur'
     | '/pricing'
     | '/reset-password'
     | '/services'
@@ -730,6 +751,7 @@ export interface FileRouteTypes {
     | '/services/executive-cars-melbourne'
     | '/services/executive-corporate-car-service'
     | '/services/hotel-transfers-melbourne'
+    | '/services/hourly-hire'
     | '/services/luxury-melbourne-airport-transfers'
     | '/services/private-chauffeur-hire-melbourne'
     | '/services/silver-executive-cars-melbourne'
@@ -785,6 +807,7 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/image-attributions'
     | '/journey-details'
+    | '/prestige-chauffeur'
     | '/pricing'
     | '/reset-password'
     | '/services'
@@ -796,6 +819,7 @@ export interface FileRouteTypes {
     | '/services_/executive-cars-melbourne'
     | '/services_/executive-corporate-car-service'
     | '/services_/hotel-transfers-melbourne'
+    | '/services_/hourly-hire'
     | '/services_/luxury-melbourne-airport-transfers'
     | '/services_/private-chauffeur-hire-melbourne'
     | '/services_/silver-executive-cars-melbourne'
@@ -853,6 +877,7 @@ export interface RootRouteChildren {
   FleetRoute: typeof FleetRoute
   ImageAttributionsRoute: typeof ImageAttributionsRoute
   JourneyDetailsRoute: typeof JourneyDetailsRoute
+  PrestigeChauffeurRoute: typeof PrestigeChauffeurRoute
   PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
@@ -863,6 +888,7 @@ export interface RootRouteChildren {
   ServicesExecutiveCarsMelbourneRoute: typeof ServicesExecutiveCarsMelbourneRoute
   ServicesExecutiveCorporateCarServiceRoute: typeof ServicesExecutiveCorporateCarServiceRoute
   ServicesHotelTransfersMelbourneRoute: typeof ServicesHotelTransfersMelbourneRoute
+  ServicesHourlyHireRoute: typeof ServicesHourlyHireRoute
   ServicesLuxuryMelbourneAirportTransfersRoute: typeof ServicesLuxuryMelbourneAirportTransfersRoute
   ServicesPrivateChauffeurHireMelbourneRoute: typeof ServicesPrivateChauffeurHireMelbourneRoute
   ServicesSilverExecutiveCarsMelbourneRoute: typeof ServicesSilverExecutiveCarsMelbourneRoute
@@ -963,6 +989,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneyDetailsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prestige-chauffeur': {
+      id: '/prestige-chauffeur'
+      path: '/prestige-chauffeur'
+      fullPath: '/prestige-chauffeur'
+      preLoaderRoute: typeof PrestigeChauffeurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -1038,6 +1071,13 @@ declare module '@tanstack/react-router' {
       path: '/services/hotel-transfers-melbourne'
       fullPath: '/services/hotel-transfers-melbourne'
       preLoaderRoute: typeof ServicesHotelTransfersMelbourneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/hourly-hire': {
+      id: '/services_/hourly-hire'
+      path: '/services/hourly-hire'
+      fullPath: '/services/hourly-hire'
+      preLoaderRoute: typeof ServicesHourlyHireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services_/luxury-melbourne-airport-transfers': {
@@ -1458,6 +1498,7 @@ const rootRouteChildren: RootRouteChildren = {
   FleetRoute: FleetRoute,
   ImageAttributionsRoute: ImageAttributionsRoute,
   JourneyDetailsRoute: JourneyDetailsRoute,
+  PrestigeChauffeurRoute: PrestigeChauffeurRoute,
   PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
@@ -1470,6 +1511,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesExecutiveCorporateCarServiceRoute:
     ServicesExecutiveCorporateCarServiceRoute,
   ServicesHotelTransfersMelbourneRoute: ServicesHotelTransfersMelbourneRoute,
+  ServicesHourlyHireRoute: ServicesHourlyHireRoute,
   ServicesLuxuryMelbourneAirportTransfersRoute:
     ServicesLuxuryMelbourneAirportTransfersRoute,
   ServicesPrivateChauffeurHireMelbourneRoute:
