@@ -20,5 +20,5 @@ export const serviceOverview = [
   { title: "Executive Corporate Car Service", category: "Business", image: corporateArrival, text: "A polished transport experience for executives and important guests, from the first welcome to the final arrival.", details: ["Executive guests", "Corporate itineraries"] },
   { title: "Hotel Transfers ", category: "Airport & hotel", image: hotelTransfer, text: "Connect your hotel stay with airports, meetings and city destinations through a private chauffeur journey.", details: ["Hotel pick-ups", "Guest transfers"] },
   { title: "Corporate Cabs ", category: "Business", image: terminal, text: "An executive alternative to everyday cab travel, with a reserved vehicle and a professional chauffeur.", details: ["Business transfers", "Pre-booked travel"] },
-  { title: "Silver Executive Cars ", category: "City travel", image: hotel silver-car arrival for your journey. Share your preferred vehicle presentation with our team.", details: ["Silver-car preference", "Executive journeys"] },
+  { title: "Silver Executive Cars", category: "City travel", image: hotel, text: "An elegant silver-car arrival for your journey. Share your preferred vehicle presentation with our team.", details: ["Silver-car preference", "Executive journeys"] },
 ] as const;

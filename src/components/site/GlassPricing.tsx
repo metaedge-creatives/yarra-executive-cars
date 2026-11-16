@@ -9,8 +9,8 @@ import { useServerFn } from '@tanstack/react-start';
 import { estimateFare } from '@/lib/fare.functions';
 import { JOURNEY_DETAILS_KEY, journeyDetailsSchema, pricedJourneyDetailsSchema, pricingVehiclePreferences } from '@/lib/journey-details';
 export { pricingVehiclePreferences } from '@/lib/journey-details';
-export function GlassPricing(){
- const [mode,setMode]=useState('Point-to-point');const [journey,setJourney]=useState('One way journey');const [pickup,setPickup]=useState('');const [destination,setDestination]=useState('');const [vehicle,setVehicle]=useState<string>('Executive Sedan');const [hours,setHours]=useState('2');
+export function GlassPricing({initialMode='Point-to-point'}:{initialMode?:string}){
+ const [mode,setMode]=useState(initialMode);const [journey,setJourney]=useState('One way journey');const [pickup,setPickup]=useState('');const [destination,setDestination]=useState('');const [vehicle,setVehicle]=useState<string>('Executive Sedan');const [hours,setHours]=useState('2');
  const [model,setModel]=useState('');
  const navigate=useNavigate();
  const [error,setError]=useState('');
