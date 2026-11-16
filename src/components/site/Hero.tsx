@@ -33,7 +33,7 @@ export function Hero() {
     <div className="glass-hero-layout relative mx-auto grid max-w-[1400px] gap-8 px-5 pb-8 md:px-9 lg:min-h-[740px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16">
       <div className="glass-hero-left flex min-w-0 flex-col justify-between">
         <div className="glass-hero-copy">
-          <p className="chip">Yarra Executive Cars</p>
+          <p className="chip">Yarra Executive Cars and Chauffeurs</p>
           <h1 className="glass-arrive mt-7 font-medium leading-[1.03]">
             <span className="block">Arrive</span>
             <span className="relative block h-[1.25em] overflow-hidden"><span key={word} className="glass-changing-word absolute left-0 top-0 block whitespace-nowrap font-serif-italic text-primary">{words[word]}</span></span>
