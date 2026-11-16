@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import supercar from "@/assets/mclaren-intro.webp";
 import wheelRear from "@/assets/intro-wheel-rear.webp";
 import wheelFront from "@/assets/intro-wheel-front.webp";
@@ -18,6 +18,19 @@ export function RiverMotion({ className = "" }: { className?: string }) {
 export function DriveIntro() {
   const [ready, setReady] = useState(false);
   const [finished, setFinished] = useState(false);
+  const titleRef = useRef<HTMLDivElement>(null); const carRef = useRef<HTMLDivElement>(null);
+  // The name is erased exactly where the car's rear has already passed.
+  useEffect(() => {
+    if (!ready || finished) return;
+    let raf = 0;
+    const tick = () => {
+      const t = titleRef.current, c = carRef.current;
+      if (t && c) { const tr = t.getBoundingClientRect(), cr = c.getBoundingClientRect(); const cut = Math.max(0, cr.left + cr.width * 0.06 - tr.left); t.style.clipPath = `inset(0 0 0 ${cut}px)`; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [ready, finished]);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setFinished(true); return; }
     let cancelled = false;
@@ -56,8 +69,8 @@ export function DriveIntro() {
   }, []);
   if (finished) return null;
   return <div data-ready={ready} className="drive-intro pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-background">
-    <div aria-hidden className="intro-title absolute inset-x-5 top-[30%] text-center"><p className="text-[2.6rem] sm:text-6xl font-semibold text-primary md:text-8xl">YARRA</p><p className="mt-4 text-2xl font-medium text-primary md:text-3xl">Executive Cars</p></div>
-    <div aria-hidden className="intro-convoy absolute left-0 top-[57%] w-[min(560px,84vw)]">
+    <div ref={titleRef} aria-hidden className="intro-title absolute inset-x-5 top-[57%] flex h-[min(160px,24vw)] flex-col items-center justify-center text-center"><p className="text-[2.6rem] sm:text-6xl font-semibold text-primary md:text-8xl">YARRA</p><p className="mt-2 text-2xl font-medium text-primary md:text-3xl">Executive Cars</p></div>
+    <div ref={carRef} aria-hidden className="intro-convoy absolute left-0 top-[57%] z-10 w-[min(560px,84vw)]">
       <div className="relative">
         <div className="exhaust absolute bottom-[24%] left-[3%]" aria-hidden><i /><i /><i /><i /></div>
         <img src={supercar} alt="" loading="eager" fetchPriority="high" className="relative w-full" />

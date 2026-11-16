@@ -518,7 +518,7 @@ html { scroll-behavior: smooth; }
 .intro-wheel { aspect-ratio:1; animation: wheel-journey 3s cubic-bezier(.45,0,.3,1) both; }
 .drive-intro[data-ready="false"] .intro-wheel { animation-play-state:paused; }
 @keyframes wheel-journey { 0% { transform:rotate(0deg); } 35%,60% { transform:rotate(1800deg); } 100% { transform:rotate(4320deg); } }
-.intro-title { animation: name-journey 3s cubic-bezier(.45,0,.3,1) both; }
+.intro-title { line-height:1; }
 .exhaust i { position:absolute; width:28px; height:22px; border-radius:50%; background:color-mix(in oklch,var(--muted-foreground) 30%,transparent); filter:blur(4px); animation:exhaust-puff .85s ease-out infinite; }
 .exhaust i:nth-child(2) { animation-delay:.2s; }
 .exhaust i:nth-child(3) { animation-delay:.4s; }
