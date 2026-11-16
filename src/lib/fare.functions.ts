@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
-import { calculateFare, fareSettingsSchema } from "./fare-calculation";
+import { fareSettingsSchema } from "./fare-calculation";
 import { vehicleModels, isModelInCategory, needsBespokeQuote } from "./vehicle-preferences";
 import { MARKET_HOURLY_RATE } from "./market-rates";
 import { fareOptions, modelFare } from "./fare-options";
@@ -15,10 +15,10 @@ function toBase64(bytes: Uint8Array) {
 /** Server-rendered Google route image so the key never reaches the browser; null when Maps Static is unavailable. */
 async function routeImage(key: string, polyline: string) {
   const path = encodeURIComponent(`color:0x306F91ff|weight:5|enc:${polyline}`);
-  const url = `https://maps.googleapis.com/maps/api/staticmap?size=640x360&scale=2&maptype=roadmap&style=feature:poi|visibility:off&path=${path}&markers=${encodeURIComponent("size:mid|color:0x306F91|label:A|enc:")}&key=${key}`;
+  const url = `https://maps.googleapis.com/maps/api/staticmap?size=640x360&scale=2&maptype=roadmap&style=${encodeURIComponent("feature:poi|visibility:off")}&path=${path}&key=${key}`;
   if (url.length > 15000) return null;
   try {
-    const r = await fetch(url.replace(`&markers=${encodeURIComponent("size:mid|color:0x306F91|label:A|enc:")}`, ""));
+    const r = await fetch(url);
     if (!r.ok) { console.error("Maps Static unavailable", r.status, (await r.text()).slice(0, 200)); return null; }
     const bytes = new Uint8Array(await r.arrayBuffer());
     if (bytes.length > 1_500_000) return null;
