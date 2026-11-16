@@ -165,7 +165,7 @@ export function Journey() {
               onClick={() => setActive(active === i ? null : i)}
               onMouseEnter={() => setActive(i)}
               onMouseLeave={() => setActive(null)}
-              className={cn("group h-auto items-start gap-2 p-0 hover:bg-transparent", i === 3 && "-translate-x-[65%] md:translate-x-0")}
+              className="group h-auto items-start gap-2 p-0 hover:bg-transparent"
             >
               <span className="relative grid h-[22px] w-[22px] shrink-0 animate-ring place-items-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-115"><Plus className="h-3 w-3" strokeWidth={2.4} /></span>
               <span className="rounded-md border border-primary/30 bg-background/95 px-3 py-2 text-left text-[16px] font-medium text-foreground shadow-soft backdrop-blur-md">

@@ -546,8 +546,8 @@ html { scroll-behavior: smooth; }
   #journey .cabin-spot[data-spot="1"] { top:47% !important; }
   #journey .cabin-spot[data-spot="2"] { top:58% !important; }
   #journey .cabin-spot[data-spot="3"] { top:69% !important; }
-  #journey .cabin-spot button { transform:none !important; }
-  #journey .cabin-spot button > span:last-child { white-space:normal; }
+  #journey .cabin-spot button { max-width:100%; transform:none !important; }
+  #journey .cabin-spot button > span:last-child { min-width:0; white-space:normal; }
   #journey .promise-head { top:14% !important; right:20px; }
   #journey .promise-metric { bottom:10%; }
   .chip { max-width:100%; height:auto; min-height:30px; white-space:normal; padding-block:5px; }
