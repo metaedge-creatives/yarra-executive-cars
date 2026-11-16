@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import bookingWelcome from "@/assets/chauffeur-hotel-departure-yarra.webp";
 
 const steps = ["Your journey", "Your vehicle", "Your details", "Review & send"];
-const defaults: BookingInput = { journey: "One way", pickup: "", destination: "", pickupKind: "Address", date: "", time: "", returnDate: "", returnTime: "", hours: 2, stops: [], flight: "", vehicle: "Executive Sedan", vehicleModel: "", passengers: 1, luggage: 0, childSeats: 0, name: "", email: "", phone: "", otherPassenger: false, passengerName: "", passengerPhone: "", payment: "Discuss with team", notes: "" };
+const defaults: BookingInput = { journey: "One way", pickup: "", destination: "", pickupKind: "Address", date: "", time: "", returnDate: "", returnTime: "", hours: 2, stops: [], flight: "", vehicle: "Executive Sedan", vehicleModel: "", passengers: 1, luggage: 0, childSeats: 0, name: "", email: "", phone: "", otherPassenger: false, passengerName: "", passengerPhone: "", payment: "Card", notes: "" };
 const control = "mt-3 h-14 w-full min-w-0 rounded-md border border-border bg-secondary/40 px-4 text-base transition-colors outline-none hover:border-primary/50 focus:border-primary focus:bg-background focus:ring-1 focus:ring-primary";
 
 export function BookingExperience({ compact = false, prestige = false }: { compact?: boolean; prestige?: boolean }) {
