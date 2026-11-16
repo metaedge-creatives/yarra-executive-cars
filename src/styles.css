@@ -553,7 +553,7 @@ html { scroll-behavior: smooth; }
   .chip { max-width:100%; height:auto; min-height:30px; white-space:normal; padding-block:5px; }
 }
 @media (max-width:767px) and (prefers-reduced-motion:reduce) {
-  #journey { height:auto; }
+  #journey { height:auto; padding-bottom:30vh; }
   #journey > .sticky { position:relative; height:100svh; min-height:740px; }
   #journey .cabin-intro { display:none; }
   #journey .cabin-heading { opacity:1; transform:none; }
