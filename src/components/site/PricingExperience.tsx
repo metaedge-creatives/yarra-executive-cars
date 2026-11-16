@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { useServerFn } from "@tanstack/react-start";
 import { estimateFare } from "@/lib/fare.functions";
 import { RouteMap } from "./RouteMap";
+import { BookNowDialog } from "./BookNowDialog";
 import { formatMinutes } from "@/lib/journey-details";
 import journeyImage from "@/assets/chauffeur-private-venue-yarra.webp";
 
@@ -61,7 +62,7 @@ export function PricingExperience() {
             <h3 className="mt-6 text-3xl font-medium">{mode === "Transfer" ? "From here. To there." : "A day at your pace."}</h3>
             <div className="mt-8 border-l-2 border-primary pl-5"><p className="text-base text-muted-foreground">Pick-up</p><p className="mt-2 break-words text-xl font-medium">{preview ? pickup : "Your starting point"}</p><ArrowRight className="my-5 h-5 w-5 text-primary" /><p className="text-base text-muted-foreground">{mode === "Transfer" ? "Destination" : "Chauffeur hire"}</p><p className="mt-2 break-words text-xl font-medium">{preview ? (mode === "Transfer" ? destination : `${hours} hours, as directed`) : (mode === "Transfer" ? "Your next destination" : "An itinerary of your own")}</p>{preview && (date || time) && <p className="mt-5 text-base text-muted-foreground">{[date, time].filter(Boolean).join(" · ")}</p>}</div>
             <div className="mt-8 grid grid-cols-2 gap-5 border-y border-border py-5"><div><p className="text-base text-muted-foreground">{mode==="Hourly"?"Duration":"Distance"}</p><p className="mt-2 text-lg font-medium">{estimateResult?(mode==="Hourly"?`${hours} hours`:`${estimateResult.distanceKm.toFixed(1)} km · ${formatMinutes(estimateResult.minutes)}`):"Not calculated"}</p></div><div><p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-2 text-lg font-medium text-primary">{estimateResult?`AUD $${estimateResult.fare.toFixed(2)}`:"Tailored quote"}</p>{estimateResult&&<p className="mt-2 text-sm text-muted-foreground">Excluding GST</p>}</div></div>
-            <Button asChild variant={preview ? "default" : "outline"} className="mt-7 h-12 w-full justify-between px-4 text-base"><Link to="/contact">Request a personal quote<ArrowUpRight /></Link></Button>
+            {estimateResult&&<BookNowDialog className="mt-7 h-12 w-full justify-between px-4 text-base" plan={{mode:mode==="Hourly"?"Hourly hire":"Point-to-point",journey:"One way journey",pickup,destination,hours,vehicle,vehicleModel:model||undefined,estimatedFare:estimateResult.fare,distanceKm:estimateResult.distanceKm}} />}<Button asChild variant="outline" className="mt-3 h-12 w-full justify-between px-4 text-base"><Link to="/contact">Request a personal quote<ArrowUpRight /></Link></Button>
           </div>
         </div>
       </div>
