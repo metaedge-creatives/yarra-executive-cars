@@ -10,6 +10,11 @@ export const journeyDetailsSchema = z.object({
   vehicleModel: z.string().max(100).optional(),
   hours: z.coerce.number().int().min(1).max(24),
   estimatedFare: z.number().finite().nonnegative().optional(),
+  distanceKm: z.number().finite().nonnegative().optional(),
+  minutes: z.number().finite().nonnegative().optional(),
+  polyline: z.string().max(20000).nullable().optional(),
+  mapImage: z.string().startsWith('data:image/png;base64,').max(2_100_000).nullable().optional(),
+  options: z.array(z.object({ vehicle: z.enum(pricingVehiclePreferences), models: z.array(z.string().max(100)).max(5), fare: z.number().finite().nonnegative(), bespoke: z.boolean() })).max(12).optional(),
 }).superRefine((details, context) => {
   if (details.mode === 'Point-to-point' && !details.destination) {
     context.addIssue({ code: z.ZodIssueCode.custom, path: ['destination'], message: 'Enter your destination.' });
