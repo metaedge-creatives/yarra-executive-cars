@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { bookingSchema } from "./booking-schema";
-export const submitBooking = createServerFn({ method: "POST" }).inputValidator((input: unknown) => bookingSchema.parse(input)).handler(async ({ data }) => {
+import { needsBespokeQuote } from "./vehicle-preferences";
+export const submitBooking = createServerFn({ method: "POST" }).inputValidator((input: unknown) => bookingSchema.parse(input)).handler(async ({ data: input }) => {
+  const data = { ...input, requestType: needsBespokeQuote(input.vehicle, input.vehicleModel) ? "Prestige enquiry" as const : "Booking" as const };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: row, error } = await supabaseAdmin.from("booking_requests").insert({ name: data.name, email: data.email, phone: data.phone, details: data }).select("id").single();
   if (error || !row) throw new Error("Your request could not be saved. Please try again.");

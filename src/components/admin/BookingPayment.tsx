@@ -18,7 +18,7 @@ export function BookingPayment({ booking, onDone }: { booking: Booking; onDone: 
   const [invoiceId, setInvoiceId] = useState("");
   const [emailWarning,setEmailWarning]=useState("");
   const [method, setMethod] = useState<"cash" | "card">(booking.payment_method === "card" ? "card" : "cash");
-  const [amount, setAmount] = useState(booking.fare ? String(booking.fare) : "");
+  const [amount, setAmount] = useState(booking.fare ? String(booking.fare) : (() => { const d = booking.details as { estimatedFare?: unknown } | null; return typeof d?.estimatedFare === "number" ? String(d.estimatedFare) : ""; })());
   const [url, setUrl] = useState(""); const [busy, setBusy] = useState(false);
   const paid = booking.payment_status === "paid";
   async function go() {
