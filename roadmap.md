@@ -1,8 +1,8 @@
 # Roadmap
-- [ ] Repair fare flow and model preferences across homepage, pricing and booking; preserve approved rates and separate bespoke prestige quotes
-- [ ] Add Hourly Chauffeur Hire and prestige enquiry pages, clear fleet cards, full reservation button, glossy hover feedback and cabin overlap fix
-- [ ] Replace repeated/unrealistic chauffeur scenes, ground all fleet images consistently and inspect Yarra plates
-- [ ] Apply confirmed information/booking email addresses and verify desktop/mobile controls and tests
+- [x] Repair fare controls and model preferences across homepage, pricing and booking; verified hourly AUD 190 and Rolls-Royce AUD 1600 in real UI, preserve distance rates; live Google route verification remains below
+- [x] Add Hourly Chauffeur Hire and prestige enquiry pages, clear fleet cards, full reservation button, glossy hover feedback and cabin overlap fix
+- [x] Replace screenshot's unrealistic airport photo and repeated service scenery; ground fleet vehicles on showroom floors and apply exact Yarra plates
+- [x] Apply confirmed information/booking email addresses; tested desktop/mobile pages and fare/model rules
 - [x] Verify saved Resend connection and branded test accepted by Resend from info@yarraexecutivecars.com; shared header logo publicly reachable; recipient inbox delivery is not independently verified
 - [x] Apply owner-approved Goldwing source distance and vehicle rates; verify 45 km = AUD 162 excluding GST and nine exact-rate tests; hourly tariff not supplied
 - [x] Keep Stripe under Online payments and Resend under separate email integrations

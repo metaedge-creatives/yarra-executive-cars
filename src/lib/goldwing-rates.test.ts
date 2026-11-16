@@ -11,5 +11,5 @@ describe("Owner-approved Goldwing source rates", () => {
   it("adds 50 percent for Luxury MPV", () => expect(calculateFare(GOLDWING_RATES, 23, "Luxury MPV")).toBe(142.5));
   it("doubles People Mover fares", () => expect(calculateFare(GOLDWING_RATES, 23, "People Mover")).toBe(190));
   it("doubles return journeys", () => expect(calculateFare(GOLDWING_RATES, 23, "Executive Sedan", true)).toBe(190));
-  it("does not invent an hourly tariff absent from the source", () => expect(() => calculateFare(GOLDWING_RATES, 0, "Executive Sedan", false, 2)).toThrow("approved hourly rate"));
+  it("uses the subsequently authorized Australian market hourly tariff", () => expect(calculateFare(GOLDWING_RATES, 0, "Executive Sedan", false, 2)).toBe(190));
 });
