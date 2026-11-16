@@ -552,6 +552,13 @@ html { scroll-behavior: smooth; }
   #journey .promise-metric { bottom:10%; }
   .chip { max-width:100%; height:auto; min-height:30px; white-space:normal; padding-block:5px; }
 }
+@media (max-width:767px) and (prefers-reduced-motion:reduce) {
+  #journey { height:auto; }
+  #journey > .sticky { position:relative; height:100svh; min-height:740px; }
+  #journey .cabin-intro { display:none; }
+  #journey .cabin-heading { opacity:1; transform:none; }
+  #journey .cabin-spot { transform:none !important; pointer-events:auto !important; }
+}
 
 @media (min-width:1024px) {
  .header-nav { flex-wrap:nowrap; transition: margin-right .55s cubic-bezier(.2,.8,.2,1); }

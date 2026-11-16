@@ -133,7 +133,7 @@ export function Journey() {
         <div ref={shade} className="absolute inset-0 bg-espresso" style={{ opacity: 0.62 }} />
 
         {/* Beat 0: intro */}
-        <div ref={intro} className="absolute inset-0 grid place-items-center px-6 text-center text-espresso-foreground">
+        <div ref={intro} className="cabin-intro absolute inset-0 grid place-items-center px-6 text-center text-espresso-foreground">
           <div>
             <Eyebrow n="02" light>The Yarra experience</Eyebrow>
             <h2 className="mt-6 text-[clamp(48px,8vw,128px)] font-medium leading-[0.92] tracking-[-0.05em] [text-shadow:0_2px_40px_rgb(0_0_0/0.35)]">
@@ -155,7 +155,7 @@ export function Journey() {
         </div>
 
         {/* Beat 2: hotspots */}
-        <div ref={spotHead} className="pointer-events-none absolute left-6 top-[max(14vh,150px)] max-w-md text-espresso-foreground opacity-0 md:left-10">
+        <div ref={spotHead} className="cabin-heading pointer-events-none absolute left-6 top-[max(14vh,150px)] max-w-md text-espresso-foreground opacity-0 md:left-10">
           <span className="chip">The cabin</span>
           <p className="mt-4 text-[clamp(22px,2.2vw,32px)] font-medium leading-[1.1] tracking-[-0.02em] [text-shadow:0_1px_20px_rgb(0_0_0/0.5)]">Every detail prepared before you open the door.</p>
         </div>
