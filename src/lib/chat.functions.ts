@@ -24,7 +24,7 @@ export const startChat = createServerFn({ method: "POST" })
     const db = await admin();
     const { data: s, error } = await db.from("chat_sessions").insert({ ...data, status: "waiting", admin_unread: true }).select("id,token").single();
     if (error || !s) { console.error("startChat failed", error); throw new Error("Could not start chat"); }
-    await db.from("chat_messages").insert({ session_id: s.id, role: "system", content: `Hi ${data.name.split(" ")[0]}, thanks for reaching out. A Yarra team member will reply here shortly.` });
+    await db.from("chat_messages").insert({ session_id: s.id, role: "system", content: `Hi ${data.name.split(" ")[0]}, thanks for reaching out. Ask me anything about our chauffeur services, or a Yarra team member will join shortly.` });
     try { const n = await import("./notify.server"); await n.sendEvent("chat_started", "admin", { name: data.name, email: data.email, phone: data.phone ?? "-", message: "", link: "/admin/chats?id=" + s.id }, s.id); } catch (e) { console.error("chat email failed", e); }
     return { id: s.id, token: s.token };
   });
@@ -44,5 +44,14 @@ export const sendChat = createServerFn({ method: "POST" })
     if (s.status === "closed") throw new Error("This chat has ended");
     await db.from("chat_messages").insert({ session_id: s.id, role: "visitor", content: data.content });
     await db.from("chat_sessions").update({ last_message_at: new Date().toISOString(), admin_unread: true }).eq("id", s.id);
+    // The assistant answers until a team member takes over the chat.
+    if (s.status !== "human") {
+      try {
+        const { data: msgs } = await db.from("chat_messages").select("role,content").eq("session_id", s.id).in("role", ["visitor", "assistant"]).order("created_at");
+        const { aiReply } = await import("./chat-ai.server");
+        const reply = await aiReply(msgs ?? []);
+        if (reply) await db.from("chat_messages").insert({ session_id: s.id, role: "assistant", content: reply });
+      } catch (e) { console.error("chat assistant failed", e); }
+    }
     return { ok: true };
   });
