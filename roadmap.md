@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Keep the mobile reservation button on one line and update the homepage label to Yarra Executive Cars and Chauffeurs
+- [x] Keep the mobile reservation button on one line and update the homepage label to Yarra Executive Cars and Chauffeurs; verified 320, 375, 394 and 1280px, menu and booking navigation
 - [ ] Fix the additional mobile issue once the owner sends its screenshot
 - [x] Repair fare controls and model preferences across homepage, pricing and booking; verified hourly AUD 190 and Rolls-Royce AUD 1600 in real UI, preserve distance rates; live Google route verification remains below
 - [x] Add Hourly Chauffeur Hire and prestige enquiry pages, clear fleet cards, full reservation button, glossy hover feedback and cabin overlap fix
