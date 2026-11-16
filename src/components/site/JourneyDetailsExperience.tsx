@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, MapPin, Route, Clock, ShieldCheck } from 'luci
 import { Button } from '@/components/ui/button';
 import { formatMinutes, JOURNEY_DETAILS_KEY, pricedJourneyDetailsSchema, type JourneyDetails } from '@/lib/journey-details';
 import { RouteMap } from './RouteMap';
+import { BookNowDialog } from './BookNowDialog';
 const aud = (n: number) => new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(n);
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -52,7 +53,7 @@ export function JourneyDetailsExperience() {
         <aside className="self-start border-t-2 border-primary bg-secondary/50 p-6 lg:sticky lg:top-32">
           <p className="text-base text-muted-foreground">Estimated fare</p><p className="mt-3 text-3xl font-medium text-primary">{new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(details.estimatedFare ?? 0)}</p><p className="mt-4 text-base leading-relaxed text-muted-foreground">This estimate is not a confirmed reservation. Confirm inclusions and availability before booking.</p>
           <dl className="mt-7 space-y-5 text-base"><div><dt className="text-muted-foreground">Transfer type</dt><dd className="mt-1 font-medium">{details.mode}</dd></div><div><dt className="text-muted-foreground">Journey type</dt><dd className="mt-1 font-medium">{details.mode === 'Hourly hire' ? 'Hourly hire' : details.journey}</dd></div><div><dt className="text-muted-foreground">Vehicle preference</dt><dd className="mt-1 font-medium">{details.vehicle}{details.vehicleModel ? `, ${details.vehicleModel}` : ''}</dd></div>{details.distanceKm !== undefined && details.mode === 'Point-to-point' && <div><dt className="text-muted-foreground">Route</dt><dd className="mt-1 font-medium">{details.distanceKm.toFixed(1)} km{details.minutes !== undefined ? ` · ${formatMinutes(details.minutes)}` : ''}</dd></div>}</dl>
-          <Button asChild className="mt-8 h-12 w-full justify-between text-base"><Link to="/booking">Book this journey<ArrowUpRight /></Link></Button><Button asChild variant="link" className="mt-3 h-11 w-full text-base"><Link to="/faq">Booking questions<ArrowUpRight /></Link></Button>
+          <BookNowDialog className="mt-8 h-12 w-full justify-between text-base" plan={{ mode: details.mode, journey: details.journey, pickup: details.pickup, destination: details.destination, hours: details.hours, vehicle: details.vehicle, vehicleModel: details.vehicleModel, estimatedFare: details.estimatedFare, distanceKm: details.distanceKm }} /><Button asChild variant="link" className="mt-3 h-11 w-full text-base"><Link to="/faq">Booking questions<ArrowUpRight /></Link></Button>
         </aside>
       </div>}
     </section><Footer /></main>;

@@ -7,8 +7,12 @@
 export const MARKET_HOURLY_RATE = 95;
 export const PRESTIGE_HOURLY_RATES: Record<string, number> = {
   "Rolls-Royce Ghost": 800,
+  "Rolls-Royce Phantom": 1200,
+  "Rolls-Royce Cullinan": 1100,
   "Bentley Flying Spur": 1000,
+  "Bentley Bentayga": 900,
   "Range Rover": 500,
+  "Range Rover Sport": 450,
 };
 export function prestigeEstimate(model: string, minutes: number, hours?: number, isReturn = false) {
   const rate = PRESTIGE_HOURLY_RATES[model];

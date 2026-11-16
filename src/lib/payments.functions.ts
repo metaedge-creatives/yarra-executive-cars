@@ -64,7 +64,7 @@ export const bookingPayment = createServerFn({ method: "POST" }).middleware([req
     const { data: ok } = await (context as unknown as Ctx).supabase.rpc("has_module", { _user_id: context.userId, _module: "bookings" });
     if (!ok) return { ok: false as const, error: "No access to bookings." };
     const m = await import("./payments.server"); const db = await m.admin();
-    const { data: b } = await db.from("bookings").select("id,name,email").eq("id", data.bookingId).maybeSingle();
+    const { data: b } = await db.from("bookings").select("*").eq("id", data.bookingId).maybeSingle();
     if (!b) return { ok: false as const, error: "Booking not found." };
     const ref = "YE-" + b.id.replace(/-/g, "").slice(0, 8).toUpperCase();
     const g = await m.loadStripe();
@@ -81,7 +81,11 @@ export const bookingPayment = createServerFn({ method: "POST" }).middleware([req
       const s = await m.createCheckout(g.secret_key, { bookingId: b.id, label: `Booking ${ref}`, amount: data.amount, origin: data.origin, email: b.email });
       const saved = await db.from("payment_links").insert({ provider: "stripe", external_id: s.id, booking_id: b.id, invoice_id: invoiceId, amount: data.amount, url: s.url });
       if (saved.error) throw saved.error;
-      return { ok: true as const, url: s.url, invoiceId, emailWarning: null };
+      const n = await import("./notify.server");
+      const { data: inv } = await db.from("invoices").select("number").eq("id", invoiceId).maybeSingle();
+      const amount = new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD" }).format(data.amount);
+      const mail = await n.sendEvent("payment_link", b.email, { ...n.bookingData(b as never), number: inv?.number ?? ref, amount, pay_url: s.url, provider: "Stripe" }, s.id);
+      return { ok: true as const, url: s.url, invoiceId, emailWarning: mail.sent ? null : (mail.lastError || "Payment link email was not sent.") };
     } catch (e) { return { ok: false as const, error: (e as Error).message }; }
   });
 
@@ -95,4 +99,26 @@ export const collectCash = createServerFn({ method: "POST" }).middleware([requir
     const { paymentEmails } = await import("./notify.server");
     const email = await paymentEmails(id);
     return { ok: true, emailWarning: email?.lastError || null };
+  });
+
+const adminBookingSchema = z.object({
+  name: z.string().trim().min(1).max(100), email: z.string().trim().email().max(255), phone: z.string().trim().max(30),
+  pickup: z.string().trim().min(3).max(250), dropoff: z.string().trim().max(250), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
+  journey: z.enum(["One way", "Return", "Hourly"]), vehicle: z.string().trim().min(1).max(60), vehicleModel: z.string().trim().max(100), passengers: z.coerce.number().int().min(1).max(14),
+  fare: z.number().positive().max(100000).optional(), notes: z.string().trim().max(2000),
+});
+/** Owner-created custom booking; payment link or cash invoice is then sent from the booking page. */
+export const createAdminBooking = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator(d => adminBookingSchema.parse(d))
+  .handler(async ({ data, context }) => {
+    const { data: allowed } = await context.supabase.rpc("has_module", { _user_id: context.userId, _module: "bookings" });
+    if (!allowed) throw new Error("No booking access.");
+    const { data: row, error } = await context.supabase.from("bookings").insert({
+      status: "confirmed", name: data.name, email: data.email, phone: data.phone || null, pickup: data.pickup, dropoff: data.dropoff || null,
+      pickup_date: data.date, pickup_time: data.time, journey: data.journey, service: data.journey, vehicle: data.vehicle, passengers: String(data.passengers),
+      fare: data.fare ?? null, notes: data.notes || null,
+      details: { requestType: "Custom booking by team", name: data.name, email: data.email, phone: data.phone, pickup: data.pickup, destination: data.dropoff, date: data.date, time: data.time, journey: data.journey, vehicle: data.vehicle, vehicleModel: data.vehicleModel, passengers: data.passengers, notes: data.notes },
+    }).select("id").single();
+    if (error || !row) throw new Error(error?.message ?? "Booking could not be created.");
+    return { id: row.id };
   });
