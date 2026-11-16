@@ -1,13 +1,14 @@
 import heroChauffeur from "@/assets/corporate-southbank-grounded-branded.jpg";
-import airport from "@/assets/airport-fully-blank-branded.jpg";
+import airport from "@/assets/chauffeur-terminal-arrival-yarra.webp";
 import interior from "@/assets/interior-cool.jpg";
 import luggage from "@/assets/silver-southbank-grounded-branded.jpg";
 import corporate from "@/assets/yarra-southbank-grounded-branded.jpg";
-import sedanPhoto from "@/assets/collection-sclass-branded.png";
-import execPhoto from "@/assets/collection-eclass-branded.png";
-import suvPhoto from "@/assets/collection-range-rover-branded.png";
-import mpvPhoto from "@/assets/collection-vclass-branded.png";
-import ghostPhoto from "@/assets/collection-ghost-branded.png";
+import sedanPhoto from "@/assets/fleet-sclass-grounded-yarra.webp";
+import execPhoto from "@/assets/fleet-eclass-grounded-yarra.webp";
+import suvPhoto from "@/assets/fleet-range-rover-grounded-yarra.webp";
+import mpvPhoto from "@/assets/fleet-vclass-grounded-yarra.webp";
+import ghostPhoto from "@/assets/fleet-ghost-grounded-yarra.webp";
+import sprinterPhoto from "@/assets/fleet-sprinter-grounded-yarra.webp";
 import photoCredits from "@/assets/fleet-photo-credits.json";
 
 const fleetSedan = sedanPhoto;
@@ -21,7 +22,8 @@ export const img = { heroChauffeur, airport, interior, luggage, corporate, rolls
 
 export const contact = {
   phone: "+00 000 000 000",
-  email: "bookings@yarraexecutivecars.com",
+  email: "info@yarraexecutivecars.com",
+  bookingsEmail: "bookings@yarraexecutivecars.com",
   address: "Head office address",
 };
 
@@ -38,11 +40,12 @@ export const services = [
 ];
 
 export const fleet = [
-  { name: "Premium Sedan", model: "Mercedes-Benz S-Class or similar", text: "Flagship comfort and quiet refinement for VIP guests and important arrivals.", pax: 3, bags: "2 large + 2 small", image: fleetSedan },
-  { name: "Executive Sedan", model: "Mercedes-Benz E-Class or similar", text: "Discreet, polished and perfect for daily corporate travel and airport runs.", pax: 3, bags: "2 large + 2 small", image: fleetExec },
-  { name: "Luxury SUV", model: "Range Rover or similar", text: "Commanding presence and generous space for families and extra luggage.", pax: 4, bags: "4 large + 2 small", image: fleetSuv },
+  { name: "Premium Sedan", model: "Mercedes-Benz S-Class or BMW 7 Series", text: "Flagship comfort and quiet refinement for VIP guests and important arrivals.", pax: 3, bags: "2 large + 2 small", image: fleetSedan },
+  { name: "Executive Sedan", model: "Mercedes-Benz E-Class or BMW 5 Series", text: "Discreet, polished and perfect for daily corporate travel and airport runs.", pax: 3, bags: "2 large + 2 small", image: fleetExec },
+  { name: "Luxury SUV", model: "Mercedes-Benz GLS, BMW X7 or Range Rover", text: "Commanding presence and generous space for families and extra luggage.", pax: 4, bags: "4 large + 2 small", image: fleetSuv },
   { name: "Luxury MPV", model: "Mercedes-Benz V-Class or similar", text: "Facing seats and room for small groups, roadshows and airport transfers.", pax: 7, bags: "5 large + 4 small", image: fleetMpv },
-  { name: "Prestige Saloon", model: "Rolls-Royce Ghost or similar", text: "Exceptional refinement for VIP travel, important arrivals and private occasions.", pax: 3, bags: "2 large", image: ghostPhoto },
+  { name: "Prestige Saloon", model: "Rolls-Royce Ghost or Bentley Flying Spur", text: "Exceptional refinement for VIP travel, important arrivals and private occasions.", pax: 3, bags: "2 large", image: ghostPhoto },
+  { name: "People Mover", model: "Mercedes-Benz Sprinter", text: "Group chauffeur journeys with seating and luggage capacity confirmed before travel.", pax: 7, bags: "Confirm with team", image: sprinterPhoto },
 ];
 
 export const faqs = [

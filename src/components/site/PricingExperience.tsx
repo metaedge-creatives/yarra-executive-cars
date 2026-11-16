@@ -1,3 +1,4 @@
+import { vehicleModels, type VehicleCategory } from "@/lib/vehicle-preferences";
 import { PlaceInput } from "./PlaceInput";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
@@ -9,9 +10,10 @@ import { RiverMotion } from "./RiverMotion";
 import { cn } from "@/lib/utils";
 import { useServerFn } from "@tanstack/react-start";
 import { estimateFare } from "@/lib/fare.functions";
-import journeyImage from "@/assets/silver-southbank-grounded-branded.jpg";
+import journeyImage from "@/assets/chauffeur-private-venue-yarra.webp";
 
 export function PricingExperience() {
+  const [vehicle,setVehicle]=useState<VehicleCategory>("Executive Sedan"); const [model,setModel]=useState("");
   const [mode, setMode] = useState<"Transfer" | "Hourly">("Transfer");
   const [pickup, setPickup] = useState("");
   const [destination, setDestination] = useState("");
@@ -23,11 +25,11 @@ export function PricingExperience() {
   const [busy,setBusy]=useState(false);const [error,setError]=useState("");
   const [estimateResult,setEstimateResult]=useState<{fare:number;distanceKm:number;minutes:number}|null>(null);
   const clearPreview = () => {setPreview(false);setEstimateResult(null);setError("");};
-  async function calculate(){setPreview(true);setEstimateResult(null);setError("");setBusy(true);try{setEstimateResult(await estimate({data:{pickup,destination,vehicle:"Executive Sedan",isReturn:false,...(mode==="Hourly"?{hours}:{})}}));}catch(e){setError(e instanceof Error?e.message:"Fare could not be calculated.");}finally{setBusy(false);}}
+  async function calculate(){setPreview(true);setEstimateResult(null);setError("");setBusy(true);try{setEstimateResult(await estimate({data:{pickup,destination,vehicle,vehicleModel:model,isReturn:false,...(mode==="Hourly"?{hours}:{})}}));}catch(e){setError(e instanceof Error?e.message:"Fare could not be calculated.");}finally{setBusy(false);}}
   const inputClass = "mt-3 h-12 w-full min-w-0 bg-transparent text-lg text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-primary";
   return <main id="top" className="font-sans text-foreground"><Header />
     <section className="relative mt-24 min-h-[410px] overflow-hidden bg-espresso">
-      <img src={journeyImage} alt="Silver executive car and chauffeur beside the Yarra River" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <img src={journeyImage} alt="Chauffeur waiting beside a Mercedes at a private venue" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-espresso/60" />
       <div className="relative mx-auto flex min-h-[410px] max-w-[1300px] flex-col justify-end px-5 pb-12 pt-14 text-espresso-foreground md:px-9">
         <p className="text-base font-medium">Yarra Executive Cars · Pricing</p>
@@ -47,7 +49,7 @@ export function PricingExperience() {
               {mode === "Transfer" && <Button type="button" variant="outline" size="icon" title="Swap pick-up and destination" aria-label="Swap pick-up and destination" className="absolute right-0 top-[88px] h-10 w-10 rounded-full bg-background" onClick={() => { setPickup(destination); setDestination(pickup); clearPreview(); }}><ArrowDownUp /></Button>}
             </div>
             <div className="mt-7 grid gap-6 sm:grid-cols-2"><label className="border-b border-border pb-2 text-base text-muted-foreground"><span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-primary" />Travel date · optional</span><input type="date" value={date} onChange={e => { setDate(e.target.value); clearPreview(); }} className={inputClass} /></label><label className="border-b border-border pb-2 text-base text-muted-foreground"><span className="flex items-center gap-2"><Clock3 className="h-4 w-4 text-primary" />Pick-up time · optional</span><input type="time" value={time} onChange={e => { setTime(e.target.value); clearPreview(); }} className={inputClass} /></label></div>
-            <Button type="submit" disabled={busy} className="mt-8 h-14 w-full justify-between rounded-md px-5 text-base">{busy?"Calculating...":"Calculate my fare"}<ArrowRight /></Button>
+            <div className="mt-7 grid gap-5 sm:grid-cols-2"><label className="text-base">Vehicle category<select value={vehicle} onChange={e=>{setVehicle(e.target.value as VehicleCategory);setModel("");clearPreview();}} className={inputClass}>{Object.keys(vehicleModels).map(c=><option key={c}>{c}</option>)}</select></label><label className="text-base">Preferred model<select value={model} onChange={e=>{setModel(e.target.value);clearPreview();}} className={inputClass}><option value="">Any available model</option>{vehicleModels[vehicle].map(m=><option key={m}>{m}</option>)}</select></label></div><Button type="submit" disabled={busy} className="mt-8 h-14 w-full justify-between rounded-md px-5 text-base">{busy?"Calculating...":"Calculate my fare"}<ArrowRight /></Button>
             {error&&<p role="alert" className="mt-4 text-base leading-relaxed text-destructive">{error}</p>}
           </form>
         </div>
@@ -62,7 +64,7 @@ export function PricingExperience() {
         </div>
       </div>
     </div></section>
-    <section className="border-y border-border bg-secondary/30 px-5 py-12 md:px-9"><div className="mx-auto grid max-w-[1300px] items-center gap-9 md:grid-cols-[1fr_1.4fr]"><div><p className="text-base font-medium text-primary">Route & travel time</p><h2 className="mt-4 text-3xl font-medium">Your route.<br /><span className="font-serif-italic text-primary">A clearer view.</span></h2><p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">Live maps, route distance and travel time are not available yet.</p></div><div className="flex min-h-[220px] flex-col items-center justify-center border border-dashed border-border px-6 py-8 text-center"><MapPin className="h-9 w-9 text-primary" strokeWidth={1.3} /><h3 className="mt-4 text-xl font-medium">Map unavailable</h3><p className="mt-3 max-w-md text-base leading-relaxed text-muted-foreground">Google Maps will appear here once connected. No distance or fare has been calculated.</p></div></div></section>
+    <section className="border-y border-border bg-secondary/30 px-5 py-12 md:px-9"><div className="mx-auto grid max-w-[1300px] items-center gap-9 md:grid-cols-[1fr_1.4fr]"><div><p className="text-base font-medium text-primary">Route & travel time</p><h2 className="mt-4 text-3xl font-medium">Your route.<br /><span className="font-serif-italic text-primary">A clearer view.</span></h2><p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">Driving distance and duration are measured when you calculate a transfer fare.</p></div><div className="flex min-h-[220px] flex-col items-center justify-center border border-dashed border-border px-6 py-8 text-center"><MapPin className="h-9 w-9 text-primary" strokeWidth={1.3} /><h3 className="mt-4 text-xl font-medium">Map unavailable</h3><p className="mt-3 max-w-md text-base leading-relaxed text-muted-foreground">Google Maps will appear here once connected. Your measured distance and fare appear in the journey summary above.</p></div></div></section>
     <section className="px-5 py-14 md:px-9"><div className="mx-auto flex max-w-[1300px] flex-wrap items-center justify-between gap-6"><h2 className="text-3xl font-medium">Plans in place? <span className="font-serif-italic text-primary">Let us take it from here.</span></h2><Button asChild variant="outline" className="h-14 gap-5 px-6 text-base"><Link to="/booking">Reserve your journey<ArrowUpRight /></Link></Button></div></section>
     <Footer /></main>;
 }

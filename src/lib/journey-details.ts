@@ -1,12 +1,13 @@
 import { z } from 'zod';
 
-export const pricingVehiclePreferences = ['Premium Sedan', 'Executive Sedan', 'Luxury SUV', 'Luxury MPV', 'People Mover'] as const;
+export const pricingVehiclePreferences = ['Premium Sedan', 'Executive Sedan', 'Luxury SUV', 'Luxury MPV', 'People Mover', 'Prestige Saloon'] as const;
 export const journeyDetailsSchema = z.object({
   mode: z.enum(['Point-to-point', 'Hourly hire']),
   journey: z.enum(['One way journey', 'Return journey']),
   pickup: z.string().trim().min(1, 'Enter your pickup address.').max(500),
   destination: z.string().trim().max(500),
   vehicle: z.enum(pricingVehiclePreferences),
+  vehicleModel: z.string().max(100).optional(),
   hours: z.coerce.number().int().min(1).max(24),
   estimatedFare: z.number().finite().nonnegative().optional(),
 }).superRefine((details, context) => {

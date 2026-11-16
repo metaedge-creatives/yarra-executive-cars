@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { MARKET_HOURLY_RATE } from "./market-rates";
 
 export const fareSettingsSchema = z.object({
   min_fare: z.number().finite().positive("Set a minimum fare first."), min_km: z.number().finite().nonnegative(),
@@ -25,8 +26,8 @@ export function distanceFare(settings: FareSettings, distanceKm: number) {
 export function calculateFare(s: FareSettings, distanceKm: number, vehicle = "Executive Sedan", isReturn = false, hours?: number) {
   let base = distanceFare(s, distanceKm);
   if (hours !== undefined) {
-    if (!Number.isInteger(hours) || hours < 1 || hours > 24 || s.hourly_rate <= 0) throw new Error("Hourly fares need an approved hourly rate and 1 to 24 hours.");
-    base = s.hourly_rate * hours;
+    if (!Number.isInteger(hours) || hours < 1 || hours > 24) throw new Error("Choose 1 to 24 hours.");
+    base = (s.hourly_rate || MARKET_HOURLY_RATE) * hours;
   }
   if (vehicle === "Premium Sedan") base *= 1 + s.premium_percent / 100;
   if (vehicle === "Luxury SUV") base += s.suv_surcharge;

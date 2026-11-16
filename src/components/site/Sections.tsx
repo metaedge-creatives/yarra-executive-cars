@@ -32,7 +32,7 @@ export function Marquee() {
 /* ───────────── Pinned story: the Yarra experience ───────────── */
 const statement = "Not just a ride. A private, unhurried hour that belongs entirely to you.";
 const spots = [
-  { l: "18%", t: "34%", label: "Privacy glass", value: "Tinted rear cabin" },
+  { l: "18%", t: "48%", label: "Privacy glass", value: "Tinted rear cabin" },
   { l: "44%", t: "58%", label: "Wi-Fi & charging", value: "Work on the move" },
   { l: "66%", t: "72%", label: "Chilled refreshments", value: "Water & champagne" },
   { l: "78%", t: "38%", label: "Quilted leather", value: "Heated & massaging" },
@@ -231,7 +231,7 @@ export function Services() {
           <div>
             <Reveal><Eyebrow n="03">Our services</Eyebrow></Reveal>
             <h2 className="mt-6 max-w-3xl text-[clamp(40px,5vw,76px)] font-medium leading-[0.98] tracking-[-0.045em]">
-              <SplitWords text="One standard of care, for every kind of journey." italic={["care"]} />
+              <SplitWords text="One standard of luxury, for every chauffeur journey." italic={["luxury"]} />
             </h2>
           </div>
           <Reveal delay={200} className="max-w-sm text-[16px] leading-relaxed text-muted-foreground">
@@ -304,7 +304,7 @@ export function Airport() {
     <section id="airport" className="scroll-mt-20 px-5 py-24 md:px-9 md:py-32">
       <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
         <div ref={box} className="relative h-[520px] overflow-hidden rounded-3xl md:h-[640px]" style={{ clipPath: "inset(14% 10% round 24px)" }}>
-          <img ref={pic} src={img.airport} alt="Chauffeur waiting beside a Mercedes and private jet" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
+          <img ref={pic} src={img.airport} alt="Professional chauffeur waiting beside a Mercedes at the airport terminal" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
           <div className="absolute bottom-8 left-5 right-5 animate-float rounded-lg border border-border bg-card p-5 text-card-foreground md:left-8 md:right-auto">
             <div className="flex items-center gap-3">
               <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
@@ -474,7 +474,7 @@ export function Cta() {
   return (
     <section ref={wrap} className="relative overflow-hidden">
       <div className="relative grid min-h-[680px] place-items-center overflow-hidden px-5 py-28 text-center text-espresso-foreground">
-        <img ref={pic} src={img.airport} alt="Executive car and chauffeur beside a private jet" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
+        <img ref={pic} src={img.luggage} alt="Your chauffeur welcoming you for a private journey" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
         <div className="absolute inset-0 bg-espresso/75" />
         <div className="relative">
           <Eyebrow n="09" center light>Your chauffeur awaits</Eyebrow>
