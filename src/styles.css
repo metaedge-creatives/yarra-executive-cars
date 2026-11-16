@@ -858,8 +858,16 @@ body:has(.site-header) .site-button[data-variant="default"] { background:var(--b
  .site-header .header-reserve-full { padding-inline:10px; gap:6px; font-size:13px; min-height:44px; white-space:nowrap; }
  .site-header .header-reserve-full svg { width:16px; height:16px; }
  .site-header .header-layout > div:last-of-type { gap:4px; }
- .site-header .header-reserve-full { width:116px; white-space:normal; }
- .site-header .header-reserve-full span { min-width:0; line-height:1.2; }
+ .site-header .header-reserve-full { width:auto; height:44px; padding-inline:8px; white-space:nowrap; }
+ .site-header .header-reserve-full span { min-width:0; line-height:1.2; white-space:nowrap; }
+}
+@media(max-width:359px){
+ .site-header .header-layout { gap:4px; padding-inline:8px; }
+ .site-header .header-brand-lockup { padding-left:4px; }
+ .site-header .header-brand-lockup svg { width:24px; height:24px; }
+ .site-header .header-brand-lockup a { gap:4px; }
+ .site-header .header-brand-lockup a > span > span:first-child { font-size:15px; }
+ .site-header .header-brand-lockup a > span > span:last-child { font-size:10px; }
 }
 .header-nav { flex-wrap:wrap; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){

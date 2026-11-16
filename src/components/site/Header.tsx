@@ -46,8 +46,8 @@ export function Header() {
             <div className="flex shrink-0 items-center gap-1" aria-label="Social accounts pending">{[{name:'Facebook',Icon:Facebook},{name:'Instagram',Icon:Instagram},{name:'LinkedIn',Icon:Linkedin}].map(({name,Icon})=><Button key={name} variant="ghost" size="icon" disabled title={`${name} link coming soon`} aria-label={`${name} link coming soon`} className="h-8 w-8 rounded-full text-primary-foreground disabled:opacity-70"><Icon className="h-4 w-4" /></Button>)}</div>
           </div>
         </div>
-        <div className="relative mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 md:px-8 lg:min-h-[100px] header-layout lg:gap-4">
-          <div className="header-logo header-brand-lockup relative shrink-0 py-2 pl-3 pr-6"><span aria-hidden="true" className="header-brand-line absolute bottom-0 left-0 top-0 w-px bg-primary/40"/><Logo /></div>
+        <div className="relative mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-4 md:px-8 lg:flex lg:min-h-[100px] header-layout lg:gap-4">
+          <div className="header-logo header-brand-lockup relative min-w-0 lg:shrink-0 py-2 pl-3 pr-6"><span aria-hidden="true" className="header-brand-line absolute bottom-0 left-0 top-0 w-px bg-primary/40"/><Logo /></div>
           <nav aria-label="Main navigation" className="header-nav ml-auto hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-x-5 gap-y-1 lg:flex xl:gap-x-8">
             {navigation.map(link => link.to === "/services" ? <ServicesDropdown key={link.to}/> : <Link key={link.to} to={link.to} activeOptions={{ exact: true }} activeProps={{ className: "text-primary after:scale-x-100" }} inactiveProps={{ className: "text-foreground" }} className="text-base font-medium transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">{link.label}</Link>)}
           </nav>
