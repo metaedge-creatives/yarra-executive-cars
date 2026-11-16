@@ -172,6 +172,7 @@ export type Database = {
       }
       bookings: {
         Row: {
+          booking_number: string
           captcha_token: string | null
           chauffeur_id: string | null
           created_at: string
@@ -201,6 +202,7 @@ export type Database = {
           vehicle_id: string | null
         }
         Insert: {
+          booking_number?: string
           captcha_token?: string | null
           chauffeur_id?: string | null
           created_at?: string
@@ -230,6 +232,7 @@ export type Database = {
           vehicle_id?: string | null
         }
         Update: {
+          booking_number?: string
           captcha_token?: string | null
           chauffeur_id?: string | null
           created_at?: string

@@ -7,3 +7,4 @@
 - Routes and Places check the server GOOGLE_API_KEY first, then the locked gateway store, so a stale saved key cannot override the active key; API restrictions must permit Routes and Places (New).
 - Route maps come from the server as a Maps Static image (key never sent to browsers), with an outline drawn from the Routes polyline when Static is unavailable; fare responses include every vehicle class so details pages compare them.
 - Planner Book now popups submit through the shared booking schema; the server marks Rolls-Royce/Bentley/Range Rover requests as prestige enquiries. Team-created bookings start confirmed and are paid from the booking page (emailed card link or cash).
+- Every booking gets a unique sequential booking_number (YEC-xxxxxx) from a database default; customers and admin see it instead of id fragments.

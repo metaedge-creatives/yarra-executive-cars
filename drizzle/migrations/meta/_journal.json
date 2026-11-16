@@ -78,6 +78,13 @@
       "when": 1794768713590,
       "tag": "0010_public_blog_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794858362175,
+      "tag": "0011_migration",
+      "breakpoints": true
     }
   ]
 }

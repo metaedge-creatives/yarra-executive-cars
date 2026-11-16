@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { estimateFare } from "@/lib/fare.functions";
 import { Link } from "@tanstack/react-router";
 import { useInvoices, useCompany } from "@/lib/admin-data";
 import { prepareInvoicePdf } from "@/lib/pdf";
@@ -21,6 +22,18 @@ export function BookingPayment({ booking, onDone }: { booking: Booking; onDone: 
   const [amount, setAmount] = useState(booking.fare ? String(booking.fare) : (() => { const d = booking.details as { estimatedFare?: unknown } | null; return typeof d?.estimatedFare === "number" ? String(d.estimatedFare) : ""; })());
   const [url, setUrl] = useState(""); const [busy, setBusy] = useState(false);
   const paid = booking.payment_status === "paid";
+  const estimate = useServerFn(estimateFare);
+  useEffect(() => {
+    if (amount || invoice || paid) return;
+    const d = (booking.details ?? {}) as Record<string, unknown>;
+    const pickup = String(d["pickup"] ?? booking.pickup ?? ""); const destination = String(d["destination"] ?? booking.dropoff ?? "");
+    const vehicle = String(d["vehicle"] ?? booking.vehicle ?? ""); const journey = String(d["journey"] ?? booking.journey ?? "");
+    if (pickup.length < 3 || !vehicle) return;
+    let live = true;
+    estimate({ data: { pickup, destination, vehicle, vehicleModel: d["vehicleModel"] ? String(d["vehicleModel"]) : undefined, isReturn: journey === "Return", stops: typeof d["stops"] === "string" ? d["stops"] : undefined, ...(journey === "Hourly" ? { hours: Number(d["hours"]) || 2 } : {}) } as never })
+      .then(r => { if (live && r?.fare) setAmount(String(r.fare)); }).catch(() => {});
+    return () => { live = false; };
+  }, [booking.id]); // eslint-disable-line react-hooks/exhaustive-deps
   async function go() {
     const n = invoice ? Number(invoice.total) : Number(amount);
     if (!(n > 0)) { toast.error("Enter the amount to charge."); return; }
