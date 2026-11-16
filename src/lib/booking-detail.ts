@@ -15,7 +15,7 @@ export const bookingFieldGroups = [
   { title: "Customer & passenger", fields: [["name", "Customer name"], ["email", "Email address"], ["phone", "Phone number"], ["otherPassenger", "Booked for another passenger"], ["passengerName", "Travelling passenger"], ["passengerPhone", "Passenger phone"]] },
   { title: "Journey & schedule", fields: [["journey", "Journey type"], ["service", "Service"], ["pickupKind", "Pickup type"], ["pickup", "Pickup location"], ["destination", "Destination"], ["date", "Pickup date"], ["time", "Pickup time"], ["returnDate", "Return date"], ["returnTime", "Return time"], ["hours", "Hours selected"], ["stops", "Additional stops"], ["flight", "Flight number"]] },
   { title: "Vehicle & requirements", fields: [["vehicle", "Requested vehicle"], ["vehicleModel", "Preferred car model"], ["passengers", "Passengers"], ["luggage", "Luggage"], ["childSeats", "Child seats"]] },
-  { title: "Payment preference & notes", fields: [["payment", "Payment selected on form"], ["notes", "Customer notes"]] },
+  { title: "Payment preference & notes", fields: [["requestType", "Request type"], ["estimatedFare", "Website fare estimate (AUD, excl. GST)"], ["distanceKm", "Measured route (km)"], ["payment", "Payment selected on form"], ["notes", "Customer notes"]] },
 ] as const;
 export function bookingFieldValue(booking: Booking, key: string): Json | undefined {
   const saved = savedBookingFields(booking);

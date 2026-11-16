@@ -24,6 +24,9 @@ export const bookingFields = z.object({
   otherPassenger: z.boolean(), passengerName: z.string().trim().max(100), passengerPhone: z.string().trim().max(30),
   payment: z.enum(["Cash", "Card", "Bank transfer", "Business invoice", "Discuss with team"]),
   notes: z.string().trim().max(2000),
+  requestType: z.enum(["Booking", "Prestige enquiry"]).optional(),
+  estimatedFare: z.number().finite().nonnegative().max(100000).optional(),
+  distanceKm: z.number().finite().nonnegative().max(10000).optional(),
 });
 export const bookingSchema = bookingFields.superRefine((v, ctx) => {
   const issue = (path: keyof typeof v, message: string) => ctx.addIssue({ code: z.ZodIssueCode.custom, path: [path], message });
