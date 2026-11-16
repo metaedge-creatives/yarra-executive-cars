@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import supercar from "@/assets/mclaren-intro.webp";
 import wheelRear from "@/assets/intro-wheel-rear.webp";
 import wheelFront from "@/assets/intro-wheel-front.webp";
