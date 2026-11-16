@@ -46,8 +46,8 @@ use the editor.
 - Homepage and booking use the shared bookable classes in `data.ts`; the Fleet route uses `collection.ts` reference models with brand/body filters, keeping unconfirmed models out of booking capacity rules.
 - Intro bounds preload waiting, runs a three-second left/centre/right visual timeline without waiting for playback permission, aligns buffered audio to elapsed motion and stops it at reveal; silent fallback respects browser autoplay restrictions.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
-- Primary navigation uses one typed collection, right-aligned desktop links, a reserved-width hover/focus-expanding booking circle and an accessible Services dropdown sourced from the service catalog; the logo remains stationary, including on hover, keeping navigation stable.
-- Pricing planner uses controlled transfer/hourly inputs with a journey summary, without passenger or vehicle selection or fabricated fares, distances or maps; live calculation waits for provider setup and fare rules.
+- Primary navigation uses typed links, a fixed-width full reservation button and an accessible Services dropdown; the logo remains stationary so navigation stays stable.
+- Public planners share model/category validation and the server fare function; prestige requests use a separate concierge page, preserving real route measurements and final-quote confirmation.
 - The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
 - About page presentation lives in `AboutExperience` with native generated editorial assets and shared Reveal/RiverMotion utilities; the route only supplies metadata and composition, keeping page-specific content isolated.
 - Journal stories live in blog_posts (public reads published rows), managed by the admin BlogManager with ordering; rich HTML renders in `.blog-prose` on un-nested article routes.
