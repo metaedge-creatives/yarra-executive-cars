@@ -67,3 +67,4 @@ use the editor.
 - Payment keys (Stripe secret/webhook) are entered by the owner in Online payments and stored in the no-policy gateway_secrets table, read only by server code; bookings take cash or Stripe Checkout payments via bookingPayment and the /api/public/pay/stripe signed webhook.
 - Public Fleet page cards come from the fleet_cards table (managed at /admin/fleet-cards with ordering/visibility); built-in photos use asset_key, uploads use image_url, so the owner can add cars without code changes.
 - Hourly hire has its own top-level /hourly-hire page; the old /services/hourly-hire URL redirects there.
+- Captcha (Cloudflare Turnstile or Google reCAPTCHA v2) is configured at /admin/captcha: public site keys and per-form toggles in captcha_settings, secrets in gateway_secrets; every public form server function calls verifyCaptcha so the check cannot be skipped from the browser.

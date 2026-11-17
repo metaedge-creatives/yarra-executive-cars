@@ -7,6 +7,8 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, LoaderCircle, Phone } from "luc
 import { Button } from "@/components/ui/button";
 import { contactSchema, enquiryTypes, type ContactInput } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
+import { useCaptcha } from "@/components/site/Captcha";
+
 import riverside from "@/assets/yarra-southbank-grounded-branded.jpg";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -18,13 +20,15 @@ export function ContactExperience() {
   const [reference, setReference] = useState("");
   const [failure, setFailure] = useState("");
   const send = useServerFn(submitContact);
+  const captcha = useCaptcha("contact");
   const { register, handleSubmit, watch, reset, formState: { errors, isSubmitting } } = useForm<ContactInput>({ resolver: zodResolver(contactSchema), defaultValues: { name: "", email: "", phone: "", message: "", enquiry_type: "Journey enquiry" } });
   const kind = watch("enquiry_type");
   const message = watch("message");
   const submit = handleSubmit(async data => {
     setFailure("");
-    try { const result = await send({ data }); setReference(result.reference); }
-    catch (error) { setFailure(error instanceof Error ? error.message : "Your enquiry could not be saved. Please try again."); }
+    if (captcha.enabled && !captcha.token) { setFailure("Please complete the security check."); return; }
+    try { const result = await send({ data: { ...data, captchaToken: captcha.token } }); setReference(result.reference); }
+    catch (error) { captcha.reset(); setFailure(error instanceof Error ? error.message : "Your enquiry could not be saved. Please try again."); }
   });
   const inputClass = "mt-3 w-full border-b border-border bg-transparent pb-3 text-lg text-foreground outline-none placeholder:text-muted-foreground/60 focus:border-primary";
   return <main id="top" className="font-sans text-foreground antialiased"><Header />
@@ -42,7 +46,7 @@ export function ContactExperience() {
             </div>
             <div><label className="mt-8 block text-base">Your message <span className="text-muted-foreground">*</span><textarea {...register("message")} maxLength={2000} rows={6} placeholder="Hello Yarra, I would like to enquire about…" className="mt-4 w-full resize-y rounded-md border border-border bg-secondary/40 p-5 text-lg leading-relaxed outline-none focus:border-primary" aria-invalid={!!errors.message} /></label><div className="mt-2 flex justify-between gap-4"><span className="text-base text-destructive" role={errors.message ? "alert":undefined}>{errors.message?.message}</span><span className="shrink-0 text-base text-muted-foreground">{message.length}/2000</span></div>
               <p className="mt-6 text-base leading-relaxed text-muted-foreground">We use these details to respond to your enquiry.</p>{failure && <p role="alert" className="mt-4 text-base text-destructive">{failure}</p>}
-              <Button type="submit" size="lg" disabled={isSubmitting} className="mt-8 h-14 w-full justify-between rounded-md px-6 text-base">{isSubmitting ? "Sending your note":"Send enquiry"}{isSubmitting ? <LoaderCircle className="animate-spin" />:<ArrowUpRight />}</Button>
+              {captcha.widget && <div className="mt-6">{captcha.widget}</div>}<Button type="submit" size="lg" disabled={isSubmitting} className="mt-8 h-14 w-full justify-between rounded-md px-6 text-base">{isSubmitting ? "Sending your note":"Send enquiry"}{isSubmitting ? <LoaderCircle className="animate-spin" />:<ArrowUpRight />}</Button>
             </div>
           </form>
         </>}

@@ -5,6 +5,7 @@ import { Logo, Reveal } from "./Reveal";
 import { brand, contact } from "./data";
 import { servicePages } from "./service-pages";
 import { RiverMotion } from "./RiverMotion";
+import { FooterEnquiry } from "./FooterEnquiry";
 import cards from "@/assets/payment-card-marks.webp.asset.json";
 import mcafee from "@/assets/mcafee.webp.asset.json";
 import australian from "@/assets/australian-owned.webp.asset.json";
@@ -26,6 +27,7 @@ export function Footer() {
           <div><h3 className="mb-5 text-base font-semibold">Explore</h3><ul className="space-y-3 text-base text-muted-foreground"><li><Link to="/fleet" className="hover:text-accent">The Fleet</Link></li><li><Link to="/contact" className="hover:text-accent">Contact Us</Link></li><li><Link to="/experience" className="hover:text-accent">The Yarra experience</Link></li><li><Link to="/services/luxury-melbourne-airport-transfers" className="hover:text-accent">Airport transfers</Link></li><li><Link to="/faq" className="hover:text-accent">Frequently asked questions</Link></li></ul></div>
           <div className="min-w-0 border-l-2 border-primary pl-6"><h3 className="text-base font-semibold">A personal conversation</h3><a href={`mailto:${contact.email}`} className="mt-5 block break-words text-base text-accent">{contact.email}</a><p className="mt-4 text-base text-muted-foreground">Chauffeur reservations</p><a href={`mailto:${contact.bookingsEmail}`} className="mt-2 block break-words text-base text-accent">{contact.bookingsEmail}</a><a href={`tel:${contact.phone}`} className="mt-3 block text-base text-muted-foreground">{contact.phone}</a><Link to="/hourly-hire" className="mt-4 block text-base text-primary">Hourly Chauffeur Hire</Link><Link to="/prestige-chauffeur" className="mt-3 block text-base text-primary">Prestige Chauffeur Enquiries</Link></div>
         </div>
+        <div className="grid gap-6 border-t border-border py-10 lg:grid-cols-[1fr_1.4fr] lg:items-center"><div><h3 className="text-2xl font-medium">Quick <span className="font-serif-italic text-primary">enquiry.</span></h3><p className="mt-3 max-w-sm text-base text-muted-foreground">Leave a short message and our team will reply by email.</p></div><FooterEnquiry /></div>
         <div className="grid items-center gap-8 border-t border-border py-9 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div><p className="mb-4 text-base text-muted-foreground">Major credit cards</p><img src={cards.url} alt="Cirrus, Maestro, American Express, Visa and Mastercard" className="h-auto w-full max-w-[260px]" loading="lazy" /></div>
           <div className="flex items-center gap-3"><img src={mcafee.url} alt="McAfee" className="h-16 w-16 object-contain" loading="lazy" /><p className="text-base text-muted-foreground">Secure & protected<br />bookings</p></div>

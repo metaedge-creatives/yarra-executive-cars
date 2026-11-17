@@ -1,7 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { bookingSchema } from "./booking-schema";
 import { needsBespokeQuote } from "./vehicle-preferences";
-export const submitBooking = createServerFn({ method: "POST" }).inputValidator((input: unknown) => bookingSchema.parse(input)).handler(async ({ data: input }) => {
+import { captchaFormSchema, captchaTokenSchema } from "./captcha";
+export const submitBooking = createServerFn({ method: "POST" }).inputValidator((input: unknown) => { const x = input as { captchaToken?: unknown; captchaForm?: unknown }; return { input: bookingSchema.parse(input), captchaToken: captchaTokenSchema.parse(x?.captchaToken), captchaForm: captchaFormSchema.extract(["booking", "book_now"]).catch("booking").parse(x?.captchaForm) }; }).handler(async ({ data: { input, captchaToken, captchaForm } }) => {
+  await (await import("./captcha.server")).verifyCaptcha(captchaForm, captchaToken);
   const data = { ...input, requestType: needsBespokeQuote(input.vehicle, input.vehicleModel) ? "Prestige enquiry" as const : "Booking" as const };
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data: row, error } = await supabaseAdmin.from("booking_requests").insert({ name: data.name, email: data.email, phone: data.phone, details: data }).select("id").single();

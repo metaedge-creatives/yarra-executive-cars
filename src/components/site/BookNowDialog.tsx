@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { bookingSchema } from '@/lib/booking-schema';
 import { submitBooking } from '@/lib/booking.functions';
+import { useCaptcha } from "@/components/site/Captcha";
+
 import { needsBespokeQuote } from '@/lib/vehicle-preferences';
 
 export type PlannedJourney = {
@@ -21,6 +23,7 @@ const aud = (n: number) => new Intl.NumberFormat('en-AU', { style: 'currency', c
 /** Book (or, for Rolls-Royce, Bentley and Range Rover, enquire) straight from a calculated fare. */
 export function BookNowDialog({ plan, disabled, className, children }: { plan: PlannedJourney; disabled?: boolean; className?: string; children?: ReactNode }) {
   const send = useServerFn(submitBooking);
+  const captcha = useCaptcha("book_now");
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -43,9 +46,10 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
     };
     const parsed = bookingSchema.safeParse(candidate);
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Please complete the form.'); return; }
+    if (captcha.enabled && !captcha.token) { setError('Please complete the security check.'); return; }
     setBusy(true); setError('');
-    try { const r = await send({ data: parsed.data }); setReference(r.reference); }
-    catch (err) { setError(err instanceof Error ? err.message : 'Your request could not be sent. Please try again.'); }
+    try { const r = await send({ data: { ...parsed.data, captchaToken: captcha.token, captchaForm: 'book_now' } }); setReference(r.reference); }
+    catch (err) { captcha.reset(); setError(err instanceof Error ? err.message : 'Your request could not be sent. Please try again.'); }
     finally { setBusy(false); }
   }
 
@@ -68,7 +72,7 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
           {enquiry ? <input type="hidden" name="payment" value="Discuss with team" /> : <label className="min-w-0 text-base">Payment preference<select name="payment" defaultValue="Card" className={control}><option>Card</option><option>Cash</option></select></label>}
           <label className="min-w-0 text-base sm:col-span-2">{enquiry ? 'Occasion and requests' : 'Notes · optional'}<textarea name="notes" maxLength={2000} rows={3} className={`${control} h-auto py-2`} placeholder={enquiry ? 'Wedding, celebration, ribbons, champagne, timings...' : 'Anything our chauffeur should know'} /></label>
           {error && <p role="alert" className="text-base text-destructive sm:col-span-2">{error}</p>}
-          <Button type="submit" disabled={busy} className="h-auto min-h-12 justify-between whitespace-normal py-3 text-left text-base sm:col-span-2">{busy ? <><span>Sending...</span><LoaderCircle className="animate-spin" /></> : <>{enquiry ? 'Send prestige enquiry' : 'Send booking request'}<ArrowUpRight /></>}</Button>
+          {captcha.widget && <div className="sm:col-span-2">{captcha.widget}</div>}<Button type="submit" disabled={busy} className="h-auto min-h-12 justify-between whitespace-normal py-3 text-left text-base sm:col-span-2">{busy ? <><span>Sending...</span><LoaderCircle className="animate-spin" /></> : <>{enquiry ? 'Send prestige enquiry' : 'Send booking request'}<ArrowUpRight /></>}</Button>
         </form>
       </>}
     </DialogContent>

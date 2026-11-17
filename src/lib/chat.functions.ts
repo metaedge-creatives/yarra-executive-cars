@@ -19,8 +19,9 @@ async function load(id: string, token: string) {
 }
 
 export const startChat = createServerFn({ method: "POST" })
-  .inputValidator((d) => chatStartSchema.parse(d))
-  .handler(async ({ data }) => {
+  .inputValidator((d) => ({ ...chatStartSchema.parse(d), captchaToken: z.string().max(4096).optional().parse((d as { captchaToken?: unknown })?.captchaToken) }))
+  .handler(async ({ data: { captchaToken, ...data } }) => {
+    await (await import("./captcha.server")).verifyCaptcha("chat", captchaToken);
     const db = await admin();
     const { data: s, error } = await db.from("chat_sessions").insert({ ...data, status: "waiting", admin_unread: true }).select("id,token").single();
     if (error || !s) { console.error("startChat failed", error); throw new Error("Could not start chat"); }

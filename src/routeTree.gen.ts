@@ -42,6 +42,7 @@ import { Route as ServicesSilverExecutiveCarsMelbourneRouteImport } from './rout
 import { Route as ServicesTownCarHireMelbourneRouteImport } from './routes/services_.town-car-hire-melbourne'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin.bookings'
+import { Route as AuthenticatedAdminCaptchaRouteImport } from './routes/_authenticated/admin.captcha'
 import { Route as AuthenticatedAdminChatsRouteImport } from './routes/_authenticated/admin.chats'
 import { Route as AuthenticatedAdminCustomersRouteImport } from './routes/_authenticated/admin.customers'
 import { Route as AuthenticatedAdminFaresRouteImport } from './routes/_authenticated/admin.fares'
@@ -252,6 +253,12 @@ const AuthenticatedAdminBookingsRoute =
   AuthenticatedAdminBookingsRouteImport.update({
     id: '/bookings',
     path: '/bookings',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminCaptchaRoute =
+  AuthenticatedAdminCaptchaRouteImport.update({
+    id: '/captcha',
+    path: '/captcha',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminChatsRoute = AuthenticatedAdminChatsRouteImport.update({
@@ -498,6 +505,7 @@ export interface FileRoutesByFullPath {
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/admin/captcha': typeof AuthenticatedAdminCaptchaRoute
   '/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/fares': typeof AuthenticatedAdminFaresRoute
@@ -567,6 +575,7 @@ export interface FileRoutesByTo {
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/admin/captcha': typeof AuthenticatedAdminCaptchaRoute
   '/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/fares': typeof AuthenticatedAdminFaresRoute
@@ -638,6 +647,7 @@ export interface FileRoutesById {
   '/services_/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services_/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
   '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
+  '/_authenticated/admin/captcha': typeof AuthenticatedAdminCaptchaRoute
   '/_authenticated/admin/chats': typeof AuthenticatedAdminChatsRoute
   '/_authenticated/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/_authenticated/admin/fares': typeof AuthenticatedAdminFaresRoute
@@ -710,6 +720,7 @@ export interface FileRouteTypes {
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
     | '/admin/bookings'
+    | '/admin/captcha'
     | '/admin/chats'
     | '/admin/customers'
     | '/admin/fares'
@@ -779,6 +790,7 @@ export interface FileRouteTypes {
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
     | '/admin/bookings'
+    | '/admin/captcha'
     | '/admin/chats'
     | '/admin/customers'
     | '/admin/fares'
@@ -849,6 +861,7 @@ export interface FileRouteTypes {
     | '/services_/silver-executive-cars-melbourne'
     | '/services_/town-car-hire-melbourne'
     | '/_authenticated/admin/bookings'
+    | '/_authenticated/admin/captcha'
     | '/_authenticated/admin/chats'
     | '/_authenticated/admin/customers'
     | '/_authenticated/admin/fares'
@@ -1155,6 +1168,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminBookingsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/captcha': {
+      id: '/_authenticated/admin/captcha'
+      path: '/captcha'
+      fullPath: '/admin/captcha'
+      preLoaderRoute: typeof AuthenticatedAdminCaptchaRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/chats': {
       id: '/_authenticated/admin/chats'
       path: '/chats'
@@ -1445,6 +1465,7 @@ const AuthenticatedAdminMarketingRouteWithChildren =
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminBookingsRoute: typeof AuthenticatedAdminBookingsRoute
+  AuthenticatedAdminCaptchaRoute: typeof AuthenticatedAdminCaptchaRoute
   AuthenticatedAdminChatsRoute: typeof AuthenticatedAdminChatsRoute
   AuthenticatedAdminCustomersRoute: typeof AuthenticatedAdminCustomersRoute
   AuthenticatedAdminFaresRoute: typeof AuthenticatedAdminFaresRoute
@@ -1478,6 +1499,7 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminBookingsRoute: AuthenticatedAdminBookingsRoute,
+  AuthenticatedAdminCaptchaRoute: AuthenticatedAdminCaptchaRoute,
   AuthenticatedAdminChatsRoute: AuthenticatedAdminChatsRoute,
   AuthenticatedAdminCustomersRoute: AuthenticatedAdminCustomersRoute,
   AuthenticatedAdminFaresRoute: AuthenticatedAdminFaresRoute,

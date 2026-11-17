@@ -3,6 +3,8 @@ import { useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { MessageCircle, Send, X } from "lucide-react";
 import { chatStartSchema, getChat, sendChat, startChat } from "@/lib/chat.functions";
+import { useCaptcha } from "@/components/site/Captcha";
+
 
 type Msg = { id: string; role: string; content: string; created_at: string };
 const KEY = "yarra-chat";
@@ -20,6 +22,7 @@ export function ChatWidget() {
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
   const end = useRef<HTMLDivElement>(null);
   const start = useServerFn(startChat), get = useServerFn(getChat), send = useServerFn(sendChat);
+  const captcha = useCaptcha("chat");
 
   useEffect(() => { try { const v = localStorage.getItem(KEY); if (v) setAuth(JSON.parse(v)); } catch { /* ignore */ } }, []);
   async function refresh(a = auth) {
@@ -42,9 +45,10 @@ export function ChatWidget() {
     e.preventDefault(); setErr("");
     const parsed = chatStartSchema.safeParse(form);
     if (!parsed.success) { setErr(parsed.error.issues[0]?.message ?? "Please check your details."); return; }
+    if (captcha.enabled && !captcha.token) { setErr("Please complete the security check."); return; }
     setBusy(true);
-    try { const a = await start({ data: parsed.data }); localStorage.setItem(KEY, JSON.stringify(a)); setAuth(a); await refresh(a); }
-    catch { setErr("Chat could not start. Please try again."); }
+    try { const a = await start({ data: { ...parsed.data, captchaToken: captcha.token } }); localStorage.setItem(KEY, JSON.stringify(a)); setAuth(a); await refresh(a); }
+    catch (e) { captcha.reset(); setErr(e instanceof Error && /security/i.test(e.message) ? e.message : "Chat could not start. Please try again."); }
     setBusy(false);
   }
   async function submit(e: React.FormEvent) {
@@ -85,6 +89,7 @@ export function ChatWidget() {
                     value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} className={field} />
                 </label>
               ))}
+              {captcha.widget}
               {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
               <button disabled={busy} className="mt-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground disabled:opacity-60">{busy ? "Starting..." : "Start chat"}</button>
             </form>

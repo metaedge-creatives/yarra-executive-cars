@@ -263,6 +263,33 @@ export type Database = {
         }
         Relationships: []
       }
+      captcha_settings: {
+        Row: {
+          forms: Json
+          id: number
+          provider: string
+          recaptcha_site_key: string
+          turnstile_site_key: string
+          updated_at: string
+        }
+        Insert: {
+          forms?: Json
+          id?: number
+          provider?: string
+          recaptcha_site_key?: string
+          turnstile_site_key?: string
+          updated_at?: string
+        }
+        Update: {
+          forms?: Json
+          id?: number
+          provider?: string
+          recaptcha_site_key?: string
+          turnstile_site_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       chat_messages: {
         Row: {
           content: string

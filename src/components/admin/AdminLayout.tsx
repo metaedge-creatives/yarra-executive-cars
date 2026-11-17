@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, CalendarCheck, Mail, Calculator, CreditCard, Globe, LogOut, PanelLeftClose, PanelLeftOpen, ExternalLink,
-  Activity, Contact2, KanbanSquare, Users, CarFront, LayoutGrid, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox, Search, Plus,
+  Activity, Contact2, KanbanSquare, Users, CarFront, LayoutGrid, Fingerprint, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox, Search, Plus,
   Newspaper,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -41,6 +41,7 @@ const GROUPS = [
   { group: "Content & settings", items: [
     { to: "/admin/website/blogs", label: "Blogs", icon: Newspaper },
     { to: "/admin/settings", label: "Settings", icon: Settings },
+    { to: "/admin/captcha", label: "Captcha", icon: Fingerprint },
     { to: "/admin/team", label: "Team & access", icon: ShieldCheck },
     { to: "/admin/profile", label: "Profile", icon: UserRound },
   ] },
