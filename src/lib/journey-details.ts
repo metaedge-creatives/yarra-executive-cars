@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { vehicleModels } from './vehicle-preferences';
 
 export const pricingVehiclePreferences = ['Premium Sedan', 'Executive Sedan', 'Luxury SUV', 'Luxury MPV', 'People Mover', 'Prestige Saloon'] as const;
 export const journeyDetailsSchema = z.object({
@@ -14,7 +15,7 @@ export const journeyDetailsSchema = z.object({
   minutes: z.number().finite().nonnegative().optional(),
   polyline: z.string().max(20000).nullable().optional(),
   mapImage: z.string().startsWith('data:image/png;base64,').max(2_100_000).nullable().optional(),
-  options: z.array(z.object({ vehicle: z.enum(pricingVehiclePreferences), models: z.array(z.string().max(100)).max(5), fare: z.number().finite().nonnegative(), bespoke: z.boolean() })).max(12).optional(),
+  options: z.array(z.object({ vehicle: z.enum(pricingVehiclePreferences), models: z.array(z.string().max(100)).max(Math.max(...Object.values(vehicleModels).map(models => models.length))), fare: z.number().finite().nonnegative(), bespoke: z.boolean() })).max(Object.values(vehicleModels).reduce((total, models) => total + models.length, 0)).optional(),
 }).superRefine((details, context) => {
   if (details.mode === 'Point-to-point' && !details.destination) {
     context.addIssue({ code: z.ZodIssueCode.custom, path: ['destination'], message: 'Enter your destination.' });
