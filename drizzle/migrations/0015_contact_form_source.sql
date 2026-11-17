@@ -1,0 +1,2 @@
+ALTER TABLE public.contact_submissions ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'contact';
+CREATE OR REPLACE FUNCTION public.bridge_yarra_contact() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN INSERT INTO public.contact_messages(id,created_at,name,email,phone,subject,message,submission_id,source) VALUES(NEW.id,NEW.created_at,NEW.name,NEW.email,NEW.phone,NEW.enquiry_type,NEW.message,NEW.id,COALESCE(NEW.source,'contact')) ON CONFLICT(submission_id) DO NOTHING; RETURN NEW; END $$;

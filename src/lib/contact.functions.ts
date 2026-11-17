@@ -9,9 +9,9 @@ export const quickEnquirySchema = z.object({
   message: z.string().trim().min(5, "Please write a short message.").max(1000),
 });
 
-async function save(data: ContactInput, source: string) {
+async function save(data: ContactInput, source: string, form: "contact" | "footer") {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data: row, error } = await supabaseAdmin.from("contact_submissions").insert(data).select("id").single();
+  const { data: row, error } = await supabaseAdmin.from("contact_submissions").insert({ ...data, source: form }).select("id").single();
   if (error || !row) throw new Error("Your enquiry could not be saved. Please try again.");
   try {
     const n = await import("./notify.server");
@@ -26,12 +26,12 @@ export const submitContact = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => ({ ...contactSchema.parse(input), captchaToken: captchaTokenSchema.parse((input as { captchaToken?: unknown })?.captchaToken) }))
   .handler(async ({ data: { captchaToken, ...data } }) => {
     await (await import("./captcha.server")).verifyCaptcha("contact", captchaToken);
-    return save(data, "Contact form");
+    return save(data, "Contact form", "contact");
   });
 
 export const submitQuickEnquiry = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => ({ ...quickEnquirySchema.parse(input), captchaToken: captchaTokenSchema.parse((input as { captchaToken?: unknown })?.captchaToken) }))
   .handler(async ({ data: { captchaToken, ...data } }) => {
     await (await import("./captcha.server")).verifyCaptcha("footer", captchaToken);
-    return save({ ...data, phone: "", enquiry_type: "General enquiry" }, "Footer quick enquiry");
+    return save({ ...data, phone: "", enquiry_type: "General enquiry" }, "Footer quick enquiry", "footer");
   });

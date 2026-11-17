@@ -58,7 +58,7 @@ function Messages() {
       <PageTitle eyebrow="Website" title="Form submissions" />
       <div className="mb-5 flex flex-wrap gap-2">
         {([["all", "All"], ["contact", "Contact page"], ["footer", "Footer form"]] as const).map(([k, l]) => (
-          <Button variant={tab === k ? "default" : "outline"} key={k} onClick={() => { setTab(k); setSel(null); }} className="min-h-11 text-base">{l}</Button>
+          <Button variant={tab === k ? "default" : "outline"} key={k} onClick={() => { setTab(k); setSel(null); }} className="min-h-11 text-base">{l} ({k === "all" ? data.length : data.filter((m) => m.source === k).length})</Button>
         ))}
       </div>
       <div className="mb-5 flex gap-3"><label className="admin-input-wrap min-w-0 flex-1"><Search className="size-4" /><input className="admin-input-bare" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search submissions" aria-label="Search submissions" /></label><Button variant="outline" size="icon" aria-label="Refresh submissions" title="Refresh submissions" onClick={() => void refetch()}><RefreshCw /></Button></div>

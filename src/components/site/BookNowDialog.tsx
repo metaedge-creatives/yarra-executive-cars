@@ -48,7 +48,7 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? 'Please complete the form.'); return; }
     if (captcha.enabled && !captcha.token) { setError('Please complete the security check.'); return; }
     setBusy(true); setError('');
-    try { const r = await send({ data: { ...parsed.data, captchaToken: captcha.token, captchaForm: 'book_now' } }); setReference(r.reference); }
+    try { const r = await send({ data: { ...parsed.data, captchaToken: captcha.token, captchaForm: 'book_now', formSource: 'book_now' } }); setReference(r.reference); }
     catch (err) { captcha.reset(); setError(err instanceof Error ? err.message : 'Your request could not be sent. Please try again.'); }
     finally { setBusy(false); }
   }
