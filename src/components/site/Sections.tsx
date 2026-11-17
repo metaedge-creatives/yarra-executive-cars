@@ -178,7 +178,7 @@ export function Journey() {
 
         {/* Beat 3: station */}
         <div ref={head} className="promise-head pointer-events-none absolute left-6 top-[max(13vh,150px)] max-w-sm text-espresso-foreground opacity-0 md:left-10">
-          <span className="chip">✕ Our promise</span>
+          <span className="chip">Our promise</span>
           <p className="mt-4 text-[clamp(24px,2.4vw,36px)] font-medium leading-[1.06] tracking-[-0.025em]">Reliability you can set your watch by.</p>
         </div>
         <div ref={card} className="promise-metric absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
