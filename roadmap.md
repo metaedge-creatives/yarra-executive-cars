@@ -83,3 +83,4 @@
 
 - [x] Rebuild admin menu, header and dashboard on the supplied Goldwing CRM design with Yarra colours and fonts
 - [x] Add website live chat with admin inbox, customer sync, redesigned notifications, larger logo and even menu text
+- [x] Separate Hourly Hire page, per-car hourly rates in admin, admin-managed Fleet page cars with reorder

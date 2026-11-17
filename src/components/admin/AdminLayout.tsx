@@ -141,7 +141,7 @@ export function AdminLayout() {
             <div key={g.group} className="admin-snav-group">
               <p className="admin-side-group">{g.group}</p>
               {g.items.map((item) => {
-                const active = "exact" in item ? path === item.to || path === item.to + "/" : path.startsWith(item.to);
+                const active = "exact" in item ? path === item.to || path === item.to + "/" : (path === item.to || path.startsWith(item.to + "/"));
                 if (!canOpen(item.to, isAdmin, modules)) {
                   if (!isAdmin && moduleHidden(item.to)) return null;
                   return (

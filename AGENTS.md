@@ -65,3 +65,5 @@ use the editor.
 - Public live chat starts with validated name/email/phone through token-checked server functions; visitors never read chat tables directly, and database triggers sync chats, bookings and enquiries into Customers and admin notifications.
 - Email center and marketing use the shared block EmailDesigner, code-defined built-in/newsletter templates and notify.server sendEvent (per-event on/off and recipients in site_content); Resend key is read only from the RESEND_API_KEY server secret, never stored in tables.
 - Payment keys (Stripe secret/webhook) are entered by the owner in Online payments and stored in the no-policy gateway_secrets table, read only by server code; bookings take cash or Stripe Checkout payments via bookingPayment and the /api/public/pay/stripe signed webhook.
+- Public Fleet page cards come from the fleet_cards table (managed at /admin/fleet-cards with ordering/visibility); built-in photos use asset_key, uploads use image_url, so the owner can add cars without code changes.
+- Hourly hire has its own top-level /hourly-hire page; the old /services/hourly-hire URL redirects there.

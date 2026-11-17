@@ -9,3 +9,4 @@
 - Planner Book now popups submit through the shared booking schema; the server marks Rolls-Royce/Bentley/Range Rover requests as prestige enquiries. Team-created bookings start confirmed and are paid from the booking page (emailed card link or cash).
 - Every booking gets a unique sequential booking_number (YEC-xxxxxx) from a database default; customers and admin see it instead of id fragments.
 - Live chat assistant replies through the AI gateway grounded only in site content modules, and stops once a team member replies (session status human) so humans can take over.
+- Per-model hourly rates live in site_settings.model_hourly_rates and override category/prestige defaults in modelFare, so the owner prices each car separately.
