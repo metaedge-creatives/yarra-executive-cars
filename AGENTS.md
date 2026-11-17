@@ -32,6 +32,7 @@ use the editor.
 ## Project rules
 
 - Prepare shared browser PDFs after document saves; ready blobs preserve mobile downloads.
+- Shared RouteMap preserves the full Google street image; failed images show unavailable status, not a streetless outline, so visitors are not misled.
 
 - Private portal layout and dashboard mirror the source CRM structure, recoloured through admin-scoped Yarra tokens with native motion and the shared polling notification centre; public presentation stays untouched.
 

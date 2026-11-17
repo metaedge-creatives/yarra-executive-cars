@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Fix mobile fleet image edge fit and pricing control/result wrapping; remove external Maps link and misleading streetless route fallback; verified 320/375/394/768/1280px, AUD 190 hourly fare and booking popup. Google street-map rendering remains unverified on an authorized deployed origin.
 - [x] Keep the mobile reservation button on one line and update the homepage label to Yarra Executive Cars and Chauffeurs; verified 320, 375, 394 and 1280px, menu and booking navigation
 - [x] Keep the fourth cabin feature fully inside the mobile screen; verified all four labels and expanded Quilted leather details at 320, 375 and 394px
 - [x] Repair fare controls and model preferences across homepage, pricing and booking; verified hourly AUD 190 and Rolls-Royce AUD 1600 in real UI, preserve distance rates; live Google route verification remains below
