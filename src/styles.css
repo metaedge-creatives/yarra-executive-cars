@@ -909,3 +909,13 @@ body:has(.site-header) .site-button[data-variant="default"] { background:var(--b
 .route-map-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: route-draw 1.6s cubic-bezier(.4,0,.2,1) .2s forwards; }
 @keyframes route-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .route-map-line { animation: none; stroke-dashoffset: 0; } }
+
+/* Public button hover polish: shine sweep on filled buttons, left-to-right fill on outline buttons. */
+@media (hover:hover) and (pointer:fine) {
+  body:has(.site-header) .site-button[data-variant="default"]:not(.header-reservation) { overflow:hidden; isolation:isolate; }
+  body:has(.site-header) .site-button[data-variant="default"]:not(.header-reservation)::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(110deg,transparent 30%,color-mix(in oklch,var(--primary-foreground) 35%,transparent) 50%,transparent 70%); transform:translateX(-120%); transition:transform .7s cubic-bezier(.2,.8,.2,1); }
+  body:has(.site-header) .site-button[data-variant="default"]:not(.header-reservation):hover::after { transform:translateX(120%); }
+  body:has(.site-header) .site-button[data-variant="outline"]:not([role="tab"]) { background-image:linear-gradient(var(--primary),var(--primary)); background-repeat:no-repeat; background-position:left center; background-size:0% 100%; transition:background-size .45s cubic-bezier(.2,.8,.2,1),color .3s ease,border-color .3s ease,box-shadow .3s ease,translate .3s ease; }
+  body:has(.site-header) .site-button[data-variant="outline"]:not([role="tab"]):hover { background-size:100% 100%; color:var(--primary-foreground); border-color:var(--primary); }
+  body:has(.site-header) .site-button[data-variant="ghost"]:not([role="tab"]):hover { background-color:color-mix(in oklch,var(--primary) 8%,transparent); color:var(--primary); }
+}
