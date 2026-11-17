@@ -9,11 +9,12 @@ export const fareSettingsSchema = z.object({
   return_multiplier: z.number().finite().positive(), premium_percent: z.number().finite().nonnegative(),
   suv_surcharge: z.number().finite().nonnegative(), mpv_percent: z.number().finite().nonnegative(),
   people_mover_multiplier: z.number().finite().positive(), hourly_rate: z.number().finite().nonnegative().default(0),
+  model_hourly_rates: z.record(z.string(), z.number().finite().nonnegative()).default({}),
 }).superRefine((s, c) => {
   if (s.tier_km > 0 && (s.tier_km < s.min_km || s.tier_per_km <= 0)) c.addIssue({ code: "custom", path: ["tier_km"], message: "Second tier must follow included kilometres and have a positive rate." });
   if (s.extra_km > 0 && (s.tier_km <= 0 || s.extra_km <= Math.max(s.tier_km, s.min_km) || s.extra_per_km <= 0)) c.addIssue({ code: "custom", path: ["extra_km"], message: "Long-distance tier must follow the second tier and have a positive rate." });
 });
-export type FareSettings = z.infer<typeof fareSettingsSchema>;
+export type FareSettings = z.input<typeof fareSettingsSchema>;
 export function distanceFare(settings: FareSettings, distanceKm: number) {
   const s = fareSettingsSchema.parse(settings);
   if (!Number.isFinite(distanceKm) || distanceKm < 0) throw new Error("Enter a valid route distance.");

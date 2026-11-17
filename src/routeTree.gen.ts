@@ -20,6 +20,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FleetRouteImport } from './routes/fleet'
+import { Route as HourlyHireRouteImport } from './routes/hourly-hire'
 import { Route as ImageAttributionsRouteImport } from './routes/image-attributions'
 import { Route as JourneyDetailsRouteImport } from './routes/journey-details'
 import { Route as PrestigeChauffeurRouteImport } from './routes/prestige-chauffeur'
@@ -45,6 +46,7 @@ import { Route as AuthenticatedAdminChatsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminCustomersRouteImport } from './routes/_authenticated/admin.customers'
 import { Route as AuthenticatedAdminFaresRouteImport } from './routes/_authenticated/admin.fares'
 import { Route as AuthenticatedAdminFleetRouteImport } from './routes/_authenticated/admin.fleet'
+import { Route as AuthenticatedAdminFleetCardsRouteImport } from './routes/_authenticated/admin.fleet-cards'
 import { Route as AuthenticatedAdminMarketingRouteImport } from './routes/_authenticated/admin.marketing'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminNotificationsRouteImport } from './routes/_authenticated/admin.notifications'
@@ -129,6 +131,11 @@ const FaqRoute = FaqRouteImport.update({
 const FleetRoute = FleetRouteImport.update({
   id: '/fleet',
   path: '/fleet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HourlyHireRoute = HourlyHireRouteImport.update({
+  id: '/hourly-hire',
+  path: '/hourly-hire',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImageAttributionsRoute = ImageAttributionsRouteImport.update({
@@ -268,6 +275,12 @@ const AuthenticatedAdminFleetRoute = AuthenticatedAdminFleetRouteImport.update({
   path: '/fleet',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminFleetCardsRoute =
+  AuthenticatedAdminFleetCardsRouteImport.update({
+    id: '/fleet-cards',
+    path: '/fleet-cards',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminMarketingRoute =
   AuthenticatedAdminMarketingRouteImport.update({
     id: '/marketing',
@@ -464,6 +477,7 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
+  '/hourly-hire': typeof HourlyHireRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
@@ -488,6 +502,7 @@ export interface FileRoutesByFullPath {
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/fares': typeof AuthenticatedAdminFaresRoute
   '/admin/fleet': typeof AuthenticatedAdminFleetRoute
+  '/admin/fleet-cards': typeof AuthenticatedAdminFleetCardsRoute
   '/admin/marketing': typeof AuthenticatedAdminMarketingRouteWithChildren
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
@@ -532,6 +547,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
+  '/hourly-hire': typeof HourlyHireRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
@@ -555,6 +571,7 @@ export interface FileRoutesByTo {
   '/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/admin/fares': typeof AuthenticatedAdminFaresRoute
   '/admin/fleet': typeof AuthenticatedAdminFleetRoute
+  '/admin/fleet-cards': typeof AuthenticatedAdminFleetCardsRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
@@ -600,6 +617,7 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
+  '/hourly-hire': typeof HourlyHireRoute
   '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
@@ -624,6 +642,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/customers': typeof AuthenticatedAdminCustomersRoute
   '/_authenticated/admin/fares': typeof AuthenticatedAdminFaresRoute
   '/_authenticated/admin/fleet': typeof AuthenticatedAdminFleetRoute
+  '/_authenticated/admin/fleet-cards': typeof AuthenticatedAdminFleetCardsRoute
   '/_authenticated/admin/marketing': typeof AuthenticatedAdminMarketingRouteWithChildren
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
@@ -670,6 +689,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/fleet'
+    | '/hourly-hire'
     | '/image-attributions'
     | '/journey-details'
     | '/prestige-chauffeur'
@@ -694,6 +714,7 @@ export interface FileRouteTypes {
     | '/admin/customers'
     | '/admin/fares'
     | '/admin/fleet'
+    | '/admin/fleet-cards'
     | '/admin/marketing'
     | '/admin/messages'
     | '/admin/notifications'
@@ -738,6 +759,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/fleet'
+    | '/hourly-hire'
     | '/image-attributions'
     | '/journey-details'
     | '/prestige-chauffeur'
@@ -761,6 +783,7 @@ export interface FileRouteTypes {
     | '/admin/customers'
     | '/admin/fares'
     | '/admin/fleet'
+    | '/admin/fleet-cards'
     | '/admin/messages'
     | '/admin/notifications'
     | '/admin/payments'
@@ -805,6 +828,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/faq'
     | '/fleet'
+    | '/hourly-hire'
     | '/image-attributions'
     | '/journey-details'
     | '/prestige-chauffeur'
@@ -829,6 +853,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/customers'
     | '/_authenticated/admin/fares'
     | '/_authenticated/admin/fleet'
+    | '/_authenticated/admin/fleet-cards'
     | '/_authenticated/admin/marketing'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/notifications'
@@ -875,6 +900,7 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   FaqRoute: typeof FaqRoute
   FleetRoute: typeof FleetRoute
+  HourlyHireRoute: typeof HourlyHireRoute
   ImageAttributionsRoute: typeof ImageAttributionsRoute
   JourneyDetailsRoute: typeof JourneyDetailsRoute
   PrestigeChauffeurRoute: typeof PrestigeChauffeurRoute
@@ -973,6 +999,13 @@ declare module '@tanstack/react-router' {
       path: '/fleet'
       fullPath: '/fleet'
       preLoaderRoute: typeof FleetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hourly-hire': {
+      id: '/hourly-hire'
+      path: '/hourly-hire'
+      fullPath: '/hourly-hire'
+      preLoaderRoute: typeof HourlyHireRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/image-attributions': {
@@ -1148,6 +1181,13 @@ declare module '@tanstack/react-router' {
       path: '/fleet'
       fullPath: '/admin/fleet'
       preLoaderRoute: typeof AuthenticatedAdminFleetRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/fleet-cards': {
+      id: '/_authenticated/admin/fleet-cards'
+      path: '/fleet-cards'
+      fullPath: '/admin/fleet-cards'
+      preLoaderRoute: typeof AuthenticatedAdminFleetCardsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/marketing': {
@@ -1409,6 +1449,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminCustomersRoute: typeof AuthenticatedAdminCustomersRoute
   AuthenticatedAdminFaresRoute: typeof AuthenticatedAdminFaresRoute
   AuthenticatedAdminFleetRoute: typeof AuthenticatedAdminFleetRoute
+  AuthenticatedAdminFleetCardsRoute: typeof AuthenticatedAdminFleetCardsRoute
   AuthenticatedAdminMarketingRoute: typeof AuthenticatedAdminMarketingRouteWithChildren
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminNotificationsRoute: typeof AuthenticatedAdminNotificationsRoute
@@ -1441,6 +1482,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminCustomersRoute: AuthenticatedAdminCustomersRoute,
   AuthenticatedAdminFaresRoute: AuthenticatedAdminFaresRoute,
   AuthenticatedAdminFleetRoute: AuthenticatedAdminFleetRoute,
+  AuthenticatedAdminFleetCardsRoute: AuthenticatedAdminFleetCardsRoute,
   AuthenticatedAdminMarketingRoute:
     AuthenticatedAdminMarketingRouteWithChildren,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
@@ -1496,6 +1538,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   FaqRoute: FaqRoute,
   FleetRoute: FleetRoute,
+  HourlyHireRoute: HourlyHireRoute,
   ImageAttributionsRoute: ImageAttributionsRoute,
   JourneyDetailsRoute: JourneyDetailsRoute,
   PrestigeChauffeurRoute: PrestigeChauffeurRoute,

@@ -5,9 +5,13 @@ import { needsBespokeQuote, vehicleModels, type VehicleCategory } from "./vehicl
 export type FareOption = { vehicle: VehicleCategory; models: string[]; fare: number; bespoke: boolean };
 
 export function modelFare(rates: FareSettings, vehicle: VehicleCategory, model: string, distanceKm: number, minutes: number, isReturn: boolean, hours?: number) {
-  return needsBespokeQuote(vehicle, model)
-    ? prestigeEstimate(model, minutes, hours, isReturn)
-    : calculateFare(rates, distanceKm, vehicle, isReturn, hours);
+  const own = rates.model_hourly_rates?.[model];
+  if (needsBespokeQuote(vehicle, model)) return prestigeEstimate(model, minutes, hours, isReturn, own);
+  if (hours !== undefined && own && own > 0) {
+    if (!Number.isInteger(hours) || hours < 1 || hours > 24) throw new Error("Choose 1 to 24 hours.");
+    return Math.round(own * hours * 100) / 100;
+  }
+  return calculateFare(rates, distanceKm, vehicle, isReturn, hours)
 }
 
 /** One estimate per vehicle class, splitting models that carry a different tariff (Range Rover, prestige saloons). */

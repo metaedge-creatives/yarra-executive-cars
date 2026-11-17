@@ -92,6 +92,13 @@
       "when": 1794858538238,
       "tag": "0012_booking_fare_from_estimate",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794935225713,
+      "tag": "0013_fleet_cards_and_model_hourly_rates",
+      "breakpoints": true
     }
   ]
 }

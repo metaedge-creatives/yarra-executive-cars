@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/site/Header";
-import { Footer } from "@/components/site/Footer";
 import { FleetExperience } from "@/components/site/FleetExperience";
+import { publicFleetOptions } from "@/components/site/fleet-cards";
 
 export const Route = createFileRoute("/fleet")({
   head: () => ({ meta: [
@@ -12,9 +11,6 @@ export const Route = createFileRoute("/fleet")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: FleetPage,
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicFleetOptions()),
+  component: FleetExperience,
 });
-
-function FleetPage() {
-  return <FleetExperience />;
-}

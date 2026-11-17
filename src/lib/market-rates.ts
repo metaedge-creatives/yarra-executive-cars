@@ -14,8 +14,8 @@ export const PRESTIGE_HOURLY_RATES: Record<string, number> = {
   "Range Rover": 500,
   "Range Rover Sport": 450,
 };
-export function prestigeEstimate(model: string, minutes: number, hours?: number, isReturn = false) {
-  const rate = PRESTIGE_HOURLY_RATES[model];
+export function prestigeEstimate(model: string, minutes: number, hours?: number, isReturn = false, rateOverride?: number) {
+  const rate = rateOverride && rateOverride > 0 ? rateOverride : PRESTIGE_HOURLY_RATES[model];
   if (!rate) throw new Error("Select a prestige model to calculate its estimate.");
   if (!Number.isFinite(minutes) || minutes < 0) throw new Error("Route duration is unavailable.");
   const billedHours = hours ?? Math.max(1, Math.ceil(minutes / 60));

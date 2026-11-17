@@ -709,6 +709,51 @@ export type Database = {
         }
         Relationships: []
       }
+      fleet_cards: {
+        Row: {
+          asset_key: string | null
+          brand: string
+          created_at: string
+          id: string
+          image_url: string | null
+          luggage: number | null
+          model: string
+          note: string
+          passengers: number | null
+          sort_order: number
+          type: string
+          visible: boolean
+        }
+        Insert: {
+          asset_key?: string | null
+          brand: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          luggage?: number | null
+          model: string
+          note?: string
+          passengers?: number | null
+          sort_order?: number
+          type?: string
+          visible?: boolean
+        }
+        Update: {
+          asset_key?: string | null
+          brand?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          luggage?: number | null
+          model?: string
+          note?: string
+          passengers?: number | null
+          sort_order?: number
+          type?: string
+          visible?: boolean
+        }
+        Relationships: []
+      }
       fleet_maintenance: {
         Row: {
           cost: number
@@ -1563,6 +1608,7 @@ export type Database = {
           id: number
           min_fare: number
           min_km: number
+          model_hourly_rates: Json
           mpv_percent: number
           payments_enabled: boolean
           people_mover_multiplier: number
@@ -1583,6 +1629,7 @@ export type Database = {
           id?: number
           min_fare?: number
           min_km?: number
+          model_hourly_rates?: Json
           mpv_percent?: number
           payments_enabled?: boolean
           people_mover_multiplier?: number
@@ -1603,6 +1650,7 @@ export type Database = {
           id?: number
           min_fare?: number
           min_km?: number
+          model_hourly_rates?: Json
           mpv_percent?: number
           payments_enabled?: boolean
           people_mover_multiplier?: number
