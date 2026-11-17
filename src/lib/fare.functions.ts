@@ -1,3 +1,4 @@
+import { simplifyPolyline } from "@/lib/polyline";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
@@ -14,7 +15,7 @@ function toBase64(bytes: Uint8Array) {
 
 /** Server-rendered Google route image so the key never reaches the browser; null when Maps Static is unavailable. */
 async function routeImage(key: string, polyline: string) {
-  const path = encodeURIComponent(`color:0x306F91ff|weight:5|enc:${polyline}`);
+  const path = encodeURIComponent(`color:0x306F91ff|weight:5|enc:${simplifyPolyline(polyline)}`);
   const url = `https://maps.googleapis.com/maps/api/staticmap?size=640x360&scale=2&maptype=roadmap&style=${encodeURIComponent("feature:poi|visibility:off")}&path=${path}&key=${key}`;
   if (url.length > 15000) return null;
   try {

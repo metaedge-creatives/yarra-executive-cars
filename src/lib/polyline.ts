@@ -18,3 +18,19 @@ export function decodePolyline(encoded: string): [number, number][] {
   }
   return points;
 }
+
+/** Encode [lat,lng] points with Google's polyline algorithm. */
+export function encodePolyline(points: [number, number][]): string {
+  let out = "", pLat = 0, pLng = 0;
+  const enc = (v: number) => { let n = v < 0 ? ~(v << 1) : v << 1; let s = ""; while (n >= 0x20) { s += String.fromCharCode((0x20 | (n & 0x1f)) + 63); n >>= 5; } return s + String.fromCharCode(n + 63); };
+  for (const [lat, lng] of points) { const a = Math.round(lat * 1e5), b = Math.round(lng * 1e5); out += enc(a - pLat) + enc(b - pLng); pLat = a; pLng = b; }
+  return out;
+}
+
+/** Shorten long routes so the Google static map URL stays within its size limit. */
+export function simplifyPolyline(encoded: string, maxPoints = 300): string {
+  const pts = decodePolyline(encoded);
+  if (pts.length <= maxPoints) return encoded;
+  const step = (pts.length - 1) / (maxPoints - 1);
+  return encodePolyline(Array.from({ length: maxPoints }, (_, i) => pts[Math.round(i * step)]!));
+}
