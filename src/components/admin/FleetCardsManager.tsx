@@ -68,7 +68,7 @@ export function FleetCardsManager() {
         <ul className="divide-y divide-border">{rows.map((r, i) => <li key={r.id} className={`flex flex-wrap items-center gap-4 p-4 ${r.visible ? "" : "opacity-55"}`}>
           <div className="flex flex-col"><Button variant="ghost" size="icon" aria-label="Move up" disabled={i === 0 || busy} onClick={() => move(i, -1)}><ArrowUp className="size-4" /></Button><Button variant="ghost" size="icon" aria-label="Move down" disabled={i === rows.length - 1 || busy} onClick={() => move(i, 1)}><ArrowDown className="size-4" /></Button></div>
           <span className="w-6 text-center text-muted-foreground">{i + 1}</span>
-          {cardImage(r) ? <img src={cardImage(r)} alt="" className="h-16 w-28 rounded-md border border-border object-cover" /> : <div className="h-16 w-28 rounded-md border border-dashed border-border" />}
+          {cardImage(r) ? <img src={cardImage(r)} alt="" className="h-16 w-28 rounded-md border border-border bg-secondary/60 object-contain" /> : <div className="h-16 w-28 rounded-md border border-dashed border-border" />}
           <div className="min-w-0 flex-1"><p className="text-sm text-primary">{r.brand} · {r.type}</p><p className="text-lg font-medium">{r.model}</p><p className="truncate text-sm text-muted-foreground">{r.note}</p></div>
           <div className="flex"><Button variant="ghost" size="icon" aria-label={r.visible ? "Hide" : "Show"} onClick={() => toggle(r)}>{r.visible ? <Eye className="size-4" /> : <EyeOff className="size-4" />}</Button><Button variant="ghost" size="icon" aria-label="Edit" onClick={() => edit(r)}><Pencil className="size-4" /></Button><Button variant="ghost" size="icon" aria-label="Delete" onClick={() => remove(r)}><Trash2 className="size-4 text-destructive" /></Button></div>
         </li>)}</ul>}
@@ -77,7 +77,7 @@ export function FleetCardsManager() {
       <form onSubmit={save} onClick={(e) => e.stopPropagation()} className="h-full w-full max-w-lg space-y-4 overflow-y-auto bg-background p-6 shadow-soft">
         <div className="flex items-center justify-between"><h2 className="text-xl font-semibold">{form.id ? "Edit car" : "Add car"}</h2><Button type="button" variant="ghost" size="icon" aria-label="Close" onClick={() => setForm(null)}><X className="size-4" /></Button></div>
         <label className="block cursor-pointer"><span className="admin-label">Car photo</span>
-          <div className="mt-1 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-lg border border-dashed border-border bg-secondary/40">{cardImage(form) ? <img src={cardImage(form)} alt="" className="h-full w-full object-cover" /> : <span className="flex items-center gap-2 text-muted-foreground"><ImagePlus className="size-5" />Upload image</span>}</div>
+          <div className="mt-1 flex aspect-[16/10] items-center justify-center overflow-hidden rounded-lg border border-dashed border-border bg-secondary/40">{cardImage(form) ? <img src={cardImage(form)} alt="" className="h-full w-full object-contain" /> : <span className="flex items-center gap-2 text-muted-foreground"><ImagePlus className="size-5" />Upload image</span>}</div>
           <input type="file" accept="image/*" className="hidden" onChange={async (e) => { const f = e.target.files?.[0]; if (!f) return; try { setForm({ ...form, image_url: await fileToDataUrl(f, 1400), asset_key: null }); } catch { toast.error("Could not read that image"); } }} />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">

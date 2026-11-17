@@ -158,7 +158,7 @@ function Overview({ drivers, vehicles, bookings, maint, alerts, go }: { drivers:
           {vehicles.length === 0 ? <Empty text="No vehicles yet." /> : <div className="mt-3">{[...vehicles].sort((a, b) => a.status.localeCompare(b.status)).map((v) => {
             const h = vehicleHolder(v, drivers, bookings); const nj = nextJob("vehicle_id", v.id, bookings);
             return (<div key={v.id} className="flex items-center gap-3 border-t border-primary/10 px-6 py-3">
-              {v.image_url ? <img src={v.image_url} alt="" className="h-9 w-12 rounded-md object-cover" /> : <span className="grid h-9 w-12 place-items-center rounded-md bg-primary/10"><CarFront className="size-4 text-primary" /></span>}
+              {v.image_url ? <img src={v.image_url} alt="" className="h-9 w-12 rounded-md bg-primary/5 object-contain" /> : <span className="grid h-9 w-12 place-items-center rounded-md bg-primary/10"><CarFront className="size-4 text-primary" /></span>}
               <div className="min-w-0 flex-1"><p className="text-sm text-foreground">{v.model}{v.rego ? ` · ${v.rego}` : ""}</p><p className="truncate text-xs text-muted-foreground/55">{h ? `With ${h.driver.name}${h.onJob ? " (on job)" : ""}` : "Not assigned to anyone"}{nj ? ` · next: ${nj.pickup_date}` : ""}</p></div>
               <span className="flex items-center gap-1.5 rounded-full border border-primary/20 px-2.5 py-1 text-[0.65rem] text-muted-foreground/80"><span className={`size-2 rounded-full ${STATUS_DOT[v.status] ?? "bg-primary"}`} />{cap(v.status)}</span>
             </div>);
@@ -326,7 +326,7 @@ function Vehicles({ drivers, vehicles, bookings, maint, onEdit, onDel, onStatus 
         const kmPct = v.service_km ? Math.min(100, Math.round((v.odometer / v.service_km) * 100)) : null;
         return (
           <div key={v.id} className="overflow-hidden rounded-lg border border-primary/15 p-5 transition-all duration-500 hover:border-primary/40">
-            {v.image_url ? <img src={v.image_url} alt={v.model} className="-mx-5 -mt-5 mb-4 h-44 w-[calc(100%+2.5rem)] rounded-t-2xl object-cover" /> : <div className="-mx-5 -mt-5 mb-4 grid h-28 place-items-center rounded-t-2xl bg-primary/5"><CarFront className="size-10 text-primary/60" /></div>}
+            {v.image_url ? <img src={v.image_url} alt={v.model} className="-mx-5 -mt-5 mb-4 h-44 w-[calc(100%+2.5rem)] rounded-t-2xl bg-primary/5 object-contain" /> : <div className="-mx-5 -mt-5 mb-4 grid h-28 place-items-center rounded-t-2xl bg-primary/5"><CarFront className="size-10 text-primary/60" /></div>}
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1"><p className="truncate text-foreground">{[v.year, v.make, v.model].filter(Boolean).join(" ")}</p><p className="truncate text-xs text-muted-foreground/55">{[v.rego, v.category, v.colour].filter(Boolean).join(" · ") || ","}</p>
                 <p className="mt-1 flex flex-wrap gap-x-3 text-xs text-muted-foreground/50"><span className="flex items-center gap-1"><Users className="size-3" />{v.seats}</span><span className="flex items-center gap-1"><Briefcase className="size-3" />{v.luggage}</span>{v.fuel_type && <span className="flex items-center gap-1"><Fuel className="size-3" />{v.fuel_type}</span>}{v.transmission && <span>{v.transmission}</span>}</p>
@@ -455,7 +455,7 @@ function EditForm({ kind, row, drivers, vehicles, onClose, onSaved }: { kind: "d
           {fields.map(([k, l, t, opts]) => t === "section" ? <p key={k} className="mt-3 border-b border-primary/15 pb-1 font-display text-xs uppercase tracking-[0.2em] text-primary sm:col-span-2">{l}</p> : t === "image" ? (
             <div key={k} className="sm:col-span-2"><span className="admin-label">{l}</span>
               <label className="mt-2 flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-primary/40 p-4 transition-colors duration-500 hover:bg-primary/5">
-                {f[k] ? <img src={f[k]} alt="" className={kind === "driver" ? "size-20 rounded-full object-cover" : "h-28 w-44 rounded-lg object-cover"} /> : <span className="grid h-20 w-28 place-items-center rounded-lg bg-primary/10"><ImagePlus className="size-6 text-primary" /></span>}
+                {f[k] ? <img src={f[k]} alt="" className={kind === "driver" ? "size-20 rounded-full object-cover" : "h-28 w-44 rounded-lg bg-primary/5 object-contain"} /> : <span className="grid h-20 w-28 place-items-center rounded-lg bg-primary/10"><ImagePlus className="size-6 text-primary" /></span>}
                 <span className="text-sm text-muted-foreground/70">{f[k] ? "Click to change photo" : "Click to upload a photo (JPG/PNG)"}</span>
                 <input type="file" accept="image/*" className="hidden" onChange={async (e) => { const file = e.target.files?.[0]; if (!file) return; try { setF({ ...f, [k]: await fileToDataUrl(file, kind === "driver" ? 400 : 1200) }); } catch { toast.error("Could not read that image"); } }} />
               </label>
