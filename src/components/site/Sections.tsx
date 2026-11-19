@@ -48,7 +48,6 @@ export function Journey() {
   const spotHead = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
-  const num = useRef<HTMLSpanElement>(null);
   const line = useRef<SVGPolylineElement>(null);
   const rowEls = useRef<(HTMLDivElement | null)[]>([]);
   const prog = useRef<HTMLDivElement>(null);
@@ -103,7 +102,6 @@ export function Journey() {
       card.current.style.opacity = String(cIn);
       card.current.style.transform = `translate3d(${sx * -14}px, ${(1 - cIn) * 60 + sy * -10}px, 0) rotateY(${sx * 8}deg) rotateX(${-sy * 8}deg)`;
     }
-    if (num.current) num.current.textContent = (99.8 * seg(sp, 0.72, 0.88)).toFixed(1);
     if (line.current) {
       const len = 260;
       line.current.style.strokeDasharray = String(len);
@@ -184,6 +182,12 @@ export function Journey() {
         <div ref={card} className="promise-metric absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
           <h4 className="text-lg font-medium">Your journey, thoughtfully arranged.</h4>
           <p className="mt-4 text-base leading-relaxed">Share your plans and preferences. Our team will confirm the car, pickup and fare before you travel.</p>
+          <svg aria-hidden="true" viewBox="0 0 220 70" className="mt-4 w-full">
+            <polyline ref={line} points="0,60 30,55 60,57 90,44 120,46 150,30 180,24 214,10" fill="none" stroke="var(--primary)" strokeWidth="1.6" />
+            <circle cx="90" cy="44" r="2.4" fill="var(--espresso-foreground)" />
+            <circle cx="150" cy="30" r="2.4" fill="var(--espresso-foreground)" />
+            <circle cx="214" cy="10" r="3.4" fill="var(--primary)" />
+          </svg>
         </div>
         <div ref={list} className="absolute right-6 top-[max(30vh,200px)] hidden w-[min(430px,34vw)] rounded-lg border border-primary/30 bg-background/95 p-5 opacity-0 shadow-luxe backdrop-blur-xl md:block">
           <p className="mb-2 text-base font-semibold text-accent">The Yarra standard</p>
