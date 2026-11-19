@@ -14,7 +14,7 @@ export function HomeBooking() {
   return <section ref={section} id="home-booking" className="home-reservation scroll-mt-32 overflow-hidden border-y border-border bg-background px-5 py-16 md:px-9 md:py-24">
     <div className="mx-auto grid max-w-[1400px] items-start gap-12 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] lg:gap-16">
       <div className="min-w-0 lg:sticky lg:top-32">
-        <Reveal><p className="text-base font-medium text-primary">Your private travel concierge</p>
+        <Reveal><p className="chip">Your private travel concierge</p>
           <h2 className="mt-5 text-4xl font-medium leading-tight md:text-5xl">Your plans.<br/><span className="font-serif-italic text-primary">Our attention.</span></h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">From the first pick-up to your final arrival, make room for a journey that feels entirely yours.</p>
         </Reveal>

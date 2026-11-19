@@ -15,6 +15,8 @@ export const bookingFields = z.object({
   flight: z.string().trim().max(20),
   vehicle: z.enum(vehicleOptions),
   vehicleModel: z.string().trim().max(100).optional(),
+  preferredColor: z.enum(["No preference", "Black", "White", "Custom"]).optional(),
+  customColor: z.string().trim().max(60).optional(),
   passengers: z.coerce.number().int().min(1).max(7),
   luggage: z.coerce.number().int().min(0).max(10),
   childSeats: z.coerce.number().int().min(0).max(2),
@@ -39,6 +41,7 @@ export const bookingSchema = bookingFields.superRefine((v, ctx) => {
     if (`${v.returnDate}T${v.returnTime}` <= `${v.date}T${v.time}`) issue("returnDate", "The return must be after your outbound journey.");
   }
   if (!isModelInCategory(v.vehicle, v.vehicleModel)) issue("vehicleModel", "Choose a model from the selected vehicle category.");
+  if (v.preferredColor === "Custom" && !v.customColor) issue("customColor", "Enter your preferred colour.");
   const capacity = v.vehicle === "Luxury MPV" || v.vehicle === "People Mover" ? 7 : v.vehicle === "Luxury SUV" ? 4 : 3;
   if (v.passengers > capacity) issue("vehicle", "Choose a vehicle with room for your passengers.");
   if (v.childSeats > v.passengers) issue("childSeats", "Child seats cannot exceed the passenger count.");

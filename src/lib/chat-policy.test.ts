@@ -1,0 +1,7 @@
+import { expect, it } from "vitest";
+import { assistantMayReply, chatTopics, conciseReply, requestsHuman, suspiciousAddress } from "./chat-policy";
+it("provides four enquiry topics including new and existing bookings", () => { expect(chatTopics).toHaveLength(4); expect(chatTopics).toContain("New booking"); expect(chatTopics).toContain("Existing booking"); });
+it("asks for confirmation of an explicitly dummy address", () => { expect(suspiciousAddress("Pickup: 123 Fake Street")).toBe(true); expect(suspiciousAddress("Melbourne Airport, Terminal 2")).toBe(false); });
+it("recognizes a request to speak to an admin", () => { expect(requestsHuman("I want to talk to a human admin")).toBe(true); expect(requestsHuman("How much is airport travel?")).toBe(false); });
+it("stops automatic replies in human and closed chats", () => { expect(assistantMayReply("human")).toBe(false); expect(assistantMayReply("closed")).toBe(false); expect(assistantMayReply("waiting")).toBe(true); });
+it("limits lengthy replies to 360 characters", () => { const result = conciseReply("A useful sentence. ".repeat(100)); expect(result.length).toBeLessThanOrEqual(360); expect(result).not.toBe("A useful sentence. ".repeat(100)); });

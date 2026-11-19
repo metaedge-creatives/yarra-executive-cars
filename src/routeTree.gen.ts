@@ -21,7 +21,6 @@ import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as HourlyHireRouteImport } from './routes/hourly-hire'
-import { Route as ImageAttributionsRouteImport } from './routes/image-attributions'
 import { Route as JourneyDetailsRouteImport } from './routes/journey-details'
 import { Route as PrestigeChauffeurRouteImport } from './routes/prestige-chauffeur'
 import { Route as PricingRouteImport } from './routes/pricing'
@@ -137,11 +136,6 @@ const FleetRoute = FleetRouteImport.update({
 const HourlyHireRoute = HourlyHireRouteImport.update({
   id: '/hourly-hire',
   path: '/hourly-hire',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImageAttributionsRoute = ImageAttributionsRouteImport.update({
-  id: '/image-attributions',
-  path: '/image-attributions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JourneyDetailsRoute = JourneyDetailsRouteImport.update({
@@ -485,7 +479,6 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/hourly-hire': typeof HourlyHireRoute
-  '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
@@ -556,7 +549,6 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/hourly-hire': typeof HourlyHireRoute
-  '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
@@ -627,7 +619,6 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
   '/hourly-hire': typeof HourlyHireRoute
-  '/image-attributions': typeof ImageAttributionsRoute
   '/journey-details': typeof JourneyDetailsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
@@ -700,7 +691,6 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fleet'
     | '/hourly-hire'
-    | '/image-attributions'
     | '/journey-details'
     | '/prestige-chauffeur'
     | '/pricing'
@@ -771,7 +761,6 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fleet'
     | '/hourly-hire'
-    | '/image-attributions'
     | '/journey-details'
     | '/prestige-chauffeur'
     | '/pricing'
@@ -841,7 +830,6 @@ export interface FileRouteTypes {
     | '/faq'
     | '/fleet'
     | '/hourly-hire'
-    | '/image-attributions'
     | '/journey-details'
     | '/prestige-chauffeur'
     | '/pricing'
@@ -914,7 +902,6 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   FleetRoute: typeof FleetRoute
   HourlyHireRoute: typeof HourlyHireRoute
-  ImageAttributionsRoute: typeof ImageAttributionsRoute
   JourneyDetailsRoute: typeof JourneyDetailsRoute
   PrestigeChauffeurRoute: typeof PrestigeChauffeurRoute
   PricingRoute: typeof PricingRoute
@@ -1019,13 +1006,6 @@ declare module '@tanstack/react-router' {
       path: '/hourly-hire'
       fullPath: '/hourly-hire'
       preLoaderRoute: typeof HourlyHireRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/image-attributions': {
-      id: '/image-attributions'
-      path: '/image-attributions'
-      fullPath: '/image-attributions'
-      preLoaderRoute: typeof ImageAttributionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journey-details': {
@@ -1561,7 +1541,6 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   FleetRoute: FleetRoute,
   HourlyHireRoute: HourlyHireRoute,
-  ImageAttributionsRoute: ImageAttributionsRoute,
   JourneyDetailsRoute: JourneyDetailsRoute,
   PrestigeChauffeurRoute: PrestigeChauffeurRoute,
   PricingRoute: PricingRoute,

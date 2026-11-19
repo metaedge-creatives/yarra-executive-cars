@@ -1,4 +1,8 @@
 # Roadmap
+- [x] Restyle collection, travel, steps and client labels; replace dummy public contacts, stats and testimonials; remove Photography navigation/page while retaining licence records in a plain document.
+- [x] Add model/colour preferences to booking forms and saved review/admin details; verified Custom Silver and BMW 5 Series readback in admin.
+- [x] Add chat topics, concise reply cap, dummy-address confirmation, human handoff, ending chat and chat-origin booking requests; verified saved request, stopped AI after handoff, closed state and mobile fit. Synthetic test records removed.
+- [x] Write owner-authorized 2021 About business-travel origin story; visually verified without invented founder names or milestones.
 - [x] Sweep shared mobile vehicle photos, booking controls, saved journey and map consumers; verified 320px public routes, hourly booking review and homepage-to-details-to-popup readback. Fixed fare comparison schema rejecting expanded model lists. No stored records changed; live Google streets remain unverified.
 - [x] Fix mobile fleet image edge fit and pricing control/result wrapping; remove external Maps link and misleading streetless route fallback; verified 320/375/394/768/1280px, AUD 190 hourly fare and booking popup. Google street-map rendering remains unverified on an authorized deployed origin.
 - [x] Keep the mobile reservation button on one line and update the homepage label to Yarra Executive Cars and Chauffeurs; verified 320, 375, 394 and 1280px, menu and booking navigation

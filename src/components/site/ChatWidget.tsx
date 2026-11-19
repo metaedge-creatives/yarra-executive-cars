@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { MessageCircle, Send, X } from "lucide-react";
-import { chatStartSchema, getChat, sendChat, startChat } from "@/lib/chat.functions";
+import { chatAction, chatStartSchema, getChat, sendChat, startChat } from "@/lib/chat.functions";
 import { useCaptcha } from "@/components/site/Captcha";
+import { Button } from "@/components/ui/button";
+import { chatTopics } from "@/lib/chat-policy";
+import { ChatBooking } from "./ChatBooking";
 
 
 type Msg = { id: string; role: string; content: string; created_at: string };
@@ -19,9 +22,11 @@ export function ChatWidget() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
-  const [form, setForm] = useState({ name: "", email: "", phone: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", topic: "" });
+  const [bookingOpen, setBookingOpen] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   const start = useServerFn(startChat), get = useServerFn(getChat), send = useServerFn(sendChat);
+  const action = useServerFn(chatAction);
   const captcha = useCaptcha("chat");
 
   useEffect(() => { try { const v = localStorage.getItem(KEY); if (v) setAuth(JSON.parse(v)); } catch { /* ignore */ } }, []);
@@ -59,15 +64,16 @@ export function ChatWidget() {
     try { await send({ data: { ...auth, content } }); } catch { setErr("Message failed. Please try again."); }
     await refresh(); setBusy(false);
   }
-  function newChat() { localStorage.removeItem(KEY); setAuth(null); setMsgs([]); setStatus("waiting"); }
-  const label = status === "human" ? "Chatting with our team" : status === "closed" ? "Chat ended" : "A team member will reply shortly";
+  function newChat() { localStorage.removeItem(KEY); setAuth(null); setMsgs([]); setStatus("waiting"); setBookingOpen(false); }
+  async function changeStatus(value: "human" | "close") { if (!auth || busy) return; setBusy(true); setErr(""); try { await action({ data: { ...auth, action: value } }); setBookingOpen(false); await refresh(); } catch { setErr("Could not update chat. Please try again."); } finally { setBusy(false); } }
+  const label = status === "human" ? "Waiting for our team" : status === "closed" ? "Chat ended" : "Yarra assistant";
 
   return (
     <>
-      <button onClick={() => setOpen((o) => !o)} aria-label={open ? "Close chat" : "Open live chat"}
+      <Button size="icon" onClick={() => setOpen((o) => !o)} aria-label={open ? "Minimise chat" : "Open live chat"}
         className="fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
         {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
-      </button>
+      </Button>
       {open && (
         <div role="dialog" aria-label="Live chat" className="fixed bottom-24 right-5 z-50 flex h-[min(560px,calc(100vh-8rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-border bg-card text-foreground shadow-2xl">
           <div className="flex items-center gap-3 bg-primary px-5 py-4 text-primary-foreground">
@@ -76,11 +82,12 @@ export function ChatWidget() {
               <p className="font-semibold">Yarra Live Chat</p>
               <p className="truncate text-sm opacity-85">{auth ? label : "Tell us a little about you to begin"}</p>
             </div>
-            {auth && <button onClick={newChat} className="text-sm underline-offset-4 hover:underline">New chat</button>}
+            <Button size="icon" variant="ghost" aria-label="Minimise chat" onClick={() => setOpen(false)} className="shrink-0 text-primary-foreground"><X /></Button>
           </div>
           {!auth ? (
             <form onSubmit={begin} noValidate className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
               <p className="text-base text-muted-foreground">Before we start, please share your details so our team can follow up.</p>
+              <fieldset><legend className="mb-2 text-base font-medium">How can we help?</legend><div className="grid grid-cols-2 gap-2">{chatTopics.map(topic => <Button key={topic} type="button" variant={form.topic === topic ? "default" : "outline"} aria-pressed={form.topic === topic} className="h-auto min-h-11 whitespace-normal px-2 text-sm" onClick={() => setForm({ ...form, topic })}>{topic}</Button>)}</div></fieldset>
               {(["name", "email", "phone"] as const).map((k) => (
                 <label key={k} className="block">
                   <span className="sr-only">{k}</span>
@@ -91,10 +98,12 @@ export function ChatWidget() {
               ))}
               {captcha.widget}
               {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
-              <button disabled={busy} className="mt-2 rounded-full bg-primary px-5 py-3 font-semibold text-primary-foreground disabled:opacity-60">{busy ? "Starting..." : "Start chat"}</button>
+              <Button disabled={busy} className="mt-2 min-h-11">{busy ? "Starting..." : "Start chat"}</Button>
             </form>
           ) : (
             <>
+              {status !== "closed" && <div className="flex flex-wrap gap-1 border-b border-border px-3 py-2"><Button size="sm" variant="outline" disabled={busy} onClick={() => setBookingOpen(o => !o)}>Book a journey</Button>{status !== "human" && <Button size="sm" variant="ghost" disabled={busy} onClick={() => void changeStatus("human")}>Talk to our team</Button>}<Button size="sm" variant="ghost" disabled={busy} onClick={() => void changeStatus("close")}>End chat</Button></div>}
+              {bookingOpen && status !== "closed" ? <div className="flex-1 overflow-y-auto"><ChatBooking auth={auth} onDone={() => { setBookingOpen(false); void refresh(); }} onCancel={() => setBookingOpen(false)} /></div> : <>
               <div className="flex-1 space-y-3 overflow-y-auto bg-secondary/40 p-4">
                 {msgs.map((m) => m.role === "system" ? (
                   <p key={m.id} className="rounded-2xl bg-background px-4 py-3 text-center text-sm text-muted-foreground">{m.content}</p>
@@ -110,13 +119,14 @@ export function ChatWidget() {
               </div>
               {err && <p role="alert" className="px-4 pt-2 text-sm text-destructive">{err}</p>}
               {status === "closed" ? (
-                <button onClick={newChat} className="m-4 rounded-full bg-primary py-3 font-semibold text-primary-foreground">Start a new chat</button>
+                <Button onClick={newChat} className="m-4 min-h-11">Start a new chat</Button>
               ) : (
                 <form onSubmit={submit} className="flex gap-2 border-t border-border p-3">
                   <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your message..." maxLength={2000} aria-label="Message" className="min-w-0 flex-1 rounded-full border border-border bg-background px-4 py-2.5 text-base outline-none focus:border-primary" />
-                  <button disabled={busy || !text.trim()} aria-label="Send" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-50"><Send className="size-4" /></button>
+                  <Button size="icon" disabled={busy || !text.trim()} aria-label="Send" className="size-11 shrink-0 rounded-full"><Send className="size-4" /></Button>
                 </form>
               )}
+              </>}
             </>
           )}
         </div>

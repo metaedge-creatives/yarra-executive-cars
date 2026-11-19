@@ -4,9 +4,9 @@ import { Plus, ArrowUpRight, Phone } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ArrowSquare, CountUp, Eyebrow, Reveal, SplitWords } from "./Reveal";
+import { ArrowSquare, Eyebrow, Reveal, SplitWords } from "./Reveal";
 import { clamp, ease, seg, tilt, useScrollFrame } from "./motion";
-import { contact, faqs, img, testimonials } from "./data";
+import { contact, faqs, img } from "./data";
 import { servicePages } from "./service-pages";
 
 /* ───────────── Marquee ───────────── */
@@ -37,7 +37,7 @@ const spots = [
   { l: "66%", t: "72%", label: "Chilled refreshments", value: "Water & champagne" },
   { l: "78%", t: "38%", label: "Quilted leather", value: "Heated & massaging" },
 ];
-const promises = ["Flight tracking on every pick-up", "Fixed fares, quoted in writing", "Vetted, career chauffeurs", "Meet & greet with name board", "24/7 live dispatch"];
+const promises = ["Clear pickup arrangements", "Personal vehicle preferences", "A quotation before travel", "Airport and hotel journeys", "Hourly chauffeur hire"];
 
 export function Journey() {
   const wrap = useRef<HTMLElement>(null);
@@ -182,19 +182,8 @@ export function Journey() {
           <p className="mt-4 text-[clamp(24px,2.4vw,36px)] font-medium leading-[1.06] tracking-[-0.025em]">Reliability you can set your watch by.</p>
         </div>
         <div ref={card} className="promise-metric absolute bottom-[8vh] left-6 w-[230px] rounded-xl border border-espresso-foreground/20 bg-espresso/40 p-5 text-espresso-foreground opacity-0 backdrop-blur-xl md:left-[34%] md:top-[38vh] md:bottom-auto md:w-[260px]">
-          <h4 className="text-[16px] font-medium leading-tight">On-time arrivals<br />this year</h4>
-          <p className="mono mt-1 text-[16px] opacity-70">All bookings · 12 months</p>
-          <p className="mt-3 flex items-center justify-between gap-2 text-[46px] font-medium leading-none tracking-[-0.04em]">
-            <span className="flex items-baseline gap-1"><span ref={num}>0.0</span><span className="mono text-[16px]">%</span></span>
-            <span className="chip shrink-0">+0.6%</span>
-          </p>
-          <svg viewBox="0 0 220 70" className="mt-3 w-full">
-            <polyline ref={line} points="0,60 30,55 60,57 90,44 120,46 150,30 180,24 214,10" fill="none" stroke="var(--primary)" strokeWidth="1.6" />
-            <circle cx="90" cy="44" r="2.4" fill="var(--espresso-foreground)" />
-            <circle cx="150" cy="30" r="2.4" fill="var(--espresso-foreground)" />
-            <circle cx="214" cy="10" r="3.4" fill="var(--primary)" />
-          </svg>
-          <p className="mono mt-2 text-[16px] opacity-70">Q1 · Q2 · Q3 · Q4</p>
+          <h4 className="text-lg font-medium">Your journey, thoughtfully arranged.</h4>
+          <p className="mt-4 text-base leading-relaxed">Share your plans and preferences. Our team will confirm the car, pickup and fare before you travel.</p>
         </div>
         <div ref={list} className="absolute right-6 top-[max(30vh,200px)] hidden w-[min(430px,34vw)] rounded-lg border border-primary/30 bg-background/95 p-5 opacity-0 shadow-luxe backdrop-blur-xl md:block">
           <p className="mb-2 text-base font-semibold text-accent">The Yarra standard</p>
@@ -266,19 +255,7 @@ export function Services() {
           ))}
         </Reveal>
 
-        <div className="mt-20 grid grid-cols-2 border-t border-border lg:grid-cols-4">
-          {[
-            { n: 20, s: "+", d: 0, l: "Years on the road" },
-            { n: 12400, s: "", d: 0, l: "Journeys completed" },
-            { n: 99.8, s: "%", d: 1, l: "On-time arrivals" },
-            { n: 4.9, s: "/5", d: 1, l: "Average client rating" },
-          ].map((st, i) => (
-            <Reveal key={st.l} delay={i * 100} className={cn("pt-6", i > 0 && "lg:border-l lg:border-border lg:pl-6", i % 2 === 1 && "border-l border-border pl-6 lg:pl-6")}>
-              <p className="text-[clamp(36px,4vw,56px)] font-medium leading-none tracking-[-0.04em]"><CountUp to={st.n} suffix={st.s} decimals={st.d} /></p>
-              <p className="mono mt-3 text-[16px] text-muted-foreground">{st.l}</p>
-            </Reveal>
-          ))}
-        </div>
+
       </div>
     </section>
   );
@@ -299,26 +276,20 @@ export function Airport() {
     },
     "view",
   );
-  const list = ["Flight tracking included", "Terminal meet & greet", "60 minutes free waiting", "Pre-booked fixed price"];
+  const list = ["Share your flight details", "Confirm your meeting point", "Choose your preferred vehicle", "Receive your final quotation"];
   return (
     <section id="airport" className="scroll-mt-20 px-5 py-24 md:px-9 md:py-32">
       <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-[1.2fr_1fr]">
         <div ref={box} className="relative h-[520px] overflow-hidden rounded-3xl md:h-[640px]" style={{ clipPath: "inset(14% 10% round 24px)" }}>
           <img ref={pic} src={img.airport} alt="Professional chauffeur waiting beside a Mercedes at the airport terminal" loading="lazy" className="absolute inset-0 h-full w-full object-cover will-change-transform" />
-          <div className="absolute bottom-8 left-5 right-5 animate-float rounded-lg border border-border bg-card p-5 text-card-foreground md:left-8 md:right-auto">
-            <div className="flex items-center gap-3">
-              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary" /><span className="relative h-2 w-2 rounded-full bg-primary" /></span>
-              <span className="mono text-[16px]">Live · Flight tracked</span>
-            </div>
-            <pre className="mono mt-3 text-[16px] leading-[1.75]">{`FLIGHT   QF 401\nSTATUS   LANDED 06:42\nCHAUFFEUR  IN ARRIVALS`}</pre>
-          </div>
+
         </div>
         <div>
           <Reveal><Eyebrow n="05">Airport transfers</Eyebrow></Reveal>
           <h2 className="mt-6 text-[clamp(40px,4.6vw,70px)] font-medium leading-[0.98] tracking-[-0.045em]">
             <SplitWords text="Landed, met and on the move." italic={["move"]} />
           </h2>
-          <Reveal delay={150}><p className="mt-6 max-w-md text-[16px] leading-relaxed text-muted-foreground">We watch your flight and adjust the pick-up automatically, so your chauffeur is waiting whether you land early or late. name board, luggage and a direct ride to your door.</p></Reveal>
+          <Reveal delay={150}><p className="mt-6 max-w-md text-[16px] leading-relaxed text-muted-foreground">Share your flight, arrival time and destination. Our team will arrange the pickup and confirm your meeting point before travel.</p></Reveal>
           <div className="mt-10">
             {list.map((l, i) => (
               <Reveal key={l} delay={200 + i * 90}>
@@ -352,8 +323,8 @@ export function Process() {
     "view",
   );
   const steps = [
-    { t: "Tell us the trip", d: "Call, email or use the quote form. We reply with a fixed price, usually within minutes." },
-    { t: "We confirm it", d: "Your chauffeur's name, vehicle and pick-up time land in your inbox the day before." },
+    { t: "Tell us the trip", d: "Call, email or use the quote form. Our team reviews your route and prepares a quotation." },
+    { t: "We confirm it", d: "We confirm availability, your fare and the pickup arrangements before travel." },
     { t: "Travel in comfort", d: "Your chauffeur arrives early, handles the luggage and takes care of everything else." },
   ];
   return (
@@ -374,7 +345,7 @@ export function Process() {
               <span className="absolute -left-14 top-0 grid h-[31px] w-[31px] place-items-center rounded-full border border-primary bg-background">
                 <span className="h-2 w-2 rounded-full bg-primary" />
               </span>
-              <p className="mono text-[16px] text-secondary-foreground">Step 0{i + 1}</p>
+              <p className="chip">Step 0{i + 1}</p>
               <h3 className="mt-3 text-[clamp(28px,3vw,44px)] font-medium leading-none tracking-[-0.035em]">{s.t}</h3>
               <p className="mt-4 max-w-md text-muted-foreground">{s.d}</p>
             </Reveal>
@@ -386,39 +357,16 @@ export function Process() {
 }
 
 /* ───────────── Testimonials ───────────── */
-const QUOTE_MS = 7000;
 export function Testimonials() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => setI((x) => (x + 1) % testimonials.length), QUOTE_MS);
-    return () => clearInterval(id);
-  }, [i]);
-  const t = testimonials[i] ?? testimonials[0];
-  if (!t) return null;
-  return (
-    <section id="testimonials" className="border-y border-border bg-secondary/40 px-5 py-20 md:px-9 md:py-28">
-      <div className="relative mx-auto max-w-[1300px]">
-        <Reveal><p className="text-base font-medium text-primary">Client words</p><h2 className="mt-4 text-4xl font-medium md:text-6xl">The people.<span className="font-serif-italic text-primary"> The journey.</span></h2></Reveal>
-        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
-        <div><span aria-hidden className="block font-serif-italic text-[120px] leading-[0.7] text-primary/30 md:text-[160px]">“</span><span aria-hidden className="mt-6 block h-px w-16 bg-primary" /><p className="mt-5 text-lg font-semibold">{t.name}</p><p className="mt-1 text-base text-muted-foreground">{t.role}</p></div>
-        <blockquote key={i} className="fleet-switch min-h-[220px] text-3xl font-medium leading-snug md:text-4xl lg:text-5xl">
-          “{t.text}”
-        </blockquote>
-        </div>
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Select testimonial">
-          {testimonials.map((x, k) => (
-            <Button key={x.name} variant="ghost" aria-pressed={k===i} aria-label={`Read ${x.name}'s testimonial`} onClick={() => setI(k)} className={cn("relative h-auto min-w-0 flex-col gap-3 overflow-hidden rounded-md border px-3 py-4 text-center text-foreground hover:bg-card hover:text-foreground", k === i ? "border-primary bg-card" : "border-border hover:-translate-y-1")}>
-              <span className="whitespace-normal text-base font-medium">{x.name}</span>
-              <span className="whitespace-normal text-sm text-muted-foreground">{x.role}</span>
-              {k === i && <span key={i} className="absolute inset-x-0 bottom-0 block h-[2px] origin-left animate-fill bg-primary" style={{ animationDuration: `${QUOTE_MS}ms` }} />}
-            </Button>
-          ))}
-        </div>
-        <p className="mt-6 text-base text-muted-foreground">Sample testimonials. Verified client reviews will replace these examples.</p>
-      </div>
-    </section>
-  );
+  const clients = [
+    {title: "Business travellers", text: "Airport transfers, meetings and roadshows, arranged around your working day."},
+    {title: "Private travellers", text: "Hotel arrivals, personal appointments and hourly journeys, with your preferences in mind."},
+    {title: "Teams and guests", text: "Coordinated arrivals for colleagues, guests and groups, with the complete itinerary considered."},
+  ];
+  return <section id="testimonials" className="border-y border-border bg-secondary/40 px-5 py-20 md:px-9 md:py-28"><div className="mx-auto max-w-[1300px]">
+    <Reveal><p className="chip">Our clients</p><h2 className="mt-4 text-4xl font-medium md:text-6xl">Your plans.<span className="font-serif-italic text-primary"> Personally arranged.</span></h2></Reveal>
+    <div className="mt-10 grid gap-8 md:grid-cols-3">{clients.map((client, i) => <Reveal key={client.title} delay={i * 100} className="border-t border-border pt-6"><h3 className="text-2xl font-medium">{client.title}</h3><p className="mt-4 text-lg leading-relaxed text-muted-foreground">{client.text}</p></Reveal>)}</div>
+  </div></section>;
 }
 
 /* ───────────── FAQ ───────────── */
@@ -433,8 +381,8 @@ export function Faq() {
           </h2>
           <Reveal delay={200} className="mt-10 max-w-sm border-l-2 border-primary pl-5">
             <p className="text-lg font-medium">Still unsure?</p>
-            <p className="mt-1 text-muted-foreground">Speak with a real reservations consultant, day or night.</p>
-            <a href={`tel:${contact.phone}`} className="group mono mt-5 inline-flex items-center gap-3 text-[16px]">{contact.phone} <ArrowSquare /></a>
+            <p className="mt-1 text-muted-foreground">Send your question to our reservations team.</p>
+            <a href={`mailto:${contact.email}`} className="group mt-5 inline-flex max-w-full break-all items-center gap-3 text-base">{contact.email} <ArrowSquare /></a>
           </Reveal>
         </div>
         <Reveal delay={150}>
@@ -487,7 +435,7 @@ export function Cta() {
               <Link to="/pricing">Get a fixed quote<ArrowUpRight className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="h-14 w-full gap-3 rounded-md border-espresso-foreground/50 bg-espresso/25 px-6 text-espresso-foreground backdrop-blur-md hover:bg-espresso-foreground hover:text-espresso sm:w-auto">
-              <a href={`tel:${contact.phone}`}><Phone />{contact.phone}</a>
+              <Link to="/contact">Contact our team<ArrowUpRight /></Link>
             </Button>
           </Reveal>
         </div>

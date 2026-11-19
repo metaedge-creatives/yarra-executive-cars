@@ -47,6 +47,7 @@ use the editor.
 - Homepage and booking use the shared bookable classes in `data.ts`; the Fleet route uses `collection.ts` reference models with brand/body filters, keeping unconfirmed models out of booking capacity rules.
 - Intro bounds preload waiting, runs a three-second left/centre/right visual timeline without waiting for playback permission, aligns buffered audio to elapsed motion and stops it at reveal; silent fallback respects browser autoplay restrictions.
 - Real vehicle photos retain source and licence data, displayed on a footer-linked attribution page rather than over images — respects licences without cluttering the experience.
+- Photography menu/page is replaced by a minimal licence-document link alongside copyright; retain source/modification records to satisfy photo licences.
 - Primary navigation uses typed links, a fixed-width full reservation button and an accessible Services dropdown; the logo remains stationary so navigation stays stable.
 - Public planners share model/category validation and the server fare function; prestige requests use a separate concierge page, preserving real route measurements and final-quote confirmation.
 - The dedicated service overview uses its own categorized catalog and ServicesExperience composition, keeping overview filtering and editorial imagery isolated from homepage service layouts.
@@ -63,6 +64,7 @@ use the editor.
 - Homepage testimonials show no client images and explicitly label the existing reviews as samples; never present generated identities or ratings as verified clients.
 - Shared Button exposes data-slot, variant and size attributes for consistent pointer-only hover, keyboard focus and mobile wrapping; retain icon dimensions and avoid moving navigation tabs or the expanding reservation control.
 - Public live chat starts with validated name/email/phone through token-checked server functions; visitors never read chat tables directly, and database triggers sync chats, bookings and enquiries into Customers and admin notifications.
+- Chat bookings use the shared validated request saver with token-checked contact identity and chat source; server handoff/closure suppresses AI replies, including in-flight responses.
 - Email center and marketing use the shared block EmailDesigner, code-defined built-in/newsletter templates and notify.server sendEvent (per-event on/off and recipients in site_content); Resend key is read only from the RESEND_API_KEY server secret, never stored in tables.
 - Payment keys (Stripe secret/webhook) are entered by the owner in Online payments and stored in the no-policy gateway_secrets table, read only by server code; bookings take cash or Stripe Checkout payments via bookingPayment and the /api/public/pay/stripe signed webhook.
 - Public Fleet page cards come from the fleet_cards table (managed at /admin/fleet-cards with ordering/visibility); built-in photos use asset_key, uploads use image_url, so the owner can add cars without code changes.

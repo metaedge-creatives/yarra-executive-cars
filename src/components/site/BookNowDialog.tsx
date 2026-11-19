@@ -3,10 +3,11 @@ import { useServerFn } from '@tanstack/react-start';
 import { ArrowUpRight, CheckCircle2, Crown, LoaderCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { bookingSchema } from '@/lib/booking-schema';
+import { bookingSchema, type BookingInput } from '@/lib/booking-schema';
 import { submitBooking } from '@/lib/booking.functions';
 import { useCaptcha } from "@/components/site/Captcha";
 
+import { vehicleModels } from '@/lib/vehicle-preferences';
 import { needsBespokeQuote } from '@/lib/vehicle-preferences';
 
 export type PlannedJourney = {
@@ -28,6 +29,7 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [reference, setReference] = useState('');
+  const [color, setColor] = useState('No preference');
   const enquiry = needsBespokeQuote(plan.vehicle, plan.vehicleModel);
   const journey = plan.mode === 'Hourly hire' ? 'Hourly' : plan.journey === 'Return journey' ? 'Return' : 'One way';
   const label = enquiry ? 'Send enquiry' : 'Book now';
@@ -39,7 +41,7 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
     const candidate = {
       journey, pickup: plan.pickup, destination: journey === 'Hourly' ? '' : plan.destination, pickupKind: /airport/i.test(plan.pickup) ? 'Airport' : 'Address',
       date: get('date'), time: get('time'), returnDate: get('returnDate'), returnTime: get('returnTime'), hours: plan.hours, stops: [], flight: get('flight'),
-      vehicle: plan.vehicle, vehicleModel: plan.vehicleModel || undefined, passengers: get('passengers'), luggage: get('luggage'), childSeats: get('childSeats') || '0',
+      vehicle: plan.vehicle, vehicleModel: get('vehicleModel') || undefined, preferredColor: color, customColor: get('customColor'), passengers: get('passengers'), luggage: get('luggage'), childSeats: get('childSeats') || '0',
       name: get('name'), email: get('email'), phone: get('phone'), otherPassenger: false, passengerName: '', passengerPhone: '',
       payment: enquiry ? 'Discuss with team' : get('payment'), notes: get('notes'),
       ...(plan.estimatedFare !== undefined ? { estimatedFare: plan.estimatedFare } : {}), ...(plan.distanceKm !== undefined ? { distanceKm: plan.distanceKm } : {}),
@@ -60,6 +62,9 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
         <DialogHeader><p className="flex items-center gap-2 text-base font-medium text-primary">{enquiry && <Crown className="h-4 w-4" />}{enquiry ? 'Prestige enquiry' : 'Book this journey'}</p><DialogTitle className="text-3xl font-medium">{enquiry ? <>Your {plan.vehicleModel || 'prestige car'}, <span className="font-serif-italic text-primary">personally arranged.</span></> : <>Almost there. <span className="font-serif-italic text-primary">A few details.</span></>}</DialogTitle><DialogDescription className="min-w-0 text-base">{enquiry ? 'Rolls-Royce and Range Rover journeys start with an enquiry. We confirm the car, then send your booking and secure payment link.' : 'Your route and car are already saved. Add your travel time and contact details.'}</DialogDescription></DialogHeader>
         <div className="rounded-lg border border-border bg-secondary/50 p-4 text-base"><p className="break-words"><span className="text-muted-foreground">From</span> {plan.pickup}</p><p className="mt-1 break-words"><span className="text-muted-foreground">{journey === 'Hourly' ? 'Hire' : 'To'}</span> {journey === 'Hourly' ? `${plan.hours} hours` : plan.destination}</p><p className="mt-1"><span className="text-muted-foreground">Car</span> {plan.vehicleModel || plan.vehicle}{plan.estimatedFare !== undefined && <> · <strong className="text-primary">{aud(plan.estimatedFare)}</strong> <span className="text-sm text-muted-foreground">excl. GST estimate</span></>}</p></div>
         <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+          <label className="min-w-0 text-base">Preferred model<select name="vehicleModel" defaultValue={plan.vehicleModel || ''} className={control}><option value="">Any available model</option>{(vehicleModels[plan.vehicle as BookingInput["vehicle"]] ?? []).map(model => <option key={model}>{model}</option>)}</select></label>
+          <label className="min-w-0 text-base">Preferred colour<select value={color} onChange={e => setColor(e.target.value)} className={control}>{['No preference','Black','White','Custom'].map(c => <option key={c}>{c}</option>)}</select></label>
+          {color === 'Custom' && <label className="min-w-0 text-base sm:col-span-2">Custom colour<input name="customColor" required maxLength={60} className={control} /></label>}
           <label className="min-w-0 text-base">Pick-up date<input name="date" type="date" required className={control} /></label>
           <label className="min-w-0 text-base">Pick-up time<input name="time" type="time" required className={control} /></label>
           {journey === 'Return' && <><label className="min-w-0 text-base">Return date<input name="returnDate" type="date" required className={control} /></label><label className="min-w-0 text-base">Return time<input name="returnTime" type="time" required className={control} /></label></>}
@@ -70,7 +75,7 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
           <label className="min-w-0 text-base sm:col-span-2">Email<input name="email" type="email" autoComplete="email" required maxLength={255} className={control} /></label>
           <label className="min-w-0 text-base">Flight number · optional<input name="flight" maxLength={20} className={control} /></label>
           {enquiry ? <input type="hidden" name="payment" value="Discuss with team" /> : <label className="min-w-0 text-base">Payment preference<select name="payment" defaultValue="Card" className={control}><option>Card</option><option>Cash</option></select></label>}
-          <label className="min-w-0 text-base sm:col-span-2">{enquiry ? 'Occasion and requests' : 'Notes · optional'}<textarea name="notes" maxLength={2000} rows={3} className={`${control} h-auto py-2`} placeholder={enquiry ? 'Wedding, celebration, ribbons, champagne, timings...' : 'Anything our chauffeur should know'} /></label>
+          <label className="min-w-0 text-base sm:col-span-2">{enquiry ? 'Occasion and requests' : 'Notes · optional'}<textarea name="notes" maxLength={2000} rows={3} className={`${control} h-auto py-2`} placeholder={enquiry ? 'Occasion, vehicle preferences and travel timings' : 'Anything our chauffeur should know'} /></label>
           {error && <p role="alert" className="text-base text-destructive sm:col-span-2">{error}</p>}
           {captcha.widget && <div className="sm:col-span-2">{captcha.widget}</div>}<Button type="submit" disabled={busy} className="h-auto min-h-12 justify-between whitespace-normal py-3 text-left text-base sm:col-span-2">{busy ? <><span>Sending...</span><LoaderCircle className="animate-spin" /></> : <>{enquiry ? 'Send prestige enquiry' : 'Send booking request'}<ArrowUpRight /></>}</Button>
         </form>

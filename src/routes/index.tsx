@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "preload", as: "image", href: introCar }, { rel: "preload", as: "audio", href: introAudio.url }],
     meta: [
       { title: "Yarra Executive Cars | Luxury Private Chauffeurs" },
-      { name: "description", content: "Yarra Executive Cars. career chauffeurs and immaculate cars for airport transfers, corporate travel, hotel transfers and events. Fixed fares, 24/7." },
+      { name: "description", content: "Yarra Executive Cars. career chauffeurs and immaculate cars for airport transfers, corporate travel, hotel transfers and events. Personally arranged journeys." },
       { property: "og:title", content: "Yarra Executive Cars | Luxury Private Chauffeurs" },
-      { property: "og:description", content: "Arrive composed. fixed-fare luxury chauffeurs, available 24/7." },
+      { property: "og:description", content: "Arrive composed with personally arranged chauffeur journeys." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

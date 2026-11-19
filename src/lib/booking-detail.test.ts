@@ -8,4 +8,5 @@ describe("Saved booking selections", () => {
   it("keeps zero child seats and a false other-passenger selection", () => { expect(displayBookingValue(bookingFieldValue(booking, "childSeats"))).toBe("0"); expect(displayBookingValue(bookingFieldValue(booking, "otherPassenger"))).toBe("No"); });
   it("retains each stop and return date", () => { expect(displayBookingValue(bookingFieldValue(booking, "stops"))).toBe("First stop\nSecond stop"); expect(bookingFieldValue(booking, "returnDate")).toBe("2026-12-01"); });
   it("retains the payment preference originally selected on the form", () => { expect(bookingFieldValue(booking, "payment")).toBe("Business invoice"); });
+  it("reads the preferred model and custom colour saved on a chat booking", () => { const saved = { ...booking, details: { vehicleModel: "BMW 5 Series", preferredColor: "Custom", customColor: "Silver", formSource: "chat" } }; expect(bookingFieldValue(saved, "vehicleModel")).toBe("BMW 5 Series"); expect(bookingFieldValue(saved, "customColor")).toBe("Silver"); expect(bookingFieldValue(saved, "formSource")).toBe("chat"); });
 });

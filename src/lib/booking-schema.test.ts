@@ -6,3 +6,7 @@ it('rejects an MPV model in the executive category',()=>expect(bookingSchema.saf
 it('accepts Rolls-Royce as a prestige request',()=>expect(bookingSchema.safeParse({...request,vehicle:'Prestige Saloon',vehicleModel:'Rolls-Royce Ghost'}).success).toBe(true));
 it('accepts Range Rover as a luxury SUV request',()=>expect(bookingSchema.safeParse({...request,vehicle:'Luxury SUV',vehicleModel:'Range Rover'}).success).toBe(true));
 it('preserves the existing three-passenger executive limit',()=>expect(bookingSchema.safeParse({...request,passengers:4}).success).toBe(false));
+it('accepts and retains Black as a preferred colour',()=>expect(bookingSchema.parse({...request,preferredColor:'Black'}).preferredColor).toBe('Black'));
+it('accepts and retains White as a preferred colour',()=>expect(bookingSchema.parse({...request,preferredColor:'White'}).preferredColor).toBe('White'));
+it('retains a custom colour supplied by the customer',()=>expect(bookingSchema.parse({...request,preferredColor:'Custom',customColor:'Silver'}).customColor).toBe('Silver'));
+it('requires a colour description when Custom is selected',()=>expect(bookingSchema.safeParse({...request,preferredColor:'Custom',customColor:''}).success).toBe(false));

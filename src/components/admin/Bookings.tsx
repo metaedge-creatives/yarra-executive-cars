@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useBookings, downloadCsv } from "@/lib/admin-data";
 import { NewBookingDialog } from "./NewBookingDialog";
 
-const FORM_LABELS: Record<string, string> = { booking: "Booking page", home: "Homepage booking", book_now: "Book now popup", prestige: "Prestige enquiry page", admin: "Created by team", website: "Website (older)" };
+const FORM_LABELS: Record<string, string> = { chat: "Live chat booking", booking: "Booking page", home: "Homepage booking", book_now: "Book now popup", prestige: "Prestige enquiry page", admin: "Created by team", website: "Website (older)" };
 /** Which form a booking came from; older website bookings predate the label. */
 export function bookingForm(b: { details: unknown; request_id: string | null }) {
   const s = (b.details as { formSource?: string } | null)?.formSource;
