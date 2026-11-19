@@ -23,7 +23,7 @@ describe("fare options for every vehicle", () => {
     const prestige = fareOptions(rates, 0, 0, false, 2).filter(o => o.vehicle === "Prestige Saloon");
     const fareOf = (m: string) => prestige.find(o => o.models.includes(m))?.fare;
     expect(fareOf("Rolls-Royce Ghost")).toBe(1600);
-    expect(fareOf("Bentley Flying Spur")).toBe(2000);
+    expect(fareOf("Rolls-Royce Phantom")).toBe(2400);
   });
 });
 

@@ -22,20 +22,6 @@ export const fleetPhotoCredits = [
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
  },
  {
-  "key": "BMW M4 Competition (plate blanked, CC licence)",
-  "author": "Vauxford",
-  "source": "https://commons.wikimedia.org/wiki/File:2021_BMW_M4_Competition_Automatic_3.0_Front.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
-  "key": "BMW M5 (plate blanked, CC licence)",
-  "author": "Alexander Migl",
-  "source": "https://commons.wikimedia.org/wiki/File:BMW_M5_(G90)_IMG_3266.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
   "key": "BMW X5 (plate blanked, CC licence)",
   "author": "Vauxford",
   "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_X5_M50d_Automatic_3.0.jpg",
@@ -46,13 +32,6 @@ export const fleetPhotoCredits = [
   "key": "BMW i7 (plate blanked, CC licence)",
   "author": "Alexander-93",
   "source": "https://commons.wikimedia.org/wiki/File:BMW_7-Series_(G70)_750e_IMG_9358.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
-  "key": "Bentley Bentayga (plate blanked, CC licence)",
-  "author": "Alexander Migl",
-  "source": "https://commons.wikimedia.org/wiki/File:Bentley_Bentayga_V8_(FL)_IMG_0005.jpg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
  },
@@ -85,13 +64,6 @@ export const fleetPhotoCredits = [
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
  },
  {
-  "key": "Lexus LM (plate blanked, CC licence)",
-  "author": "Dinkun Chen",
-  "source": "https://commons.wikimedia.org/wiki/File:LEXUS_LM_500h_(AW10)_China.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
   "key": "Mercedes-AMG G 63 (plate blanked, CC licence)",
   "author": "Alexandre Prevot from Nancy, France",
   "source": "https://commons.wikimedia.org/wiki/File:Mercedes-AMG_G_63_W465_(54904411961).jpg",
@@ -113,30 +85,9 @@ export const fleetPhotoCredits = [
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
  },
  {
-  "key": "Porsche Cayenne (plate blanked, CC licence)",
-  "author": "\u00a9 M 93",
-  "source": "https://commons.wikimedia.org/wiki/File:Porsche_Cayenne_(III,_Facelift)_%E2%80%93_f_01012025.jpg",
-  "license": "CC BY-SA 3.0 de",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/"
- },
- {
   "key": "Porsche Panamera (plate blanked, CC licence)",
   "author": "Alexander-93",
   "source": "https://commons.wikimedia.org/wiki/File:Porsche_972_Turbo_E-Hybrid_IMG_0445.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
-  "key": "Range Rover Sport (plate blanked, CC licence)",
-  "author": "Vauxford",
-  "source": "https://commons.wikimedia.org/wiki/File:2015_Land_Rover_Range_Rover_Sport_HSE_3.0_Front.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
-  "key": "Rolls-Royce Cullinan (plate blanked, CC licence)",
-  "author": "Vauxford",
-  "source": "https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Cullinan_V12_Automatic_6.75_Front.jpg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
  },
@@ -146,19 +97,5 @@ export const fleetPhotoCredits = [
   "source": "https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Phantom_V12_Automatic_6.75.jpg",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
-  "key": "Toyota Granvia (plate blanked, CC licence)",
-  "author": "User3204",
-  "source": "https://commons.wikimedia.org/wiki/File:2019_Toyota_Granvia_Premium_(front).jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
-  "key": "Volkswagen Multivan (plate blanked, CC licence)",
-  "author": "\u00a9 M 93",
-  "source": "https://commons.wikimedia.org/wiki/File:VW_Multivan_2.0_TDI_Life_(VII)_%E2%80%93_f_22012023.jpg",
-  "license": "CC BY-SA 3.0 de",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/"
  }
 ];

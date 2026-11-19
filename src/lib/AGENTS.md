@@ -6,7 +6,7 @@
 - Shared email headers use the public PNG brand asset, because email clients do not reliably display SVG or inline data images.
 - Routes and Places check the server GOOGLE_API_KEY first, then the locked gateway store, so a stale saved key cannot override the active key; API restrictions must permit Routes and Places (New).
 - Route maps come from the server as a Maps Static image (key never sent to browsers); unavailable maps show an explicit status rather than a streetless outline. Fare responses include every vehicle class so details pages compare them.
-- Planner Book now popups submit through the shared booking schema; the server marks Rolls-Royce/Bentley/Range Rover requests as prestige enquiries. Team-created bookings start confirmed and are paid from the booking page (emailed card link or cash).
+- Planner Book now popups submit through the shared booking schema; the server marks Rolls-Royce/Range Rover requests as prestige enquiries. Team-created bookings start confirmed and are paid from the booking page (emailed card link or cash).
 - Every booking gets a unique sequential booking_number (YEC-xxxxxx) from a database default; customers and admin see it instead of id fragments.
 - Live chat assistant replies through the AI gateway grounded only in site content modules, and stops once a team member replies (session status human) so humans can take over.
 - Per-model hourly rates live in site_settings.model_hourly_rates and override category/prestige defaults in modelFare, so the owner prices each car separately.

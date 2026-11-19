@@ -8,7 +8,7 @@ import { RiverMotion } from './RiverMotion';
 import { collection } from './collection';
 import { servicePages, type ServicePage } from './service-pages';
 export function ServiceDetailExperience({service:s}:{service:ServicePage}){
- const suitable=s.category==='Airport & hotel'?[0,1,5,6]:s.vehicle.type==='Prestige'?[0,2,3,4]:[0,1,2,5];
+ const suitable=s.category==='Airport & hotel'?[0,1,4,5]:[0,1,2,4];
  const related=servicePages.filter(p=>p.to!==s.to&&p.category===s.category).slice(0,3);
  return <main id="top" className="font-sans text-foreground antialiased"><Header/>
  <section className="relative mt-20 min-h-[620px] overflow-hidden bg-espresso lg:mt-[100px] md:min-h-[690px]">
