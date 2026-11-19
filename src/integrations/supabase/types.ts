@@ -1851,6 +1851,10 @@ export type Database = {
         Args: { bid: string; charge: number }
         Returns: string
       }
+      collect_booking_payment: {
+        Args: { bid: string; charge: number; method_value?: string }
+        Returns: string
+      }
       has_module: {
         Args: { _module: string; _user_id: string }
         Returns: boolean

@@ -89,3 +89,4 @@
 - [x] Add website live chat with admin inbox, customer sync, redesigned notifications, larger logo and even menu text
 - [x] Separate Hourly Hire page, per-car hourly rates in admin, admin-managed Fleet page cars with reorder
 - [x] Footer quick enquiry form and owner-controlled captcha (Cloudflare/Google) with per-form and live chat toggles
+- [x] Offer Card, Cash, PayID, EFT and Cab Charge across booking forms, Book now popup, live chat booking and admin payment panel; verified invoice preparation and explicit collection for each non-card method, card still via checkout link

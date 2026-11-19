@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { isModelInCategory } from "./vehicle-preferences";
+import { ALL_PAYMENT_CHOICES } from "./payment-methods";
 const address = z.string().trim().min(3, "Enter a complete address or airport.").max(250);
 export const vehicleOptions = ["Premium Sedan", "Executive Sedan", "Luxury SUV", "Luxury MPV", "Prestige Saloon", "People Mover"] as const;
 export const bookingFields = z.object({
@@ -24,7 +25,7 @@ export const bookingFields = z.object({
   email: z.string().trim().email("Enter a valid email address.").max(255),
   phone: z.string().trim().min(6, "Enter a contact number.").max(30).regex(/^[+\d\s().-]+$/, "Enter a valid contact number."),
   otherPassenger: z.boolean(), passengerName: z.string().trim().max(100), passengerPhone: z.string().trim().max(30),
-  payment: z.enum(["Cash", "Card", "Bank transfer", "Business invoice", "Discuss with team"]),
+  payment: z.enum(ALL_PAYMENT_CHOICES),
   notes: z.string().trim().max(2000),
   requestType: z.enum(["Booking", "Prestige enquiry"]).optional(),
   estimatedFare: z.number().finite().nonnegative().max(100000).optional(),

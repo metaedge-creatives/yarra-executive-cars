@@ -32,12 +32,12 @@ function documentPdf(inv: Invoice, company: Company | null, payment?: Payment) {
   return pdf.output("datauristring").split(",")[1] ?? "";
 }
 
-export async function invoiceEmail(invoiceId: string) {
+export async function invoiceEmail(invoiceId: string, method = "cash") {
   const [{data:inv,error},{data:company}] = await Promise.all([supabaseAdmin.from("invoices").select("*").eq("id",invoiceId).single(),supabaseAdmin.from("company_settings").select("*").eq("id",1).maybeSingle()]);
   if(error || !inv) throw error ?? new Error("Invoice not found.");
   if(!inv.customer_email) return {sent:0,failed:0,lastError:"No customer email saved. Invoice is available in the portal."};
   const {sendEvent} = await import("./notify.server");
-  const result = await sendEvent("invoice_sent",inv.customer_email,{name:inv.customer_name,number:inv.number,total:money(Number(inv.total)),due_date:inv.due_at ?? "",method:"cash"},inv.id,{attachments:[{filename:`${inv.number}.pdf`,content:documentPdf(inv,company)}]});
+  const result = await sendEvent("invoice_sent",inv.customer_email,{name:inv.customer_name,number:inv.number,total:money(Number(inv.total)),due_date:inv.due_at ?? "",method},inv.id,{attachments:[{filename:`${inv.number}.pdf`,content:documentPdf(inv,company)}]});
   if(result.sent>0 && !result.failed){const saved=await supabaseAdmin.from("invoices").update({sent_at:new Date().toISOString(),status:inv.status==="draft"?"sent":inv.status}).eq("id",inv.id);if(saved.error) throw saved.error;}
   return result;
 }

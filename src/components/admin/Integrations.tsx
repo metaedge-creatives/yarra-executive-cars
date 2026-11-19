@@ -63,7 +63,7 @@ export function Integrations() {
           <p className="text-sm text-muted-foreground">Enable billing and Routes API in Google Cloud. Restrict this key to Routes API, not website referrers, because route calculations run privately. Save approved rates under Fare settings.</p>
         </Panel>
         <Panel className="space-y-2 p-6">
-          <div className="flex items-center gap-3"><span className="admin-notice-icon is-pay"><Banknote className="size-5" /></span><div><h2 className="text-lg font-semibold">Cash payments</h2><p className="text-sm text-muted-foreground">Create an unpaid cash invoice from a booking. Mark it paid only after cash is collected.</p></div></div>
+          <div className="flex items-center gap-3"><span className="admin-notice-icon is-pay"><Banknote className="size-5" /></span><div><h2 className="text-lg font-semibold">Cash, PayID, EFT and Cab Charge</h2><p className="text-sm text-muted-foreground">Create an unpaid invoice from a booking for any of these methods. Mark it paid only after the money is in.</p></div></div>
           <p className="flex items-center gap-2 pt-2 text-sm text-primary"><CheckCircle2 className="size-4" />Ready</p>
         </Panel>
       </div>

@@ -4,6 +4,7 @@ import { ArrowUpRight, CheckCircle2, Crown, LoaderCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { bookingSchema, type BookingInput } from '@/lib/booking-schema';
+import { BOOKING_PAYMENT_CHOICES } from '@/lib/payment-methods';
 import { submitBooking } from '@/lib/booking.functions';
 import { useCaptcha } from "@/components/site/Captcha";
 
@@ -74,7 +75,7 @@ export function BookNowDialog({ plan, disabled, className, children }: { plan: P
           <label className="min-w-0 text-base">Phone<input name="phone" type="tel" autoComplete="tel" required maxLength={30} className={control} /></label>
           <label className="min-w-0 text-base sm:col-span-2">Email<input name="email" type="email" autoComplete="email" required maxLength={255} className={control} /></label>
           <label className="min-w-0 text-base">Flight number · optional<input name="flight" maxLength={20} className={control} /></label>
-          {enquiry ? <input type="hidden" name="payment" value="Discuss with team" /> : <label className="min-w-0 text-base">Payment preference<select name="payment" defaultValue="Card" className={control}><option>Card</option><option>Cash</option></select></label>}
+          {enquiry ? <input type="hidden" name="payment" value="Discuss with team" /> : <label className="min-w-0 text-base">Payment preference<select name="payment" defaultValue="Card" className={control}>{BOOKING_PAYMENT_CHOICES.map(p => <option key={p}>{p}</option>)}</select></label>}
           <label className="min-w-0 text-base sm:col-span-2">{enquiry ? 'Occasion and requests' : 'Notes · optional'}<textarea name="notes" maxLength={2000} rows={3} className={`${control} h-auto py-2`} placeholder={enquiry ? 'Occasion, vehicle preferences and travel timings' : 'Anything our chauffeur should know'} /></label>
           {error && <p role="alert" className="text-base text-destructive sm:col-span-2">{error}</p>}
           {captcha.widget && <div className="sm:col-span-2">{captcha.widget}</div>}<Button type="submit" disabled={busy} className="h-auto min-h-12 justify-between whitespace-normal py-3 text-left text-base sm:col-span-2">{busy ? <><span>Sending...</span><LoaderCircle className="animate-spin" /></> : <>{enquiry ? 'Send prestige enquiry' : 'Send booking request'}<ArrowUpRight /></>}</Button>

@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { PAYMENT_LABELS } from "./payment-methods";
 
 type Ctx = { supabase: { rpc: (f: string, a: Record<string, unknown>) => PromiseLike<{ data: unknown }> }; userId: string };
 const mask = (v: string | null | undefined) => (v ? "Configured" : "");
@@ -57,9 +58,9 @@ export const saveMapsKey = createServerFn({ method: "POST" }).middleware([requir
     return { ok: true as const, message: data.key ? "Google Maps key saved." : "Google Maps key removed." };
   });
 
-/** Prepare an unpaid cash invoice or a secure card checkout. */
+/** Prepare an unpaid invoice for the chosen method, or a secure card checkout. */
 export const bookingPayment = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ bookingId: z.string().uuid(), method: z.enum(["cash", "card"]), amount: z.number().positive().max(100000), origin: z.string().url() }).parse(d))
+  .inputValidator((d) => z.object({ bookingId: z.string().uuid(), method: z.enum(["cash", "card", "payid", "eft", "cabcharge"]), amount: z.number().positive().max(100000), origin: z.string().url() }).parse(d))
   .handler(async ({ data, context }) => {
     const { data: ok } = await (context as unknown as Ctx).supabase.rpc("has_module", { _user_id: context.userId, _module: "bookings" });
     if (!ok) return { ok: false as const, error: "No access to bookings." };
@@ -72,9 +73,9 @@ export const bookingPayment = createServerFn({ method: "POST" }).middleware([req
     try {
       const { data: invoiceId, error } = await db.rpc("prepare_booking_invoice", { bid: b.id, charge: data.amount, payment_method_value: data.method });
       if (error || !invoiceId) throw error ?? new Error("Invoice could not be prepared.");
-      if (data.method === "cash") {
+      if (data.method !== "card") {
         const { invoiceEmail } = await import("./document-email.server");
-        const email = await invoiceEmail(invoiceId);
+        const email = await invoiceEmail(invoiceId, PAYMENT_LABELS[data.method]);
         return { ok: true as const, url: null, invoiceId, emailWarning: email.lastError || null };
       }
       if (!g?.secret_key) throw new Error("Stripe is not configured.");
@@ -89,13 +90,14 @@ export const bookingPayment = createServerFn({ method: "POST" }).middleware([req
     } catch (e) { return { ok: false as const, error: (e as Error).message }; }
   });
 
-export const collectCash = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator(d => z.object({ bookingId: z.string().uuid(), amount: z.number().positive().max(100000) }).parse(d))
+/** Confirm money received by cash, PayID, EFT or Cab Charge and mark the booking paid. */
+export const collectBookingPayment = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator(d => z.object({ bookingId: z.string().uuid(), amount: z.number().positive().max(100000), method: z.enum(["cash", "payid", "eft", "cabcharge"]).default("cash") }).parse(d))
   .handler(async ({ data, context }) => {
     const { data: allowed } = await context.supabase.rpc("has_module", { _user_id: context.userId, _module: "bookings" });
     if (!allowed) throw new Error("No booking access.");
-    const { data: id, error } = await context.supabase.rpc("collect_booking_cash", { bid: data.bookingId, charge: data.amount });
-    if (error || !id) throw error ?? new Error("Cash could not be recorded.");
+    const { data: id, error } = await context.supabase.rpc("collect_booking_payment", { bid: data.bookingId, charge: data.amount, method_value: data.method });
+    if (error || !id) throw error ?? new Error(`${PAYMENT_LABELS[data.method]} could not be recorded.`);
     const { paymentEmails } = await import("./notify.server");
     const email = await paymentEmails(id);
     return { ok: true, emailWarning: email?.lastError || null };

@@ -12,6 +12,7 @@ import { InvoicePdfButton } from "@/components/admin/InvoicePdfButton";
 import { prepareInvoicePdf } from "@/lib/pdf";
 import { useCompany, usePayments, useInvoices, money, cap, type Invoice } from "@/lib/admin-data";
 import { displayStatus, downloadInvoice, emailInvoice, markPaid, nextNumber, recordPayment, type Item } from "@/lib/invoice-actions";
+import { paymentMethodLabel } from "@/lib/payment-methods";
 import { sendDocumentEmail } from "@/lib/finance.functions";
 import { STATUS_STYLE } from "./admin.invoices.index";
 const wingIcon = "/favicon.svg";
@@ -150,7 +151,7 @@ function EmailDialog({ inv, onClose, onSend }: { inv: Invoice; onClose: () => vo
 
 export function PayDialog({ balance, onClose, onSave }: { balance: number; onClose: () => void; onSave: (amount: number, method: string, reference: string, date: string) => Promise<void> }) {
   const [amount, setAmount] = useState(balance.toFixed(2));
-  const [method, setMethod] = useState("bank transfer");
+  const [method, setMethod] = useState("payid");
   const [reference, setReference] = useState("");
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
   return (
@@ -162,7 +163,7 @@ export function PayDialog({ balance, onClose, onSave }: { balance: number; onClo
           <label className="block"><span className="admin-label">Amount</span><input type="number" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} className="admin-input" /></label>
           <label className="block"><span className="admin-label">Date</span><input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="admin-input" /></label>
         </div>
-        <label className="block"><span className="admin-label">Method</span><select value={method} onChange={(e) => setMethod(e.target.value)} className="admin-input">{["bank transfer", "card", "cash", "online"].map((m) => <option key={m} value={m}>{cap(m)}</option>)}</select></label>
+        <label className="block"><span className="admin-label">Method</span><select value={method} onChange={(e) => setMethod(e.target.value)} className="admin-input">{["card", "cash", "payid", "eft", "cabcharge", "bank transfer", "online"].map((m) => <option key={m} value={m}>{paymentMethodLabel(m)}</option>)}</select></label>
         <label className="block"><span className="admin-label">Reference</span><input value={reference} onChange={(e) => setReference(e.target.value)} className="admin-input" /></label>
         <Button variant="ghost" className="btn-gold w-full justify-center">Save payment</Button>
       </form>

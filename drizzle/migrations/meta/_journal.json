@@ -127,6 +127,13 @@
       "when": 1794941655851,
       "tag": "0017_captcha_settings_scoped_read",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1795124317143,
+      "tag": "0018_payment_methods_payid_eft_cabcharge",
+      "breakpoints": true
     }
   ]
 }
