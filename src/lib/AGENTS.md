@@ -9,5 +9,6 @@
 - Planner Book now popups submit through the shared booking schema; the server marks Rolls-Royce/Range Rover requests as prestige enquiries. Team-created bookings start confirmed and are paid from the booking page (emailed card link or cash).
 - Every booking gets a unique sequential booking_number (YEC-xxxxxx) from a database default; customers and admin see it instead of id fragments.
 - Live chat assistant replies through the AI gateway grounded only in site content modules, and stops once a team member replies (session status human) so humans can take over.
+- Chat streams are parsed through chat-stream.ts and require a complete stop frame before saving; minimal Gemini reasoning preserves the short output budget, and interrupted replies surface errors instead of partial messages.
 - Per-model hourly rates live in site_settings.model_hourly_rates and override category/prestige defaults in modelFare, so the owner prices each car separately.
 - Payment methods come from the shared list in payment-methods.ts (card, cash, PayID, EFT, Cab Charge); public forms, admin panels and invoice/settlement functions read the same values, and non-card methods settle through an outstanding invoice plus explicit collection so a recorded payment never silently changes a booking amount.

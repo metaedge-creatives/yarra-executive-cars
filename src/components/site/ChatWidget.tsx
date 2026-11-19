@@ -58,10 +58,10 @@ export function ChatWidget() {
   }
   async function submit(e: React.FormEvent) {
     e.preventDefault(); if (!auth || !text.trim() || busy) return;
-    const content = text.trim(); setText("");
+    const content = text.trim(); setText(""); setErr("");
     setMsgs((m) => [...m, { id: "tmp" + Date.now(), role: "visitor", content, created_at: "" }]);
     setBusy(true);
-    try { await send({ data: { ...auth, content } }); } catch { setErr("Message failed. Please try again."); }
+    try { const result = await send({ data: { ...auth, content } }); if ("assistantError" in result && result.assistantError) setErr(result.assistantError); } catch { setErr("Message failed. Please try again."); }
     await refresh(); setBusy(false);
   }
   function newChat() { localStorage.removeItem(KEY); setAuth(null); setMsgs([]); setStatus("waiting"); setBookingOpen(false); }
@@ -117,6 +117,7 @@ export function ChatWidget() {
                     </div>
                   </div>
                 ))}
+                {busy && status !== "human" && <p role="status" className="text-sm text-muted-foreground">Yarra assistant is replying...</p>}
                 <div ref={end} />
               </div>
               {err && <p role="alert" className="px-4 pt-2 text-sm text-destructive">{err}</p>}

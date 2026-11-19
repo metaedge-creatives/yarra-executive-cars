@@ -65,7 +65,7 @@ export const sendChat = createServerFn({ method: "POST" })
         const reply = await aiReply(msgs ?? []);
         const { s: current } = await load(data.id, data.token);
         if (reply && assistantMayReply(current.status)) await db.from("chat_messages").insert({ session_id: s.id, role: "assistant", content: reply });
-      } catch (e) { console.error("chat assistant failed", e); }
+      } catch (e) { console.error("chat assistant failed", e); return { ok: true, assistantError: e instanceof Error ? e.message : "The assistant could not reply. Please try again later." }; }
     }
     return { ok: true };
   });
