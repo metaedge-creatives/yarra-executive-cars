@@ -29,7 +29,7 @@ export function Footer() {
         </div>
         <div className="grid gap-6 border-t border-border py-10 lg:grid-cols-[1fr_1.4fr] lg:items-center"><div><h3 className="text-2xl font-medium">Quick <span className="font-serif-italic text-primary">enquiry.</span></h3><p className="mt-3 max-w-sm text-base text-muted-foreground">Leave a short message and our team will reply by email.</p></div><FooterEnquiry /></div>
         <div className="grid items-center gap-8 border-t border-border py-9 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
-          <div><p className="mb-4 text-base text-muted-foreground">Major credit cards</p><img src={cards.url} alt="Cirrus, Maestro, American Express, Visa and Mastercard" className="h-auto w-full max-w-[260px]" loading="lazy" /></div>
+          <div><p className="mb-4 text-base text-muted-foreground">Major credit and debit cards</p><img src={cards.url} alt="Cirrus, Maestro, American Express, Visa and Mastercard" className="h-auto w-full max-w-[260px]" loading="lazy" /></div>
           <div className="flex items-center gap-3"><img src={mcafee.url} alt="McAfee" className="h-16 w-16 object-contain" loading="lazy" /><p className="text-base text-muted-foreground">Secure & protected<br />bookings</p></div>
           <div className="flex items-center gap-3"><img src={australian.url} alt="Australian owned and operated" className="h-16 w-16 object-contain" loading="lazy" /><p className="text-base text-muted-foreground">Australian owned<br />& operated</p></div>
           <div><img src={transport.url} alt="Victoria Department of Transport" className="h-16 w-full max-w-[190px] object-contain" loading="lazy" /><p className="mt-2 text-base text-muted-foreground">Accredited service provider</p></div>

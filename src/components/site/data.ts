@@ -54,7 +54,7 @@ export const faqs = [
  {q:"What flight details should I share?",a:"Include your flight number, terminal and arrival time. Our team will confirm the meeting point and pickup arrangements."},
  {q:"Can I choose a model and colour?",a:"Choose your preferred model and Black, White or a custom colour when booking. Availability requires team confirmation."},
  {q:"Do you offer hourly hire?",a:"Yes. Select Hourly hire and enter your requested duration and pickup address."},
- {q:"How can I pay?",a:"Select Cash or Card in your booking request. Our team will confirm payment arrangements."},
+ {q:"How can I pay?",a:"Select Card, Cash, PayID, EFT or Cab Charge in your booking request. Our team will confirm payment arrangements."},
 ];
 
 
