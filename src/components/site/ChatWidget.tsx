@@ -70,10 +70,12 @@ export function ChatWidget() {
 
   return (
     <>
-      <Button size="icon" onClick={() => setOpen((o) => !o)} aria-label={open ? "Minimise chat" : "Open live chat"}
-        className="fixed bottom-5 right-5 z-50 grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
-        {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
-      </Button>
+      <div className="fixed bottom-5 right-5 z-50">
+        <Button size="icon" onClick={() => setOpen((o) => !o)} aria-label={open ? "Minimise chat" : "Open live chat"}
+          className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
+          {open ? <X className="size-6" /> : <MessageCircle className="size-6" />}
+        </Button>
+      </div>
       {open && (
         <div role="dialog" aria-label="Live chat" className="fixed bottom-24 right-5 z-50 flex h-[min(560px,calc(100vh-8rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-3xl border border-border bg-card text-foreground shadow-2xl">
           <div className="flex items-center gap-3 bg-primary px-5 py-4 text-primary-foreground">
