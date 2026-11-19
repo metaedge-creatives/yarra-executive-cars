@@ -57,5 +57,14 @@ export const faqs = [
  {q:"How can I pay?",a:"Select Card, Cash, PayID, EFT or Cab Charge in your booking request. Our team will confirm payment arrangements."},
 ];
 
+export const testimonials = [
+  { name: "Charlotte Bennett", role: "Private client", text: "From the moment the door opened, everything felt effortless. Spotless car, perfectly on time and the most courteous chauffeur." },
+  { name: "James Whitmore", role: "Managing Director", text: "We moved our whole leadership team through a three-day roadshow without a single hiccup. Truly world-class." },
+  { name: "Oliver Hastings", role: "Frequent flyer", text: "My driver was waiting at arrivals even though my flight landed early. Calm, professional and the car was immaculate." },
+  { name: "Eleanor Price", role: "Hotel concierge", text: "Our guests always come back delighted. Yarra is the only chauffeur service we recommend without hesitation." },
+  { name: "Harriet Collins", role: "Event planner", text: "Twelve cars, one evening, perfect timing. Every guest arrived relaxed and right on schedule." },
+  { name: "William Ashford", role: "Business traveller", text: "Quiet cabin, Wi-Fi and a chauffeur who knows the city. I get real work done between meetings." },
+];
+
 
 export const brand = "Yarra Executive Cars";

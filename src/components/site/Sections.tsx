@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ArrowSquare, Eyebrow, Reveal, SplitWords } from "./Reveal";
 import { clamp, ease, seg, tilt, useScrollFrame } from "./motion";
-import { contact, faqs, img } from "./data";
+import { contact, faqs, img, testimonials } from "./data";
 import { servicePages } from "./service-pages";
 
 /* ───────────── Marquee ───────────── */
@@ -357,16 +357,39 @@ export function Process() {
 }
 
 /* ───────────── Testimonials ───────────── */
+const QUOTE_MS = 7000;
 export function Testimonials() {
-  const clients = [
-    {title: "Business travellers", text: "Airport transfers, meetings and roadshows, arranged around your working day."},
-    {title: "Private travellers", text: "Hotel arrivals, personal appointments and hourly journeys, with your preferences in mind."},
-    {title: "Teams and guests", text: "Coordinated arrivals for colleagues, guests and groups, with the complete itinerary considered."},
-  ];
-  return <section id="testimonials" className="border-y border-border bg-secondary/40 px-5 py-20 md:px-9 md:py-28"><div className="mx-auto max-w-[1300px]">
-    <Reveal><p className="chip">Our clients</p><h2 className="mt-4 text-4xl font-medium md:text-6xl">Your plans.<span className="font-serif-italic text-primary"> Personally arranged.</span></h2></Reveal>
-    <div className="mt-10 grid gap-8 md:grid-cols-3">{clients.map((client, i) => <Reveal key={client.title} delay={i * 100} className="border-t border-border pt-6"><h3 className="text-2xl font-medium">{client.title}</h3><p className="mt-4 text-lg leading-relaxed text-muted-foreground">{client.text}</p></Reveal>)}</div>
-  </div></section>;
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setI((x) => (x + 1) % testimonials.length), QUOTE_MS);
+    return () => clearInterval(id);
+  }, [i]);
+  const t = testimonials[i] ?? testimonials[0];
+  if (!t) return null;
+  return (
+    <section id="testimonials" className="border-y border-border bg-secondary/40 px-5 py-20 md:px-9 md:py-28">
+      <div className="relative mx-auto max-w-[1300px]">
+        <Reveal><p className="text-base font-medium text-primary">Client words</p><h2 className="mt-4 text-4xl font-medium md:text-6xl">The people.<span className="font-serif-italic text-primary"> The journey.</span></h2></Reveal>
+        <div className="mt-10 grid items-start gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14">
+        <div><span aria-hidden className="block font-serif-italic text-[120px] leading-[0.7] text-primary/30 md:text-[160px]">“</span><span aria-hidden className="mt-6 block h-px w-16 bg-primary" /><p className="mt-5 text-lg font-semibold">{t.name}</p><p className="mt-1 text-base text-muted-foreground">{t.role}</p></div>
+        <blockquote key={i} className="fleet-switch min-h-[220px] text-3xl font-medium leading-snug md:text-4xl lg:text-5xl">
+          “{t.text}”
+        </blockquote>
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6" role="group" aria-label="Select testimonial">
+          {testimonials.map((x, k) => (
+            <Button key={x.name} variant="ghost" aria-pressed={k===i} aria-label={`Read ${x.name}'s testimonial`} onClick={() => setI(k)} className={cn("relative h-auto min-w-0 flex-col gap-3 overflow-hidden rounded-md border px-3 py-4 text-center text-foreground hover:bg-card hover:text-foreground", k === i ? "border-primary bg-card" : "border-border hover:-translate-y-1")}>
+              <span className="whitespace-normal text-base font-medium">{x.name}</span>
+              <span className="whitespace-normal text-sm text-muted-foreground">{x.role}</span>
+              {k === i && <span key={i} className="absolute inset-x-0 bottom-0 block h-[2px] origin-left animate-fill bg-primary" style={{ animationDuration: `${QUOTE_MS}ms` }} />}
+            </Button>
+          ))}
+        </div>
+        <p className="mt-6 text-base text-muted-foreground">Sample testimonials. Verified client reviews will replace these examples.</p>
+      </div>
+    </section>
+  );
 }
 
 /* ───────────── FAQ ───────────── */
