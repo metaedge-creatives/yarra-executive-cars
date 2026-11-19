@@ -33,7 +33,10 @@ export function ChatWidget() {
   async function refresh(a = auth) {
     if (!a) return;
     try { const r = await get({ data: a }); setMsgs(r.messages); setStatus(r.status); }
-    catch { localStorage.removeItem(KEY); setAuth(null); setMsgs([]); }
+    catch (error) {
+      if (error instanceof Error && error.message === "Chat not found") { localStorage.removeItem(KEY); setAuth(null); setMsgs([]); }
+      else setErr("Messages could not refresh. Your chat is still saved; please try again later.");
+    }
   }
   useEffect(() => {
     if (!open || !auth) return;
@@ -105,13 +108,13 @@ export function ChatWidget() {
           ) : (
             <>
               {status !== "closed" && <div className="flex flex-wrap gap-1 border-b border-border px-3 py-2"><Button size="sm" variant="outline" disabled={busy} onClick={() => setBookingOpen(o => !o)}>Book a journey</Button>{status !== "human" && <Button size="sm" variant="ghost" disabled={busy} onClick={() => void changeStatus("human")}>Talk to our team</Button>}<Button size="sm" variant="ghost" disabled={busy} onClick={() => void changeStatus("close")}>End chat</Button></div>}
-              {bookingOpen && status !== "closed" ? <div className="flex-1 overflow-y-auto"><ChatBooking auth={auth} onDone={() => { setBookingOpen(false); void refresh(); }} onCancel={() => setBookingOpen(false)} /></div> : <>
+              {bookingOpen && status !== "closed" ? <div className="flex-1 overflow-y-auto"><ChatBooking auth={auth} onDone={(notice) => { setBookingOpen(false); if (notice) setErr(notice); void refresh(); }} onCancel={() => setBookingOpen(false)} /></div> : <>
               <div className="flex-1 space-y-3 overflow-y-auto bg-secondary/40 p-4">
                 {msgs.map((m) => m.role === "system" ? (
                   <p key={m.id} className="rounded-2xl bg-background px-4 py-3 text-center text-sm text-muted-foreground">{m.content}</p>
                 ) : (
                   <div key={m.id} className={`flex ${m.role === "visitor" ? "justify-end" : "justify-start"}`}>
-                    <div className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${m.role === "visitor" ? "bg-primary text-primary-foreground" : "border border-border bg-background"}`}>
+                    <div className={`min-w-0 max-w-[85%] break-words whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${m.role === "visitor" ? "bg-primary text-primary-foreground" : "border border-border bg-background"}`}>
                       {m.role === "admin" && <span className="mb-0.5 block text-xs font-semibold uppercase tracking-wider text-primary">Yarra team</span>}
                       {m.content}
                     </div>

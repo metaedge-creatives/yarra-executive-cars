@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { PlaceInput } from "./PlaceInput";
 
 const control = "mt-1 min-h-11 w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-base";
-export function ChatBooking({ auth, onDone, onCancel }: { auth: { id: string; token: string }; onDone: () => void; onCancel: () => void }) {
+export function ChatBooking({ auth, onDone, onCancel }: { auth: { id: string; token: string }; onDone: (notice?: string) => void; onCancel: () => void }) {
   const send = useServerFn(chatBook);
   const [vehicle, setVehicle] = useState<BookingInput["vehicle"]>("Executive Sedan");
   const [journey, setJourney] = useState("One way");
@@ -20,7 +20,7 @@ export function ChatBooking({ auth, onDone, onCancel }: { auth: { id: string; to
     const f = new FormData(e.currentTarget); const value = (key: string) => String(f.get(key) ?? "");
     setBusy(true); setError("");
     if (f.get("confirmed") !== "on") { setBusy(false); setError("Confirm your actual travel addresses before sending."); return; }
-    try { await send({ data: { ...auth, addressesConfirmed: true, booking: { journey, pickup, destination, pickupKind: "Address", date: value("date"), time: value("time"), returnDate: "", returnTime: "", hours: Number(value("hours") || 2), stops: [], flight: "", vehicle, vehicleModel: value("model"), preferredColor: color, customColor: value("customColor"), passengers: Number(value("passengers")), luggage: Number(value("luggage")), childSeats: 0, otherPassenger: false, passengerName: "", passengerPhone: "", payment: value("payment"), notes: value("notes") } } }); onDone(); }
+    try { const result = await send({ data: { ...auth, addressesConfirmed: true, booking: { journey, pickup, destination, pickupKind: "Address", date: value("date"), time: value("time"), returnDate: "", returnTime: "", hours: Number(value("hours") || 2), stops: [], flight: "", vehicle, vehicleModel: value("model"), preferredColor: color, customColor: value("customColor"), passengers: Number(value("passengers")), luggage: Number(value("luggage")), childSeats: 0, otherPassenger: false, passengerName: "", passengerPhone: "", payment: value("payment"), notes: value("notes") } } }); onDone("chatNoticeError" in result ? result.chatNoticeError : undefined); }
     catch (err) { setError(err instanceof Error ? err.message : "Please check your journey details."); }
     finally { setBusy(false); }
   }

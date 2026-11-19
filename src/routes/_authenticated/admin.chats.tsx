@@ -25,7 +25,7 @@ function Chats() {
   const sessions = useQuery({ queryKey: ["admin", "chat_sessions"], refetchInterval: 5000,
     queryFn: async () => { const { data, error } = await supabase.from("chat_sessions").select("*").order("last_message_at", { ascending: false }).limit(200); if (error) throw error; return data ?? []; } });
   const msgs = useQuery({ queryKey: ["admin", "chat_messages", id], enabled: !!id, refetchInterval: 4000,
-    queryFn: async () => { const { data, error } = await supabase.from("chat_messages").select("*").eq("session_id", id!).order("created_at"); if (error) throw error; return data ?? []; } });
+    queryFn: async () => { if (!id) return []; const { data, error } = await supabase.from("chat_messages").select("*").eq("session_id", id).order("created_at"); if (error) throw error; return data ?? []; } });
   const active = sessions.data?.find((s) => s.id === id);
   useEffect(() => { if (active?.admin_unread) void supabase.from("chat_sessions").update({ admin_unread: false }).eq("id", active.id).then(() => qc.invalidateQueries({ queryKey: ["admin", "chat_sessions"] })); }, [active?.id, active?.admin_unread, qc]);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs.data?.length]);
@@ -63,8 +63,9 @@ function Chats() {
             {active.status !== "closed" && <Button variant="outline" onClick={close}><XCircle className="size-4" />Close chat</Button>}
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto p-5">
+            {msgs.isError && <p role="alert" className="text-sm text-destructive">Messages could not be loaded. Please try again later.</p>}
             {msgs.data?.map((m) => m.role === "system" ? <p key={m.id} className="text-center text-sm text-muted-foreground">{m.content}</p> :
-              <div key={m.id} className={`flex ${m.role === "visitor" ? "justify-start" : "justify-end"}`}><div className={`max-w-[75%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 ${m.role === "visitor" ? "border border-border bg-background" : "admin-accent text-primary-foreground"}`}>{m.content}</div></div>)}
+              <div key={m.id} className={`flex ${m.role === "visitor" ? "justify-start" : "justify-end"}`}><div className={`min-w-0 max-w-[75%] break-words whitespace-pre-wrap rounded-2xl px-4 py-2.5 ${m.role === "visitor" ? "border border-border bg-background" : "admin-accent text-primary-foreground"}`}>{m.content}</div></div>)}
             <div ref={end} />
           </div>
           {active.status !== "closed" && <form onSubmit={reply} className="flex gap-2 border-t border-border p-4">
