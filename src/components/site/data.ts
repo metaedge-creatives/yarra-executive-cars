@@ -21,10 +21,10 @@ export { photoCredits };
 export const img = { heroChauffeur, airport, interior, luggage, corporate, rolls };
 
 export const contact = {
-  phone: "+00 000 000 000",
+  phone: "",
   email: "info@yarraexecutivecars.com",
   bookingsEmail: "bookings@yarraexecutivecars.com",
-  address: "Head office address",
+  address: "",
 };
 
 export const services = [
@@ -49,22 +49,13 @@ export const fleet = [
 ];
 
 export const faqs = [
-  { q: "How do I book a chauffeur?", a: "Call our reservations team, send an email or use the quote form. Share the date, pick-up, destination and passenger numbers and we confirm your car and fixed price in writing, usually within minutes." },
-  { q: "Are your prices fixed or metered?", a: "Every journey is quoted as a fixed fare before you travel. No meters, no surge pricing and no surprise extras. tolls, parking and airport fees are included." },
-  { q: "Do you monitor flight arrivals?", a: "Yes. We track your flight in real time and adjust the pick-up for early or delayed landings. Your chauffeur waits in arrivals with a name board at no extra charge." },
-  { q: "How far in advance should I book?", a: "We suggest 24 hours' notice for airport and corporate travel so we can allocate the right car and chauffeur, but we gladly take same-day requests whenever a car is free." },
-  { q: "Which vehicles are in your fleet?", a: "Executive sedans, premium saloons, luxury SUVs and people movers. all late model, immaculately presented and fully insured." },
-  { q: "Do you offer hourly and full-day hire?", a: "We do. As-directed hire suits roadshows, meetings, events and tours, with your chauffeur and vehicle staying with you for the whole booking." },
-  { q: "How can I pay? Do you offer corporate accounts?", a: "We accept card, bank transfer and monthly invoicing. Corporate accounts get consolidated billing, reporting and priority booking." },
+ {q:"How do I book a chauffeur?",a:"Use the booking form or live chat to send your journey request. Our team confirms the car, availability and final fare."},
+ {q:"Can I see a fare before booking?",a:"Use Pricing for a route-based estimate. Confirm GST, extras and the final quotation with our team before travel."},
+ {q:"What flight details should I share?",a:"Include your flight number, terminal and arrival time. Our team will confirm the meeting point and pickup arrangements."},
+ {q:"Can I choose a model and colour?",a:"Choose your preferred model and Black, White or a custom colour when booking. Availability requires team confirmation."},
+ {q:"Do you offer hourly hire?",a:"Yes. Select Hourly hire and enter your requested duration and pickup address."},
+ {q:"How can I pay?",a:"Select Cash or Card in your booking request. Our team will confirm payment arrangements."},
 ];
 
-export const testimonials = [
-  { name: "Charlotte Bennett", role: "Private client", text: "From the moment the door opened, everything felt effortless. Spotless car, perfectly on time and the most courteous chauffeur." },
-  { name: "James Whitmore", role: "Managing Director", text: "We moved our whole leadership team through a three-day roadshow without a single hiccup. Truly world-class." },
-  { name: "Oliver Hastings", role: "Frequent flyer", text: "My driver was waiting at arrivals even though my flight landed early. Calm, professional and the car was immaculate." },
-  { name: "Eleanor Price", role: "Hotel concierge", text: "Our guests always come back delighted. Yarra is the only chauffeur service we recommend without hesitation." },
-  { name: "Harriet Collins", role: "Event planner", text: "Twelve cars, one evening, perfect timing. Every guest arrived relaxed and right on schedule." },
-  { name: "William Ashford", role: "Business traveller", text: "Quiet cabin, Wi-Fi and a chauffeur who knows the city. I get real work done between meetings." },
-];
 
 export const brand = "Yarra Executive Cars";
