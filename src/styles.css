@@ -471,7 +471,7 @@
 }
 
 html { scroll-behavior: smooth; }
-.site-button { position:relative; max-width:100%; transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,translate .3s ease; }
+.site-button { max-width:100%; transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,translate .3s ease; }
 .site-button svg { transition:transform .3s cubic-bezier(.2,.8,.2,1); }
 @media(hover:hover) and (pointer:fine){
  .site-button:not(:disabled):not([aria-disabled="true"]):not([role="tab"]):not(.header-reservation):is([data-variant="default"],[data-variant="outline"],[data-variant="secondary"]):hover { translate:0 -2px; box-shadow:var(--shadow-soft); }

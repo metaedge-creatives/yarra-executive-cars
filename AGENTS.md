@@ -63,6 +63,7 @@ use the editor.
 - GlassPricing allows details only for validated journey information with a calculated fare, passing it through sessionStorage to the noindex details page which applies the same guard; private addresses stay out of URLs and live calculation awaits Maps and owner rates.
 - Homepage testimonials show no client images and explicitly label the existing reviews as samples; never present generated identities or ratings as verified clients.
 - Shared Button exposes data-slot, variant and size attributes for consistent pointer-only hover, keyboard focus and mobile wrapping; retain icon dimensions and avoid moving navigation tabs or the expanding reservation control.
+- Shared Button defaults to the Tailwind relative utility, not unlayered CSS positioning, so caller-supplied fixed, absolute and sticky utilities remain effective.
 - Public live chat starts with validated name/email/phone through token-checked server functions; visitors never read chat tables directly, and database triggers sync chats, bookings and enquiries into Customers and admin notifications.
 - Chat bookings use the shared validated request saver with token-checked contact identity and chat source; server handoff/closure suppresses AI replies, including in-flight responses.
 - Email center and marketing use the shared block EmailDesigner, code-defined built-in/newsletter templates and notify.server sendEvent (per-event on/off and recipients in site_content); Resend key is read only from the RESEND_API_KEY server secret, never stored in tables.
