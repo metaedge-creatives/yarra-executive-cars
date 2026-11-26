@@ -992,6 +992,78 @@ export type Database = {
         }
         Relationships: []
       }
+      location_pages: {
+        Row: {
+          content: string
+          created_at: string
+          faqs: Json
+          headline: string
+          hero_key: string | null
+          hero_url: string | null
+          highlights: Json
+          id: string
+          intro: string
+          latitude: number | null
+          longitude: number | null
+          meta_description: string
+          nearby: string[]
+          postcode: string
+          published: boolean
+          region: string
+          seo_title: string
+          slug: string
+          sort_order: number
+          suburb: string
+          updated_at: string
+        }
+        Insert: {
+          content?: string
+          created_at?: string
+          faqs?: Json
+          headline?: string
+          hero_key?: string | null
+          hero_url?: string | null
+          highlights?: Json
+          id?: string
+          intro?: string
+          latitude?: number | null
+          longitude?: number | null
+          meta_description?: string
+          nearby?: string[]
+          postcode?: string
+          published?: boolean
+          region?: string
+          seo_title?: string
+          slug: string
+          sort_order?: number
+          suburb: string
+          updated_at?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          faqs?: Json
+          headline?: string
+          hero_key?: string | null
+          hero_url?: string | null
+          highlights?: Json
+          id?: string
+          intro?: string
+          latitude?: number | null
+          longitude?: number | null
+          meta_description?: string
+          nearby?: string[]
+          postcode?: string
+          published?: boolean
+          region?: string
+          seo_title?: string
+          slug?: string
+          sort_order?: number
+          suburb?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       media_assets: {
         Row: {
           alt: string

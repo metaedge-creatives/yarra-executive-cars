@@ -22,12 +22,15 @@ import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as HourlyHireRouteImport } from './routes/hourly-hire'
 import { Route as JourneyDetailsRouteImport } from './routes/journey-details'
+import { Route as LocationsRouteImport } from './routes/locations'
 import { Route as PrestigeChauffeurRouteImport } from './routes/prestige-chauffeur'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BlogsSlugRouteImport } from './routes/blogs_.$slug'
+import { Route as LocationsSlugRouteImport } from './routes/locations_.$slug'
 import { Route as ServicesBusinessChauffeurHireMelbourneRouteImport } from './routes/services_.business-chauffeur-hire-melbourne'
 import { Route as ServicesCorporateCabsMelbourneRouteImport } from './routes/services_.corporate-cabs-melbourne'
 import { Route as ServicesCorporateCarsMelbourneRouteImport } from './routes/services_.corporate-cars-melbourne'
@@ -71,6 +74,7 @@ import { Route as AuthenticatedAdminMarketingIndexRouteImport } from './routes/_
 import { Route as AuthenticatedAdminMarketingAudienceRouteImport } from './routes/_authenticated/admin.marketing.audience'
 import { Route as AuthenticatedAdminMarketingIntegrationsRouteImport } from './routes/_authenticated/admin.marketing.integrations'
 import { Route as AuthenticatedAdminWebsiteBlogsRouteImport } from './routes/_authenticated/admin.website_.blogs'
+import { Route as AuthenticatedAdminWebsiteLocationsRouteImport } from './routes/_authenticated/admin.website_.locations'
 import { Route as AuthenticatedAdminWebsiteMediaRouteImport } from './routes/_authenticated/admin.website_.media'
 import { Route as ApiPublicPayStripeRouteImport } from './routes/api/public/pay.stripe'
 import { Route as AuthenticatedAdminEmailCenterNotificationsKeyRouteImport } from './routes/_authenticated/admin.email-center.notifications.$key'
@@ -143,6 +147,11 @@ const JourneyDetailsRoute = JourneyDetailsRouteImport.update({
   path: '/journey-details',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocationsRoute = LocationsRouteImport.update({
+  id: '/locations',
+  path: '/locations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrestigeChauffeurRoute = PrestigeChauffeurRouteImport.update({
   id: '/prestige-chauffeur',
   path: '/prestige-chauffeur',
@@ -163,6 +172,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -171,6 +185,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
 const BlogsSlugRoute = BlogsSlugRouteImport.update({
   id: '/blogs_/$slug',
   path: '/blogs/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsSlugRoute = LocationsSlugRouteImport.update({
+  id: '/locations_/$slug',
+  path: '/locations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesBusinessChauffeurHireMelbourneRoute =
@@ -425,6 +444,12 @@ const AuthenticatedAdminWebsiteBlogsRoute =
     path: '/website/blogs',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminWebsiteLocationsRoute =
+  AuthenticatedAdminWebsiteLocationsRouteImport.update({
+    id: '/website_/locations',
+    path: '/website/locations',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminWebsiteMediaRoute =
   AuthenticatedAdminWebsiteMediaRouteImport.update({
     id: '/website_/media',
@@ -480,12 +505,15 @@ export interface FileRoutesByFullPath {
   '/fleet': typeof FleetRoute
   '/hourly-hire': typeof HourlyHireRoute
   '/journey-details': typeof JourneyDetailsRoute
+  '/locations': typeof LocationsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blogs/$slug': typeof BlogsSlugRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/services/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
   '/services/corporate-cars-melbourne': typeof ServicesCorporateCarsMelbourneRoute
@@ -525,6 +553,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketing/audience': typeof AuthenticatedAdminMarketingAudienceRoute
   '/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
   '/admin/website/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
+  '/admin/website/locations': typeof AuthenticatedAdminWebsiteLocationsRoute
   '/admin/website/media': typeof AuthenticatedAdminWebsiteMediaRoute
   '/api/public/pay/stripe': typeof ApiPublicPayStripeRoute
   '/admin/email-center/': typeof AuthenticatedAdminEmailCenterIndexRoute
@@ -550,11 +579,14 @@ export interface FileRoutesByTo {
   '/fleet': typeof FleetRoute
   '/hourly-hire': typeof HourlyHireRoute
   '/journey-details': typeof JourneyDetailsRoute
+  '/locations': typeof LocationsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blogs/$slug': typeof BlogsSlugRoute
+  '/locations/$slug': typeof LocationsSlugRoute
   '/services/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
   '/services/corporate-cars-melbourne': typeof ServicesCorporateCarsMelbourneRoute
@@ -593,6 +625,7 @@ export interface FileRoutesByTo {
   '/admin/marketing/audience': typeof AuthenticatedAdminMarketingAudienceRoute
   '/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
   '/admin/website/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
+  '/admin/website/locations': typeof AuthenticatedAdminWebsiteLocationsRoute
   '/admin/website/media': typeof AuthenticatedAdminWebsiteMediaRoute
   '/api/public/pay/stripe': typeof ApiPublicPayStripeRoute
   '/admin/email-center': typeof AuthenticatedAdminEmailCenterIndexRoute
@@ -620,12 +653,15 @@ export interface FileRoutesById {
   '/fleet': typeof FleetRoute
   '/hourly-hire': typeof HourlyHireRoute
   '/journey-details': typeof JourneyDetailsRoute
+  '/locations': typeof LocationsRoute
   '/prestige-chauffeur': typeof PrestigeChauffeurRoute
   '/pricing': typeof PricingRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blogs_/$slug': typeof BlogsSlugRoute
+  '/locations_/$slug': typeof LocationsSlugRoute
   '/services_/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services_/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
   '/services_/corporate-cars-melbourne': typeof ServicesCorporateCarsMelbourneRoute
@@ -665,6 +701,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/marketing/audience': typeof AuthenticatedAdminMarketingAudienceRoute
   '/_authenticated/admin/marketing/integrations': typeof AuthenticatedAdminMarketingIntegrationsRoute
   '/_authenticated/admin/website_/blogs': typeof AuthenticatedAdminWebsiteBlogsRoute
+  '/_authenticated/admin/website_/locations': typeof AuthenticatedAdminWebsiteLocationsRoute
   '/_authenticated/admin/website_/media': typeof AuthenticatedAdminWebsiteMediaRoute
   '/api/public/pay/stripe': typeof ApiPublicPayStripeRoute
   '/_authenticated/admin/email-center/': typeof AuthenticatedAdminEmailCenterIndexRoute
@@ -692,12 +729,15 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/hourly-hire'
     | '/journey-details'
+    | '/locations'
     | '/prestige-chauffeur'
     | '/pricing'
     | '/reset-password'
     | '/services'
+    | '/sitemap.xml'
     | '/admin'
     | '/blogs/$slug'
+    | '/locations/$slug'
     | '/services/business-chauffeur-hire-melbourne'
     | '/services/corporate-cabs-melbourne'
     | '/services/corporate-cars-melbourne'
@@ -737,6 +777,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/audience'
     | '/admin/marketing/integrations'
     | '/admin/website/blogs'
+    | '/admin/website/locations'
     | '/admin/website/media'
     | '/api/public/pay/stripe'
     | '/admin/email-center/'
@@ -762,11 +803,14 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/hourly-hire'
     | '/journey-details'
+    | '/locations'
     | '/prestige-chauffeur'
     | '/pricing'
     | '/reset-password'
     | '/services'
+    | '/sitemap.xml'
     | '/blogs/$slug'
+    | '/locations/$slug'
     | '/services/business-chauffeur-hire-melbourne'
     | '/services/corporate-cabs-melbourne'
     | '/services/corporate-cars-melbourne'
@@ -805,6 +849,7 @@ export interface FileRouteTypes {
     | '/admin/marketing/audience'
     | '/admin/marketing/integrations'
     | '/admin/website/blogs'
+    | '/admin/website/locations'
     | '/admin/website/media'
     | '/api/public/pay/stripe'
     | '/admin/email-center'
@@ -831,12 +876,15 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/hourly-hire'
     | '/journey-details'
+    | '/locations'
     | '/prestige-chauffeur'
     | '/pricing'
     | '/reset-password'
     | '/services'
+    | '/sitemap.xml'
     | '/_authenticated/admin'
     | '/blogs_/$slug'
+    | '/locations_/$slug'
     | '/services_/business-chauffeur-hire-melbourne'
     | '/services_/corporate-cabs-melbourne'
     | '/services_/corporate-cars-melbourne'
@@ -876,6 +924,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/marketing/audience'
     | '/_authenticated/admin/marketing/integrations'
     | '/_authenticated/admin/website_/blogs'
+    | '/_authenticated/admin/website_/locations'
     | '/_authenticated/admin/website_/media'
     | '/api/public/pay/stripe'
     | '/_authenticated/admin/email-center/'
@@ -903,11 +952,14 @@ export interface RootRouteChildren {
   FleetRoute: typeof FleetRoute
   HourlyHireRoute: typeof HourlyHireRoute
   JourneyDetailsRoute: typeof JourneyDetailsRoute
+  LocationsRoute: typeof LocationsRoute
   PrestigeChauffeurRoute: typeof PrestigeChauffeurRoute
   PricingRoute: typeof PricingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
+  LocationsSlugRoute: typeof LocationsSlugRoute
   ServicesBusinessChauffeurHireMelbourneRoute: typeof ServicesBusinessChauffeurHireMelbourneRoute
   ServicesCorporateCabsMelbourneRoute: typeof ServicesCorporateCabsMelbourneRoute
   ServicesCorporateCarsMelbourneRoute: typeof ServicesCorporateCarsMelbourneRoute
@@ -1015,6 +1067,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JourneyDetailsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/locations': {
+      id: '/locations'
+      path: '/locations'
+      fullPath: '/locations'
+      preLoaderRoute: typeof LocationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/prestige-chauffeur': {
       id: '/prestige-chauffeur'
       path: '/prestige-chauffeur'
@@ -1043,6 +1102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -1055,6 +1121,13 @@ declare module '@tanstack/react-router' {
       path: '/blogs/$slug'
       fullPath: '/blogs/$slug'
       preLoaderRoute: typeof BlogsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations_/$slug': {
+      id: '/locations_/$slug'
+      path: '/locations/$slug'
+      fullPath: '/locations/$slug'
+      preLoaderRoute: typeof LocationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services_/business-chauffeur-hire-melbourne': {
@@ -1358,6 +1431,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminWebsiteBlogsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/website_/locations': {
+      id: '/_authenticated/admin/website_/locations'
+      path: '/website/locations'
+      fullPath: '/admin/website/locations'
+      preLoaderRoute: typeof AuthenticatedAdminWebsiteLocationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/website_/media': {
       id: '/_authenticated/admin/website_/media'
       path: '/website/media'
@@ -1470,6 +1550,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminInvoicesIdRoute: typeof AuthenticatedAdminInvoicesIdRoute
   AuthenticatedAdminLeadsIdRoute: typeof AuthenticatedAdminLeadsIdRoute
   AuthenticatedAdminWebsiteBlogsRoute: typeof AuthenticatedAdminWebsiteBlogsRoute
+  AuthenticatedAdminWebsiteLocationsRoute: typeof AuthenticatedAdminWebsiteLocationsRoute
   AuthenticatedAdminWebsiteMediaRoute: typeof AuthenticatedAdminWebsiteMediaRoute
   AuthenticatedAdminEmailCenterIndexRoute: typeof AuthenticatedAdminEmailCenterIndexRoute
   AuthenticatedAdminInvoicesIndexRoute: typeof AuthenticatedAdminInvoicesIndexRoute
@@ -1505,6 +1586,8 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminInvoicesIdRoute: AuthenticatedAdminInvoicesIdRoute,
   AuthenticatedAdminLeadsIdRoute: AuthenticatedAdminLeadsIdRoute,
   AuthenticatedAdminWebsiteBlogsRoute: AuthenticatedAdminWebsiteBlogsRoute,
+  AuthenticatedAdminWebsiteLocationsRoute:
+    AuthenticatedAdminWebsiteLocationsRoute,
   AuthenticatedAdminWebsiteMediaRoute: AuthenticatedAdminWebsiteMediaRoute,
   AuthenticatedAdminEmailCenterIndexRoute:
     AuthenticatedAdminEmailCenterIndexRoute,
@@ -1542,11 +1625,14 @@ const rootRouteChildren: RootRouteChildren = {
   FleetRoute: FleetRoute,
   HourlyHireRoute: HourlyHireRoute,
   JourneyDetailsRoute: JourneyDetailsRoute,
+  LocationsRoute: LocationsRoute,
   PrestigeChauffeurRoute: PrestigeChauffeurRoute,
   PricingRoute: PricingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogsSlugRoute: BlogsSlugRoute,
+  LocationsSlugRoute: LocationsSlugRoute,
   ServicesBusinessChauffeurHireMelbourneRoute:
     ServicesBusinessChauffeurHireMelbourneRoute,
   ServicesCorporateCabsMelbourneRoute: ServicesCorporateCabsMelbourneRoute,

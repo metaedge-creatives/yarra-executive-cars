@@ -134,6 +134,13 @@
       "when": 1795124317143,
       "tag": "0018_payment_methods_payid_eft_cabcharge",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1795705259564,
+      "tag": "0019_suburb_location_pages",
+      "breakpoints": true
     }
   ]
 }

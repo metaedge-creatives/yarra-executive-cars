@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, CalendarCheck, Mail, Calculator, CreditCard, Globe, LogOut, PanelLeftClose, PanelLeftOpen, ExternalLink,
   Activity, Contact2, KanbanSquare, Users, CarFront, LayoutGrid, Fingerprint, FileText, Receipt, Megaphone, BarChart3, Settings, UserRound, ShieldCheck, Menu, X, MessagesSquare, ChevronDown, Inbox, Search, Plus,
-  Newspaper,
+  Newspaper, MapPin,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { canOpen } from "@/lib/access";
@@ -40,6 +40,7 @@ const GROUPS = [
   ] },
   { group: "Content & settings", items: [
     { to: "/admin/website/blogs", label: "Blogs", icon: Newspaper },
+    { to: "/admin/website/locations", label: "Suburb pages", icon: MapPin },
     { to: "/admin/settings", label: "Settings", icon: Settings },
     { to: "/admin/captcha", label: "Captcha", icon: Fingerprint },
     { to: "/admin/team", label: "Team & access", icon: ShieldCheck },
