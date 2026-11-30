@@ -5,7 +5,7 @@ import riverside from "@/assets/chauffeur-private-venue-yarra.webp";
 import town from "@/assets/chauffeur-town-arrival-yarra.webp";
 import hotelEntrance from "@/assets/hero-glass-hotel-soft-branded.jpg";
 import terminal from "@/assets/chauffeur-terminal-arrival-yarra.webp";
-import corporateArrival from "@/assets/services-corporate-arrival.jpg";
+import corporateArrival from "@/assets/services-corporate-arrival-branded.jpg";
 import hotelTransfer from "@/assets/chauffeur-hotel-departure-yarra.webp";
 import { img } from "./data";
 
