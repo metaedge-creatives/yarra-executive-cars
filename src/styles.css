@@ -919,3 +919,6 @@ body:has(.site-header) .site-button[data-variant="default"] { background:var(--b
   body:has(.site-header) .site-button[data-variant="outline"]:not([role="tab"]):not(.h-auto):hover { background-size:100% 100%; color:var(--primary-foreground); border-color:var(--primary); }
   body:has(.site-header) .site-button[data-variant="ghost"]:not([role="tab"]):hover { background-color:color-mix(in oklch,var(--primary) 8%,transparent); color:var(--primary); }
 }
+
+/* Admin pipeline board: fixed-width columns that scroll sideways instead of squeezing. */
+.admin-portal .pipeline-board > .pipeline-column { flex:1 0 260px; min-width:260px; }
