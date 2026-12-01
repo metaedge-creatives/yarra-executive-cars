@@ -84,16 +84,16 @@ function Pipeline() {
       </div>
       <p className="mb-4 text-sm text-muted-foreground/60">Drag a card to another column, or use the arrows, to change its stage.</p>
 
-      <div className="pipeline-board flex gap-4 overflow-x-auto overscroll-x-contain pb-4">
+      <div className="pipeline-board pb-4">
         {stages.map((stage) => {
           const items = list.filter((l) => stageOf(l) === stage);
           const idx = LEAD_STAGES.indexOf(stage);
           return (
             <div key={stage} onDragOver={(e) => { e.preventDefault(); setOver(stage); }} onDragLeave={() => setOver(null)} onDrop={(e) => drop(stage, e)}
-              className={`admin-glass pipeline-column min-h-[60vh] rounded-lg border border-primary/20 p-4 transition-all duration-500 ${over === stage ? "ring-2 ring-primary/60" : ""}`}>
+              className={`admin-glass pipeline-column min-h-[60vh] rounded-lg border border-primary/20 p-3 transition-all duration-500 ${over === stage ? "ring-2 ring-primary/60" : ""}`}>
               <div className={`mb-3 h-1 rounded-full ${ACCENT[stage]}`} />
               <div className="mb-4 min-w-0 px-1">
-                <p className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap font-display text-sm uppercase tracking-[0.14em] text-foreground"><span className="truncate">{stage}</span> <span className="shrink-0 text-muted-foreground/50">({items.length})</span></p>
+                <p className="flex min-w-0 items-baseline gap-1.5 whitespace-nowrap font-display text-sm uppercase tracking-[0.08em] text-foreground"><span className="truncate">{stage}</span> <span className="shrink-0 text-muted-foreground/50">({items.length})</span></p>
                 <p className="mt-1 truncate whitespace-nowrap text-xs text-primary">{money(items.reduce((s, l) => s + Number(l.estimated_value), 0))}</p>
               </div>
               {adding === stage ? (
@@ -110,15 +110,15 @@ function Pipeline() {
                   const age = daysSince(l.updated_at);
                   return (
                     <div key={l.id} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", l.id)}
-                      className="min-w-0 cursor-grab overflow-hidden rounded-lg border border-primary/15 bg-card/70 p-4 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/45 active:cursor-grabbing">
+                      className="min-w-0 cursor-grab overflow-hidden rounded-lg border border-primary/15 bg-card/70 p-3 shadow-sm transition-all duration-500 hover:-translate-y-0.5 hover:border-primary/45 active:cursor-grabbing">
                       <Link to="/admin/leads/$id" params={{ id: l.id }} className="block truncate font-medium text-foreground hover:text-primary">{l.name}</Link>
                       <p className="mt-1 truncate text-xs text-muted-foreground/55">{l.service || l.email || ","}</p>
-                      <div className="mt-3 flex min-w-0 items-center justify-between gap-2 text-xs">
-                        <span className="min-w-0 truncate rounded-full border border-primary/20 px-2 py-0.5 uppercase tracking-wider text-muted-foreground/50">{l.source}</span>
+                      <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-xs">
+                        <span className="min-w-0 max-w-full truncate rounded-full border border-primary/20 px-2 py-0.5 uppercase tracking-wider text-muted-foreground/50">{l.source}</span>
                         <span className="shrink-0 whitespace-nowrap text-primary">{money(l.estimated_value)}</span>
                       </div>
                       <div className="mt-3 flex flex-nowrap items-center justify-between gap-1 border-t border-primary/10 pt-2 text-muted-foreground/55">
-                        <span title={`${age} days in stage`} className={`flex min-w-0 items-center gap-1 whitespace-nowrap text-[0.65rem] ${age > 7 && !["won", "lost"].includes(stage) ? "text-destructive" : ""}`}><Clock className="size-3 shrink-0" /> {age}d</span>
+                        <span title={`${age} days in stage`} className={`flex min-w-0 shrink-0 items-center gap-1 whitespace-nowrap text-[0.65rem] ${age > 7 && !["won", "lost"].includes(stage) ? "text-destructive" : ""}`}><Clock className="size-3 shrink-0" /> {age}d</span>
                         <div className="flex shrink-0 items-center gap-0.5">
                           {l.phone && <a href={`tel:${l.phone}`} aria-label="Call" className="rounded-full p-1 hover:text-primary"><Phone className="size-3.5" /></a>}
                           {l.email && <a href={`mailto:${l.email}`} aria-label="Email" className="rounded-full p-1 hover:text-primary"><Mail className="size-3.5" /></a>}

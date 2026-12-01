@@ -920,5 +920,8 @@ body:has(.site-header) .site-button[data-variant="default"] { background:var(--b
   body:has(.site-header) .site-button[data-variant="ghost"]:not([role="tab"]):hover { background-color:color-mix(in oklch,var(--primary) 8%,transparent); color:var(--primary); }
 }
 
-/* Admin pipeline board: fixed-width columns that scroll sideways instead of squeezing. */
-.admin-portal .pipeline-board > .pipeline-column { flex:1 0 260px; min-width:260px; }
+/* Admin pipeline board: columns share the available width and wrap to new rows, never scrolling sideways. */
+.admin-portal .pipeline-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr)); gap:1rem; min-width:0; }
+.admin-portal .pipeline-board > .pipeline-column { min-width:0; }
+@media (max-width:639px) { .admin-portal .pipeline-board { grid-template-columns:minmax(0,1fr); } .admin-portal .pipeline-board > .pipeline-column { min-height:8rem; } }
+@media (min-width:640px) { .admin-portal .pipeline-column .site-button[data-size="icon"] { width:28px; height:28px; min-width:28px; min-height:28px; padding:6px; } }
