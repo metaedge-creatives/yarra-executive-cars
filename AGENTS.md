@@ -72,3 +72,4 @@ use the editor.
 - Hourly hire has its own top-level /hourly-hire page; the old /services/hourly-hire URL redirects there.
 - Captcha (Cloudflare Turnstile or Google reCAPTCHA v2) is configured at /admin/captcha: public site keys and per-form toggles in captcha_settings, secrets in gateway_secrets; every public form server function calls verifyCaptcha so the check cannot be skipped from the browser.
 - Vehicle plate branding is redrawn from unbranded source photos: a rendered sharp plate (Yarra circle-Y logo plus YARRA / EXECUTIVE CARS, centred with equal side margins, no dashed ring) warped with supersampled perspective, saved as 4:4:4 JPEG or sharp-YUV WebP; never stack on an already branded image, so plates stay crisp.
+- Admin Pipeline column width lives in the `.pipeline-column` rule in styles.css, because the unlayered `.admin-glass { min-width:0 }` rule overrides Tailwind min-width utilities.
