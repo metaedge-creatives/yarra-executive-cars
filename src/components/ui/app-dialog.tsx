@@ -56,7 +56,7 @@ export function AppDialogHost() {
       <div role="dialog" aria-modal="true" onMouseDown={(e) => e.stopPropagation()}
         className="relative w-full max-w-md overflow-hidden rounded-lg border border-primary/30 bg-card shadow-2xl animate-in zoom-in-95 fade-in duration-300">
         <div className="h-1.5 w-full bg-primary text-primary-foreground" />
-        <Button variant="ghost" onClick={cancel} aria-label="Close" className="absolute right-4 top-5 text-muted-foreground/60 transition-colors duration-500 hover:text-primary"><X className="size-5" /></Button>
+        <Button variant="ghost" onClick={cancel} aria-label="Close" className="absolute right-4 top-5 text-muted-foreground/60 transition-colors duration-500 hover:bg-primary/10 hover:text-primary"><X className="size-5" /></Button>
         <form className="p-7" onSubmit={(e) => { e.preventDefault(); close(cur.kind === "prompt" ? text : true); }}>
           <div className="flex items-start gap-4">
             <span className={`grid size-12 shrink-0 place-items-center rounded-lg ${danger ? "bg-destructive/10 text-destructive" : "bg-primary/15 text-primary"}`}><Icon className="size-6" /></span>

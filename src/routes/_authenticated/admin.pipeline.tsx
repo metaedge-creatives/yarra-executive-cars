@@ -122,8 +122,8 @@ function Pipeline() {
                         <div className="flex shrink-0 items-center gap-0.5">
                           {l.phone && <a href={`tel:${l.phone}`} aria-label="Call" className="rounded-full p-1 hover:text-primary"><Phone className="size-3.5" /></a>}
                           {l.email && <a href={`mailto:${l.email}`} aria-label="Email" className="rounded-full p-1 hover:text-primary"><Mail className="size-3.5" /></a>}
-                          <Button variant="ghost" size="icon" disabled={idx === 0} onClick={() => move(l.id, LEAD_STAGES[idx - 1] ?? stage)} aria-label="Previous stage" className="size-6 rounded-full p-1 [&_svg]:size-3.5 hover:text-primary disabled:opacity-30"><ChevronLeft className="size-3.5" /></Button>
-                          <Button variant="ghost" size="icon" disabled={idx === LEAD_STAGES.length - 1} onClick={() => move(l.id, LEAD_STAGES[idx + 1] ?? stage)} aria-label="Next stage" className="size-6 rounded-full p-1 [&_svg]:size-3.5 hover:text-primary disabled:opacity-30"><ChevronRight className="size-3.5" /></Button>
+                          <Button variant="ghost" size="icon" disabled={idx === 0} onClick={() => move(l.id, LEAD_STAGES[idx - 1] ?? stage)} aria-label="Previous stage" className="size-6 rounded-full p-1 [&_svg]:size-3.5 hover:bg-primary/10 hover:text-primary disabled:opacity-30"><ChevronLeft className="size-3.5" /></Button>
+                          <Button variant="ghost" size="icon" disabled={idx === LEAD_STAGES.length - 1} onClick={() => move(l.id, LEAD_STAGES[idx + 1] ?? stage)} aria-label="Next stage" className="size-6 rounded-full p-1 [&_svg]:size-3.5 hover:bg-primary/10 hover:text-primary disabled:opacity-30"><ChevronRight className="size-3.5" /></Button>
                         </div>
                       </div>
                     </div>
