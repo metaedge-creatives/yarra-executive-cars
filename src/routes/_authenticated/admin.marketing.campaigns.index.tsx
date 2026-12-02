@@ -55,7 +55,7 @@ function Campaigns() {
         </div>
         {rows.length === 0 ? <Empty text="No campaigns here yet." /> : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="admin-stack w-full text-sm">
               <thead><tr className="text-left text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground/50">
                 <th className="w-10 px-4 py-3"><input type="checkbox" checked={sel.size === rows.length} onChange={(e) => setSel(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())} className="accent-[#306F91]" /></th>
                 <th className="px-3 py-3">Campaign</th><th className="px-3 py-3">Status</th><th className="px-3 py-3 text-right">Recipients</th><th className="px-3 py-3 text-right">Opens</th><th className="px-3 py-3 text-right">Clicks</th><th className="px-3 py-3">Date</th><th className="px-3 py-3" />

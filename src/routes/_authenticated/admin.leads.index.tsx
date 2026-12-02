@@ -126,7 +126,7 @@ function Leads() {
       <Panel className="overflow-hidden">
         {isLoading ? <Empty text="Loading…" /> : filtered.length === 0 ? <Empty text="No leads found." /> : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="admin-stack w-full text-sm">
               <thead className="text-left font-display text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground/50">
                 <tr><th className="w-10 px-5 py-4"><input type="checkbox" aria-label="Select all leads" checked={rows.length > 0 && rows.every((r) => sel.has(r.id))} onChange={(e) => setSel(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())} className="accent-[var(--gold)]" /></th><th className="px-5 py-4">Lead</th><th className="px-5 py-4">Source</th><th className="px-5 py-4">Service</th><th className="px-5 py-4">Value</th><th className="px-5 py-4">Stage</th><th className="px-5 py-4">Received</th></tr>
               </thead>

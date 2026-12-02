@@ -116,7 +116,7 @@ function EmailCenter() {
       {tab === "sent" && (
         log.length === 0 ? <Panel><Empty text="No emails sent yet. Connect Resend in Settings → Email (Resend) and emails will appear here." /></Panel> : (
           <Panel className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="admin-stack w-full text-sm">
               <thead><tr className="text-left text-xs uppercase tracking-wider text-muted-foreground/50"><th className="px-5 py-3">When</th><th className="px-5 py-3">Email</th><th className="px-5 py-3">To</th><th className="px-5 py-3">Subject</th><th className="px-5 py-3">Status</th></tr></thead>
               <tbody>{log.map((l) => (
                 <tr key={l.id} className="border-t border-primary/10">

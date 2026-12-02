@@ -13,6 +13,7 @@ import { Notifications } from "./Notifications";
 import { AppDialogHost } from "@/components/ui/app-dialog";
 import { Route as AdminRoute } from "@/routes/_authenticated/admin";
 import { Toaster } from "@/components/ui/sonner";
+import { useStackedTables } from "./stack-tables";
 
 const GROUPS = [
   { group: "Overview", items: [
@@ -63,6 +64,8 @@ export function AdminLayout() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   const router = useRouter();
+  const mainRef = useRef<HTMLElement>(null);
+  useStackedTables(mainRef, path);
   useEffect(() => {
     const targets = GROUPS.flatMap((g) => g.items.map((i: { to: string }) => i.to));
     let cancelled = false; let n = 0;
@@ -210,7 +213,7 @@ export function AdminLayout() {
             <Link to="/admin/invoices" className="admin-topbar-cta hidden sm:inline-flex"><Plus className="size-[18px]" />New</Link>
           </div>
         </header>
-        <main key={path} className="admin-page-enter px-6 py-8 sm:px-10 sm:py-10">
+        <main key={path} ref={mainRef} className="admin-page-enter px-6 py-8 sm:px-10 sm:py-10">
           
           
           <Outlet />

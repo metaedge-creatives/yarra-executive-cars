@@ -160,7 +160,7 @@ function Audience() {
           )}
           {!ctx ? <Empty text="Loading…" /> : rows.length === 0 ? <Empty text="No contacts match." /> : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="admin-stack w-full text-sm">
                 <thead><tr className="text-left text-[0.65rem] uppercase tracking-[0.16em] text-muted-foreground/50">
                   <th className="w-10 px-4 py-3"><input type="checkbox" checked={filtered.length > 0 && sel.size === filtered.length} onChange={(e) => setSel(e.target.checked ? new Set(filtered.map((c) => c.id)) : new Set())} className="accent-[#306F91]" /></th>
                   <th className="px-3 py-3">Contact</th><th className="px-3 py-3">Phone</th><th className="px-3 py-3">Status</th><th className="px-3 py-3">Tags</th><th className="px-3 py-3">Source</th><th className="px-3 py-3">Added</th><th />

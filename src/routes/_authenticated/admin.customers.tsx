@@ -71,7 +71,7 @@ function Customers() {
       <div className="admin-input-wrap mb-4"><Search className="size-4 text-primary" /><input placeholder="Search customers…" value={q} onChange={(e) => setQ(e.target.value)} className="admin-input-bare" /></div>
       <Panel className="overflow-hidden">
         {isLoading ? <Empty text="Loading…" /> : rows.length === 0 ? <Empty text="No customers yet , they are built from bookings." /> : (
-          <div className="overflow-x-auto"><table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="admin-stack w-full text-sm">
             <thead className="text-left font-display text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground/50"><tr><th className="px-5 py-4">Customer</th><th className="px-5 py-4">Phone</th><th className="px-5 py-4">Journeys</th><th className="px-5 py-4">Lifetime value</th><th className="px-5 py-4">Last booking</th><th className="px-5 py-4">Type</th><th className="px-5 py-4">Documents</th></tr></thead>
             <tbody>{rows.map((c) => (
               <tr key={c.key} className="border-t border-primary/10 hover:bg-primary/5">

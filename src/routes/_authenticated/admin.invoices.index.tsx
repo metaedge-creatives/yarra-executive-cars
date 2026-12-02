@@ -123,7 +123,7 @@ function Invoices() {
       )}
       <Panel className="overflow-hidden">
         {isLoading ? <Empty text="Loading…" /> : rows.length === 0 ? <Empty text="No documents match." /> : (
-          <div className="overflow-x-auto"><table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="admin-stack w-full text-sm">
             <thead className="text-left font-display text-[0.62rem] uppercase tracking-[0.2em] text-muted-foreground/50"><tr>
               <th className="w-10 px-4 py-4"><input type="checkbox" checked={rows.every((r) => sel.has(r.id))} onChange={(e) => setSel(e.target.checked ? new Set(rows.map((r) => r.id)) : new Set())} className="accent-primary" /></th>
               <th className="px-4 py-4">Number</th><th className="px-4 py-4">Customer</th><th className="px-4 py-4">Issued</th><th className="px-4 py-4">Due</th><th className="px-4 py-4 text-right">Total</th><th className="px-4 py-4 text-right">Balance</th><th className="px-4 py-4">Status</th><th className="px-4 py-4">Actions</th></tr></thead>

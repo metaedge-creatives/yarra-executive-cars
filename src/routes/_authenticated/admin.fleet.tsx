@@ -236,7 +236,7 @@ function Dispatch({ drivers, vehicles, bookings, refresh }: { drivers: Chauffeur
         <Button variant="ghost" onClick={autoAssign} className="btn-gold !py-2 text-xs">Smart auto-assign</Button>
       </div>
       {list.length === 0 ? <Empty text="No upcoming bookings in this range." /> : (
-        <div className="overflow-x-auto"><table className="w-full min-w-[900px] text-sm">
+        <div className="overflow-x-auto"><table className="admin-stack admin-stack-wide w-full min-w-[900px] text-sm">
           <thead><tr className="text-left text-[0.65rem] uppercase tracking-wider text-muted-foreground/50"><th className="px-6 py-2">When</th><th>Customer</th><th>Route</th><th>Requested</th><th>Chauffeur</th><th>Vehicle</th><th className="pr-6" /></tr></thead>
           <tbody>{list.map(({ b }) => {
             const cc = b.chauffeur_id ? clash(b, "chauffeur_id", b.chauffeur_id) : null;
@@ -368,7 +368,7 @@ function Maintenance({ vehicles, maint, onEdit, onDel }: { vehicles: Vehicle[]; 
           <select value={vf} onChange={(e) => setVf(e.target.value)} className="admin-input !mt-0 w-56"><option value="">All vehicles</option>{vehicles.map((v) => <option key={v.id} value={v.id}>{name(v.id)}</option>)}</select>
           <Button variant="ghost" onClick={() => csv("maintenance.csv", list.map((m) => ({ vehicle: name(m.vehicle_id), type: m.kind, date: m.done_on, odometer: m.odometer, cost: m.cost, vendor: m.vendor, notes: m.notes })))} className="btn-outline-light !py-2 text-xs"><Download className="size-4" /> CSV</Button>
         </div>
-        {list.length === 0 ? <Empty text="No maintenance logged yet." /> : <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-sm">
+        {list.length === 0 ? <Empty text="No maintenance logged yet." /> : <div className="overflow-x-auto"><table className="admin-stack admin-stack-wide w-full min-w-[760px] text-sm">
           <thead><tr className="text-left text-[0.65rem] uppercase tracking-wider text-muted-foreground/50"><th className="px-6 py-2">Date</th><th>Vehicle</th><th>Type</th><th>Odometer</th><th>Vendor</th><th>Cost</th><th className="pr-6" /></tr></thead>
           <tbody>{list.map((m) => <tr key={m.id} className="border-t border-primary/10"><td className="px-6 py-3 text-foreground">{m.done_on}</td><td className="text-muted-foreground/80">{name(m.vehicle_id)}</td><td className="text-muted-foreground/80">{cap(m.kind)}</td><td className="text-muted-foreground/70">{m.odometer?.toLocaleString() ?? ","}</td><td className="text-muted-foreground/70">{m.vendor || ","}</td><td className="text-foreground">{money(m.cost)}</td><td className="pr-6 text-right"><Button variant="ghost" onClick={() => onEdit(m)} className="mr-3 text-muted-foreground/60 hover:text-primary"><Pencil className="size-4" /></Button><Button variant="ghost" onClick={() => onDel(m.id)} className="text-destructive/70 hover:text-destructive"><Trash2 className="size-4" /></Button></td></tr>)}</tbody>
         </table></div>}
@@ -389,11 +389,11 @@ function Compliance({ alerts, drivers, vehicles }: { alerts: { who: string; what
       </Panel>
       <div className="grid gap-6 xl:grid-cols-2">
         <Panel className="overflow-x-auto"><p className="admin-label px-6 pt-6">Chauffeur documents</p>
-          <table className="mt-3 w-full min-w-[520px] text-xs"><thead><tr className="text-left uppercase tracking-wider text-muted-foreground/50"><th className="px-6 py-2">Name</th><th>Licence</th><th>DA</th><th className="pr-6">WWCC</th></tr></thead>
+          <table className="admin-stack mt-3 w-full min-w-[520px] text-xs"><thead><tr className="text-left uppercase tracking-wider text-muted-foreground/50"><th className="px-6 py-2">Name</th><th>Licence</th><th>DA</th><th className="pr-6">WWCC</th></tr></thead>
             <tbody>{drivers.map((d) => <tr key={d.id} className="border-t border-primary/10"><td className="px-6 py-3 text-foreground">{d.name}</td><td>{expiryBadge(d.licence_expiry)}</td><td>{expiryBadge(d.da_expiry)}</td><td className="pr-6">{expiryBadge(d.wwcc_expiry)}</td></tr>)}</tbody></table>
         </Panel>
         <Panel className="overflow-x-auto"><p className="admin-label px-6 pt-6">Vehicle documents</p>
-          <table className="mt-3 w-full min-w-[520px] text-xs"><thead><tr className="text-left uppercase tracking-wider text-muted-foreground/50"><th className="px-6 py-2">Vehicle</th><th>Service</th><th>Rego</th><th className="pr-6">Insurance</th></tr></thead>
+          <table className="admin-stack mt-3 w-full min-w-[520px] text-xs"><thead><tr className="text-left uppercase tracking-wider text-muted-foreground/50"><th className="px-6 py-2">Vehicle</th><th>Service</th><th>Rego</th><th className="pr-6">Insurance</th></tr></thead>
             <tbody>{vehicles.map((v) => <tr key={v.id} className="border-t border-primary/10"><td className="px-6 py-3 text-foreground">{v.model}</td><td>{expiryBadge(v.service_due)}</td><td>{expiryBadge(v.rego_expiry)}</td><td className="pr-6">{expiryBadge(v.insurance_expiry)}</td></tr>)}</tbody></table>
         </Panel>
       </div>
