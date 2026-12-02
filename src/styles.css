@@ -786,6 +786,11 @@ html { scroll-behavior: smooth; }
 .admin-portal .admin-topbar-icon { place-items: center; width: 48px; height: 48px; border-radius: 16px; color: var(--foreground); background: var(--card); border: 1px solid color-mix(in oklch, var(--primary) 12%, var(--border)); box-shadow: 0 6px 14px -10px color-mix(in oklch, var(--primary) 45%, transparent); transition: transform .2s, color .2s, border-color .2s; }
 .admin-portal button.admin-topbar-icon { display: grid; }
 @media (hover: hover) { .admin-portal .admin-topbar-icon:hover { transform: translateY(-1px); color: var(--primary); border-color: color-mix(in oklch, var(--primary) 35%, transparent); } }
+/* Admin ghost/outline buttons hover with a soft tint so their text stays readable (accent = primary would fill them solid blue). */
+@media (hover: hover) {
+  body:has(.admin-portal) [data-slot="button"]:is([data-variant="ghost"],[data-variant="outline"]):not(:disabled):not(.bg-primary):not([data-state="active"]):not([class*="text-destructive"]):hover { background-color: color-mix(in srgb, var(--primary) 10%, var(--card)); color: var(--primary); border-color: color-mix(in oklch, var(--primary) 45%, transparent); }
+  body:has(.admin-portal) [data-slot="button"]:is([data-variant="ghost"],[data-variant="outline"])[class*="text-destructive"]:not(:disabled):hover { background-color: color-mix(in srgb, var(--destructive) 10%, var(--card)); color: var(--destructive); }
+}
 .admin-bell-count { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 6px; display: grid; place-items: center; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--primary-foreground); background: var(--primary); border: 2px solid var(--card); }
 .admin-topbar .admin-topbar-cta { height: 48px; padding: 0 22px; font-size: 16px; border-radius: 16px; }
 
