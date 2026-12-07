@@ -10,4 +10,8 @@ describe("Saved fare calculation", () => {
   it("uses the authorized market hourly tariff when no override is saved",()=>expect(calculateFare({...s,hourly_rate:0},0,"Executive Sedan",false,2)).toBe(190));
   it("does not invent a fare when settings are empty", () => expect(fareSettingsSchema.safeParse({...s,min_fare:0,per_km:0}).success).toBe(false));
   it("charges the first rate throughout when additional tiers are disabled",()=>expect(distanceFare({...s,tier_km:0,extra_km:0},50)).toBe(260));
+  it("defaults the admin-only custom model charge to zero and rejects negative values",()=>{
+    expect(fareSettingsSchema.parse(s).custom_model_surcharge).toBe(0);
+    expect(fareSettingsSchema.safeParse({...s,custom_model_surcharge:-1}).success).toBe(false);
+  });
 });
