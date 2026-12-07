@@ -42,10 +42,10 @@ export const services = [
 export const fleet = [
   { name: "Premium Sedan", model: "Mercedes-Benz S-Class or BMW 7 Series", text: "Flagship comfort and quiet refinement for VIP guests and important arrivals.", pax: 3, bags: "2 large + 2 small", image: fleetSedan },
   { name: "Executive Sedan", model: "Mercedes-Benz E-Class or BMW 5 Series", text: "Discreet, polished and perfect for daily corporate travel and airport runs.", pax: 3, bags: "2 large + 2 small", image: fleetExec },
-  { name: "Luxury SUV", model: "Mercedes-Benz GLS, BMW X7 or Range Rover", text: "Commanding presence and generous space for families and extra luggage.", pax: 4, bags: "4 large + 2 small", image: fleetSuv },
+  { name: "Luxury SUV", model: "G-Wagon, BMW X5, Range Rover, GLS, GLE, X7 or Audi Q7", text: "Commanding presence and generous space for families and extra luggage.", pax: 4, bags: "4 large + 2 small", image: fleetSuv },
   { name: "Luxury MPV", model: "Mercedes-Benz V-Class or similar", text: "Facing seats and room for small groups, roadshows and airport transfers.", pax: 7, bags: "5 large + 4 small", image: fleetMpv },
   { name: "Prestige Saloon", model: "Rolls-Royce Ghost or Phantom", text: "Exceptional refinement for VIP travel, important arrivals and private occasions.", pax: 3, bags: "2 large", image: ghostPhoto },
-  { name: "People Mover", model: "Mercedes-Benz Sprinter", text: "Group chauffeur journeys with seating and luggage capacity confirmed before travel.", pax: 7, bags: "Confirm with team", image: sprinterPhoto },
+  { name: "People Mover", model: "Mercedes-Benz Sprinter, 12 to 16 seats", text: "Group chauffeur journeys with a manual quote based on seating and luggage requirements.", pax: 16, bags: "Confirm with team", image: sprinterPhoto },
 ];
 
 export const faqs = [

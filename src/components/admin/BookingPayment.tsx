@@ -32,7 +32,7 @@ export function BookingPayment({ booking, onDone }: { booking: Booking; onDone: 
     const d = (booking.details ?? {}) as Record<string, unknown>;
     const pickup = String(d["pickup"] ?? booking.pickup ?? ""); const destination = String(d["destination"] ?? booking.dropoff ?? "");
     const vehicle = String(d["vehicle"] ?? booking.vehicle ?? ""); const journey = String(d["journey"] ?? booking.journey ?? "");
-    if (pickup.length < 3 || !vehicle) return;
+    if (pickup.length < 3 || !vehicle || vehicle === "People Mover") return;
     let live = true;
     estimate({ data: { pickup, destination, vehicle, vehicleModel: d["vehicleModel"] ? String(d["vehicleModel"]) : undefined, isReturn: journey === "Return", stops: typeof d["stops"] === "string" ? d["stops"] : undefined, ...(journey === "Hourly" ? { hours: Number(d["hours"]) || 2 } : {}) } as never })
       .then(r => { if (live && r?.fare) setAmount(String(r.fare)); }).catch(() => {});
