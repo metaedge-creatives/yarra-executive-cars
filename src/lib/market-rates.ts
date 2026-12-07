@@ -1,14 +1,12 @@
 // Owner-authorized Australian-market-informed estimates, AUD excluding GST.
 // Benchmarks: auzziechauffeur.com.au/services/hourly-chauffeur/ (executive 95/h),
 // prestige-rentals.com.au/new-south-wales/sydney-2/rolls-royce-ghost/ (800/h),
-// lunaluxuryrentals.com.au/collections/chauffeur (Bentley 1000/h),
-// royaltyentertainment.com.au/products/range-rover-sport (500/h).
+// lunaluxuryrentals.com.au/collections/chauffeur (Bentley 1000/h).
 // These are Yarra indicative tariffs, not claims of matching competitors' tax/package terms.
 export const MARKET_HOURLY_RATE = 95;
 export const PRESTIGE_HOURLY_RATES: Record<string, number> = {
   "Rolls-Royce Ghost": 800,
   "Rolls-Royce Phantom": 1200,
-  "Range Rover": 500,
 };
 export function prestigeEstimate(model: string, minutes: number, hours?: number, isReturn = false, rateOverride?: number) {
   const rate = rateOverride && rateOverride > 0 ? rateOverride : PRESTIGE_HOURLY_RATES[model];

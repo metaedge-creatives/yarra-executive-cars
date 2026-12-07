@@ -22,13 +22,6 @@ export const fleetPhotoCredits = [
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
  },
  {
-  "key": "BMW X5 (plate blanked, CC licence)",
-  "author": "Vauxford",
-  "source": "https://commons.wikimedia.org/wiki/File:2019_BMW_X5_M50d_Automatic_3.0.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
- },
- {
   "key": "BMW i7 (plate blanked, CC licence)",
   "author": "Alexander-93",
   "source": "https://commons.wikimedia.org/wiki/File:BMW_7-Series_(G70)_750e_IMG_9358.jpg",

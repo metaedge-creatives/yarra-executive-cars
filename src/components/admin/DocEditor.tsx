@@ -1,22 +1,25 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { X, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useBookings, useCompany, useCustomerRows, useInvoices, usePayments, money, type Invoice } from "@/lib/admin-data";
-import { invoiceTotals, nextNumber, paidFor, type Item } from "@/lib/invoice-actions";
+import { emailInvoice, invoiceTotals, nextNumber, paidFor, type Item } from "@/lib/invoice-actions";
 import { prepareInvoicePdf } from "@/lib/pdf";
+import { sendDocumentEmail } from "@/lib/finance.functions";
 
-type DocEditorProps = { kind: "invoice" | "quote"; existing?: Invoice; customer?: { name: string; email: string }; onClose: () => void };
+type DocEditorProps = { kind: "invoice" | "quote"; existing?: Invoice; customer?: { name: string; email: string }; initialBookingId?: string; onClose: () => void };
 export function DocEditor(props: DocEditorProps) {
   const query = useCompany();
   if (query.isPending || query.isError) return <div className="fixed inset-0 z-50 grid place-items-center bg-foreground/30 p-6"><div className="space-y-4 rounded-lg bg-card p-6"><p role={query.isError ? "alert" : "status"}>{query.isError ? "Company settings could not be loaded." : "Loading document settings..."}</p>{query.isError && <Button onClick={() => void query.refetch()}>Try again</Button>}<Button variant="outline" onClick={props.onClose}>Close</Button></div></div>;
   return <DocEditorForm {...props} />;
 }
-function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
+function DocEditorForm({ kind, existing, customer, initialBookingId, onClose }: DocEditorProps) {
   const qc = useQueryClient();
+  const sendDocument = useServerFn(sendDocumentEmail);
   const navigate = useNavigate();
   const bookings = useBookings().data ?? [];
   const customers = useCustomerRows().data ?? [];
@@ -27,7 +30,12 @@ function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
   const [gst, setGst] = useState(existing ? Number(existing.gst_percent) : gstDefault);
   const feeDefault = Number((company as { admin_fee_percent?: number } | undefined)?.admin_fee_percent ?? 0);
   const [fee, setFee] = useState(existing ? Number((existing as { admin_fee_percent?: number }).admin_fee_percent ?? 0) : feeDefault);
-  const [bookingId, setBookingId] = useState(existing?.booking_id ?? "");
+  const customCharge = useQuery({ queryKey: ["admin", "custom-model-surcharge"], queryFn: async () => {
+    const { data, error } = await supabase.from("site_settings").select("custom_model_surcharge").eq("id", 1).maybeSingle();
+    if (error) throw error;
+    return Number(data?.custom_model_surcharge ?? 0);
+  } });
+  const [bookingId, setBookingId] = useState(existing?.booking_id ?? initialBookingId ?? "");
   const [name, setName] = useState(existing?.customer_name ?? customer?.name ?? "");
   const [email, setEmail] = useState(existing?.customer_email ?? customer?.email ?? "");
   const [issued, setIssued] = useState(existing?.issued_at ?? new Date().toISOString().slice(0, 10));
@@ -36,14 +44,25 @@ function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
   const [discount, setDiscount] = useState(existing ? Number(existing.discount ?? 0) : 0);
   const [notes, setNotes] = useState(existing?.notes ?? "");
   const [busy, setBusy] = useState(false);
+  const [sendAfterSave, setSendAfterSave] = useState(false);
+
+  useEffect(() => {
+    if (!existing && initialBookingId && bookings.some((booking) => booking.id === initialBookingId)) pickBooking(initialBookingId);
+  }, [initialBookingId, existing, bookings.length, customCharge.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function pickBooking(id: string) {
     setBookingId(id);
     const b = bookings.find((x) => x.id === id);
     if (!b) return;
     setName(b.name); setEmail(b.email);
-    const fare = Number(b.fare ?? 0);
-    setItems([{ description: `${b.vehicle || "Chauffeured transfer"}: ${b.pickup || ""} → ${b.dropoff || ""} (${b.pickup_date || ""})`.trim(), qty: 1, price: +fare.toFixed(2) }]);
+    const details = (b.details ?? {}) as Record<string, unknown>;
+    const requestedModel = String(details["customModel"] ?? "").trim();
+    const estimated = typeof details["estimatedFare"] === "number" ? details["estimatedFare"] : 0;
+    const fare = Number(b.fare ?? estimated);
+    const quoteItems: Item[] = [{ description: `${b.vehicle || "Chauffeured transfer"}: ${b.pickup || ""} → ${b.dropoff || ""} (${b.pickup_date || ""})`.trim(), qty: 1, price: +fare.toFixed(2) }];
+    const modelCharge = Number(customCharge.data ?? 0);
+    if (requestedModel && modelCharge > 0) quoteItems.push({ description: `Specific model request: ${requestedModel}`, qty: 1, price: modelCharge });
+    setItems(quoteItems);
   }
   function pickCustomer(id: string) {
     const c = customers.find((x) => x.id === id);
@@ -56,6 +75,8 @@ function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
     e.preventDefault();
     if (!name.trim()) { toast.error("Customer name is required."); return; }
     if (!items.some((i) => i.description.trim())) { toast.error("Add at least one line item."); return; }
+    if (sendAfterSave && !email.trim()) { toast.error("Add the customer email before sending the quote."); return; }
+    if (sendAfterSave && !(total > 0)) { toast.error("Enter the quotation price before sending."); return; }
     setBusy(true);
     const payload = { booking_id: bookingId || null, customer_name: name.trim(), customer_email: email.trim() || null, items, gst_percent: gst, admin_fee_percent: fee, discount: +discount.toFixed(2), subtotal: +subtotal.toFixed(2), total: +total.toFixed(2), issued_at: issued, due_at: due || null, notes: notes || null };
     try {
@@ -68,10 +89,17 @@ function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
       const saved = result.data;
       qc.setQueryData(["admin", "invoice", saved.id], saved);
       await qc.invalidateQueries({ queryKey: ["admin"] });
+      let pdfReady = false;
       try {
         await prepareInvoicePdf(saved, company, paidFor(saved.id, payments));
+        pdfReady = true;
         toast.success(`${saved.number} saved. PDF ready.`);
       } catch { toast.warning("Document saved, but PDF could not be prepared. Use Retry PDF on its page."); }
+      if (kind === "quote" && sendAfterSave && pdfReady) {
+        const delivered = await emailInvoice(sendDocument, saved, company, 0, { to: email.trim() });
+        if (delivered.ok) { toast.success(`${saved.number} emailed to ${email.trim()}.`); await qc.invalidateQueries({ queryKey: ["admin"] }); }
+        else toast.warning(`Quote saved, but the email was not sent. ${delivered.error ?? "Try again from the quote page."}`);
+      }
       onClose();
       navigate({ to: "/admin/invoices/$id", params: { id: saved.id } });
     } catch (error) { toast.error(error instanceof Error ? error.message : "Document could not be saved."); }
@@ -124,7 +152,10 @@ function DocEditorForm({ kind, existing, customer, onClose }: DocEditorProps) {
           <div className="flex justify-between border-t border-primary/20 pt-2 font-display text-lg text-foreground"><span>Total</span><span className="text-primary">{money(total)}</span></div>
         </div>
         <label className="block"><span className="admin-label">Notes (shown on the document)</span><textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} className="admin-input" /></label>
-        <Button variant="ghost" disabled={busy} className="btn-gold w-full justify-center">{busy ? "Saving…" : existing ? "Save changes" : `Create ${kind}`}</Button>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Button variant="ghost" disabled={busy} onClick={() => setSendAfterSave(false)} className="btn-outline-light flex-1 justify-center">{busy && !sendAfterSave ? "Saving…" : existing ? "Save changes" : `Create ${kind}`}</Button>
+          {kind === "quote" && <Button variant="ghost" disabled={busy} onClick={() => setSendAfterSave(true)} className="btn-gold flex-1 justify-center">{busy && sendAfterSave ? "Saving & emailing…" : "Save & email quote"}</Button>}
+        </div>
       </form>
     </div>
   );

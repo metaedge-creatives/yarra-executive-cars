@@ -40,6 +40,7 @@ export async function emailInvoice(send: Sender, inv: Invoice, company: Company 
     heading: isQuote ? `Your quote ${inv.number}` : `Invoice ${inv.number}`,
     body: opts?.message || (isQuote ? "Thank you for your enquiry. Please find your quote attached." : `Please find your invoice attached.${inv.due_at ? ` Payment is due by ${inv.due_at}.` : ""}`),
     amount: `${money2(isQuote ? inv.total : Math.max(0, Number(inv.total) - paid))} AUD`,
+    quote: isQuote,
   });
   const r = await send({ data: { to, subject: `${isQuote ? "Quote" : "Invoice"} ${inv.number} from ${company?.company_name || "Yarra Executive Cars"}`, html, filename: `${inv.number}.pdf`, pdfBase64: pdfBase64(doc) } });
   if (r.ok && inv.status === "draft") await supabase.from("invoices").update({ status: "sent", sent_at: new Date().toISOString() }).eq("id", inv.id);

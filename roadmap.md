@@ -1,4 +1,8 @@
 # Roadmap
+- [ ] Apply the latest attached vehicle list: typed model requests, 12/14 People Movers, Sprinter 15/16, revised baby-seat labels, and remove BMW X5, Range Rover and Ferrari from public sections.
+- [ ] Make custom-model requests quote-only and manage their additional charge in admin Fare settings without displaying that charge publicly.
+- [ ] Add booking-linked manual quote preparation and branded quote emails, reusing Quotes & Invoices and existing PDF delivery.
+- [ ] Complete Stripe settings with a publishable-key field and automatic secret-key validation while retaining the existing secure webhook flow.
 - [x] Restyle collection, travel, steps and client labels; replace dummy public contacts, stats and testimonials; remove Photography navigation/page while retaining licence records in a plain document.
 - [x] Add model/colour preferences to booking forms and saved review/admin details; verified Custom Silver and BMW 5 Series readback in admin.
 - [x] Add chat topics, concise reply cap, dummy-address confirmation, human handoff, ending chat and chat-origin booking requests; verified saved request, stopped AI after handoff, closed state and mobile fit. Synthetic test records removed.

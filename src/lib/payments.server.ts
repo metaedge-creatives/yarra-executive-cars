@@ -4,16 +4,16 @@ export async function admin() {
   return supabaseAdmin;
 }
 
-export type Gateway = { enabled: boolean; mode: string; secret_key: string | null; webhook_secret: string | null };
+export type Gateway = { enabled: boolean; mode: string; secret_key: string | null; publishable_key: string | null; webhook_secret: string | null };
 
 export async function loadStripe(): Promise<Gateway | null> {
   const db = await admin();
   const [{ data: g }, { data: s }] = await Promise.all([
     db.from("payment_gateways").select("enabled,mode").eq("provider", "stripe").maybeSingle(),
-    db.from("gateway_secrets").select("secret_key,webhook_secret").eq("provider", "stripe").maybeSingle(),
+    db.from("gateway_secrets").select("secret_key,publishable_key,webhook_secret").eq("provider", "stripe").maybeSingle(),
   ]);
   if (!g && !s) return null;
-  return { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_key: s?.secret_key ?? null, webhook_secret: s?.webhook_secret ?? null };
+  return { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_key: s?.secret_key ?? null, publishable_key: s?.publishable_key ?? null, webhook_secret: s?.webhook_secret ?? null };
 }
 
 export async function testStripe(key: string) {

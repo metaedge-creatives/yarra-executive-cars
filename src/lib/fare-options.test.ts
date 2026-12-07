@@ -14,10 +14,11 @@ describe("fare options for every vehicle", () => {
     expect(exec?.fare).toBe(calculateFare(rates, 30, "Executive Sedan"));
     expect(exec?.models).toContain("BMW 5 Series");
   });
-  it("lists Range Rover separately from other SUVs", () => {
+  it("prices the retained SUVs with saved category rates", () => {
     const suvs = fareOptions(rates, 30, 30, false).filter(o => o.vehicle === "Luxury SUV");
-    expect(suvs.find(o => o.models.includes("Range Rover"))?.fare).toBe(500);
     expect(suvs.find(o => o.models.includes("BMW X7"))?.fare).toBe(calculateFare(rates, 30, "Luxury SUV"));
+    expect(suvs.flatMap(o => o.models)).not.toContain("Range Rover");
+    expect(suvs.flatMap(o => o.models)).not.toContain("BMW X5");
   });
   it("prices Rolls-Royce and Bentley for two hourly hours", () => {
     const prestige = fareOptions(rates, 0, 0, false, 2).filter(o => o.vehicle === "Prestige Saloon");

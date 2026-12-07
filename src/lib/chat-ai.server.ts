@@ -17,7 +17,7 @@ function knowledge() {
     `Car models by class: ${clean(vehicleModels)}`,
     `Hourly hire from AUD ${MARKET_HOURLY_RATE}/hour excl GST; prestige hourly rates: ${clean(PRESTIGE_HOURLY_RATES)} (indicative, confirmed by the team).`,
     `FAQ: ${clean(faqs)}`,
-    "Website pages: /booking (reserve a journey), /pricing (instant fare calculator with real route distance), /prestige-chauffeur (Rolls-Royce and Range Rover enquiries), /services, /fleet, /about, /faq, /contact.",
+    "Website pages: /booking (reserve a journey), /pricing (instant fare calculator with real route distance), /prestige-chauffeur (Rolls-Royce enquiries), /services, /fleet, /about, /faq, /contact.",
   ].join("\n").slice(0, 60000);
 }
 

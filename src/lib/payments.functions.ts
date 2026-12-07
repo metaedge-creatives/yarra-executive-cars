@@ -16,23 +16,28 @@ export const getIntegrations = createServerFn({ method: "POST" }).middleware([re
   const db = await m.admin();
   const g = await m.loadStripe();
   const { data: maps } = await db.from("gateway_secrets").select("secret_key").eq("provider", "google_maps").maybeSingle();
-  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: maps?.secret_key ? mask(maps.secret_key) : (process.env["GOOGLE_API_KEY"] ? "connected" : mask(undefined)) };
+  return { stripe: { enabled: !!g?.enabled, mode: g?.mode ?? "test", secret_hint: mask(g?.secret_key), publishable_hint: mask(g?.publishable_key), webhook_hint: mask(g?.webhook_secret) }, maps_hint: maps?.secret_key ? mask(maps.secret_key) : (process.env["GOOGLE_API_KEY"] ? "connected" : mask(undefined)) };
 });
 
 export const saveStripe = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ enabled: z.boolean(), secret_key: z.string().trim().max(500), webhook_secret: z.string().trim().max(500) }).parse(d))
+  .inputValidator((d) => z.object({ enabled: z.boolean(), secret_key: z.string().trim().max(500), publishable_key: z.string().trim().max(500), webhook_secret: z.string().trim().max(500) }).parse(d))
   .handler(async ({ data, context }) => {
     await ownerOnly(context as unknown as Ctx);
     const m = await import("./payments.server");
     const db = await m.admin();
     if (data.secret_key && !/^(sk|rk)_(test|live)_/.test(data.secret_key)) return { ok: false as const, message: "That doesn't look like a Stripe secret key (it starts with sk_test_ or sk_live_)." };
+    if (data.publishable_key && !/^pk_(test|live)_/.test(data.publishable_key)) return { ok: false as const, message: "That doesn't look like a Stripe publishable key (it starts with pk_test_ or pk_live_)." };
     if (data.webhook_secret && !data.webhook_secret.startsWith("whsec_")) return { ok: false as const, message: "The webhook signing secret starts with whsec_." };
     const cur = await m.loadStripe();
     const key = data.secret_key || cur?.secret_key || "";
+    const publishableKey = data.publishable_key || cur?.publishable_key || "";
+    const webhookSecret = data.webhook_secret || cur?.webhook_secret || "";
+    if (data.enabled && (!key || !publishableKey || !webhookSecret)) return { ok: false as const, message: "Enter the secret key, publishable key and webhook signing secret to connect Stripe." };
     let message = "Saved.";
     if (data.secret_key) { try { message = await m.testStripe(data.secret_key); } catch (e) { return { ok: false as const, message: (e as Error).message }; } }
     const secretRow: Record<string, unknown> = { provider: "stripe", updated_at: new Date().toISOString() };
     if (data.secret_key) secretRow["secret_key"] = data.secret_key;
+    if (data.publishable_key) secretRow["publishable_key"] = data.publishable_key;
     if (data.webhook_secret) secretRow["webhook_secret"] = data.webhook_secret;
     await db.from("gateway_secrets").upsert(secretRow as never);
     await db.from("payment_gateways").upsert({ provider: "stripe", enabled: data.enabled && !!key, mode: key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test", updated_at: new Date().toISOString() } as never);
@@ -106,7 +111,7 @@ export const collectBookingPayment = createServerFn({ method: "POST" }).middlewa
 const adminBookingSchema = z.object({
   name: z.string().trim().min(1).max(100), email: z.string().trim().email().max(255), phone: z.string().trim().max(30),
   pickup: z.string().trim().min(3).max(250), dropoff: z.string().trim().max(250), date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
-  journey: z.enum(["One way", "Return", "Hourly"]), vehicle: z.string().trim().min(1).max(60), vehicleModel: z.string().trim().max(100), passengers: z.coerce.number().int().min(1).max(14),
+  journey: z.enum(["One way", "Return", "Hourly"]), vehicle: z.string().trim().min(1).max(60), vehicleModel: z.string().trim().max(100), passengers: z.coerce.number().int().min(1).max(16),
   fare: z.number().positive().max(100000).optional(), notes: z.string().trim().max(2000),
 });
 /** Owner-created custom booking; payment link or cash invoice is then sent from the booking page. */

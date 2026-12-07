@@ -4,7 +4,11 @@ const request={journey:'Hourly',pickup:'Airport terminal',destination:'',pickupK
 it('accepts the requested BMW option in the executive category',()=>expect(bookingSchema.safeParse(request).success).toBe(true));
 it('rejects an MPV model in the executive category',()=>expect(bookingSchema.safeParse({...request,vehicleModel:'Kia Carnival'}).success).toBe(false));
 it('accepts Rolls-Royce as a prestige request',()=>expect(bookingSchema.safeParse({...request,vehicle:'Prestige Saloon',vehicleModel:'Rolls-Royce Ghost'}).success).toBe(true));
-it('accepts Range Rover as a luxury SUV request',()=>expect(bookingSchema.safeParse({...request,vehicle:'Luxury SUV',vehicleModel:'Range Rover'}).success).toBe(true));
+it('accepts G-Wagon as a luxury SUV reference model',()=>expect(bookingSchema.safeParse({...request,vehicle:'Luxury SUV',vehicleModel:'Mercedes-Benz G-Wagon (G-Class)'}).success).toBe(true));
+it('rejects removed Range Rover and BMW X5 reference models',()=>{
+  expect(bookingSchema.safeParse({...request,vehicle:'Luxury SUV',vehicleModel:'Range Rover'}).success).toBe(false);
+  expect(bookingSchema.safeParse({...request,vehicle:'Luxury SUV',vehicleModel:'BMW X5'}).success).toBe(false);
+});
 it('preserves the existing three-passenger executive limit',()=>expect(bookingSchema.safeParse({...request,passengers:4}).success).toBe(false));
 it('accepts and retains Black as a preferred colour',()=>expect(bookingSchema.parse({...request,preferredColor:'Black'}).preferredColor).toBe('Black'));
 it('accepts and retains White as a preferred colour',()=>expect(bookingSchema.parse({...request,preferredColor:'White'}).preferredColor).toBe('White'));

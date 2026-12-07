@@ -1,6 +1,7 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { Company, Invoice, Payment } from "@/lib/admin-data";
+import { DEFAULT_STYLE, renderBlocks, type EmailDesign } from "@/lib/email-design";
 
 type RGB = [number, number, number];
 // Resolve PDF colours from the same semantic tokens as the portal, including OKLCH.
@@ -145,4 +146,19 @@ export function prepareInvoicePdf(inv: Invoice, company: Company | null | undefi
 }
 export const pdfBase64 = (d: jsPDF) => d.output("datauristring").split(",")[1] ?? "";
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] ?? c));
-export function docEmailHtml(o: { name: string; heading: string; body: string; amount?: string; company?: string | null | undefined }) { return `<h1>${escape(o.company ?? "Yarra Executive Cars")}</h1><h2>${escape(o.heading)}</h2><p>Hi ${escape(o.name)},</p><p>${escape(o.body)}</p><p>${escape(o.amount ?? "")}</p>`; }
+export function docEmailHtml(o: { name: string; heading: string; body: string; amount?: string; company?: string | null | undefined; quote?: boolean }) {
+  const design: EmailDesign = {
+    v: 2,
+    preheader: `${o.heading} from ${o.company ?? "Yarra Executive Cars"}`,
+    style: DEFAULT_STYLE,
+    blocks: [
+      { id: "header", type: "header", title: "YARRA", subtitle: "Executive Cars" },
+      { id: "heading", type: "heading", text: o.heading, align: "left" },
+      { id: "message", type: "text", html: `<p>Hi ${escape(o.name)},</p><p>${escape(o.body)}</p>` },
+      ...(o.amount ? [{ id: "amount", type: "details" as const, rows: [{ label: o.quote ? "Quotation total" : "Amount", value: o.amount }] }] : []),
+      ...(o.quote ? [{ id: "note", type: "note" as const, text: "Your quotation is attached as a PDF. Contact our team to confirm availability and accept this quote." }] : []),
+      { id: "footer", type: "footer", text: `${o.company ?? "Yarra Executive Cars"}\nbookings@yarraexecutivecars.com` },
+    ],
+  };
+  return renderBlocks(design);
+}

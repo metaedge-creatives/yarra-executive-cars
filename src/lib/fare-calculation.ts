@@ -9,6 +9,7 @@ export const fareSettingsSchema = z.object({
   return_multiplier: z.number().finite().positive(), premium_percent: z.number().finite().nonnegative(),
   suv_surcharge: z.number().finite().nonnegative(), mpv_percent: z.number().finite().nonnegative(),
   people_mover_multiplier: z.number().finite().positive(), hourly_rate: z.number().finite().nonnegative().default(0),
+  custom_model_surcharge: z.number().finite().nonnegative().default(0),
   model_hourly_rates: z.record(z.string(), z.number().finite().nonnegative()).default({}),
 }).superRefine((s, c) => {
   if (s.tier_km > 0 && (s.tier_km < s.min_km || s.tier_per_km <= 0)) c.addIssue({ code: "custom", path: ["tier_km"], message: "Second tier must follow included kilometres and have a positive rate." });

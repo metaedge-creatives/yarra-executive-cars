@@ -28,7 +28,7 @@ const faq=[
  {q:'What is the minimum booking?',a:'Most hourly bookings start at two hours. Shorter requests can be discussed with our team.'},
  {q:'What happens if I need more time?',a:'Just ask your chauffeur. Extra time is added at the same hourly rate when the car is available.'},
  {q:'Can I add stops during the booking?',a:'Yes. Hourly hire is as directed, so you can add or change stops within your booked time.'},
- {q:'Are prestige cars available by the hour?',a:'Yes. Rolls-Royce and Range Rover hourly hire is priced separately and confirmed by our team.'},
+ {q:'Are prestige cars available by the hour?',a:'Yes. Rolls-Royce hourly hire is priced separately and confirmed by our team.'},
 ];
 
 export function HourlyExperience(){

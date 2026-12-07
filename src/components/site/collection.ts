@@ -6,14 +6,12 @@ import sclass from '@/assets/fleet-sclass-grounded-yarra.webp';
 import eclass from '@/assets/fleet-eclass-grounded-yarra.webp';
 import bmw from '@/assets/fleet-bmw-grounded-yarra.webp';
 import ghost from '@/assets/fleet-ghost-grounded-yarra.webp';
-import range from '@/assets/fleet-range-rover-grounded-yarra.webp';
 import vclass from '@/assets/fleet-vclass-grounded-yarra.webp';
 export const collection = [
  {brand:'Mercedes-Benz',model:'S-Class',type:'Sedan',image:sclass,alternate:sclass,note:'Flagship executive comfort'},
  {brand:'Mercedes-Benz',model:'E-Class',type:'Sedan',image:eclass,alternate:eclass,note:'Everyday business refinement'},
  {brand:'BMW',model:'7 Series',type:'Sedan',image:bmw,alternate:bmw,note:'A contemporary executive arrival'},
  {brand:'Rolls-Royce',model:'Ghost',type:'Prestige',image:ghost,alternate:ghost,note:'Quiet, considered luxury'},
- {brand:'Range Rover',model:'Range Rover',type:'SUV',image:range,alternate:range,note:'Space and commanding presence'},
  {brand:'Mercedes-Benz',model:'V-Class',type:'People mover',image:vclass,alternate:vclass,note:'Together, in exceptional comfort'},
  {brand:'BMW',model:'5 Series',type:'Sedan',image:bmw5,alternate:bmw5,note:'Executive chauffeur travel for your business day'},
  {brand:'Mercedes-Benz',model:'GLS',type:'SUV',image:gls,alternate:gls,note:'Spacious chauffeur comfort and a refined arrival'},

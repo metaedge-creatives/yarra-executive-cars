@@ -27,7 +27,7 @@ async function routeImage(key: string, polyline: string) {
   } catch (e) { console.error("Maps Static failed", e); return null; }
 }
 
-const estimateInputSchema = z.object({pickup:z.string().trim().min(3).max(250),destination:z.string().trim().max(250),vehicle:z.enum(["Executive Sedan","Premium Sedan","Luxury SUV","Luxury MPV","People Mover","Prestige Saloon"]),vehicleModel:z.string().max(100).optional(),seatingCapacity:z.union([z.enum(PEOPLE_MOVER_SEATING),z.literal("")]).optional(),stops:z.array(z.string().trim().min(3).max(250)).max(3).optional(),isReturn:z.boolean(),hours:z.number().int().min(1).max(24).optional()}).superRefine((data, context) => {
+const estimateInputSchema = z.object({pickup:z.string().trim().min(3).max(250),destination:z.string().trim().max(250),vehicle:z.enum(["Executive Sedan","Premium Sedan","Luxury SUV","Luxury MPV","People Mover","Prestige Saloon"]),vehicleModel:z.string().max(100).optional(),customModel:z.string().trim().max(100).optional(),seatingCapacity:z.union([z.enum(PEOPLE_MOVER_SEATING),z.literal("")]).optional(),stops:z.array(z.string().trim().min(3).max(250)).max(3).optional(),isReturn:z.boolean(),hours:z.number().int().min(1).max(24).optional()}).superRefine((data, context) => {
   if (data.vehicle === "People Mover" && !data.seatingCapacity) context.addIssue({code:"custom",path:["seatingCapacity"],message:"Choose 12, 14, 15 or 16 seating capacity for a People Mover quote."});
 });
 
@@ -58,7 +58,7 @@ export const estimateFare = createServerFn({method:"POST"})
       if(polyline) mapImage=await routeImage(mapsKey,polyline);
     }
     const rates={...parsed.data,hourly_rate:parsed.data.hourly_rate||MARKET_HOURLY_RATE};
-    const quoteRequired=needsManualQuote(data.vehicle);
+    const quoteRequired=needsManualQuote(data.vehicle, data.customModel);
     return {fare:quoteRequired?null:modelFare(rates,data.vehicle,model,distanceKm,minutes,data.isReturn,data.hours),quoteRequired,distanceKm,minutes,bespoke,polyline,mapImage,options:fareOptions(rates,distanceKm,minutes,data.isReturn,data.hours)};
   });
 

@@ -141,6 +141,13 @@
       "when": 1795705259564,
       "tag": "0019_suburb_location_pages",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796663399062,
+      "tag": "0020_custom_model_quotes_and_stripe_publishable_key",
+      "breakpoints": true
     }
   ]
 }

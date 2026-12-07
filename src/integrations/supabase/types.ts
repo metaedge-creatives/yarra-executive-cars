@@ -852,6 +852,7 @@ export type Database = {
       gateway_secrets: {
         Row: {
           provider: string
+          publishable_key: string | null
           secret_key: string | null
           updated_at: string
           webhook_secret: string | null
@@ -859,12 +860,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           provider: string
+          publishable_key?: string | null
           secret_key?: string | null
           updated_at?: string
           webhook_secret?: string | null
         }
         Update: {
           provider?: string
+          publishable_key?: string | null
           secret_key?: string | null
           updated_at?: string
           webhook_secret?: string | null
@@ -1746,6 +1749,7 @@ export type Database = {
       }
       site_settings: {
         Row: {
+          custom_model_surcharge: number
           deposit_percent: number
           extra_km: number
           extra_per_km: number
@@ -1768,6 +1772,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          custom_model_surcharge?: number
           deposit_percent?: number
           extra_km?: number
           extra_per_km?: number
@@ -1789,6 +1794,7 @@ export type Database = {
           vehicle_adjustments?: Json | null
         }
         Update: {
+          custom_model_surcharge?: number
           deposit_percent?: number
           extra_km?: number
           extra_per_km?: number

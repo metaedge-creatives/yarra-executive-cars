@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BABY_SEAT_OPTIONS, isModelInCategory, PEOPLE_MOVER_SEATING } from "./vehicle-preferences";
+import { BABY_SEAT_OPTIONS, isModelInCategory, needsManualQuote, PEOPLE_MOVER_SEATING } from "./vehicle-preferences";
 import { ALL_PAYMENT_CHOICES } from "./payment-methods";
 const address = z.string().trim().min(3, "Enter a complete address or airport.").max(250);
 export const vehicleOptions = ["Premium Sedan", "Executive Sedan", "Luxury SUV", "Luxury MPV", "Prestige Saloon", "People Mover"] as const;
@@ -46,7 +46,7 @@ export const bookingSchema = bookingFields.superRefine((v, ctx) => {
   }
   if (!isModelInCategory(v.vehicle, v.vehicleModel)) issue("vehicleModel", "Choose a model from the selected vehicle category.");
   if (v.vehicle === "People Mover" && !v.seatingCapacity) issue("seatingCapacity", "Choose 12, 14, 15 or 16 seating capacity.");
-  if (v.vehicle === "People Mover" && v.estimatedFare !== undefined) issue("estimatedFare", "People Mover bookings require a manual quotation.");
+  if (needsManualQuote(v.vehicle, v.customModel) && v.estimatedFare !== undefined) issue("estimatedFare", "This vehicle request requires a manual quotation.");
   if (v.preferredColor === "Custom" && !v.customColor) issue("customColor", "Enter your preferred colour.");
   const capacity = v.vehicle === "People Mover" ? Number.parseInt(v.seatingCapacity || "0", 10) : v.vehicle === "Luxury MPV" ? 7 : v.vehicle === "Luxury SUV" ? 4 : 3;
   if (v.passengers > capacity) issue("vehicle", v.vehicle === "People Mover" ? "Passenger count cannot exceed the selected seating capacity." : "Choose a vehicle with room for your passengers.");

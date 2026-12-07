@@ -15,7 +15,7 @@ export function modelFare(rates: FareSettings, vehicle: VehicleCategory, model: 
   return calculateFare(rates, distanceKm, vehicle, isReturn, hours)
 }
 
-/** One estimate per vehicle class, splitting models that carry a different tariff (Range Rover, prestige saloons). */
+/** One estimate per vehicle class, splitting models that carry a different prestige tariff. */
 export function fareOptions(rates: FareSettings, distanceKm: number, minutes: number, isReturn: boolean, hours?: number): FareOption[] {
   const options: FareOption[] = [];
   for (const vehicle of Object.keys(vehicleModels) as VehicleCategory[]) {
