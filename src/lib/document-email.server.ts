@@ -3,6 +3,7 @@ import autoTable from "jspdf-autotable";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { DEFAULT_STYLE } from "./email-design";
 import { documentLogo } from "./document-logo";
+import { payeeDetailsText, paymentMethodLine } from "./payment-instructions";
 import type { Invoice, Payment, Company } from "./admin-data";
 
 const money = (n: number) => `AUD $${Number(n).toFixed(2)}`;
@@ -26,7 +27,7 @@ function documentPdf(inv: Invoice, company: Company | null, payment?: Payment) {
   let y=tableEnd+12; if(y>215){pdf.addPage();y=25;}
   const summary = payment ? [`Payment received: ${money(Number(payment.amount))}`,`Invoice: ${inv.number}`, `Reference: ${payment.reference ?? payment.receipt_number ?? ""}`] : [`Subtotal: ${money(Number(inv.subtotal))}`,`GST (${inv.gst_percent}%): ${money(Number(inv.subtotal)*Number(inv.gst_percent)/100)}`, ...(Number(inv.admin_fee_percent)>0 ? [`Admin fee: ${money(Number(inv.subtotal)*Number(inv.admin_fee_percent)/100)}`] : []),`Total: ${money(Number(inv.total))}`,`Status: ${inv.status==="paid"?"paid":"unpaid, cash to be collected"}`];
   pdf.text(summary,15,y);y+=summary.length*6+9;
-  const notes: string[] = pdf.splitTextToSize([inv.notes,company?.payment_terms].filter(Boolean).join("\n"),180);
+  const notes: string[] = pdf.splitTextToSize([inv.notes,company?.payment_terms,payment?"":payeeDetailsText(company)].filter(Boolean).join("\n"),180);
   for(const line of notes){if(y>265){pdf.addPage();y=25;}pdf.text(line,15,y);y+=5;}
   for(let p=1;p<=pdf.getNumberOfPages();p++){pdf.setPage(p);pdf.setFontSize(8);pdf.text(`${company?.company_name || "Yarra Executive Cars"} | ${p} / ${pdf.getNumberOfPages()}`,15,285);}
   return pdf.output("datauristring").split(",")[1] ?? "";
@@ -37,7 +38,7 @@ export async function invoiceEmail(invoiceId: string, method = "cash") {
   if(error || !inv) throw error ?? new Error("Invoice not found.");
   if(!inv.customer_email) return {sent:0,failed:0,lastError:"No customer email saved. Invoice is available in the portal."};
   const {sendEvent} = await import("./notify.server");
-  const result = await sendEvent("invoice_sent",inv.customer_email,{name:inv.customer_name,number:inv.number,total:money(Number(inv.total)),due_date:inv.due_at ?? "",method},inv.id,{attachments:[{filename:`${inv.number}.pdf`,content:documentPdf(inv,company)}]});
+  const result = await sendEvent("invoice_sent",inv.customer_email,{name:inv.customer_name,number:inv.number,total:money(Number(inv.total)),due_date:inv.due_at ?? "",method:paymentMethodLine(method,method,company)},inv.id,{attachments:[{filename:`${inv.number}.pdf`,content:documentPdf(inv,company)}]});
   if(result.sent>0 && !result.failed){const saved=await supabaseAdmin.from("invoices").update({sent_at:new Date().toISOString(),status:inv.status==="draft"?"sent":inv.status}).eq("id",inv.id);if(saved.error) throw saved.error;}
   return result;
 }

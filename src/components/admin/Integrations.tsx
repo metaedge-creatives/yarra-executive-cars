@@ -5,6 +5,8 @@ import { CreditCard, MapPin, Copy, Save, Trash2, CheckCircle2, Lock, Banknote } 
 import { toast } from "sonner";
 import { PageTitle, Panel } from "./ui";
 import { Button } from "@/components/ui/button";
+import { useCompany } from "@/lib/admin-data";
+import { supabase } from "@/integrations/supabase/client";
 import { getIntegrations, saveStripe, removeStripe, saveMapsKey } from "@/lib/payments.functions";
 
 export function Integrations() {
@@ -63,11 +65,46 @@ export function Integrations() {
           <div className="flex gap-2"><Button onClick={() => onMaps(maps)} disabled={!maps}><Save className="size-4" />Save key</Button>{data?.maps_hint && <Button variant="outline" onClick={() => onMaps("")}><Trash2 className="size-4" />Remove</Button>}</div>
           <p className="text-sm text-muted-foreground">Enable billing and Routes API in Google Cloud. Restrict this key to Routes API, not website referrers, because route calculations run privately. Save approved rates under Fare settings.</p>
         </Panel>
-        <Panel className="space-y-2 p-6">
-          <div className="flex items-center gap-3"><span className="admin-notice-icon is-pay"><Banknote className="size-5" /></span><div><h2 className="text-lg font-semibold">Cash, PayID, EFT and Cab Charge</h2><p className="text-sm text-muted-foreground">Create an unpaid invoice from a booking for any of these methods. Mark it paid only after the money is in.</p></div></div>
-          <p className="flex items-center gap-2 pt-2 text-sm text-primary"><CheckCircle2 className="size-4" />Ready</p>
-        </Panel>
+        <TransferDetails />
       </div>
     </div>
   </div>;
+}
+
+const TRANSFER_FIELDS = [
+  { key: "payid", label: "PayID (mobile, email or ABN)", placeholder: "e.g. 0400 000 000" },
+  { key: "payid_name", label: "PayID name customers will see", placeholder: "Name registered with your bank" },
+  { key: "bank_account_name", label: "Bank account name", placeholder: "" },
+  { key: "bank_bsb", label: "BSB", placeholder: "000 000" },
+  { key: "bank_account_number", label: "Account number", placeholder: "" },
+] as const;
+type TransferKey = (typeof TRANSFER_FIELDS)[number]["key"];
+
+/** PayID and bank account details shown to customers who choose PayID or EFT. */
+function TransferDetails() {
+  const qc = useQueryClient();
+  const { data: company } = useCompany();
+  const [form, setForm] = useState<Record<TransferKey, string>>({ payid: "", payid_name: "", bank_account_name: "", bank_bsb: "", bank_account_number: "" });
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { if (company) setForm({ payid: company.payid, payid_name: company.payid_name, bank_account_name: company.bank_account_name, bank_bsb: company.bank_bsb, bank_account_number: company.bank_account_number }); }, [company]);
+  const payidReady = !!company?.payid.trim(); const bankReady = !!(company?.bank_bsb.trim() && company.bank_account_number.trim());
+  async function onSave() {
+    const clean = Object.fromEntries(TRANSFER_FIELDS.map(f => [f.key, form[f.key].trim().slice(0, 120)])) as Record<TransferKey, string>;
+    if (clean.bank_bsb && !/^\d{3}[\s-]?\d{3}$/.test(clean.bank_bsb)) return void toast.error("A BSB has six digits, such as 014 111.");
+    if (clean.bank_account_number && !/^[\d\s-]{5,20}$/.test(clean.bank_account_number)) return void toast.error("Check the account number: digits only.");
+    setBusy(true);
+    const { data, error } = await supabase.from("company_settings").update(clean).eq("id", 1).select("id");
+    setBusy(false);
+    if (error || !data?.length) return void toast.error(error?.message ?? "Only the owner can change payment details.");
+    toast.success("PayID and bank details saved"); qc.invalidateQueries({ queryKey: ["admin", "company_settings"] });
+  }
+  return <Panel className="space-y-5 p-6">
+    <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center gap-3"><span className="admin-notice-icon is-pay"><Banknote className="size-5" /></span><div><h2 className="text-lg font-semibold">PayID and bank transfer</h2><p className="text-sm text-muted-foreground">Shown to customers who choose PayID or EFT, on their booking confirmation, invoice email and invoice PDF.</p></div></div>
+      <span className={`shrink-0 rounded-full px-3 py-1 text-sm ${payidReady || bankReady ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{payidReady && bankReady ? "PayID and EFT ready" : payidReady ? "PayID ready" : bankReady ? "EFT ready" : "Not set"}</span>
+    </div>
+    <div className="grid gap-4 sm:grid-cols-2">{TRANSFER_FIELDS.map(f => <label key={f.key} className={`block ${f.key === "bank_account_name" ? "sm:col-span-2" : ""}`}><span className="admin-label">{f.label}</span><input value={form[f.key]} onChange={e => setForm(v => ({ ...v, [f.key]: e.target.value }))} placeholder={f.placeholder} maxLength={120} autoComplete="off" className="admin-input" /></label>)}</div>
+    <Button onClick={onSave} disabled={busy || !company}><Save className="size-4" />{busy ? "Saving..." : "Save details"}</Button>
+    <p className="flex items-start gap-2 rounded-2xl bg-primary/[0.06] p-4 text-sm leading-relaxed text-muted-foreground"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /><span>Customers pay with their booking number as the reference. Banks do not tell the website when a PayID or transfer arrives, so open the booking and press "received: mark as paid" once the money is in your account. Cash and Cab Charge work the same way.</span></p>
+  </Panel>;
 }

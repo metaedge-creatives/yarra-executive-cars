@@ -148,6 +148,13 @@
       "when": 1796663399062,
       "tag": "0020_custom_model_quotes_and_stripe_publishable_key",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796757935749,
+      "tag": "0021_payid_bank_details",
+      "breakpoints": true
     }
   ]
 }

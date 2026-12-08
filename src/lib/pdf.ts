@@ -1,3 +1,4 @@
+import { payeeDetailsText } from "./payment-instructions";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import type { Company, Invoice, Payment } from "@/lib/admin-data";
@@ -115,7 +116,7 @@ export async function invoicePdf(inv: Invoice, company: Company | null | undefin
     d.text(label, 112, y); d.text(value, 191, y, { align: "right" }); y += 8;
   });
   y += 5;
-  const blocks = [["Notes", inv.notes], ...(!quote ? [["Payment terms", company?.payment_terms], ["Bank details", company?.bank_details]] : [])];
+  const blocks = [["Notes", inv.notes], ...(!quote ? [["Payment terms", company?.payment_terms], ["How to pay", payeeDetailsText(company)]] : [])];
   for (const [label, text] of blocks) {
     if (!text) continue;
     d.setFont("Jakarta", "normal"); d.setFontSize(9);

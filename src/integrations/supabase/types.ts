@@ -439,6 +439,9 @@ export type Database = {
           abn: string
           address: string
           admin_fee_percent: number
+          bank_account_name: string
+          bank_account_number: string
+          bank_bsb: string
           bank_details: string
           company_name: string
           date_format: string
@@ -448,6 +451,8 @@ export type Database = {
           id: number
           invoice_footer: string
           invoice_prefix: string
+          payid: string
+          payid_name: string
           payment_terms: string
           phone: string
           prices_include_gst: boolean
@@ -461,6 +466,9 @@ export type Database = {
           abn?: string
           address?: string
           admin_fee_percent?: number
+          bank_account_name?: string
+          bank_account_number?: string
+          bank_bsb?: string
           bank_details?: string
           company_name?: string
           date_format?: string
@@ -470,6 +478,8 @@ export type Database = {
           id?: number
           invoice_footer?: string
           invoice_prefix?: string
+          payid?: string
+          payid_name?: string
           payment_terms?: string
           phone?: string
           prices_include_gst?: boolean
@@ -482,6 +492,9 @@ export type Database = {
           abn?: string
           address?: string
           admin_fee_percent?: number
+          bank_account_name?: string
+          bank_account_number?: string
+          bank_bsb?: string
           bank_details?: string
           company_name?: string
           date_format?: string
@@ -491,6 +504,8 @@ export type Database = {
           id?: number
           invoice_footer?: string
           invoice_prefix?: string
+          payid?: string
+          payid_name?: string
           payment_terms?: string
           phone?: string
           prices_include_gst?: boolean

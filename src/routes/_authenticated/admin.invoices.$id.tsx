@@ -1,3 +1,4 @@
+import { payeeDetailsText } from "@/lib/payment-instructions";
 import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -108,7 +109,7 @@ function InvoiceView() {
           </div>
           {inv.notes && <p className="mt-8 whitespace-pre-wrap text-sm text-foreground">{inv.notes}</p>}
           {inv.kind === "invoice" && company?.payment_terms && <p className="mt-4 text-sm text-foreground">{company.payment_terms}</p>}
-          {inv.kind === "invoice" && company?.bank_details && <p className="mt-2 whitespace-pre-wrap text-sm text-foreground"><b>Bank details</b>{"\n"}{company.bank_details}</p>}
+          {inv.kind === "invoice" && payeeDetailsText(company) && <p className="mt-2 whitespace-pre-wrap text-sm text-foreground"><b>How to pay</b>{"\n"}{payeeDetailsText(company)}</p>}
           <p className="mt-10 border-t border-border pt-4 text-center text-xs text-foreground">{company?.invoice_footer}</p>
         </div>
         <div className="space-y-4 print:hidden">

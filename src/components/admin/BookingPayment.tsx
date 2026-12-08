@@ -71,7 +71,7 @@ export function BookingPayment({ booking, onDone }: { booking: Booking; onDone: 
       <Button className="mt-4 w-full" onClick={go} disabled={busy}>{busy ? "Working..." : method === "card" ? "Create & email card payment link" : `Create & email ${PAYMENT_LABELS[method]} invoice`}</Button>
       {method !== "card" && hasInvoice && <Button variant="outline" className="mt-3 w-full" disabled={busy} onClick={markReceived}><CheckCircle2 className="size-4" />{PAYMENT_LABELS[method]} received: mark as paid</Button>}
       {method === "card" && <p className="mt-2 text-xs text-muted-foreground">Opens a secure Stripe page. The booking is marked paid automatically once the customer pays.</p>}
-      {method !== "card" && <p className="mt-2 text-xs text-muted-foreground">The invoice email carries our bank details. Mark it paid only once the money has actually arrived.</p>}
+      {method !== "card" && <p className="mt-2 text-xs text-muted-foreground">The invoice email and PDF carry the PayID and bank details saved under Online payments. Mark it paid only once the money has actually arrived.</p>}
     </>}
     {emailWarning&&<p role="status" className="mt-3 text-sm text-destructive">{emailWarning}</p>}
     {(invoice?.id || invoiceId) && <Button variant="ghost" asChild className="mt-3"><Link to="/admin/invoices/$id" params={{id:invoice?.id || invoiceId}}>Open invoice</Link></Button>}

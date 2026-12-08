@@ -98,7 +98,7 @@ export const chatBook = createServerFn({ method: "POST" })
     const booking = bookingSchema.parse({ ...fields, name: s.name, email: s.email, phone: s.phone });
     if ([booking.pickup, booking.destination, ...booking.stops].some(suspiciousAddress)) throw new Error("Please replace the sample address with your actual travel address.");
     const result = await (await import("./booking-save.server")).saveBookingRequest(booking, "chat", s.id);
-    try { await saveMessage(db, s.id, "system", `Booking request ${result.reference} received. Our team will confirm availability and fare. This is not a confirmed reservation.`); }
+    try { await saveMessage(db, s.id, "system", `Booking request ${result.reference} received. Our team will confirm availability and fare. This is not a confirmed reservation.${result.payment ? ` ${result.payment.title}: ${result.payment.rows.map(([k, v]) => `${k} ${v}`).join(", ")}.` : ""}`); }
     catch { return { ...result, chatNoticeError: "Your booking request was received, but the chat confirmation could not be saved." }; }
     return result;
   });
