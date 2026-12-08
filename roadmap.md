@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Add PayID and bank transfer details: owner settings under Online payments, shown on booking confirmation, invoice email and PDFs; 138 tests pass. Signed-in admin screen and a real submission were not exercised.
+- [ ] Save the real PayID under Online payments; waiting on the owner to supply it.
 - [x] Apply the latest attached vehicle list: typed model requests, 12/14 People Movers, Sprinter 15/16, revised baby-seat labels, and remove BMW X5, Range Rover and Ferrari from public sections; verified homepage, Pricing, Booking and Fleet at desktop/mobile widths.
 - [x] Make custom-model requests quote-only and manage their additional charge in admin Fare settings without displaying that charge publicly; schema and booking validation tests passed.
 - [x] Add booking-linked manual quote preparation and branded quote emails, reusing Quotes & Invoices and existing PDF delivery; verified YEC-100010 to Q-1001 with an editable AUD 250 price and AUD 275 total, then removed test records. Actual email delivery was not tested.
