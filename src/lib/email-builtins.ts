@@ -15,7 +15,7 @@ export const BUILTINS: Record<string, { subject: string; design: () => EmailDesi
   ]) },
   "Booking received": { subject: "We've received your booking, {{name}}", design: () => d("Your Yarra booking request is in", [
     H("Thank you, {{name}}"), T("<p>Your booking request has been received. Our team will confirm your chauffeur and vehicle shortly.</p>"),
-    D([["Booking #", "{{booking_number}}"], ["Pickup", "{{pickup}}"], ["Drop-off", "{{dropoff}}"], ["Date & time", "{{date}}"], ["Estimated fare", "{{fare}}"]]),
+    D([["Booking #", "{{booking_number}}"], ["Pickup", "{{pickup}}"], ["Drop-off", "{{dropoff}}"], ["Date & time", "{{date}}"], ["Estimated fare", "{{fare}}"], ["Payment", "{{payment_details}}"]]),
     N("Need to change something? Simply reply to this email or call us any time - we're available 24/7."),
   ]) },
   "Booking confirmed": { subject: "Your Yarra chauffeur is confirmed", design: () => d("Your ride is confirmed", [

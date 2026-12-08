@@ -59,10 +59,10 @@ export async function sendEvent(key: string, to: string | "admin", data: Record<
   return { sent, failed, lastError };
 }
 
-type Booking = { id: string; name: string; email: string; phone: string | null; pickup: string | null; dropoff: string | null; pickup_date: string | null; pickup_time: string | null; vehicle: string | null; passengers: string | null; fare: number | null; status?: string; details?: unknown };
+type Booking = { id: string; name: string; email: string; phone: string | null; pickup: string | null; dropoff: string | null; pickup_date: string | null; pickup_time: string | null; vehicle: string | null; passengers: string | null; fare: number | null; status?: string; details?: unknown; booking_number?: string | null };
 export const bookingData = (b: Booking): Record<string, string> => ({
   ...bookingDetailTags(b.details),
-  booking_number: "YE-" + b.id.replace(/-/g, "").slice(0, 8).toUpperCase(), name: b.name, email: b.email, phone: b.phone ?? "-", pickup: b.pickup ?? "-", dropoff: b.dropoff ?? "-",
+  booking_number: b.booking_number || "YE-" + b.id.replace(/-/g, "").slice(0, 8).toUpperCase(), name: b.name, email: b.email, phone: b.phone ?? "-", pickup: b.pickup ?? "-", dropoff: b.dropoff ?? "-",
   date: [b.pickup_date, b.pickup_time].filter(Boolean).join(" ") || "-", vehicle: b.vehicle ?? "-", passengers: b.passengers ?? "-",
   fare: b.fare ? `${aud(b.fare)} (Excl. GST)` : "To be confirmed", chauffeur: "Your Yarra chauffeur", status: b.status ?? "",
 });

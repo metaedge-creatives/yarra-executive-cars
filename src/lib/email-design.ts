@@ -142,7 +142,7 @@ export function renderBlocks(d: EmailDesign, data: Record<string, string> = {}, 
 export const SAMPLE_DATA: Record<string, string> = {
   ...Object.fromEntries(Object.keys(BOOKING_FIELD_TAGS).map((key) => [key, "Example value"])),
   details: "Passenger name: Sarah Mitchell\nReturn date: 4 Oct 2026",
-  booking_number: "YE-1024",
+  booking_number: "YEC-100024", payment_details: "PayID",
   name: "Sarah Mitchell", email: "sarah@example.com", phone: "+61 412 000 111",
   pickup: "City Airport, Terminal 1", dropoff: "Grand Hotel, City Centre", date: "Fri 3 Oct, 7:30 am",
   fare: "$149.50", chauffeur: "James R.", vehicle: "Mercedes-Benz E-Class", number: "YE-1024",

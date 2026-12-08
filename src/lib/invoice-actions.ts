@@ -1,3 +1,4 @@
+import { payeeDetailsText } from "@/lib/payment-instructions";
 import { supabase } from "@/integrations/supabase/client";
 import type { Company, Invoice, Payment } from "@/lib/admin-data";
 import { invoicePdf, receiptPdf, pdfBase64, docEmailHtml, prepareInvoicePdf } from "@/lib/pdf";
@@ -41,6 +42,7 @@ export async function emailInvoice(send: Sender, inv: Invoice, company: Company 
     body: opts?.message || (isQuote ? "Thank you for your enquiry. Please find your quote attached." : `Please find your invoice attached.${inv.due_at ? ` Payment is due by ${inv.due_at}.` : ""}`),
     amount: `${money2(isQuote ? inv.total : Math.max(0, Number(inv.total) - paid))} AUD`,
     quote: isQuote,
+    pay: payeeDetailsText(company),
   });
   const r = await send({ data: { to, subject: `${isQuote ? "Quote" : "Invoice"} ${inv.number} from ${company?.company_name || "Yarra Executive Cars"}`, html, filename: `${inv.number}.pdf`, pdfBase64: pdfBase64(doc) } });
   if (r.ok && inv.status === "draft") await supabase.from("invoices").update({ status: "sent", sent_at: new Date().toISOString() }).eq("id", inv.id);

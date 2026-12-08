@@ -147,7 +147,7 @@ export function prepareInvoicePdf(inv: Invoice, company: Company | null | undefi
 }
 export const pdfBase64 = (d: jsPDF) => d.output("datauristring").split(",")[1] ?? "";
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] ?? c));
-export function docEmailHtml(o: { name: string; heading: string; body: string; amount?: string; company?: string | null | undefined; quote?: boolean }) {
+export function docEmailHtml(o: { name: string; heading: string; body: string; amount?: string; company?: string | null | undefined; quote?: boolean; pay?: string }) {
   const design: EmailDesign = {
     v: 2,
     preheader: `${o.heading} from ${o.company ?? "Yarra Executive Cars"}`,
@@ -157,6 +157,7 @@ export function docEmailHtml(o: { name: string; heading: string; body: string; a
       { id: "heading", type: "heading", text: o.heading, align: "left" },
       { id: "message", type: "text", html: `<p>Hi ${escape(o.name)},</p><p>${escape(o.body)}</p>` },
       ...(o.amount ? [{ id: "amount", type: "details" as const, rows: [{ label: o.quote ? "Quotation total" : "Amount", value: o.amount }] }] : []),
+      ...(o.pay && !o.quote ? [{ id: "pay", type: "details" as const, rows: o.pay.split("\n").filter(Boolean).map(line => { const i = line.indexOf(": "); return i > 0 ? { label: line.slice(0, i), value: line.slice(i + 2) } : { label: "Payment", value: line }; }) }] : []),
       ...(o.quote ? [{ id: "note", type: "note" as const, text: "Your quotation is attached as a PDF. Contact our team to confirm availability and accept this quote." }] : []),
       { id: "footer", type: "footer", text: `${o.company ?? "Yarra Executive Cars"}\nbookings@yarraexecutivecars.com` },
     ],

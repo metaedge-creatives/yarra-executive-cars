@@ -15,3 +15,11 @@ describe("branded quotation email", () => {
     expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
   });
 });
+
+describe("invoice email payment details", () => {
+  it("lists the saved PayID and bank details on invoices, never on quotes", () => {
+    const pay = "PayID: 0400 000 000 (Yarra)\nBSB: 014 111";
+    expect(docEmailHtml({ name: "Alex", heading: "Invoice INV-1", body: "Attached.", pay })).toContain("0400 000 000 (Yarra)");
+    expect(docEmailHtml({ name: "Alex", heading: "Quote", body: "Attached.", pay, quote: true })).not.toContain("0400 000 000");
+  });
+});
