@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { payidStatusLabel } from "@/lib/payid";
 import { estimateFare } from "@/lib/fare.functions";
 import { Link } from "@tanstack/react-router";
 import { useInvoices, useCompany } from "@/lib/admin-data";
@@ -26,6 +29,7 @@ export function BookingPayment({ booking, onDone }: { booking: Booking; onDone: 
   const [amount, setAmount] = useState(booking.fare ? String(booking.fare) : (() => { const d = booking.details as { estimatedFare?: unknown } | null; return typeof d?.estimatedFare === "number" ? String(d.estimatedFare) : ""; })());
   const [url, setUrl] = useState(""); const [busy, setBusy] = useState(false);
   const paid = booking.payment_status === "paid";
+  const payid = useQuery({ queryKey: ["admin", "payid_payments", "booking", booking.id], queryFn: async () => (await supabase.from("payid_payments").select("status,receipt_path").eq("booking_id", booking.id).maybeSingle()).data }).data;
   const estimate = useServerFn(estimateFare);
   useEffect(() => {
     if (amount || invoice || paid) return;
@@ -73,6 +77,7 @@ export function BookingPayment({ booking, onDone }: { booking: Booking; onDone: 
       {method === "card" && <p className="mt-2 text-xs text-muted-foreground">Opens a secure Stripe page. The booking is marked paid automatically once the customer pays.</p>}
       {method !== "card" && <p className="mt-2 text-xs text-muted-foreground">The invoice email and PDF carry the PayID and bank details saved under Online payments. Mark it paid only once the money has actually arrived.</p>}
     </>}
+    {payid && <p className="mt-3 rounded-xl bg-primary/[0.06] p-3 text-sm">PayID payment: <strong>{payidStatusLabel(payid.status)}</strong>{payid.receipt_path ? ", receipt uploaded" : ", no receipt yet"}. <Link to="/admin/payid" className="font-medium text-primary underline">Review in PayID payments</Link></p>}
     {emailWarning&&<p role="status" className="mt-3 text-sm text-destructive">{emailWarning}</p>}
     {(invoice?.id || invoiceId) && <Button variant="ghost" asChild className="mt-3"><Link to="/admin/invoices/$id" params={{id:invoice?.id || invoiceId}}>Open invoice</Link></Button>}
     {url && <div className="mt-4 flex gap-2"><input readOnly value={url} className="admin-input" aria-label="Card payment link" /><Button variant="outline" aria-label="Copy link" onClick={() => { navigator.clipboard.writeText(url); toast.success("Link copied"); }}><Copy className="size-4" /></Button><Button variant="outline" asChild><a href={url} target="_blank" rel="noreferrer" aria-label="Open payment page"><ExternalLink className="size-4" /></a></Button></div>}

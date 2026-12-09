@@ -98,3 +98,4 @@
 - [x] Offer Card, Cash, PayID, EFT and Cab Charge across booking forms, Book now popup, live chat booking and admin payment panel; verified invoice preparation and explicit collection for each non-card method, card still via checkout link
 - [x] Apply requested vehicle categories, custom model, baby seat and People Mover manual-quote rules across homepage planner, pricing, booking form, review summary and journey details; verified in the booking and pricing pages at desktop and phone widths; a real submitted booking and the homepage planner were not re-checked in a browser
 - [ ] Connect the requested custom domain; waiting for the user to provide its name
+- [ ] PayID workflow from the owner's brief: copy buttons, receipt upload, six statuses, admin PayID section with approve/reject/notes/log, on/off switch

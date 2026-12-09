@@ -31,6 +31,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as BlogsSlugRouteImport } from './routes/blogs_.$slug'
 import { Route as LocationsSlugRouteImport } from './routes/locations_.$slug'
+import { Route as PaymentTokenRouteImport } from './routes/payment.$token'
 import { Route as ServicesBusinessChauffeurHireMelbourneRouteImport } from './routes/services_.business-chauffeur-hire-melbourne'
 import { Route as ServicesCorporateCabsMelbourneRouteImport } from './routes/services_.corporate-cabs-melbourne'
 import { Route as ServicesCorporateCarsMelbourneRouteImport } from './routes/services_.corporate-cars-melbourne'
@@ -53,6 +54,7 @@ import { Route as AuthenticatedAdminFleetCardsRouteImport } from './routes/_auth
 import { Route as AuthenticatedAdminMarketingRouteImport } from './routes/_authenticated/admin.marketing'
 import { Route as AuthenticatedAdminMessagesRouteImport } from './routes/_authenticated/admin.messages'
 import { Route as AuthenticatedAdminNotificationsRouteImport } from './routes/_authenticated/admin.notifications'
+import { Route as AuthenticatedAdminPayidRouteImport } from './routes/_authenticated/admin.payid'
 import { Route as AuthenticatedAdminPaymentsRouteImport } from './routes/_authenticated/admin.payments'
 import { Route as AuthenticatedAdminPerformanceRouteImport } from './routes/_authenticated/admin.performance'
 import { Route as AuthenticatedAdminPipelineRouteImport } from './routes/_authenticated/admin.pipeline'
@@ -192,6 +194,11 @@ const LocationsSlugRoute = LocationsSlugRouteImport.update({
   path: '/locations/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PaymentTokenRoute = PaymentTokenRouteImport.update({
+  id: '/payment/$token',
+  path: '/payment/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesBusinessChauffeurHireMelbourneRoute =
   ServicesBusinessChauffeurHireMelbourneRouteImport.update({
     id: '/services_/business-chauffeur-hire-melbourne',
@@ -319,6 +326,11 @@ const AuthenticatedAdminNotificationsRoute =
     path: '/notifications',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminPayidRoute = AuthenticatedAdminPayidRouteImport.update({
+  id: '/payid',
+  path: '/payid',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminPaymentsRoute =
   AuthenticatedAdminPaymentsRouteImport.update({
     id: '/payments',
@@ -514,6 +526,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blogs/$slug': typeof BlogsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/payment/$token': typeof PaymentTokenRoute
   '/services/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
   '/services/corporate-cars-melbourne': typeof ServicesCorporateCarsMelbourneRoute
@@ -535,6 +548,7 @@ export interface FileRoutesByFullPath {
   '/admin/marketing': typeof AuthenticatedAdminMarketingRouteWithChildren
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/payid': typeof AuthenticatedAdminPayidRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/performance': typeof AuthenticatedAdminPerformanceRoute
   '/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
@@ -587,6 +601,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/locations/$slug': typeof LocationsSlugRoute
+  '/payment/$token': typeof PaymentTokenRoute
   '/services/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
   '/services/corporate-cars-melbourne': typeof ServicesCorporateCarsMelbourneRoute
@@ -607,6 +622,7 @@ export interface FileRoutesByTo {
   '/admin/fleet-cards': typeof AuthenticatedAdminFleetCardsRoute
   '/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/admin/payid': typeof AuthenticatedAdminPayidRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/admin/performance': typeof AuthenticatedAdminPerformanceRoute
   '/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
@@ -662,6 +678,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/blogs_/$slug': typeof BlogsSlugRoute
   '/locations_/$slug': typeof LocationsSlugRoute
+  '/payment/$token': typeof PaymentTokenRoute
   '/services_/business-chauffeur-hire-melbourne': typeof ServicesBusinessChauffeurHireMelbourneRoute
   '/services_/corporate-cabs-melbourne': typeof ServicesCorporateCabsMelbourneRoute
   '/services_/corporate-cars-melbourne': typeof ServicesCorporateCarsMelbourneRoute
@@ -683,6 +700,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/marketing': typeof AuthenticatedAdminMarketingRouteWithChildren
   '/_authenticated/admin/messages': typeof AuthenticatedAdminMessagesRoute
   '/_authenticated/admin/notifications': typeof AuthenticatedAdminNotificationsRoute
+  '/_authenticated/admin/payid': typeof AuthenticatedAdminPayidRoute
   '/_authenticated/admin/payments': typeof AuthenticatedAdminPaymentsRoute
   '/_authenticated/admin/performance': typeof AuthenticatedAdminPerformanceRoute
   '/_authenticated/admin/pipeline': typeof AuthenticatedAdminPipelineRoute
@@ -738,6 +756,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/blogs/$slug'
     | '/locations/$slug'
+    | '/payment/$token'
     | '/services/business-chauffeur-hire-melbourne'
     | '/services/corporate-cabs-melbourne'
     | '/services/corporate-cars-melbourne'
@@ -759,6 +778,7 @@ export interface FileRouteTypes {
     | '/admin/marketing'
     | '/admin/messages'
     | '/admin/notifications'
+    | '/admin/payid'
     | '/admin/payments'
     | '/admin/performance'
     | '/admin/pipeline'
@@ -811,6 +831,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/blogs/$slug'
     | '/locations/$slug'
+    | '/payment/$token'
     | '/services/business-chauffeur-hire-melbourne'
     | '/services/corporate-cabs-melbourne'
     | '/services/corporate-cars-melbourne'
@@ -831,6 +852,7 @@ export interface FileRouteTypes {
     | '/admin/fleet-cards'
     | '/admin/messages'
     | '/admin/notifications'
+    | '/admin/payid'
     | '/admin/payments'
     | '/admin/performance'
     | '/admin/pipeline'
@@ -885,6 +907,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/blogs_/$slug'
     | '/locations_/$slug'
+    | '/payment/$token'
     | '/services_/business-chauffeur-hire-melbourne'
     | '/services_/corporate-cabs-melbourne'
     | '/services_/corporate-cars-melbourne'
@@ -906,6 +929,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/marketing'
     | '/_authenticated/admin/messages'
     | '/_authenticated/admin/notifications'
+    | '/_authenticated/admin/payid'
     | '/_authenticated/admin/payments'
     | '/_authenticated/admin/performance'
     | '/_authenticated/admin/pipeline'
@@ -960,6 +984,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   LocationsSlugRoute: typeof LocationsSlugRoute
+  PaymentTokenRoute: typeof PaymentTokenRoute
   ServicesBusinessChauffeurHireMelbourneRoute: typeof ServicesBusinessChauffeurHireMelbourneRoute
   ServicesCorporateCabsMelbourneRoute: typeof ServicesCorporateCabsMelbourneRoute
   ServicesCorporateCarsMelbourneRoute: typeof ServicesCorporateCarsMelbourneRoute
@@ -1130,6 +1155,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocationsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/payment/$token': {
+      id: '/payment/$token'
+      path: '/payment/$token'
+      fullPath: '/payment/$token'
+      preLoaderRoute: typeof PaymentTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services_/business-chauffeur-hire-melbourne': {
       id: '/services_/business-chauffeur-hire-melbourne'
       path: '/services/business-chauffeur-hire-melbourne'
@@ -1282,6 +1314,13 @@ declare module '@tanstack/react-router' {
       path: '/notifications'
       fullPath: '/admin/notifications'
       preLoaderRoute: typeof AuthenticatedAdminNotificationsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/payid': {
+      id: '/_authenticated/admin/payid'
+      path: '/payid'
+      fullPath: '/admin/payid'
+      preLoaderRoute: typeof AuthenticatedAdminPayidRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/payments': {
@@ -1534,6 +1573,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminMarketingRoute: typeof AuthenticatedAdminMarketingRouteWithChildren
   AuthenticatedAdminMessagesRoute: typeof AuthenticatedAdminMessagesRoute
   AuthenticatedAdminNotificationsRoute: typeof AuthenticatedAdminNotificationsRoute
+  AuthenticatedAdminPayidRoute: typeof AuthenticatedAdminPayidRoute
   AuthenticatedAdminPaymentsRoute: typeof AuthenticatedAdminPaymentsRoute
   AuthenticatedAdminPerformanceRoute: typeof AuthenticatedAdminPerformanceRoute
   AuthenticatedAdminPipelineRoute: typeof AuthenticatedAdminPipelineRoute
@@ -1570,6 +1610,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
     AuthenticatedAdminMarketingRouteWithChildren,
   AuthenticatedAdminMessagesRoute: AuthenticatedAdminMessagesRoute,
   AuthenticatedAdminNotificationsRoute: AuthenticatedAdminNotificationsRoute,
+  AuthenticatedAdminPayidRoute: AuthenticatedAdminPayidRoute,
   AuthenticatedAdminPaymentsRoute: AuthenticatedAdminPaymentsRoute,
   AuthenticatedAdminPerformanceRoute: AuthenticatedAdminPerformanceRoute,
   AuthenticatedAdminPipelineRoute: AuthenticatedAdminPipelineRoute,
@@ -1633,6 +1674,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   LocationsSlugRoute: LocationsSlugRoute,
+  PaymentTokenRoute: PaymentTokenRoute,
   ServicesBusinessChauffeurHireMelbourneRoute:
     ServicesBusinessChauffeurHireMelbourneRoute,
   ServicesCorporateCabsMelbourneRoute: ServicesCorporateCabsMelbourneRoute,

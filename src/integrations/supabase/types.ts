@@ -452,6 +452,7 @@ export type Database = {
           invoice_footer: string
           invoice_prefix: string
           payid: string
+          payid_enabled: boolean
           payid_name: string
           payment_terms: string
           phone: string
@@ -479,6 +480,7 @@ export type Database = {
           invoice_footer?: string
           invoice_prefix?: string
           payid?: string
+          payid_enabled?: boolean
           payid_name?: string
           payment_terms?: string
           phone?: string
@@ -505,6 +507,7 @@ export type Database = {
           invoice_footer?: string
           invoice_prefix?: string
           payid?: string
+          payid_enabled?: boolean
           payid_name?: string
           payment_terms?: string
           phone?: string
@@ -1486,6 +1489,126 @@ export type Database = {
         }
         Relationships: []
       }
+      payid_payment_events: {
+        Row: {
+          action: string
+          actor_id: string | null
+          actor_name: string
+          created_at: string
+          from_status: string | null
+          id: string
+          note: string
+          payid_payment_id: string
+          to_status: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          actor_name?: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string
+          payid_payment_id: string
+          to_status?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          actor_name?: string
+          created_at?: string
+          from_status?: string | null
+          id?: string
+          note?: string
+          payid_payment_id?: string
+          to_status?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payid_payment_events_payid_payment_id_fkey"
+            columns: ["payid_payment_id"]
+            isOneToOne: false
+            referencedRelation: "payid_payments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payid_payments: {
+        Row: {
+          access_token: string
+          admin_note: string
+          amount: number | null
+          booking_id: string
+          created_at: string
+          customer_note: string
+          id: string
+          invoice_id: string | null
+          payment_id: string | null
+          receipt_mime: string | null
+          receipt_name: string | null
+          receipt_path: string | null
+          receipt_size: number | null
+          status: string
+          submitted_at: string | null
+          updated_at: string
+          verified_at: string | null
+          verified_by: string | null
+          verified_by_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          access_token?: string
+          admin_note?: string
+          amount?: number | null
+          booking_id: string
+          created_at?: string
+          customer_note?: string
+          id?: string
+          invoice_id?: string | null
+          payment_id?: string | null
+          receipt_mime?: string | null
+          receipt_name?: string | null
+          receipt_path?: string | null
+          receipt_size?: number | null
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          verified_at?: string | null
+          verified_by?: string | null
+          verified_by_name?: string
+        }
+        Update: {
+          access_token?: string
+          admin_note?: string
+          amount?: number | null
+          booking_id?: string
+          created_at?: string
+          customer_note?: string
+          id?: string
+          invoice_id?: string | null
+          payment_id?: string | null
+          receipt_mime?: string | null
+          receipt_name?: string | null
+          receipt_path?: string | null
+          receipt_size?: number | null
+          status?: string
+          submitted_at?: string | null
+          updated_at?: string
+          verified_at?: string | null
+          verified_by?: string | null
+          verified_by_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payid_payments_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       payment_gateways: {
         Row: {
           enabled: boolean
@@ -2007,6 +2130,45 @@ export type Database = {
         Returns: boolean
       }
       is_team_member: { Args: { _user_id: string }; Returns: boolean }
+      payid_add_note: {
+        Args: { actor: string; actor_label: string; note: string; pid: string }
+        Returns: undefined
+      }
+      payid_approve: {
+        Args: {
+          actor: string
+          actor_label: string
+          charge: number
+          note: string
+          pid: string
+        }
+        Returns: string
+      }
+      payid_receipt_submitted: {
+        Args: {
+          file_name: string
+          file_size: number
+          mime: string
+          note: string
+          path: string
+          tok: string
+        }
+        Returns: string
+      }
+      payid_refund: {
+        Args: { actor: string; actor_label: string; note: string; pid: string }
+        Returns: undefined
+      }
+      payid_set_status: {
+        Args: {
+          actor: string
+          actor_label: string
+          new_status: string
+          note: string
+          pid: string
+        }
+        Returns: undefined
+      }
       prepare_booking_invoice: {
         Args: { bid: string; charge: number; payment_method_value: string }
         Returns: string

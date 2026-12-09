@@ -111,7 +111,7 @@ export function ChatWidget() {
               {bookingOpen && status !== "closed" ? <div className="flex-1 overflow-y-auto"><ChatBooking auth={auth} onDone={(notice) => { setBookingOpen(false); if (notice) setErr(notice); void refresh(); }} onCancel={() => setBookingOpen(false)} /></div> : <>
               <div className="flex-1 space-y-3 overflow-y-auto bg-secondary/40 p-4">
                 {msgs.map((m) => m.role === "system" ? (
-                  <p key={m.id} className="rounded-2xl bg-background px-4 py-3 text-center text-sm text-muted-foreground">{m.content}</p>
+                  <p key={m.id} className="break-words rounded-2xl bg-background px-4 py-3 text-center text-sm text-muted-foreground">{m.content.split(/(https:\/\/yarraexecutivecars\.com\/payment\/[0-9a-f-]{36})/).map((part, i) => i % 2 ? <a key={i} href={part.replace("https://yarraexecutivecars.com", "")} target="_blank" rel="noreferrer" className="font-medium text-primary underline">Upload your receipt</a> : part)}</p>
                 ) : (
                   <div key={m.id} className={`flex ${m.role === "visitor" ? "justify-end" : "justify-start"}`}>
                     <div className={`min-w-0 max-w-[85%] break-words whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${m.role === "visitor" ? "bg-primary text-primary-foreground" : "border border-border bg-background"}`}>

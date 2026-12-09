@@ -3,13 +3,14 @@ import { useServerFn } from "@tanstack/react-start";
 import { chatBook } from "@/lib/chat.functions";
 import { BABY_SEAT_OPTIONS, needsManualQuote, PEOPLE_MOVER_SEATING_OPTIONS } from "@/lib/vehicle-preferences";
 import { vehicleOptions, type BookingInput } from "@/lib/booking-schema";
-import { BOOKING_PAYMENT_CHOICES } from "@/lib/payment-methods";
+import { usePaymentChoices } from "@/hooks/use-payment-choices";
 import { Button } from "@/components/ui/button";
 import { PlaceInput } from "./PlaceInput";
 
 const control = "mt-1 min-h-11 w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-base";
 export function ChatBooking({ auth, onDone, onCancel }: { auth: { id: string; token: string }; onDone: (notice?: string) => void; onCancel: () => void }) {
   const send = useServerFn(chatBook);
+  const paymentChoices = usePaymentChoices();
   const [vehicle, setVehicle] = useState<BookingInput["vehicle"]>("Executive Sedan");
   const [journey, setJourney] = useState("One way");
   const [pickup, setPickup] = useState(""); const [destination, setDestination] = useState("");
@@ -39,7 +40,7 @@ export function ChatBooking({ auth, onDone, onCancel }: { auth: { id: string; to
     <label className="block">Preferred colour<select value={color} onChange={e => setColor(e.target.value)} className={control}>{["No preference", "Black", "White", "Custom"].map(c => <option key={c}>{c}</option>)}</select></label>
     {color === "Custom" && <label className="block">Custom colour<input name="customColor" required maxLength={60} className={control} /></label>}
     <div className="grid grid-cols-2 gap-3"><label>Passengers<input name="passengers" type="number" min={1} max={vehicle === "People Mover" ? 16 : 7} defaultValue={1} required className={control} /></label><label>Luggage<input name="luggage" type="number" min={0} max={10} defaultValue={0} required className={control} /></label></div>
-    <label className="block">Payment preference<select name="payment" className={control}>{BOOKING_PAYMENT_CHOICES.map(p => <option key={p}>{p}</option>)}</select></label>
+    <label className="block">Payment preference<select name="payment" className={control}>{paymentChoices.map(p => <option key={p}>{p}</option>)}</select></label>
     <label className="block">Notes<textarea name="notes" maxLength={2000} className={control} /></label>
     <label className="flex items-start gap-2 text-sm"><input name="confirmed" type="checkbox" required className="mt-1 accent-primary" />These are my actual travel addresses. Model, colour and fare require team confirmation.</label>
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

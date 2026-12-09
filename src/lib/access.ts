@@ -5,7 +5,7 @@ export function moduleForPath(p: string): string | null {
   const seg = path.split("/")[2] ?? "";
   const map: Record<string, string | null> = {
     bookings: "bookings", chats: "chats", messages: "messages", leads: "leads", pipeline: "pipeline", customers: "customers",
-    invoices: "invoices", website: "website", receipts: "receipts", "email-center": "email", marketing: "email", notifications: "*", profile: "*",
+    invoices: "invoices", website: "website", receipts: "receipts", payid: "receipts", "email-center": "email", marketing: "email", notifications: "*", profile: "*",
     fleet: "fleet", "fleet-cards": "fleet", captcha: null, payments: null, fares: null, settings: null, team: null, traffic: null,
   };
   return map[seg] ?? null;

@@ -81,11 +81,13 @@ const TRANSFER_FIELDS = [
 type TransferKey = (typeof TRANSFER_FIELDS)[number]["key"];
 
 /** PayID and bank account details shown to customers who choose PayID or EFT. */
-function TransferDetails() {
+export function TransferDetails() {
   const qc = useQueryClient();
   const { data: company } = useCompany();
   const [form, setForm] = useState<Record<TransferKey, string>>({ payid: "", payid_name: "", bank_account_name: "", bank_bsb: "", bank_account_number: "" });
   const [busy, setBusy] = useState(false);
+  const [enabled, setEnabled] = useState(true);
+  useEffect(() => { if (company) setEnabled(company.payid_enabled !== false); }, [company]);
   useEffect(() => { if (company) setForm({ payid: company.payid, payid_name: company.payid_name, bank_account_name: company.bank_account_name, bank_bsb: company.bank_bsb, bank_account_number: company.bank_account_number }); }, [company]);
   const payidReady = !!company?.payid.trim(); const bankReady = !!(company?.bank_bsb.trim() && company.bank_account_number.trim());
   async function onSave() {
@@ -93,7 +95,7 @@ function TransferDetails() {
     if (clean.bank_bsb && !/^\d{3}[\s-]?\d{3}$/.test(clean.bank_bsb)) return void toast.error("A BSB has six digits, such as 014 111.");
     if (clean.bank_account_number && !/^[\d\s-]{5,20}$/.test(clean.bank_account_number)) return void toast.error("Check the account number: digits only.");
     setBusy(true);
-    const { data, error } = await supabase.from("company_settings").update(clean).eq("id", 1).select("id");
+    const { data, error } = await supabase.from("company_settings").update({ ...clean, payid_enabled: enabled }).eq("id", 1).select("id");
     setBusy(false);
     if (error || !data?.length) return void toast.error(error?.message ?? "Only the owner can change payment details.");
     toast.success("PayID and bank details saved"); qc.invalidateQueries({ queryKey: ["admin", "company_settings"] });
@@ -103,8 +105,9 @@ function TransferDetails() {
       <div className="flex items-center gap-3"><span className="admin-notice-icon is-pay"><Banknote className="size-5" /></span><div><h2 className="text-lg font-semibold">PayID and bank transfer</h2><p className="text-sm text-muted-foreground">Shown to customers who choose PayID or EFT, on their booking confirmation, invoice email and invoice PDF.</p></div></div>
       <span className={`shrink-0 rounded-full px-3 py-1 text-sm ${payidReady || bankReady ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}>{payidReady && bankReady ? "PayID and EFT ready" : payidReady ? "PayID ready" : bankReady ? "EFT ready" : "Not set"}</span>
     </div>
+    <label className="flex items-center justify-between gap-4 rounded-xl border border-border p-4"><span><span className="block font-medium">Offer PayID to customers</span><span className="block text-sm text-muted-foreground">When off, PayID is removed from the booking forms and live chat.</span></span><input type="checkbox" className="size-5 shrink-0" aria-label="Offer PayID to customers" checked={enabled} onChange={e => setEnabled(e.target.checked)} /></label>
     <div className="grid gap-4 sm:grid-cols-2">{TRANSFER_FIELDS.map(f => <label key={f.key} className={`block ${f.key === "bank_account_name" ? "sm:col-span-2" : ""}`}><span className="admin-label">{f.label}</span><input value={form[f.key]} onChange={e => setForm(v => ({ ...v, [f.key]: e.target.value }))} placeholder={f.placeholder} maxLength={120} autoComplete="off" className="admin-input" /></label>)}</div>
     <Button onClick={onSave} disabled={busy || !company}><Save className="size-4" />{busy ? "Saving..." : "Save details"}</Button>
-    <p className="flex items-start gap-2 rounded-2xl bg-primary/[0.06] p-4 text-sm leading-relaxed text-muted-foreground"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /><span>Customers pay with their booking number as the reference. Banks do not tell the website when a PayID or transfer arrives, so open the booking and press "received: mark as paid" once the money is in your account. Cash and Cab Charge work the same way.</span></p>
+    <p className="flex items-start gap-2 rounded-2xl bg-primary/[0.06] p-4 text-sm leading-relaxed text-muted-foreground"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" /><span>Customers pay with their booking number as the reference. Banks do not tell the website when a PayID or transfer arrives, so check your bank first. Approve PayID payments and view customer receipts under PayID payments. For EFT, cash and Cab Charge, open the booking and press "received: mark as paid".</span></p>
   </Panel>;
 }
