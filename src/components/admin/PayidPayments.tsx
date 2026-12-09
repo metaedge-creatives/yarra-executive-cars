@@ -57,10 +57,10 @@ export function PayidPayments() {
         <div className="mt-5"><table className="admin-stack w-full text-sm">
           <thead><tr className="border-b border-border text-left text-muted-foreground"><th className="py-3 pr-3 font-medium">Booking</th><th className="py-3 pr-3 font-medium">Customer</th><th className="py-3 pr-3 font-medium">Amount (AUD)</th><th className="py-3 pr-3 font-medium">Status</th><th className="py-3 pr-3 font-medium">Receipt</th><th className="py-3 pr-3 font-medium">Verified</th><th className="py-3 font-medium"><span className="sr-only">Open</span></th></tr></thead>
           <tbody>{shown.map((r) => <tr key={r.id} className="border-b border-border/60 align-top">
-            <td className="py-3 pr-3 font-medium text-primary">{r.bookings?.booking_number ?? "-"}</td>
+            <td className="whitespace-nowrap py-3 pr-3 font-medium text-primary">{r.bookings?.booking_number ?? "-"}</td>
             <td className="py-3 pr-3"><span className="block font-medium">{r.bookings?.name}</span><span className="block break-all text-muted-foreground">{r.bookings?.email}</span></td>
             <td className="py-3 pr-3">{r.amount ?? r.bookings?.fare ? money(r.amount ?? r.bookings?.fare) : "To be confirmed"}</td>
-            <td className="py-3 pr-3"><span className={`inline-block rounded-full px-3 py-1 text-xs font-medium ${TONE[r.status] ?? TONE["pending"]}`}>{payidStatusLabel(r.status)}</span></td>
+            <td className="py-3 pr-3"><span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${TONE[r.status] ?? TONE["pending"]}`}>{payidStatusLabel(r.status)}</span></td>
             <td className="py-3 pr-3">{r.receipt_path ? `Uploaded ${when(r.submitted_at)}` : "Not uploaded"}</td>
             <td className="py-3 pr-3">{r.verified_at ? <><span className="block">{when(r.verified_at)}</span><span className="block text-muted-foreground">{r.verified_by_name || "Team member"}</span></> : "-"}</td>
             <td className="py-3 text-right"><Button variant="outline" size="sm" onClick={() => setOpenId(r.id)}>Review</Button></td>

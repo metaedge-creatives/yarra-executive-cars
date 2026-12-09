@@ -31,7 +31,7 @@ export async function publicPayment(token: string) {
     status: p.status,
     amount: amount > 0 ? amount : null,
     payid: enabled ? (c?.payid ?? "").trim() : "",
-    payidName: enabled ? ((c?.payid_name ?? "").trim() || (c?.bank_account_name ?? "").trim()) : "",
+    payidName: enabled && (c?.payid ?? "").trim() ? ((c?.payid_name ?? "").trim() || (c?.bank_account_name ?? "").trim()) : "",
     receiptName: p.receipt_name,
     canUpload: canUploadReceipt(p.status),
   };
@@ -78,6 +78,8 @@ export async function receiptUrl(id: string) {
 async function actorLabel(userId: string) {
   const { data: profile } = await supabaseAdmin.from("profiles").select("full_name").eq("id", userId).maybeSingle();
   if (profile?.full_name?.trim()) return profile.full_name.trim();
+  const { data: member } = await supabaseAdmin.from("team_members").select("name").eq("user_id", userId).maybeSingle();
+  if (member?.name?.trim()) return member.name.trim();
   const { data } = await supabaseAdmin.auth.admin.getUserById(userId);
   return data.user?.email ?? "Team member";
 }
