@@ -176,6 +176,13 @@
       "when": 1796935856516,
       "tag": "0024_trip_access_atomic_validation",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796937317295,
+      "tag": "0025_booking_trip_closure_sync",
+      "breakpoints": true
     }
   ]
 }
