@@ -13,13 +13,14 @@ import { useChauffeurs, useVehicles, useBookings, cap, money, type Chauffeur, ty
 import { AssignPanel } from "@/components/admin/AssignPanel";
 import { vehicleHolder, driverCar, nextJob, fileToDataUrl, STATUS_DOT } from "@/lib/fleet";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
+import { DriverLogin } from "@/components/admin/DriverLogin";
 
 export const Route = createFileRoute("/_authenticated/admin/fleet")({ head: () => ({ meta: [{ title: "Fleet | Yarra Admin" },{ name: "description", content: "Private Yarra Executive Cars fleet management." },{ property: "og:title", content: "Fleet | Yarra Admin" },{ property: "og:description", content: "Private Yarra Executive Cars fleet management." },{ property: "og:type", content: "website" },{ name: "twitter:card", content: "summary" },{ name: "robots", content: "noindex, nofollow" }] }),
   
   component: Fleet,
 });
 
-const DRIVER_STATUS = ["available", "on job", "off duty", "on leave"];
+const DRIVER_STATUS = ["available", "on job", "off duty", "on leave", "unavailable"];
 const VEHICLE_STATUS = ["ready", "in use", "service", "out of service"];
 const MAINT_KINDS = ["service", "repair", "tyres", "detailing", "inspection", "registration", "insurance", "other"];
 const TABS = ["Overview", "Dispatch", "Chauffeurs", "Vehicles", "Maintenance", "Compliance"] as const;
@@ -307,6 +308,7 @@ function Drivers({ drivers, vehicles, bookings, onEdit, onDel, onStatus }: { dri
               {expired ? <span className="flex items-center gap-1 text-xs text-destructive"><ShieldAlert className="size-3.5" /> Document expired</span> : <span className="flex items-center gap-1 text-xs text-muted-foreground/60"><CheckCircle2 className="size-3.5 text-primary" /> Compliant</span>}
               <select value={d.status} onChange={(e) => onStatus(d.id, e.target.value)} className="admin-input !mt-0 w-32 !py-1.5 text-xs">{DRIVER_STATUS.map((s) => <option key={s} value={s}>{cap(s)}</option>)}</select>
             </div>
+            <DriverLogin id={d.id} />
           </div>);
       })}</div>}
     </Panel>);

@@ -162,6 +162,20 @@
       "when": 1796790949906,
       "tag": "0022_payid_payment_workflow",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796935620223,
+      "tag": "0023_chauffeur_trip_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796935856516,
+      "tag": "0024_trip_access_atomic_validation",
+      "breakpoints": true
     }
   ]
 }

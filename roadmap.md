@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Implement the attached driver management brief: linked logins, trip links and progress, location sharing, driver/customer portals, office earnings and availability; preserve public booking/payment flows.
+- [ ] Verify the reported mobile-hook error and driver-management permissions and real UI flows with temporary records.
 - [x] Add PayID and bank transfer details: owner settings under Online payments, shown on booking confirmation, invoice email and PDFs; 138 tests pass. Signed-in admin screen and a real submission were not exercised.
 - [ ] Save the real PayID under Online payments; waiting on the owner to supply it.
 - [x] Apply the latest attached vehicle list: typed model requests, 12/14 People Movers, Sprinter 15/16, revised baby-seat labels, and remove BMW X5, Range Rover and Ferrari from public sections; verified homepage, Pricing, Booking and Fleet at desktop/mobile widths.

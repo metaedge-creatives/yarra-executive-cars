@@ -175,6 +175,48 @@ export type Database = {
         }
         Relationships: []
       }
+      booking_trips: {
+        Row: {
+          accuracy: number | null
+          booking_id: string
+          driver_earning: number | null
+          latitude: number | null
+          location_at: string | null
+          longitude: number | null
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accuracy?: number | null
+          booking_id: string
+          driver_earning?: number | null
+          latitude?: number | null
+          location_at?: string | null
+          longitude?: number | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          accuracy?: number | null
+          booking_id?: string
+          driver_earning?: number | null
+          latitude?: number | null
+          location_at?: string | null
+          longitude?: number | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_trips_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bookings: {
         Row: {
           booking_number: string
@@ -626,6 +668,36 @@ export type Database = {
           phone?: string | null
         }
         Relationships: []
+      }
+      driver_accounts: {
+        Row: {
+          chauffeur_id: string
+          created_at: string
+          email: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chauffeur_id: string
+          created_at?: string
+          email: string
+          user_id: string
+        }
+        Update: {
+          chauffeur_id?: string
+          created_at?: string
+          email?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "driver_accounts_chauffeur_id_fkey"
+            columns: ["chauffeur_id"]
+            isOneToOne: true
+            referencedRelation: "chauffeurs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       editor_access: {
         Row: {
@@ -1989,6 +2061,72 @@ export type Database = {
         }
         Relationships: []
       }
+      trip_access: {
+        Row: {
+          booking_id: string
+          customer_token: string
+          driver_token: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          customer_token?: string
+          driver_token?: string
+        }
+        Update: {
+          booking_id?: string
+          customer_token?: string
+          driver_token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_access_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trip_events: {
+        Row: {
+          actor: string
+          booking_id: string
+          created_at: string
+          id: string
+          note: string
+          status: string
+          waiting_minutes: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          booking_id: string
+          created_at?: string
+          id?: string
+          note?: string
+          status: string
+          waiting_minutes?: number | null
+        }
+        Update: {
+          actor?: string
+          booking_id?: string
+          created_at?: string
+          id?: string
+          note?: string
+          status?: string
+          waiting_minutes?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_events_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: false
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
@@ -2118,6 +2256,10 @@ export type Database = {
         Args: { bid: string; charge: number; method_value?: string }
         Returns: string
       }
+      driver_availability: {
+        Args: { _status: string; _user_id: string }
+        Returns: undefined
+      }
       has_module: {
         Args: { _module: string; _user_id: string }
         Returns: boolean
@@ -2130,6 +2272,10 @@ export type Database = {
         Returns: boolean
       }
       is_team_member: { Args: { _user_id: string }; Returns: boolean }
+      link_trip_driver: {
+        Args: { _email: string; _token: string; _user_id: string }
+        Returns: undefined
+      }
       payid_add_note: {
         Args: { actor: string; actor_label: string; note: string; pid: string }
         Returns: undefined
@@ -2176,6 +2322,46 @@ export type Database = {
       settle_stripe_link: {
         Args: { charge: number; external: string; ref: string }
         Returns: string
+      }
+      trip_location: {
+        Args: {
+          _accuracy?: number
+          _booking_id: string
+          _lat?: number
+          _lng?: number
+        }
+        Returns: undefined
+      }
+      trip_location_secure: {
+        Args: {
+          _accuracy?: number
+          _booking_id: string
+          _lat?: number
+          _lng?: number
+          _token: string
+        }
+        Returns: undefined
+      }
+      trip_progress: {
+        Args: {
+          _actor: string
+          _booking_id: string
+          _note?: string
+          _status: string
+          _waiting?: number
+        }
+        Returns: undefined
+      }
+      trip_progress_secure: {
+        Args: {
+          _actor: string
+          _booking_id: string
+          _note?: string
+          _status: string
+          _token?: string
+          _waiting?: number
+        }
+        Returns: undefined
       }
       yarra_upsert_customer: {
         Args: { _email: string; _name: string; _note: string; _phone: string }

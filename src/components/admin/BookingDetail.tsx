@@ -13,6 +13,7 @@ import { BookingPayment } from "./BookingPayment";
 import { fmtDate } from "./ui";
 import { appConfirm } from "@/components/ui/app-dialog";
 import { DocEditor } from "./DocEditor";
+import { TripPanel } from "./TripPanel";
 
 export function BookingDetail({ id }: { id: string }) {
   const { data: booking } = useSuspenseQuery(bookingDetailOptions(id));
@@ -24,6 +25,7 @@ export function BookingDetail({ id }: { id: string }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [quoting, setQuoting] = useState(false);
+  const [tripOpen, setTripOpen] = useState(false);
   if (!booking) return <div className="space-y-5"><h1 className="text-2xl font-semibold">Booking unavailable</h1><p className="text-muted-foreground">This booking was removed or your account cannot access it.</p><Button asChild variant="outline"><Link to="/admin/bookings"><ArrowLeft />Back to bookings</Link></Button></div>;
   const known = new Set<string>(bookingFieldGroups.flatMap((group) => group.fields.map(([key]) => key)));
   const extra = Object.entries(savedBookingFields(booking)).filter(([key]) => !known.has(key) && !/captcha|token|secret|password/i.test(key));
@@ -47,9 +49,10 @@ export function BookingDetail({ id }: { id: string }) {
     await navigate({ to: "/admin/bookings" });
   }
   return <div className="mx-auto max-w-6xl space-y-8">
-    <div className="flex flex-wrap items-center justify-between gap-3 print:hidden"><Button asChild variant="outline"><Link to="/admin/bookings"><ArrowLeft />Back to bookings</Link></Button><Button variant="outline" onClick={() => setQuoting(true)}><FileText />Prepare quotation</Button><Button variant="outline" onClick={() => window.print()}><Printer />Print booking</Button></div>
+    <div className="flex flex-wrap items-center justify-between gap-3 print:hidden"><Button asChild variant="outline"><Link to="/admin/bookings"><ArrowLeft />Back to bookings</Link></Button><Button variant="outline" onClick={() => setTripOpen(v => !v)}><FileText />{tripOpen ? "Hide trip panel" : "Trip panel"}</Button><Button variant="outline" onClick={() => setQuoting(true)}><FileText />Prepare quotation</Button><Button variant="outline" onClick={() => window.print()}><Printer />Print booking</Button></div>
     <header className="flex flex-wrap items-start justify-between gap-5 border-b border-border pb-6"><div className="min-w-0"><p className="mb-2 text-base font-medium text-primary">Booking {booking.booking_number ?? id.slice(0, 8).toUpperCase()}</p><h1 className="break-words font-display text-3xl font-semibold">{booking.name}</h1><p className="mt-3 text-base text-muted-foreground">Received {fmtDate(booking.created_at)}</p></div><label className="space-y-2 text-base font-medium print:hidden"><span>Booking status</span><select className="admin-input" value={booking.status} disabled={busy} onChange={(event) => void status(event.target.value)}>{Array.from(new Set([booking.status, "new", "confirmed", "completed", "cancelled"])).map((value) => <option key={value}>{value}</option>)}</select></label></header>
     {error && <p role="alert" className="text-destructive">{error}</p>}
+    {tripOpen && <div className="print:hidden"><TripPanel id={id} /></div>}
     <div className="grid gap-10 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)]"><div className="min-w-0 space-y-8">
       {bookingFieldGroups.map((group) => <section key={group.title}><h2 className="mb-4 text-xl font-semibold">{group.title}</h2><dl className="grid gap-x-6 sm:grid-cols-2">{group.fields.map(([key, label]) => <div key={key} className="min-w-0 border-t border-border py-4"><dt className="mb-2 text-base text-muted-foreground">{label}</dt><dd className="whitespace-pre-wrap break-words text-base font-medium">{displayBookingValue(bookingFieldValue(booking, key))}</dd></div>)}</dl></section>)}
       {extra.length > 0 && <section><h2 className="mb-4 text-xl font-semibold">Other saved form details</h2><dl>{extra.map(([key, value]) => <div key={key} className="border-t border-border py-4"><dt className="text-muted-foreground">{key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/_/g, " ")}</dt><dd className="mt-2 whitespace-pre-wrap break-words">{displayBookingValue(value)}</dd></div>)}</dl></section>}

@@ -47,7 +47,7 @@ export function ChatWidget() {
   }, [open, auth]);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs.length]);
 
-  if (path.startsWith("/admin") || path === "/auth" || path === "/admin-login" || path === "/reset-password") return null;
+  if (path.startsWith("/admin") || path.startsWith("/trip/") || path === "/driver" || path === "/account" || path === "/auth" || path === "/admin-login" || path === "/reset-password") return null;
 
   async function begin(e: React.FormEvent) {
     e.preventDefault(); setErr("");

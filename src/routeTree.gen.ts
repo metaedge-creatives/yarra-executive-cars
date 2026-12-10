@@ -12,11 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogsRouteImport } from './routes/blogs'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DriverRouteImport } from './routes/driver'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as FleetRouteImport } from './routes/fleet'
@@ -43,6 +45,7 @@ import { Route as ServicesLuxuryMelbourneAirportTransfersRouteImport } from './r
 import { Route as ServicesPrivateChauffeurHireMelbourneRouteImport } from './routes/services_.private-chauffeur-hire-melbourne'
 import { Route as ServicesSilverExecutiveCarsMelbourneRouteImport } from './routes/services_.silver-executive-cars-melbourne'
 import { Route as ServicesTownCarHireMelbourneRouteImport } from './routes/services_.town-car-hire-melbourne'
+import { Route as TripTokenRouteImport } from './routes/trip.$token'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminBookingsRouteImport } from './routes/_authenticated/admin.bookings'
 import { Route as AuthenticatedAdminCaptchaRouteImport } from './routes/_authenticated/admin.captcha'
@@ -99,6 +102,11 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin-login',
   path: '/admin-login',
@@ -122,6 +130,11 @@ const BookingRoute = BookingRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DriverRoute = DriverRouteImport.update({
+  id: '/driver',
+  path: '/driver',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperienceRoute = ExperienceRouteImport.update({
@@ -264,6 +277,11 @@ const ServicesTownCarHireMelbourneRoute =
     path: '/services/town-car-hire-melbourne',
     getParentRoute: () => rootRouteImport,
   } as any)
+const TripTokenRoute = TripTokenRouteImport.update({
+  id: '/trip/$token',
+  path: '/trip/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -507,11 +525,13 @@ const AuthenticatedAdminMarketingTemplatesIdRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/driver': typeof DriverRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
@@ -538,6 +558,7 @@ export interface FileRoutesByFullPath {
   '/services/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
+  '/trip/$token': typeof TripTokenRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/captcha': typeof AuthenticatedAdminCaptchaRoute
   '/admin/chats': typeof AuthenticatedAdminChatsRoute
@@ -583,11 +604,13 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/driver': typeof DriverRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
@@ -613,6 +636,7 @@ export interface FileRoutesByTo {
   '/services/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
+  '/trip/$token': typeof TripTokenRoute
   '/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/admin/captcha': typeof AuthenticatedAdminCaptchaRoute
   '/admin/chats': typeof AuthenticatedAdminChatsRoute
@@ -659,11 +683,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/account': typeof AccountRoute
   '/admin-login': typeof AdminLoginRoute
   '/auth': typeof AuthRoute
   '/blogs': typeof BlogsRoute
   '/booking': typeof BookingRoute
   '/contact': typeof ContactRoute
+  '/driver': typeof DriverRoute
   '/experience': typeof ExperienceRoute
   '/faq': typeof FaqRoute
   '/fleet': typeof FleetRoute
@@ -690,6 +716,7 @@ export interface FileRoutesById {
   '/services_/private-chauffeur-hire-melbourne': typeof ServicesPrivateChauffeurHireMelbourneRoute
   '/services_/silver-executive-cars-melbourne': typeof ServicesSilverExecutiveCarsMelbourneRoute
   '/services_/town-car-hire-melbourne': typeof ServicesTownCarHireMelbourneRoute
+  '/trip/$token': typeof TripTokenRoute
   '/_authenticated/admin/bookings': typeof AuthenticatedAdminBookingsRoute
   '/_authenticated/admin/captcha': typeof AuthenticatedAdminCaptchaRoute
   '/_authenticated/admin/chats': typeof AuthenticatedAdminChatsRoute
@@ -737,11 +764,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/account'
     | '/admin-login'
     | '/auth'
     | '/blogs'
     | '/booking'
     | '/contact'
+    | '/driver'
     | '/experience'
     | '/faq'
     | '/fleet'
@@ -768,6 +797,7 @@ export interface FileRouteTypes {
     | '/services/private-chauffeur-hire-melbourne'
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
+    | '/trip/$token'
     | '/admin/bookings'
     | '/admin/captcha'
     | '/admin/chats'
@@ -813,11 +843,13 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/account'
     | '/admin-login'
     | '/auth'
     | '/blogs'
     | '/booking'
     | '/contact'
+    | '/driver'
     | '/experience'
     | '/faq'
     | '/fleet'
@@ -843,6 +875,7 @@ export interface FileRouteTypes {
     | '/services/private-chauffeur-hire-melbourne'
     | '/services/silver-executive-cars-melbourne'
     | '/services/town-car-hire-melbourne'
+    | '/trip/$token'
     | '/admin/bookings'
     | '/admin/captcha'
     | '/admin/chats'
@@ -888,11 +921,13 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/account'
     | '/admin-login'
     | '/auth'
     | '/blogs'
     | '/booking'
     | '/contact'
+    | '/driver'
     | '/experience'
     | '/faq'
     | '/fleet'
@@ -919,6 +954,7 @@ export interface FileRouteTypes {
     | '/services_/private-chauffeur-hire-melbourne'
     | '/services_/silver-executive-cars-melbourne'
     | '/services_/town-car-hire-melbourne'
+    | '/trip/$token'
     | '/_authenticated/admin/bookings'
     | '/_authenticated/admin/captcha'
     | '/_authenticated/admin/chats'
@@ -966,11 +1002,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
+  AccountRoute: typeof AccountRoute
   AdminLoginRoute: typeof AdminLoginRoute
   AuthRoute: typeof AuthRoute
   BlogsRoute: typeof BlogsRoute
   BookingRoute: typeof BookingRoute
   ContactRoute: typeof ContactRoute
+  DriverRoute: typeof DriverRoute
   ExperienceRoute: typeof ExperienceRoute
   FaqRoute: typeof FaqRoute
   FleetRoute: typeof FleetRoute
@@ -996,6 +1034,7 @@ export interface RootRouteChildren {
   ServicesPrivateChauffeurHireMelbourneRoute: typeof ServicesPrivateChauffeurHireMelbourneRoute
   ServicesSilverExecutiveCarsMelbourneRoute: typeof ServicesSilverExecutiveCarsMelbourneRoute
   ServicesTownCarHireMelbourneRoute: typeof ServicesTownCarHireMelbourneRoute
+  TripTokenRoute: typeof TripTokenRoute
   ApiPublicPayStripeRoute: typeof ApiPublicPayStripeRoute
 }
 
@@ -1020,6 +1059,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin-login': {
@@ -1055,6 +1101,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/driver': {
+      id: '/driver'
+      path: '/driver'
+      fullPath: '/driver'
+      preLoaderRoute: typeof DriverRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experience': {
@@ -1237,6 +1290,13 @@ declare module '@tanstack/react-router' {
       path: '/services/town-car-hire-melbourne'
       fullPath: '/services/town-car-hire-melbourne'
       preLoaderRoute: typeof ServicesTownCarHireMelbourneRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trip/$token': {
+      id: '/trip/$token'
+      path: '/trip/$token'
+      fullPath: '/trip/$token'
+      preLoaderRoute: typeof TripTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
@@ -1656,11 +1716,13 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
+  AccountRoute: AccountRoute,
   AdminLoginRoute: AdminLoginRoute,
   AuthRoute: AuthRoute,
   BlogsRoute: BlogsRoute,
   BookingRoute: BookingRoute,
   ContactRoute: ContactRoute,
+  DriverRoute: DriverRoute,
   ExperienceRoute: ExperienceRoute,
   FaqRoute: FaqRoute,
   FleetRoute: FleetRoute,
@@ -1691,6 +1753,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesSilverExecutiveCarsMelbourneRoute:
     ServicesSilverExecutiveCarsMelbourneRoute,
   ServicesTownCarHireMelbourneRoute: ServicesTownCarHireMelbourneRoute,
+  TripTokenRoute: TripTokenRoute,
   ApiPublicPayStripeRoute: ApiPublicPayStripeRoute,
 }
 export const routeTree = rootRouteImport

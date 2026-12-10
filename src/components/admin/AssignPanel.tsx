@@ -7,7 +7,7 @@ import { findClash, vehicleHolder, STATUS_DOT } from "@/lib/fleet";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
 type Patch = { chauffeur_id?: string | null; vehicle_id?: string | null; status?: string };
-const OFF = ["off duty", "on leave", "service", "out of service"];
+const OFF = ["off duty", "on leave", "unavailable", "service", "out of service"];
 
 /** Pick a chauffeur and car for one booking, with availability, clashes and who-has-which-car shown. */
 export function AssignPanel({ booking, drivers, vehicles, bookings, onSaved }: { booking: Booking; drivers: Chauffeur[]; vehicles: Vehicle[]; bookings: Booking[]; onSaved: (p: Patch) => void }) {
