@@ -98,7 +98,7 @@ export function TransferDetails() {
     const { data, error } = await supabase.from("company_settings").update({ ...clean, payid_enabled: enabled }).eq("id", 1).select("id");
     setBusy(false);
     if (error || !data?.length) return void toast.error(error?.message ?? "Only the owner can change payment details.");
-    toast.success("PayID and bank details saved"); qc.invalidateQueries({ queryKey: ["admin", "company_settings"] });
+    toast.success("PayID and bank details saved"); qc.invalidateQueries({ queryKey: ["admin", "company_settings"] }); qc.invalidateQueries({ queryKey: ["admin", "records", "company_settings"] });
   }
   return <Panel className="space-y-5 p-6">
     <div className="flex items-start justify-between gap-3">
