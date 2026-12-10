@@ -37,7 +37,7 @@ function Builder({ id, onReport }: { id: string; onReport: () => void }) {
   const ctx = useAudienceCtx();
   const myTemplates = useMktTemplates().data ?? [];
   const { data: c } = useQuery({ queryKey: ["admin", "mkt_campaign", id], queryFn: async () => (await supabase.from("mkt_campaigns").select("*").eq("id", id).maybeSingle()).data });
-  const { data: provider } = useQuery({ queryKey: ["admin", "email_provider"], queryFn: async () => (await supabase.from("email_provider_settings").select("from_email,from_name").eq("id", 1).maybeSingle()).data });
+  const { data: provider } = useQuery({ queryKey: ["admin", "email_provider", "sender"], queryFn: async () => (await supabase.from("email_provider_settings").select("from_email,from_name").eq("id", 1).maybeSingle()).data });
   const [f, setF] = useState<{ name: string; subject: string; preheader: string; from_name: string; reply_to: string; audience: Audience } | null>(null);
   const [design, setDesign] = useState<EmailDesign | null>(null);
   const [open, setOpen] = useState<"to" | "from" | "subject" | "content" | null>("to");
