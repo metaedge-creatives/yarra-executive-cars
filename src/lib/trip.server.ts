@@ -161,7 +161,8 @@ export async function updateProgress(
     ...(input.waiting !== null ? { _waiting: input.waiting } : {}),
   });
   if (error) throw new Error(error.message);
-  return emailCustomerTrip(booking.id, input.status);
+  try { return await emailCustomerTrip(booking.id, input.status); }
+  catch { return { message: "Trip saved. Customer email could not be sent. Please ask the office to retry from the Trip panel." }; }
 }
 /** Customer links only, never driver tokens or office-only earnings. */
 export async function emailCustomerTrip(id: string, status?: string, force = false) {
