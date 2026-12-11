@@ -6,7 +6,7 @@ import { PageTitle, Panel, Empty } from "./ui";
 import { fileToCompressedDataUrl } from "@/lib/image-utils";
 import { appAlert, appConfirm } from "@/components/ui/app-dialog";
 import { parseFaqs, parseHighlights, SITE_URL, type Faq, type Highlight } from "@/lib/locations";
-import { locationHeroes, locationImage } from "@/components/site/location-assets";
+import { locationImage } from "@/components/site/location-assets";
 
 type Row = { id: string; slug: string; suburb: string; region: string; postcode: string; seo_title: string; meta_description: string; headline: string; intro: string; content: string; highlights: Highlight[]; faqs: Faq[]; nearby: string[]; hero_key: string | null; hero_url: string | null; latitude: number | null; longitude: number | null; published: boolean; sort_order: number };
 type Draft = Omit<Row, "id"> & { id?: string };
@@ -67,7 +67,7 @@ export function LocationsManager() {
     const set = (patch: Partial<Draft>) => setEdit((v) => v && { ...v, ...patch });
     const slug = slugify(edit.slug || edit.suburb);
     const title = edit.seo_title || `${edit.suburb || "Suburb"} Chauffeur Service | Yarra Executive Cars`;
-    const preview = locationImage({ heroUrl: edit.hero_url, heroKey: edit.hero_key });
+    const preview = locationImage({ heroUrl: edit.hero_url, heroKey: edit.hero_key, slug });
     return <div>
       <button type="button" onClick={() => setEdit(null)} className="mb-5 inline-flex items-center gap-2 text-base text-primary"><ArrowLeft className="size-4" />All suburb pages</button>
       <PageTitle eyebrow="Suburb pages" title={edit.id ? `Edit ${edit.suburb}` : "New suburb page"} action={<button type="button" disabled={busy} onClick={save} className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-base text-primary-foreground disabled:opacity-60">{busy && <LoaderCircle className="size-4 animate-spin" />}Save page</button>} />
@@ -115,8 +115,7 @@ export function LocationsManager() {
           </Panel>
           <Panel className="space-y-3 p-5">
             <h3 className="text-lg font-medium">Main photo</h3>
-            <img src={preview.src} alt="" className="aspect-[3/2] w-full rounded-xl object-cover" />
-            <div className="grid grid-cols-3 gap-2">{Object.entries(locationHeroes).map(([key, h]) => <button key={key} type="button" title={h.label} onClick={() => set({ hero_key: key, hero_url: null })} className={`overflow-hidden rounded-lg border-2 ${!edit.hero_url && edit.hero_key === key ? "border-primary" : "border-transparent"}`}><img src={h.small} alt={h.label} className="aspect-[3/2] w-full object-cover" /></button>)}</div>
+            {preview.src ? <img src={preview.src} alt={preview.alt ?? ""} title={preview.credit} className="aspect-[3/2] w-full rounded-xl object-cover" /> : <div className="grid aspect-[3/2] place-items-center rounded-xl bg-secondary text-sm text-muted-foreground">Local photograph unavailable</div>}
             <button type="button" onClick={() => upload.current?.click()} className="inline-flex items-center gap-2 text-sm text-primary"><ImagePlus className="size-4" />Upload your own photo</button>
             <input ref={upload} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) set({ hero_url: await fileToCompressedDataUrl(f, 1600, 0.8) }); }} />
           </Panel>
@@ -137,7 +136,7 @@ export function LocationsManager() {
     {!rows ? <Panel><LoaderCircle className="size-5 animate-spin" /></Panel> : !rows.length ? <Empty text="No suburb pages yet." /> :
       <div className="space-y-3">{rows.filter(r => `${r.suburb} ${r.region}`.toLowerCase().includes(search.toLowerCase().trim())).map((r) => { const i = rows.findIndex(row => row.id === r.id); return <Panel key={r.id} className="flex flex-wrap items-center gap-4 !p-3">
         <div className="flex flex-col"><button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-8 place-items-center rounded-lg hover:bg-muted disabled:opacity-30"><ArrowUp className="size-4" /></button><button type="button" aria-label="Move down" disabled={i === rows.length - 1} onClick={() => move(i, 1)} className="grid size-8 place-items-center rounded-lg hover:bg-muted disabled:opacity-30"><ArrowDown className="size-4" /></button></div>
-        <img src={locationImage({ heroUrl: r.hero_url, heroKey: r.hero_key }).src} alt="" className="hidden h-16 w-24 shrink-0 rounded-lg object-cover sm:block" />
+        {locationImage({ heroUrl: r.hero_url, heroKey: r.hero_key, slug: r.slug }).src && <img src={locationImage({ heroUrl: r.hero_url, heroKey: r.hero_key, slug: r.slug }).src} alt="" className="hidden h-16 w-24 shrink-0 rounded-lg object-cover sm:block" />}
         <div className="min-w-0 flex-1"><p className="truncate text-base font-medium">{r.suburb}</p><p className="truncate text-sm text-muted-foreground">{[r.region, r.postcode].filter(Boolean).join(" · ")} · {r.published ? "On website" : "Hidden"}</p></div>
         <div className="flex shrink-0 gap-1">
           {r.published && <a href={`/locations/${r.slug}`} target="_blank" rel="noreferrer" title="View page" className="grid size-9 place-items-center rounded-lg hover:bg-muted"><ExternalLink className="size-4" /></a>}

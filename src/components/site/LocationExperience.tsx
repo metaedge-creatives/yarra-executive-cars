@@ -20,7 +20,9 @@ const promises = [
 
 function HeroImage({ loc, className, priority = false, sizes }: { loc: LocationPage; className: string; priority?: boolean; sizes: string }) {
   const img = locationImage(loc);
-  return <img src={img.src} {...(img.srcSet ? { srcSet: img.srcSet, sizes } : {})} alt={`Chauffeur and executive car for journeys in ${loc.suburb}`} width={1536} height={1024}
+  const [failed, setFailed] = useState(false);
+  if (!img.src || failed) return <div className={`${className} grid place-items-center bg-secondary text-muted-foreground`}><div className="flex flex-col items-center gap-3 p-6"><MapPin className="size-8" /><span className="text-sm">{loc.suburb}</span><span className="text-xs">Local photograph unavailable</span></div></div>;
+  return <img key={img.src} src={img.src} {...(img.srcSet ? { srcSet: img.srcSet, sizes } : {})} alt={img.alt ?? `${loc.suburb} local photograph`} title={img.credit} onError={() => setFailed(true)} width={1536} height={1024}
     {...(priority ? { fetchPriority: "high" as const, loading: "eager" as const } : { loading: "lazy" as const })} decoding="async" className={className} />;
 }
 
@@ -44,7 +46,7 @@ export function LocationDetail({ loc, all }: { loc: LocationPage; all: LocationP
           </div>
         </div>
         <div className="relative min-w-0">
-          <div className="overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft"><HeroImage loc={loc} priority sizes="(min-width:1024px) 52vw, 100vw" className="aspect-[4/3] w-full object-cover" /></div>
+          <div className="overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft"><HeroImage key={loc.slug} loc={loc} priority sizes="(min-width:1024px) 52vw, 100vw" className="aspect-[4/3] w-full object-cover" /></div>
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/60 bg-background/80 p-4 backdrop-blur-md sm:left-6 sm:right-auto sm:max-w-sm">
             <div className="min-w-0"><p className="text-xs uppercase tracking-[0.18em] text-muted-foreground">Serving</p><p className="truncate text-lg font-medium">{loc.suburb}{loc.postcode ? ` ${loc.postcode}` : ""}</p></div>
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><MapPin className="size-5" /></span>

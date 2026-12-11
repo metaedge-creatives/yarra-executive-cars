@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 
+- Share suburb photo resolution to keep cards/pages consistent.
+
 - Prepare shared browser PDFs after document saves; ready blobs preserve mobile downloads.
 - Shared RouteMap preserves the full Google street image; failed images show unavailable status, not a streetless outline, so visitors are not misled.
 

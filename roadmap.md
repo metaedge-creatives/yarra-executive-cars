@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Replace generic imagery on 224 suburb cards/pages with authentic area-matched photographs and retained source/licence records; owner uploads still win. Verified matching card/detail images and no overflow at 1718/320px, six regression tests and all 173 project tests passed.
+- [ ] Complete authentic photographs for the remaining 66 suburbs; blocked by unavailable source downloads or no verifiable suitable local photograph. These pages show an honest local-photograph-unavailable state, never unrelated scenery.
 - [x] Add every suburb/town in subrubs.docx to the existing /locations directory without overwriting saved pages; 175 missing pages added, 290 published pages total. Verified all 191 requested directory/sitemap links, page content/metadata, search, images and navigation at 1718/320px; mobile hook and location tests pass.
 - [x] Show saved and outgoing chat message times; verified a private test conversation at 1718/320px, with regression tests.
 - [x] Add customer trip-progress and assignment emails plus an office action to email the private customer trip link; delivery/privacy/failure tests pass. Real recipient inbox delivery was not tested; existing notification switches remain respected.
