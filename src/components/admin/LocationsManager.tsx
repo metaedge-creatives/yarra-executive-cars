@@ -25,6 +25,7 @@ export function LocationsManager() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [edit, setEdit] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
+  const [search, setSearch] = useState("");
   const upload = useRef<HTMLInputElement>(null);
 
   const load = async () => {
@@ -36,7 +37,7 @@ export function LocationsManager() {
 
   const move = async (i: number, d: -1 | 1) => {
     if (!rows) return; const j = i + d; if (j < 0 || j >= rows.length) return;
-    const next = [...rows]; const a = next[i]!, b = next[j]!; next[i] = b; next[j] = a; setRows(next);
+    const next = [...rows]; const a = next[i], b = next[j]; if (!a || !b) return; next[i] = b; next[j] = a; setRows(next);
     const results = await Promise.all(next.map((p, k) => p.sort_order === k ? null : supabase.from("location_pages").update({ sort_order: k }).eq("id", p.id)));
     const failed = results.find((r) => r?.error); if (failed?.error) appAlert(failed.error.message);
     load();
@@ -132,8 +133,9 @@ export function LocationsManager() {
   return <div>
     <PageTitle eyebrow="Website" title="Suburb pages" action={<button type="button" onClick={() => setEdit({ ...blank })} className="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-base text-primary-foreground"><Plus className="size-4" />New suburb</button>} />
     <p className="mb-5 text-base text-muted-foreground">Each suburb has its own page, search title, description and local business details. Use the arrows to change the order on the Areas we serve page.</p>
+    <input type="search" aria-label="Search suburb pages" placeholder="Search suburb or area" value={search} onChange={e => setSearch(e.target.value)} className={`${input} mb-5 max-w-lg`} />
     {!rows ? <Panel><LoaderCircle className="size-5 animate-spin" /></Panel> : !rows.length ? <Empty text="No suburb pages yet." /> :
-      <div className="space-y-3">{rows.map((r, i) => <Panel key={r.id} className="flex items-center gap-4 !p-3">
+      <div className="space-y-3">{rows.filter(r => `${r.suburb} ${r.region}`.toLowerCase().includes(search.toLowerCase().trim())).map((r) => { const i = rows.findIndex(row => row.id === r.id); return <Panel key={r.id} className="flex flex-wrap items-center gap-4 !p-3">
         <div className="flex flex-col"><button type="button" aria-label="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="grid size-8 place-items-center rounded-lg hover:bg-muted disabled:opacity-30"><ArrowUp className="size-4" /></button><button type="button" aria-label="Move down" disabled={i === rows.length - 1} onClick={() => move(i, 1)} className="grid size-8 place-items-center rounded-lg hover:bg-muted disabled:opacity-30"><ArrowDown className="size-4" /></button></div>
         <img src={locationImage({ heroUrl: r.hero_url, heroKey: r.hero_key }).src} alt="" className="hidden h-16 w-24 shrink-0 rounded-lg object-cover sm:block" />
         <div className="min-w-0 flex-1"><p className="truncate text-base font-medium">{r.suburb}</p><p className="truncate text-sm text-muted-foreground">{[r.region, r.postcode].filter(Boolean).join(" · ")} · {r.published ? "On website" : "Hidden"}</p></div>
@@ -143,6 +145,6 @@ export function LocationsManager() {
           <button type="button" title="Edit" onClick={() => setEdit(r)} className="grid size-9 place-items-center rounded-lg hover:bg-muted"><Pencil className="size-4" /></button>
           <button type="button" title="Delete" onClick={() => remove(r)} className="grid size-9 place-items-center rounded-lg text-destructive hover:bg-muted"><Trash2 className="size-4" /></button>
         </div>
-      </Panel>)}</div>}
+      </Panel>; })}</div>}
   </div>;
 }

@@ -44,6 +44,14 @@ export const getOfficeTrip = createServerFn({ method: "GET" })
     await s.officeAccess(context.supabase, context.userId);
     return s.officeTrip(data.id);
   });
+export const sendCustomerTripEmail = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => z.object({ id: z.string().uuid(), force: z.boolean().default(false) }).parse(d))
+  .handler(async ({ data, context }) => {
+    const s = await import("./trip.server");
+    await s.officeAccess(context.supabase, context.userId);
+    return s.emailCustomerTrip(data.id, undefined, data.force);
+  });
 export const setOfficeProgress = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => progressInput.parse(d))

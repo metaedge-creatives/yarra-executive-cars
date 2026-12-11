@@ -9,6 +9,12 @@ const L = (items: string[]): Block => ({ id: uid(), type: "list", items });
 const d = (preheader: string, blocks: Block[]): EmailDesign => ({ v: 2, preheader, style: DEFAULT_STYLE, blocks: [newBlock("header"), ...blocks, newBlock("footer")] });
 
 export const BUILTINS: Record<string, { subject: string; design: () => EmailDesign }> = {
+  "Journey update": { subject: "{{booking_number}}: {{status}}", design: () => d("Your Yarra journey update", [
+    H("Your journey update"), T("<p>Hi {{name}}, here is the latest update for your journey with Yarra Executive Cars.</p>"),
+    D([["Booking", "{{booking_number}}"], ["Status", "{{status}}"], ["Pickup", "{{pickup}}"], ["Destination", "{{dropoff}}"], ["Pickup date and time", "{{date}}"], ["Chauffeur", "{{chauffeur}}"], ["Vehicle", "{{vehicle}}"]]),
+    { id: uid(), type: "button", label: "View your journey", url: "{{trip_url}}", align: "center" },
+    N("This link is private. Share it only with people travelling on your booking. Reply to this email if you need help."),
+  ]) },
   "New live chat alert (admin)": { subject: "New live chat from {{name}}", design: () => d("{{name}} just started a chat on your website", [
     H("New live chat started"), T("<p>A visitor has just opened a chat on the Yarra website. Here are their details:</p>"),
     D([["Name", "{{name}}"], ["Email", "{{email}}"], ["Phone", "{{phone}}"]]), B("Open live chat", "/admin/chats"),

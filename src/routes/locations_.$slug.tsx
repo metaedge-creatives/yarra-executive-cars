@@ -21,6 +21,7 @@ export const Route = createFileRoute("/locations_/$slug")({
         { property: "og:title", content: loc.seoTitle }, { property: "og:description", content: loc.metaDescription },
         { property: "og:type", content: "website" }, { property: "og:url", content: url },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(loc.heroUrl?.startsWith("https://") ? [{ property: "og:image", content: loc.heroUrl }, { name: "twitter:image", content: loc.heroUrl }] : []),
         { name: "geo.placename", content: loc.suburb }, { name: "geo.region", content: "AU-VIC" },
       ],
       links: [{ rel: "canonical", href: url }],

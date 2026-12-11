@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { cap, type Booking, type Chauffeur, type Vehicle } from "@/lib/admin-data";
 import { findClash, vehicleHolder, STATUS_DOT } from "@/lib/fleet";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
+import { sendCustomerTripEmail } from "@/lib/trip.functions";
 
 type Patch = { chauffeur_id?: string | null; vehicle_id?: string | null; status?: string };
 const OFF = ["off duty", "on leave", "unavailable", "service", "out of service"];
@@ -17,6 +18,10 @@ export function AssignPanel({ booking, drivers, vehicles, bookings, onSaved }: {
     if (error) return void toast.error(error.message);
     toast.success("Assignment saved");
     onSaved(patch);
+    try {
+      const result = await sendCustomerTripEmail({ data: { id: booking.id, force: false } });
+      if (result.message.includes("not sent")) toast.warning(result.message);
+    } catch { toast.warning("Assignment saved, but the customer email could not be sent."); }
   }
   async function pickDriver(d: Chauffeur) {
     if (booking.chauffeur_id === d.id) return void save({ chauffeur_id: null });

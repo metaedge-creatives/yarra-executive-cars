@@ -19,3 +19,4 @@
 
 - Driver operations reuse chauffeurs and bookings, with token-projected trip responses in trip.server.ts and atomic progress/location functions tied to the current assignment; driver_accounts links a login without granting office roles, because private trips must not leak controls or earnings to customers.
 - Portal trip lists batch related records, use capped reads and poll every thirty seconds; trip panels poll every twenty seconds, because tracking is periodic and not a guaranteed background service.
+- Customer trip emails reuse sendEvent, expose only the customer token, and report delivery failures without rolling back saved progress; completion reuses booking_completed to avoid duplicate thank-you messages.

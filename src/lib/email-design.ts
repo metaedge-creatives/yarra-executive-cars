@@ -152,6 +152,8 @@ export const SAMPLE_DATA: Record<string, string> = {
 
 /** Events that can send an email, shown on the Notifications tab. */
 export const NOTIFICATION_EVENTS = [
+  { key: "trip_update", group: "Bookings", title: "Chauffeur journey update", to: "To the customer", desc: "The customer receives chauffeur progress and their private journey link.", template: "Journey update" },
+  { key: "trip_link", group: "Bookings", title: "Private customer journey link", to: "To the customer", desc: "Staff can email the customer their private journey page from the Trip panel.", template: "Journey update" },
   { key: "chat_started", group: "Live chat", title: "New chat started", to: "To admin", desc: "You are emailed whenever a visitor starts a live chat.", template: "New live chat alert (admin)" },
   { key: "agent_requested", group: "Live chat", title: "Visitor asks for a person", to: "To admin", desc: "You are emailed when a visitor asks to talk to a team member.", template: "New live chat alert (admin)" },
   { key: "booking_received", group: "Bookings", title: "Booking received", to: "To the customer", desc: "The customer is emailed when they submit a booking.", template: "Booking received" },

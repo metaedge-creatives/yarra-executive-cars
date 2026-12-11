@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowUpRight, Briefcase, CalendarCheck, ChevronDown, CreditCard, MapPin, Plane, Route as RouteIcon, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Header } from "./Header";
@@ -84,16 +85,19 @@ export function LocationCard({ loc }: { loc: LocationPage }) {
 }
 
 export function LocationsIndex({ all }: { all: LocationPage[] }) {
+  const [search, setSearch] = useState("");
+  const [region, setRegion] = useState("");
+  const visible = all.filter(l => (!region || l.region === region) && `${l.suburb} ${l.region}`.toLowerCase().includes(search.toLowerCase().trim()));
   return <main id="top" className="overflow-x-clip font-sans text-foreground antialiased"><Header />
     <section className="relative overflow-hidden border-b border-border bg-[linear-gradient(180deg,var(--secondary),var(--background))] px-5 pb-16 pt-36 md:px-9 lg:pt-44">
       <RiverMotion className="absolute inset-x-0 bottom-0 h-32" />
       <div className="relative mx-auto max-w-[1400px]"><p className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary"><MapPin className="size-4" />Areas we serve</p>
         <h1 className="mt-6 max-w-4xl text-[2.5rem] font-medium leading-[1.05] sm:text-6xl lg:text-7xl">Chauffeur service, <span className="font-serif-italic text-primary">wherever you start.</span></h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">Explore the suburbs and towns where Yarra Executive Cars arranges private chauffeured travel, from the coast to the city. Not listed? Our service reaches further, so send us your journey.</p>
-        <div className="mt-8 flex flex-wrap gap-2">{all.map((l) => <Link key={l.slug} to="/locations/$slug" params={{ slug: l.slug }} className="rounded-full border border-border bg-card px-4 py-2 text-sm transition-colors hover:border-primary hover:text-primary">{l.suburb}</Link>)}</div>
+        <div className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-[minmax(0,1fr)_200px]"><input type="search" aria-label="Search areas" placeholder="Find your suburb" value={search} onChange={e => setSearch(e.target.value)} className="h-12 min-w-0 rounded-lg border border-border bg-card px-4 text-base outline-none focus:border-primary" /><select aria-label="Filter by area" value={region} onChange={e => setRegion(e.target.value)} className="h-12 min-w-0 rounded-lg border border-border bg-card px-4 text-base"><option value="">All areas</option>{[...new Set(all.map(l => l.region).filter(Boolean))].sort().map(r => <option key={r} value={r}>{r}</option>)}</select></div>
       </div>
     </section>
-    <section className="px-5 py-16 md:px-9 md:py-20"><div className="mx-auto max-w-[1400px]"><h2 className="text-3xl font-medium md:text-4xl">Suburbs and towns <span className="font-serif-italic text-primary">we serve.</span></h2><div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{all.map((l) => <LocationCard key={l.slug} loc={l} />)}</div></div></section>
+    <section className="px-5 py-16 md:px-9 md:py-20"><div className="mx-auto max-w-[1400px]"><h2 className="text-3xl font-medium md:text-4xl">Suburbs and towns <span className="font-serif-italic text-primary">we serve.</span></h2>{!visible.length && <p role="status" className="mt-8 text-muted-foreground">No areas match your search.</p>}<div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{visible.map((l) => <LocationCard key={l.slug} loc={l} />)}</div></div></section>
     <Footer />
   </main>;
 }

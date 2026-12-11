@@ -7,6 +7,7 @@ import { useCaptcha } from "@/components/site/Captcha";
 import { Button } from "@/components/ui/button";
 import { chatTopics } from "@/lib/chat-policy";
 import { ChatBooking } from "./ChatBooking";
+import { chatTime } from "@/lib/chat-time";
 
 
 type Msg = { id: string; role: string; content: string; created_at: string };
@@ -62,7 +63,7 @@ export function ChatWidget() {
   async function submit(e: React.FormEvent) {
     e.preventDefault(); if (!auth || !text.trim() || busy) return;
     const content = text.trim(); setText(""); setErr("");
-    setMsgs((m) => [...m, { id: "tmp" + Date.now(), role: "visitor", content, created_at: "" }]);
+    setMsgs((m) => [...m, { id: "tmp" + Date.now(), role: "visitor", content, created_at: new Date().toISOString() }]);
     setBusy(true);
     try { const result = await send({ data: { ...auth, content } }); if ("assistantError" in result && result.assistantError) setErr(result.assistantError); } catch { setErr("Message failed. Please try again."); }
     await refresh(); setBusy(false);
@@ -111,12 +112,13 @@ export function ChatWidget() {
               {bookingOpen && status !== "closed" ? <div className="flex-1 overflow-y-auto"><ChatBooking auth={auth} onDone={(notice) => { setBookingOpen(false); if (notice) setErr(notice); void refresh(); }} onCancel={() => setBookingOpen(false)} /></div> : <>
               <div className="flex-1 space-y-3 overflow-y-auto bg-secondary/40 p-4">
                 {msgs.map((m) => m.role === "system" ? (
-                  <p key={m.id} className="break-words rounded-2xl bg-background px-4 py-3 text-center text-sm text-muted-foreground">{m.content.split(/(https:\/\/yarraexecutivecars\.com\/payment\/[0-9a-f-]{36})/).map((part, i) => i % 2 ? <a key={i} href={part.replace("https://yarraexecutivecars.com", "")} target="_blank" rel="noreferrer" className="font-medium text-primary underline">Upload your receipt</a> : part)}</p>
+                  <p key={m.id} className="break-words rounded-2xl bg-background px-4 py-3 text-center text-sm text-muted-foreground">{m.content.split(/(https:\/\/yarraexecutivecars\.com\/payment\/[0-9a-f-]{36})/).map((part, i) => i % 2 ? <a key={i} href={part.replace("https://yarraexecutivecars.com", "")} target="_blank" rel="noreferrer" className="font-medium text-primary underline">Upload your receipt</a> : part)}{chatTime(m.created_at) && <time dateTime={m.created_at} className="mt-1 block text-xs">{chatTime(m.created_at)}</time>}</p>
                 ) : (
                   <div key={m.id} className={`flex ${m.role === "visitor" ? "justify-end" : "justify-start"}`}>
                     <div className={`min-w-0 max-w-[85%] break-words whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-base ${m.role === "visitor" ? "bg-primary text-primary-foreground" : "border border-border bg-background"}`}>
                       {m.role === "admin" && <span className="mb-0.5 block text-xs font-semibold uppercase tracking-wider text-primary">Yarra team</span>}
                       {m.content}
+                      {chatTime(m.created_at) && <time dateTime={m.created_at} className="mt-1 block text-right text-xs opacity-80">{chatTime(m.created_at)}</time>}
                     </div>
                   </div>
                 ))}

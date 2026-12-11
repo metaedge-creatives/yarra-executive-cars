@@ -2,6 +2,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { earningProjection, type TripView, type TripStatus } from "./trips";
 import { bookingFieldValue, displayBookingValue } from "./booking-detail";
+import { tripEmailEvent, tripEmailStatus } from "./trip-email";
+import { tripUrl } from "./trips";
 type Client = SupabaseClient<Database>;
 export async function officeAccess(client: Client, id: string, owner = false) {
   const check = owner
@@ -159,6 +161,34 @@ export async function updateProgress(
     ...(input.waiting !== null ? { _waiting: input.waiting } : {}),
   });
   if (error) throw new Error(error.message);
+  return emailCustomerTrip(booking.id, input.status);
+}
+/** Customer links only, never driver tokens or office-only earnings. */
+export async function emailCustomerTrip(id: string, status?: string, force = false) {
+  const db = await admin();
+  const [b, link, trip] = await Promise.all([
+    db.from("bookings").select("*").eq("id", id).single(),
+    db.from("trip_access").select("customer_token").eq("booking_id", id).single(),
+    db.from("booking_trips").select("status").eq("booking_id", id).single(),
+  ]);
+  if (b.error || link.error || trip.error || !b.data || !link.data || !trip.data)
+    return { message: "Trip saved, but customer email details could not be loaded." };
+  const event = force ? "trip_link" : tripEmailEvent(status ?? trip.data.status);
+  if (!event) return { message: "Trip saved." };
+  const booking = b.data;
+  const [driver, vehicle] = await Promise.all([
+    booking.chauffeur_id ? db.from("chauffeurs").select("name").eq("id", booking.chauffeur_id).maybeSingle() : Promise.resolve({ data: null }),
+    booking.vehicle_id ? db.from("vehicles").select("model").eq("id", booking.vehicle_id).maybeSingle() : Promise.resolve({ data: null }),
+  ]);
+  const n = await import("./notify.server");
+  const result = await n.sendEvent(event, booking.email, {
+    ...n.bookingData(booking),
+    status: tripEmailStatus(status ?? trip.data.status),
+    chauffeur: driver.data?.name ?? "Awaiting chauffeur",
+    vehicle: vehicle.data?.model ?? booking.vehicle ?? "Awaiting vehicle",
+    trip_url: tripUrl(link.data.customer_token),
+  }, event === "booking_completed" ? id : `${id}:${status ?? trip.data.status}:${booking.chauffeur_id ?? "none"}:${booking.vehicle_id ?? "none"}`, { force });
+  return { message: result.lastError ? `Trip saved. Customer email not sent: ${result.lastError}` : result.sent ? "Customer email sent." : "Trip saved. Customer update was already emailed." };
 }
 export async function updateLocation(input: {
   token: string;

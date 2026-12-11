@@ -66,7 +66,7 @@ export function ProgressControls({
     setBusy(true);
     setError("");
     try {
-      await (office ? setOfficeProgress : setTripProgress)({
+      const result = await (office ? setOfficeProgress : setTripProgress)({
         data: {
           token: trip.token,
           status,
@@ -76,6 +76,7 @@ export function ProgressControls({
       });
       setNoShow(false);
       setNote("");
+      if (result?.message) setError(result.message);
       onSaved();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Trip progress could not be saved.");
@@ -177,7 +178,7 @@ export function ProgressControls({
         </form>
       )}
       {error && (
-        <p role="alert" className="break-words text-destructive">
+        <p role="status" className="break-words text-muted-foreground">
           {error}
         </p>
       )}

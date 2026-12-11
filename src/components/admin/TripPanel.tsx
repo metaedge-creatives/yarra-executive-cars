@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, ExternalLink, Mail, MessageSquare, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getOfficeTrip, setDriverEarning } from "@/lib/trip.functions";
+import { getOfficeTrip, setDriverEarning, sendCustomerTripEmail } from "@/lib/trip.functions";
 import { tripUrl } from "@/lib/trips";
 import { TripSheet } from "@/components/trips/TripSheet";
 export function TripPanel({ id }: { id: string }) {
@@ -43,6 +43,16 @@ export function TripPanel({ id }: { id: string }) {
       setMessage("The link could not be copied.");
     }
   }
+  async function emailCustomer() {
+    setBusy(true);
+    setMessage("");
+    try {
+      const result = await sendCustomerTripEmail({ data: { id, force: true } });
+      setMessage(result.message);
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Customer email could not be sent.");
+    } finally { setBusy(false); }
+  }
   if (query.isPending) return <p role="status">Loading trip panel…</p>;
   if (query.error || !query.data)
     return (
@@ -64,6 +74,7 @@ export function TripPanel({ id }: { id: string }) {
                 {kind === "driver" ? "Driver link" : "Customer link"}
               </h2>
               <div className="flex flex-wrap gap-2">
+                {kind === "customer" && <Button variant="outline" disabled={busy} onClick={() => void emailCustomer()}><Mail />Email customer</Button>}
                 <Button variant="outline" disabled={disabled} onClick={() => void copy(url)}>
                   <Copy />
                   Copy link

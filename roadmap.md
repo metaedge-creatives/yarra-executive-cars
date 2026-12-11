@@ -1,4 +1,7 @@
 # Roadmap
+- [ ] Show saved and outgoing chat message times, with regression checks.
+- [ ] Add customer trip-progress emails and an office action to email the private customer trip link; verify delivery handling.
+- [ ] Create all requested suburb pages without overwriting existing edits; verify public pages and office editing on desktop/mobile.
 - [x] Implement the attached driver management brief: linked logins, distinct trip links/progress, location sharing, driver/customer portals, office earnings/availability; existing booking/payment flows retained. Registration confirmation-email delivery and street-map tiles remain unverified; no automatic messaging/dispatch/payout promised.
 - [x] Verify the reported mobile-hook error (not present; regression test passes) and driver management with temporary records: admin create/change/remove login, assign chauffeur/vehicle, earning save/clear, driver sign-in/availability/office hold, customer account/privacy, progress/rejected backwards/customer actions, no-show, location sharing/clear/closure and mobile layouts. 159 tests pass.
 - [x] Add PayID and bank transfer details: owner settings under Online payments, shown on booking confirmation, invoice email and PDFs; 138 tests pass. Signed-in admin screen and a real submission were not exercised.
