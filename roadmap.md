@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add every suburb/town in subrubs.docx to the existing /locations directory without overwriting saved pages; 175 missing pages added, 290 published pages total. Verified all 191 requested directory/sitemap links, page content/metadata, search, images and navigation at 1718/320px; mobile hook and location tests pass.
 - [x] Show saved and outgoing chat message times; verified a private test conversation at 1718/320px, with regression tests.
 - [x] Add customer trip-progress and assignment emails plus an office action to email the private customer trip link; delivery/privacy/failure tests pass. Real recipient inbox delivery was not tested; existing notification switches remain respected.
 - [x] Add all 100 requested suburb pages, including missing Carlton North, without overwriting existing edits; 115 total published pages. Verified real temporary editor save/readback/delete and public desktop/mobile navigation, images and search.
