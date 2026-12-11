@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +9,7 @@ import { NOTIFICATION_EVENTS, newBlock, DEFAULT_STYLE, parseDesign, renderBlocks
 import { BUILTINS } from "@/lib/email-builtins";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/email-center/")({ component: EmailCenter });
+export const Route = createFileRoute("/_authenticated/admin/email-center/")({ head: () => adminMeta("Email center"), component: EmailCenter });
 
 const SETTINGS_KEY = "email_notifications";
 
@@ -99,9 +100,9 @@ function EmailCenter() {
       </div>
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex rounded-2xl border border-primary/15 bg-primary/[0.06] p-1">
+        <div className="grid w-full min-w-0 grid-cols-3 rounded-2xl border border-primary/15 bg-primary/[0.06] p-1 sm:inline-flex sm:w-auto">
           {([["sent", "Sent emails", Inbox], ["notifications", "Notifications", BellRing], ["templates", "Templates", LayoutTemplate]] as const).map(([k, l, I]) => (
-            <button key={k} onClick={() => setTab(k)} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm transition-all duration-500 ${tab === k ? "bg-card text-foreground shadow-sm" : "text-muted-foreground/65 hover:text-foreground"}`}>
+            <button key={k} onClick={() => setTab(k)} className={`inline-flex min-w-0 flex-wrap items-center justify-center gap-2 rounded-xl px-2 py-2 text-sm transition-all duration-500 sm:px-4 ${tab === k ? "bg-card text-foreground shadow-sm" : "text-muted-foreground/65 hover:text-foreground"}`}>
               <I className="size-4" />{l}
             </button>
           ))}

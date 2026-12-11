@@ -1,3 +1,4 @@
+import { adminMeta } from "@/lib/admin-meta";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { format, eachDayOfInterval, eachMonthOfInterval, differenceInDays } from "date-fns";
@@ -8,7 +9,7 @@ import { DateRangePicker, presetRange, inRange, type DateRange } from "@/compone
 import { useMktCampaigns, useMktContacts, useMktSends, campaignStats } from "@/lib/marketing-data";
 import { pct, STATUS_BADGE } from "@/lib/marketing";
 
-export const Route = createFileRoute("/_authenticated/admin/marketing/")({ component: Overview });
+export const Route = createFileRoute("/_authenticated/admin/marketing/")({ head: () => adminMeta("Marketing overview"), component: Overview });
 
 function Stat({ icon: I, label, value, sub }: { icon: typeof Users; label: string; value: string | number; sub?: string }) {
   return (

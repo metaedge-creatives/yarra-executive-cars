@@ -14,3 +14,12 @@ it('accepts and retains Black as a preferred colour',()=>expect(bookingSchema.pa
 it('accepts and retains White as a preferred colour',()=>expect(bookingSchema.parse({...request,preferredColor:'White'}).preferredColor).toBe('White'));
 it('retains a custom colour supplied by the customer',()=>expect(bookingSchema.parse({...request,preferredColor:'Custom',customColor:'Silver'}).customColor).toBe('Silver'));
 it('requires a colour description when Custom is selected',()=>expect(bookingSchema.safeParse({...request,preferredColor:'Custom',customColor:''}).success).toBe(false));
+it('accepts a custom executive model without People Mover seating',()=>{
+  const parsed=bookingSchema.parse({...request,vehicleModel:'',customModel:'Mercedes-Benz E-Class',seatingCapacity:''});
+  expect(parsed.customModel).toBe('Mercedes-Benz E-Class');
+  expect(parsed.seatingCapacity).toBe('');
+});
+it('requires seating capacity only when a People Mover is selected',()=>{
+  expect(bookingSchema.safeParse({...request,vehicle:'People Mover',vehicleModel:'',seatingCapacity:''}).success).toBe(false);
+  expect(bookingSchema.safeParse({...request,vehicle:'People Mover',vehicleModel:'',seatingCapacity:'12 Seater'}).success).toBe(true);
+});

@@ -32,6 +32,7 @@ use the editor.
 ## Project rules
 
 - Share suburb photo resolution to keep cards/pages consistent.
+- Email template previews send the current editor design through an email-module-protected server function and the shared provider, so the test control never reports a simulated delivery.
 
 - Prepare shared browser PDFs after document saves; ready blobs preserve mobile downloads.
 - Shared RouteMap preserves the full Google street image; failed images show unavailable status, not a streetless outline, so visitors are not misled.

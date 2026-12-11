@@ -71,7 +71,7 @@ The general store at Anakie, Victoria. (Anakie, Victoria)
 Author: Mattinbgn at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:AnakieGeneralStore.JPG
 Context: https://en.wikipedia.org/wiki/Anakie,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Ararat
@@ -79,7 +79,7 @@ Ararat Town Hall (Ararat, Victoria)
 Author: Rulesfan at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Ararat_town_hall_2007.jpg
 Context: https://commons.wikimedia.org/wiki/File:Ararat_town_hall_2007.jpg
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Ardeer
@@ -87,7 +87,7 @@ Kororoit Creek pic1 (Ardeer, Victoria)
 Author: Joyceclintonphillip
 Source: https://commons.wikimedia.org/wiki/File:Kororoit_Creek.jpg
 Context: https://en.wikipedia.org/wiki/Ardeer,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Armadale
@@ -119,7 +119,7 @@ Beach scene at Aspendale, Victoria (Aspendale, Victoria)
 Author: StAnselm
 Source: https://commons.wikimedia.org/wiki/File:Aspendale_beach.jpg
 Context: https://en.wikipedia.org/wiki/Aspendale,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Aspendale Gardens
@@ -281,7 +281,7 @@ Blackburn Lake Sanctuary, Blackburn, VIC, Australia (Blackburn, Victoria)
 Author: Wong_bejo (talk) (Uploads)
 Source: https://commons.wikimedia.org/wiki/File:BlackburnLakeVicAU.JPG
 Context: https://en.wikipedia.org/wiki/Blackburn,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Bonbeach
@@ -297,7 +297,7 @@ Image of Boronia Vic taken by HelloMojo (Boronia, Victoria)
 Author: HelloMojo at en.wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Boronia,_Vic,_east_towards_One_Tree_Hill.JPG
 Context: https://en.wikipedia.org/wiki/Boronia,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Box Hill
@@ -403,7 +403,7 @@ Terrace Housing in Cremorne, Victoria (Burnley, Victoria)
 Author: Biatch at en.wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Terrace_housing_in_cremorne_victoria.jpg
 Context: https://en.wikipedia.org/wiki/Burnley,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Burwood
@@ -411,7 +411,7 @@ Deakin University Burwood Campus (Burwood, Victoria)
 Author: Donaldytong
 Source: https://commons.wikimedia.org/wiki/File:Deakin_University_Burwood_Campus.jpg
 Context: https://en.wikipedia.org/wiki/Burwood,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Burwood East
@@ -483,7 +483,7 @@ w:Patterson River in the w:Melbourne suburb of Carrum, Victoria, w:Australia. (C
 Author: John Shadbolt
 Source: https://commons.wikimedia.org/wiki/File:Carrum_from_across_Patterson_River.jpg
 Context: https://en.wikipedia.org/wiki/Carrum
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Castlemaine
@@ -515,7 +515,7 @@ Labassa mansion. Caulfield North, Victoria. (Caulfield North, Victoria)
 Author: Biatch at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Labassa.jpg
 Context: https://en.wikipedia.org/wiki/Caulfield_North
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Caulfield South
@@ -558,7 +558,7 @@ Clayton Road, Clayton, Victoria. (Clayton, Victoria)
 Author: Vincent Pac Soo, aka User:Vincentshia
 Source: https://commons.wikimedia.org/wiki/File:Claytonshops.JPG
 Context: https://en.wikipedia.org/wiki/Clayton,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Coburg
@@ -590,7 +590,7 @@ Coffee Palace, Smith Street, Collingwood, Vic. (Collingwood, Victoria)
 Author: Unknown authorUnknown author
 Source: https://commons.wikimedia.org/wiki/File:Coffee_Palace,_Smith_Street,_Collingwood,_Vic.jpg
 Context: https://commons.wikimedia.org/wiki/File:Coffee_Palace,_Smith_Street,_Collingwood,_Vic.jpg
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Corio
@@ -606,7 +606,7 @@ Shops on Church Street. Richmond, Victoria. (Cremorne, Victoria)
 Author: Biatch at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Shops_on_church_street_richmond.jpg
 Context: https://en.wikipedia.org/wiki/Cremorne,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Croydon
@@ -630,7 +630,7 @@ Kororoit Creek, Deer Park, Victoria, Australia (Deer Park, Victoria)
 Author: Joyceclintonphillip (talk) (Uploads)
 Source: https://commons.wikimedia.org/wiki/File:Kororoit_Creek_Deer_Park_2.jpg
 Context: https://en.wikipedia.org/wiki/Deer_Park,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Diamond Creek
@@ -646,7 +646,7 @@ Westfield Doncaster Shopping Centre seen from the Williamsons Rd/Doncaster Rd in
 Author: Chicken7
 Source: https://commons.wikimedia.org/wiki/File:Doncaster-front.jpg
 Context: https://en.wikipedia.org/wiki/Doncaster,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Doncaster East
@@ -654,7 +654,7 @@ a simplified map of doncaster east, a suburb of Melbourne, Australia, showing ba
 Author: Nick carson at en.wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Doncaster_east_map.PNG
 Context: https://en.wikipedia.org/wiki/Doncaster_East,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Eaglemont
@@ -662,7 +662,7 @@ House at Eaglemont, Victoria. Note that despite the fairly typical design, posit
 Author: Ottre
 Source: https://commons.wikimedia.org/wiki/File:House_at_Eaglemont1.jpg
 Context: https://en.wikipedia.org/wiki/Eaglemont
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 East Melbourne
@@ -719,7 +719,7 @@ Grandview Hotel, Fairfield, Victoria. (Fairfield, Victoria)
 Author: Biatch at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Grandview_Hotel,_Fairfield.jpg
 Context: https://en.wikipedia.org/wiki/Fairfield,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Fawkner
@@ -767,7 +767,7 @@ View of the 3 levels of Forest Hill Chase Shopping Centre (Forest Hill, Victoria
 Author: Lakeyboy
 Source: https://commons.wikimedia.org/wiki/File:Forest_Hill_Chase_3_Level_View.JPG
 Context: https://en.wikipedia.org/wiki/Forest_Hill,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Frankston
@@ -791,7 +791,7 @@ The view down Gisborne's main street from the South (Gisborne, Victoria)
 Author: Andrew Francis
 Source: https://commons.wikimedia.org/wiki/File:Looking_down_Gisbornes_main_street.JPG
 Context: https://en.wikipedia.org/wiki/Gisborne,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Gisborne South
@@ -938,7 +938,7 @@ Corner of Bellair and Macauley Streets. The commercial centre of Kensington, Vic
 Author: Biatch2 - I made this !
 Source: https://commons.wikimedia.org/wiki/File:Cnr_bellair_and_macauley_streets_kensington.jpg
 Context: https://en.wikipedia.org/wiki/Kensington,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Kew
@@ -970,7 +970,7 @@ Streetscape, Kilmore, Victoria. (Kilmore, Victoria)
 Author: Mattinbgn at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:StreetscapeKilmore.JPG
 Context: https://en.wikipedia.org/wiki/Kilmore,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Kilsyth
@@ -1050,7 +1050,7 @@ Looking north along Aviation Rd, main street of Laverton, Victoria, Victoria, Au
 Author: John Shadbolt
 Source: https://commons.wikimedia.org/wiki/File:Laverton_main_street.jpg
 Context: https://en.wikipedia.org/wiki/Laverton,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Lilydale
@@ -1099,7 +1099,7 @@ Author: File:Malvern town hall.jpg: Biatch at English Wikipedia
 derivative work: Georgfotoart
 Source: https://commons.wikimedia.org/wiki/File:Malvern_town_hall_b.jpg
 Context: https://en.wikipedia.org/wiki/Malvern,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Maribyrnong
@@ -1164,7 +1164,7 @@ The absolute centre of Moe. This is where Albert Street meets Moore Street. (Moe
 Author: JU580 at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Moe_001.jpg
 Context: https://en.wikipedia.org/wiki/Moe,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Mont Albert
@@ -1205,7 +1205,7 @@ Photo taken in May 2006 on the corner of Hazelwood and Commercial roads, Morwell
 Author: Photo by David Gray, Solid Inc. Media Productions, and can be used for any purpose.
 Source: https://commons.wikimedia.org/wiki/File:Morwell.jpg
 Context: https://en.wikipedia.org/wiki/Morwell
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Mount Beauty
@@ -1245,7 +1245,7 @@ Park in Nagambie, Victoria. (Nagambie, Victoria)
 Author: Mattinbgn at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:NagambiePark.JPG
 Context: https://en.wikipedia.org/wiki/Nagambie
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Newport
@@ -1285,7 +1285,7 @@ The intersection of Springvale Road and the Maroondah Highway/Whitehorse Road at
 Author: Ottre
 Source: https://commons.wikimedia.org/wiki/File:Intersection_Nunawading1.jpg
 Context: https://en.wikipedia.org/wiki/Nunawading,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Oak Park
@@ -1351,7 +1351,7 @@ View of Middle Harbour in the Patterson Lakes Marina. (Patterson Lakes, Victoria
 Author: 1subwoofer
 Source: https://commons.wikimedia.org/wiki/File:Middle_Harbour_-_Patterson_Lakes_Marina.jpg
 Context: https://en.wikipedia.org/wiki/Patterson_Lakes
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Point Cook
@@ -1407,7 +1407,7 @@ Ringwood Cloclocktower (Ringwood, Victoria)
 Author: Alex Bakharev
 Source: https://commons.wikimedia.org/wiki/File:Ringwood_Cloclocktower.JPG
 Context: https://en.wikipedia.org/wiki/Ringwood,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Ripponlea
@@ -1415,7 +1415,7 @@ Ripponlea Village (Ripponlea, Victoria)
 Author: Biatch at en.wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Ripponlea_village.jpg
 Context: https://en.wikipedia.org/wiki/Ripponlea
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Romsey
@@ -1472,7 +1472,7 @@ Shepparton cow parade (Shepparton, Victoria)
 Author: Biatch at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Shepparton_cow_parade.jpg
 Context: https://en.wikipedia.org/wiki/Shepparton
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 South Melbourne
@@ -1528,7 +1528,7 @@ St Kilda East
 Author: Biatch at en.wikipedia
 Source: https://commons.wikimedia.org/wiki/File:439_inkerman_street_east_st_kilda.jpg
 Context: https://en.wikipedia.org/wiki/St_Kilda_East
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 St Kilda West
@@ -1608,7 +1608,7 @@ Typical street in Templestowe (Templestowe, Victoria)
 Author: Ottre
 Source: https://commons.wikimedia.org/wiki/File:Streetview_Templestowe.jpg
 Context: https://en.wikipedia.org/wiki/Templestowe
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Templestowe Lower
@@ -1616,7 +1616,7 @@ Typical street (Rose Ave.) in Lower Templestowe, Victoria. (Templestowe Lower, V
 Author: Ottre
 Source: https://commons.wikimedia.org/wiki/File:Streetview_Lower_Templestowe.JPG
 Context: https://en.wikipedia.org/wiki/Templestowe_Lower
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Terang
@@ -1648,7 +1648,7 @@ Torquay surf (Torquay, Victoria)
 Author: Ameins at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Torquay_surf.jpg
 Context: https://en.wikipedia.org/wiki/Torquay,_Victoria
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Tottenham
@@ -1720,7 +1720,7 @@ A typical riverside scene in Warrandyte. Image taken by me in 2006. (Warrandyte,
 Author: Nick carson at English Wikipedia
 Source: https://commons.wikimedia.org/wiki/File:Yarra_River_at_Warrandyte.jpg
 Context: https://en.wikipedia.org/wiki/Warrandyte
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Warrnambool
@@ -1760,7 +1760,7 @@ Jells Park. (Wheelers Hill, Victoria)
 Author: User:Fneep
 Source: https://commons.wikimedia.org/wiki/File:Jells_Park_1.JPG
 Context: https://en.wikipedia.org/wiki/Wheelers_Hill
-Licence: Public domain 
+Licence: Public domain
 Changes: Resized and converted to WebP.
 
 Whittlesea
@@ -1811,3 +1811,236 @@ Context: https://en.wikipedia.org/wiki/Wyndham_Vale
 Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
 Changes: Resized and converted to WebP.
 
+
+Dandenong
+View of Dandenong Town Hall (Drum Theatre) from Harmony Square (Dandenong, Victoria)
+Author: SamuelSofos
+Source: https://commons.wikimedia.org/wiki/File:Dandenong_Town_Hall.jpg
+Context: https://en.wikipedia.org/wiki/Dandenong
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Diggers Rest
+Diggers Rest Victoria viewed from south east (Diggers Rest, Victoria)
+Author: Graeme Bartlett
+Source: https://commons.wikimedia.org/wiki/File:Diggers_Rest_Victoria_SE.jpg
+Context: https://en.wikipedia.org/wiki/Diggers_Rest
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Docklands
+Etihad Stadium, Melbourne (Docklands, Victoria)
+Author: Crisco 1492
+Source: https://commons.wikimedia.org/wiki/File:Etihad_Stadium,_Melbourne_2017-10-28.jpg
+Context: https://en.wikipedia.org/wiki/Docklands,_Victoria
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Echuca
+Wharf on the Murray River at Echuca, Victoria (Echuca, Victoria)
+Author: Mattinbgn
+Source: https://commons.wikimedia.org/wiki/File:EchucaWharf.JPG
+Context: https://en.wikipedia.org/wiki/Echuca
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Eltham
+aerial photo of Eltham Victoria Australia (Eltham, Victoria)
+Author: Graeme Bartlett
+Source: https://commons.wikimedia.org/wiki/File:Eltham_aerial.jpg
+Context: https://en.wikipedia.org/wiki/Eltham,_Victoria
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Essendon West
+Maribyrnong River at West Essendon looking towards Melbourne CBD. Photo by Takver (www.takver.com) taken on 14 March 2005. Released under the GNU FDL licence. (Essendon West, Victoria)
+Author: The original uploader was Tirin at English Wikipedia.
+Source: https://commons.wikimedia.org/wiki/File:Maribyrnong_river_at_West_Essendon.jpg
+Context: https://en.wikipedia.org/wiki/Essendon_West
+Licence: CC BY-SA 3.0 http://creativecommons.org/licenses/by-sa/3.0/
+Changes: Resized and converted to WebP.
+
+Euroa
+euroa victoria aerial panorama 2018 (Euroa, Victoria)
+Author: Chensiyuan
+Source: https://commons.wikimedia.org/wiki/File:1_euroa_aerial_panorama_2018.jpg
+Context: https://en.wikipedia.org/wiki/Euroa
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Ferntree Gully
+Les 1000 marches, Monts Dandenongs, Victoria, Australie (Ferntree Gully, Victoria)
+Author: Wilson Afonso
+Source: https://commons.wikimedia.org/wiki/File:Monts_dandenong,_Victoria,_Australie.jpg
+Context: https://en.wikipedia.org/wiki/Ferntree_Gully
+Licence: CC BY 2.0 https://creativecommons.org/licenses/by/2.0
+Changes: Resized and converted to WebP.
+
+Glenroy
+Merlynston Creek is a tributary of Merri Creek in Melbourne's northern suburbs. It is about 11 km long from its source in the industrial areas in north Campbellfield a little north of the Fo (Glenroy, Victoria)
+Author: Takver from Australia
+Source: https://commons.wikimedia.org/wiki/File:John_St,_Glenroy_-_100_photos_of_Merlynston_Creek_(35152329332).jpg
+Context: https://en.wikipedia.org/wiki/Glenroy,_Victoria
+Licence: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+Changes: Resized and converted to WebP.
+
+Hawthorn
+Glenferrie Road, Hawthorn, looking north towards Kew. Taken with a Canon 5D and 17-40mm f/4L on the 13th of October, 2005. (Hawthorn, Victoria)
+Author: File:Glenferrie road hawthorn.jpg: Diliff
+derivative work: Georgfotoart
+Source: https://commons.wikimedia.org/wiki/File:Glenferrie_road_hawthorn_b.jpg
+Context: https://en.wikipedia.org/wiki/Hawthorn,_Victoria
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Mentone
+Looking south-east over Mentone Beach and Beaumaris Bay with the Mentone Lifesaving Club to the far left of image, Mentone, Victoria, Australia. (Mentone, Victoria)
+Author: File:Mentone Beach 2, Mentone, Vic, jjron, 08.01.2014.jpg:
+John O'Neill (jjron)
+
+You can contact me about this image, its re-use, or to make a gratuity (donation) by leaving a message on my talkpage or by sending me an email.
+This and/or similar images may be available from me in a higher quality or higher resolution format if required. Different terms or a fee may apply.
+
+
+derivative work: Georgfotoart
+Source: https://commons.wikimedia.org/wiki/File:Mentone_Beach_2,_Mentone,_Vic,_jjron,_08.01.2014_b.jpg
+Context: https://en.wikipedia.org/wiki/Mentone,_Victoria
+Licence: Public domain
+Changes: Resized and converted to WebP.
+
+Werribee
+Werribeepark (Werribee, Victoria)
+Author:
+Source: https://commons.wikimedia.org/wiki/File:Werribeepark.jpg
+Context: https://en.wikipedia.org/wiki/Werribee
+Licence: Public domain
+Changes: Resized and converted to WebP.
+
+Darley
+Lerderderg River at Darley Bridge, Bacchus Marsh after torrential rain in Nov 2010 (Darley, Victoria)
+Author: Gillypeg
+Source: https://commons.wikimedia.org/wiki/File:Lerderderg_River-Darley_Bridge_Nov_2010.JPG
+Context: https://commons.wikimedia.org/wiki/File:Lerderderg_River-Darley_Bridge_Nov_2010.JPG
+Licence: Public domain
+Changes: Resized and converted to WebP.
+
+Essendon North
+Mount Alexander Road, Essendon, as it travels through the North Essendon Village shopping area. (Essendon North, Victoria)
+Author: Orderinchaos
+Source: https://commons.wikimedia.org/wiki/File:North_Essendon_-_Mt_Alexander_Rd.jpg
+Context: https://commons.wikimedia.org/wiki/File:North_Essendon_-_Mt_Alexander_Rd.jpg
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Geelong
+Town hall at en:Geelong, Victoria (Geelong, Victoria)
+Author: Mattinbgn
+Source: https://commons.wikimedia.org/wiki/File:Geelong_Town_Hall_(cropped).JPG
+Context: https://en.wikipedia.org/wiki/Geelong
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Glen Iris
+Shopping centre, Glen Iris, Victoria, Australia (Glen Iris, Victoria)
+Author: Melburnian
+Source: https://commons.wikimedia.org/wiki/File:Glen_Iris.jpg
+Context: https://en.wikipedia.org/wiki/Glen_Iris,_Victoria
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Hampton
+A street in Hampton (Hampton, Victoria)
+Author: File:Hampton St.jpg: Celco85
+derivative work: Georgfotoart
+Source: https://commons.wikimedia.org/wiki/File:Hampton_St_b.jpg
+Context: https://en.wikipedia.org/wiki/Hampton,_Victoria
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Hughesdale
+View of Poath Road, Hughesdale. Looking North (Hughesdale, Victoria)
+Author: Biatch (talk)
+Source: https://commons.wikimedia.org/wiki/File:Poath_road_hughesdale.jpg
+Context: https://en.wikipedia.org/wiki/Hughesdale,_Victoria
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Jacana
+Jacana Railway Station December 2018 (Jacana, Victoria)
+Author: Philip Mallis
+Source: https://commons.wikimedia.org/wiki/File:Jacana_Railway_Station_December_2018.jpg
+Context: https://en.wikipedia.org/wiki/Jacana,_Victoria
+Licence: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+Changes: Resized and converted to WebP.
+
+Kerang
+Main street of en:Kerang, Victoria (Kerang, Victoria)
+Author: Mattinbgn
+Source: https://commons.wikimedia.org/wiki/File:KerangMainStreet.JPG
+Context: https://en.wikipedia.org/wiki/Kerang
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Kingsville
+Street scene in Williamstown Road, Kingsville, a suburb in Melbourne, Australia (Kingsville, Victoria)
+Author: BlackCab
+Source: https://commons.wikimedia.org/wiki/File:Williamstown_Rd_Kingsville_Victoria.jpg
+Context: https://en.wikipedia.org/wiki/Kingsville,_Victoria
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Kyabram
+Allan St, the main street of Kyabram, Victoria (Kyabram, Victoria)
+Author: Mattinbgn (talk · contribs)
+Source: https://commons.wikimedia.org/wiki/File:Kyabram_Allan_Street_003.JPG
+Context: https://en.wikipedia.org/wiki/Kyabram
+Licence: CC BY 3.0 https://creativecommons.org/licenses/by/3.0
+Changes: Resized and converted to WebP.
+
+Leongatha
+McCartin Street, Leongatha, Victoria, Australia (Leongatha, Victoria)
+Author: Melburnian
+Source: https://commons.wikimedia.org/wiki/File:Leongatha_McCartin_Street.jpg
+Context: https://en.wikipedia.org/wiki/Leongatha
+Licence: CC BY 3.0 https://creativecommons.org/licenses/by/3.0
+Changes: Resized and converted to WebP.
+
+Longwarry
+Mackay Street, Longwarry Victoria, Australia (Longwarry, Victoria)
+Author: Melburnian
+Source: https://commons.wikimedia.org/wiki/File:Longwarry_Mackay_Street.jpg
+Context: https://en.wikipedia.org/wiki/Longwarry
+Licence: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0
+Changes: Resized and converted to WebP.
+
+Maidstone
+Street in Maidstone, Victoria (Maidstone, Victoria)
+Author: Zs9
+Source: https://commons.wikimedia.org/wiki/File:Maidstonevic4.png
+Context: https://en.wikipedia.org/wiki/Maidstone,_Victoria
+Licence: CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0
+Changes: Resized and converted to WebP.
+
+Mitcham
+Mitcham Post Office, Whitehorse Road, Mitcham, Victoria, Australia (Mitcham, Victoria)
+Author: Melburnian
+Source: https://commons.wikimedia.org/wiki/File:Mitcham_Post_Office.jpg
+Context: https://en.wikipedia.org/wiki/Mitcham,_Victoria
+Licence: CC BY 3.0 https://creativecommons.org/licenses/by/3.0
+Changes: Resized and converted to WebP.
+
+Rosanna
+Shops adjacent to Rosanna Station (Rosanna, Victoria)
+Author: Philip Mallis
+Source: https://commons.wikimedia.org/wiki/File:Beetham_Parade,_Rosanna.jpg
+Context: https://en.wikipedia.org/wiki/Rosanna,_Victoria
+Licence: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+Changes: Resized and converted to WebP.
+
+Springvale
+Pedestrianised street, Springvale, Victoria (Springvale, Victoria)
+Author: Philip Mallis
+Source: https://commons.wikimedia.org/wiki/File:Pedestrianised_street,_Springvale,_Victoria.jpg
+Context: https://en.wikipedia.org/wiki/Springvale,_Victoria
+Licence: CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0
+Changes: Resized and converted to WebP.

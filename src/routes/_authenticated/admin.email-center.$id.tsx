@@ -1,3 +1,7 @@
+import { adminMeta } from "@/lib/admin-meta";
+import { useServerFn } from "@tanstack/react-start";
+import { sendTemplateTest } from "@/lib/template-test.functions";
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -9,7 +13,7 @@ import { parseDesign, newBlock, SAMPLE_DATA, DEFAULT_STYLE, type EmailDesign } f
 import { BUILTINS } from "@/lib/email-builtins";
 import { appAlert, appConfirm, appPrompt } from "@/components/ui/app-dialog";
 
-export const Route = createFileRoute("/_authenticated/admin/email-center/$id")({ component: Editor });
+export const Route = createFileRoute("/_authenticated/admin/email-center/$id")({ head: () => adminMeta("Email template editor"), component: Editor });
 
 function Editor() {
   const { id } = Route.useParams();
@@ -23,6 +27,9 @@ function Editor() {
   const [subject, setSubject] = useState("");
   const [design, setDesign] = useState<EmailDesign | null>(null);
   const [testTo, setTestTo] = useState("");
+  const sendTest = useServerFn(sendTemplateTest);
+  const [sendingTest, setSendingTest] = useState(false);
+  const [testMessage, setTestMessage] = useState("");
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
@@ -30,6 +37,18 @@ function Editor() {
   }, [tpl]);
 
   if (!design) return <p className="py-20 text-center text-sm text-muted-foreground/50">Loading…</p>;
+
+  async function testTemplate() {
+    if (sendingTest || !design) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(testTo.trim())) { setTestMessage("Enter a valid recipient email address."); return; }
+    setSendingTest(true); setTestMessage("");
+    try {
+      const result = await sendTest({ data: { to: testTo.trim(), subject, body: JSON.stringify(design) } });
+      setTestMessage(result.ok ? "Test email accepted by Resend. Check the recipient inbox." : result.error);
+      void qc.invalidateQueries({ queryKey: ["admin", "email_log"] });
+    } catch (error) { setTestMessage(error instanceof Error ? error.message : "Test email could not be sent."); }
+    finally { setSendingTest(false); }
+  }
 
   async function save() {
     if (!name.trim()) return void appAlert("Please give the template a name.");
@@ -73,8 +92,9 @@ function Editor() {
           <span className={lbl}>Send a test</span>
           <div className="flex gap-3">
             <input className={input} value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="you@example.com" />
-            <button onClick={() => appAlert("Test emails will work once your email domain is connected.")} className="btn-outline-light shrink-0"><Send className="size-4" /> Send test</button>
+            <Button variant="outline" onClick={testTemplate} disabled={sendingTest} className="shrink-0"><Send className="size-4" />{sendingTest ? "Sending..." : "Send test"}</Button>
           </div>
+          {testMessage && <p role="status" className="mt-2 text-sm text-muted-foreground">{testMessage}</p>}
         </div>
         <p className="text-xs text-muted-foreground/50 md:col-span-3">Placeholders: {"{{name}} {{email}} {{phone}} {{pickup}} {{dropoff}} {{date}} {{fare}} {{chauffeur}} {{vehicle}} {{number}} {{total}} {{amount}} {{due_date}}"}</p>
       </Panel>
